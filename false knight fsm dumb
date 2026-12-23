@@ -1,0 +1,1821 @@
+Enemy Fighting FSM dump
+Enemy: [Architect] False Knight (e79beb64)
+Health: 260
+
+FSM 1/6: FalseyControl | Object: [Architect] False Knight (e79beb64)
+  Current state: Idle
+  State: Init
+    - GetParent
+      gameObject: <FsmOwnerDefault>
+      storeResult: <FsmGameObject>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] False Knight (e79beb64) (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: [Architect] False Knight (e79beb64) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - SetGameObject
+      variable: FsmGameObject = CameraParent (GameObject)
+      gameObject: FsmGameObject = CameraParent (GameObject)
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] False Knight (e79beb64) (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: [Architect] False Knight (e79beb64) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - FindChild
+      gameObject: <FsmOwnerDefault>
+      childName: FsmString = Ceiling Dust
+      storeResult: <FsmGameObject>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] False Knight (e79beb64) (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: [Architect] False Knight (e79beb64) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - FindChild
+      gameObject: <FsmOwnerDefault>
+      childName: FsmString = Pool
+      storeResult: FsmGameObject = Pool (GameObject)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] False Knight (e79beb64) (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: [Architect] False Knight (e79beb64) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - FindChild
+      gameObject: <FsmOwnerDefault>
+      childName: FsmString = Armour Smash
+      storeResult: FsmGameObject = Armour Smash (GameObject)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] False Knight (e79beb64) (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: [Architect] False Knight (e79beb64) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - FindChild
+      gameObject: <FsmOwnerDefault>
+      childName: FsmString = Slam Rocks
+      storeResult: FsmGameObject = Slam Rocks (GameObject)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] False Knight (e79beb64) (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: [Architect] False Knight (e79beb64) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - FindChild
+      gameObject: <FsmOwnerDefault>
+      childName: FsmString = Tinger
+      storeResult: FsmGameObject = Tinger (GameObject)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] False Knight (e79beb64) (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: [Architect] False Knight (e79beb64) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - FindChild
+      gameObject: <FsmOwnerDefault>
+      childName: FsmString = Geo Pool
+      storeResult: FsmGameObject = Geo Pool (GameObject)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] False Knight (e79beb64) (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: [Architect] False Knight (e79beb64) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - FindChild
+      gameObject: <FsmOwnerDefault>
+      childName: FsmString = Rage Rocks
+      storeResult: FsmGameObject = Rage Rocks (GameObject)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] False Knight (e79beb64) (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: [Architect] False Knight (e79beb64) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - FindChild
+      gameObject: <FsmOwnerDefault>
+      childName: FsmString = FK Floor
+      storeResult: <FsmGameObject>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] False Knight (e79beb64) (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: [Architect] False Knight (e79beb64) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - FindChild
+      gameObject: <FsmOwnerDefault>
+      childName: FsmString = Crack Dust
+      storeResult: <FsmGameObject>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] False Knight (e79beb64) (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: [Architect] False Knight (e79beb64) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - CreateObject
+      gameObject: FsmGameObject = Pool (GameObject)
+      spawnPoint: <FsmGameObject>
+      position: FsmVector3 = <Vector3>
+      rotation: FsmVector3 = <Vector3>
+      storeObject: <FsmGameObject>
+      networkInstantiate: FsmBool = False
+      networkGroup: FsmInt = 0
+      name: 
+      enabled: False
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] False Knight (e79beb64) (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: [Architect] False Knight (e79beb64) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FindChild
+      gameObject: <FsmOwnerDefault>
+      childName: FsmString = FK Barrel Summon
+      storeResult: FsmGameObject = [Architect] False Knight (e79beb64) Barrel Summon (GameObject)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] False Knight (e79beb64) (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: [Architect] False Knight (e79beb64) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - FindChild
+      gameObject: <FsmOwnerDefault>
+      childName: FsmString = Rubble Fall
+      storeResult: <FsmGameObject>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] False Knight (e79beb64) (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: [Architect] False Knight (e79beb64) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - FindChild
+      gameObject: <FsmOwnerDefault>
+      childName: FsmString = Rage Dust
+      storeResult: <FsmGameObject>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] False Knight (e79beb64) (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: [Architect] False Knight (e79beb64) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - GetHero
+      storeResult: FsmGameObject = Knight (GameObject)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] False Knight (e79beb64) (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: [Architect] False Knight (e79beb64) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - GetOwner
+      storeGameObject: FsmGameObject = [Architect] False Knight (e79beb64) (GameObject)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] False Knight (e79beb64) (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: [Architect] False Knight (e79beb64) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - FindChild
+      gameObject: <FsmOwnerDefault>
+      childName: FsmString = Roll Dust
+      storeResult: FsmGameObject = Roll Dust (GameObject)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] False Knight (e79beb64) (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: [Architect] False Knight (e79beb64) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - FindChild
+      gameObject: <FsmOwnerDefault>
+      childName: FsmString = Slam Effect
+      storeResult: FsmGameObject = Slam Effect (GameObject)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] False Knight (e79beb64) (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: [Architect] False Knight (e79beb64) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - FindChild
+      gameObject: <FsmOwnerDefault>
+      childName: FsmString = Death Head
+      storeResult: FsmGameObject = Death Head (GameObject)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] False Knight (e79beb64) (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: [Architect] False Knight (e79beb64) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - FindChild
+      gameObject: <FsmOwnerDefault>
+      childName: FsmString = Corpse Steam
+      storeResult: <FsmGameObject>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] False Knight (e79beb64) (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: [Architect] False Knight (e79beb64) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - FindChild
+      gameObject: <FsmOwnerDefault>
+      childName: FsmString = Staff
+      storeResult: FsmGameObject = Staff (GameObject)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] False Knight (e79beb64) (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: [Architect] False Knight (e79beb64) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - FindChild
+      gameObject: <FsmOwnerDefault>
+      childName: FsmString = Dust Land Large
+      storeResult: FsmGameObject = Dust Land Large (GameObject)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] False Knight (e79beb64) (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: [Architect] False Knight (e79beb64) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - FindChild
+      gameObject: <FsmOwnerDefault>
+      childName: FsmString = Dust Hit Plume
+      storeResult: FsmGameObject = Dust Hit Plume (GameObject)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] False Knight (e79beb64) (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: [Architect] False Knight (e79beb64) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+  State: Idle
+    - CustomFsmAction
+      method: <Action>
+      name: null
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] False Knight (e79beb64) (GameObject)
+      fsmState: FsmState = Idle
+      fsmComponent: [Architect] False Knight (e79beb64) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - BoolTest
+      boolVariable: FsmBool = False
+      isTrue: FsmEvent = ESCAPED
+      isFalse: null
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] False Knight (e79beb64) (GameObject)
+      fsmState: FsmState = Idle
+      fsmComponent: [Architect] False Knight (e79beb64) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - SetGravity2dScale
+      gameObject: <FsmOwnerDefault>
+      gravityScale: FsmFloat = 0.39
+      cachedGameObject: [Architect] False Knight (e79beb64) (GameObject)
+      component: [Architect] False Knight (e79beb64) (Rigidbody2D)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] False Knight (e79beb64) (GameObject)
+      fsmState: FsmState = Idle
+      fsmComponent: [Architect] False Knight (e79beb64) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - Tk2dPlayAnimation
+      gameObject: <FsmOwnerDefault>
+      animLibName: FsmString = 
+      clipName: FsmString = Idle
+      _sprite: [Architect] False Knight (e79beb64) (tk2dSpriteAnimator)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] False Knight (e79beb64) (GameObject)
+      fsmState: FsmState = Idle
+      fsmComponent: [Architect] False Knight (e79beb64) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - SetCollider
+      gameObject: <FsmOwnerDefault>
+      active: FsmBool = False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] False Knight (e79beb64) (GameObject)
+      fsmState: FsmState = Idle
+      fsmComponent: [Architect] False Knight (e79beb64) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - CheckTargetDirection
+      gameObject: <FsmOwnerDefault>
+      target: FsmGameObject = Knight (GameObject)
+      aboveEvent: null
+      belowEvent: null
+      rightEvent: null
+      leftEvent: null
+      aboveBool: FsmBool = True
+      belowBool: FsmBool = False
+      rightBool: FsmBool = True
+      leftBool: FsmBool = False
+      self: FsmGameObject = [Architect] False Knight (e79beb64) (GameObject)
+      x: null
+      y: null
+      everyFrame: True
+      name: 
+      enabled: True
+      isOpen: True
+      active: True
+      finished: False
+      autoName: False
+      owner: [Architect] False Knight (e79beb64) (GameObject)
+      fsmState: FsmState = Idle
+      fsmComponent: [Architect] False Knight (e79beb64) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - BoolTestMulti
+      boolVariables: <FsmBool[]>
+      boolStates: <FsmBool[]>
+      trueEvent: FsmEvent = TURN L
+      falseEvent: null
+      storeResult: FsmBool = False
+      everyFrame: True
+      name: 
+      enabled: True
+      isOpen: True
+      active: True
+      finished: False
+      autoName: False
+      owner: [Architect] False Knight (e79beb64) (GameObject)
+      fsmState: FsmState = Idle
+      fsmComponent: [Architect] False Knight (e79beb64) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - BoolTestMulti
+      boolVariables: <FsmBool[]>
+      boolStates: <FsmBool[]>
+      trueEvent: FsmEvent = TURN R
+      falseEvent: null
+      storeResult: FsmBool = False
+      everyFrame: True
+      name: 
+      enabled: True
+      isOpen: True
+      active: True
+      finished: False
+      autoName: False
+      owner: [Architect] False Knight (e79beb64) (GameObject)
+      fsmState: FsmState = Idle
+      fsmComponent: [Architect] False Knight (e79beb64) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - WaitRandom
+      timeMin: FsmFloat = 1
+      timeMax: FsmFloat = 1
+      finishEvent: FsmEvent = FINISHED
+      realTime: False
+      time: 1
+      startTime: 57.43154
+      timer: 0.8697181
+      name: 
+      enabled: True
+      isOpen: True
+      active: True
+      finished: False
+      autoName: False
+      owner: [Architect] False Knight (e79beb64) (GameObject)
+      fsmState: FsmState = Idle
+      fsmComponent: [Architect] False Knight (e79beb64) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+  State: Turn R
+    - IntCompare
+      integer1: FsmInt = 1
+      integer2: FsmInt = 3
+      equal: FsmEvent = SMASH
+      lessThan: null
+      greaterThan: null
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] False Knight (e79beb64) (GameObject)
+      fsmState: FsmState = Turn R
+      fsmComponent: [Architect] False Knight (e79beb64) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - IntAdd
+      intVariable: FsmInt = 1
+      add: FsmInt = 1
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] False Knight (e79beb64) (GameObject)
+      fsmState: FsmState = Turn R
+      fsmComponent: [Architect] False Knight (e79beb64) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - SetFloatValue
+      floatVariable: FsmFloat = -10
+      floatValue: FsmFloat = -10
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] False Knight (e79beb64) (GameObject)
+      fsmState: FsmState = Turn R
+      fsmComponent: [Architect] False Knight (e79beb64) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - SetBoolValue
+      boolVariable: FsmBool = True
+      boolValue: FsmBool = True
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] False Knight (e79beb64) (GameObject)
+      fsmState: FsmState = Turn R
+      fsmComponent: [Architect] False Knight (e79beb64) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - Tk2dPlayAnimation
+      gameObject: <FsmOwnerDefault>
+      animLibName: FsmString = 
+      clipName: FsmString = Turn
+      _sprite: [Architect] False Knight (e79beb64) (tk2dSpriteAnimator)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] False Knight (e79beb64) (GameObject)
+      fsmState: FsmState = Turn R
+      fsmComponent: [Architect] False Knight (e79beb64) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - SetScale
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector3 = <Vector3>
+      x: FsmFloat = 1.3
+      y: FsmFloat = 0
+      z: FsmFloat = 0
+      everyFrame: False
+      lateUpdate: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] False Knight (e79beb64) (GameObject)
+      fsmState: FsmState = Turn R
+      fsmComponent: [Architect] False Knight (e79beb64) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - SetFloatValue
+      floatVariable: FsmFloat = 14
+      floatValue: FsmFloat = 14
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] False Knight (e79beb64) (GameObject)
+      fsmState: FsmState = Turn R
+      fsmComponent: [Architect] False Knight (e79beb64) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - Tk2dWatchAnimationEvents
+      gameObject: <FsmOwnerDefault>
+      animationTriggerEvent: null
+      animationCompleteEvent: FsmEvent = FINISHED
+      _sprite: [Architect] False Knight (e79beb64) (tk2dSpriteAnimator)
+      name: 
+      enabled: True
+      isOpen: True
+      active: True
+      finished: False
+      autoName: False
+      owner: [Architect] False Knight (e79beb64) (GameObject)
+      fsmState: FsmState = Turn R
+      fsmComponent: [Architect] False Knight (e79beb64) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+  State: Turn L
+    - IntCompare
+      integer1: FsmInt = 1
+      integer2: FsmInt = 3
+      equal: FsmEvent = SMASH
+      lessThan: null
+      greaterThan: null
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] False Knight (e79beb64) (GameObject)
+      fsmState: FsmState = Turn L
+      fsmComponent: [Architect] False Knight (e79beb64) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - IntAdd
+      intVariable: FsmInt = 1
+      add: FsmInt = 1
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] False Knight (e79beb64) (GameObject)
+      fsmState: FsmState = Turn L
+      fsmComponent: [Architect] False Knight (e79beb64) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetFloatValue
+      floatVariable: FsmFloat = -10
+      floatValue: FsmFloat = 10
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] False Knight (e79beb64) (GameObject)
+      fsmState: FsmState = Turn L
+      fsmComponent: [Architect] False Knight (e79beb64) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetBoolValue
+      boolVariable: FsmBool = True
+      boolValue: FsmBool = False
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] False Knight (e79beb64) (GameObject)
+      fsmState: FsmState = Turn L
+      fsmComponent: [Architect] False Knight (e79beb64) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Tk2dPlayAnimation
+      gameObject: <FsmOwnerDefault>
+      animLibName: FsmString = 
+      clipName: FsmString = Turn
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] False Knight (e79beb64) (GameObject)
+      fsmState: FsmState = Turn L
+      fsmComponent: [Architect] False Knight (e79beb64) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetScale
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector3 = <Vector3>
+      x: FsmFloat = -1.3
+      y: FsmFloat = 0
+      z: FsmFloat = 0
+      everyFrame: False
+      lateUpdate: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] False Knight (e79beb64) (GameObject)
+      fsmState: FsmState = Turn L
+      fsmComponent: [Architect] False Knight (e79beb64) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetFloatValue
+      floatVariable: FsmFloat = 14
+      floatValue: FsmFloat = -14
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] False Knight (e79beb64) (GameObject)
+      fsmState: FsmState = Turn L
+      fsmComponent: [Architect] False Knight (e79beb64) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Tk2dWatchAnimationEvents
+      gameObject: <FsmOwnerDefault>
+      animationTriggerEvent: null
+      animationCompleteEvent: FsmEvent = FINISHED
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] False Knight (e79beb64) (GameObject)
+      fsmState: FsmState = Turn L
+      fsmComponent: [Architect] False Knight (e79beb64) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Move Choice
+    - SetIntValue
+      intVariable: FsmInt = 1
+      intValue: FsmInt = 0
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] False Knight (e79beb64) (GameObject)
+      fsmState: FsmState = Move Choice
+      fsmComponent: [Architect] False Knight (e79beb64) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - GetDistance
+      gameObject: <FsmOwnerDefault>
+      target: FsmGameObject = Knight (GameObject)
+      storeResult: FsmFloat = 0
+      everyFrame: True
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] False Knight (e79beb64) (GameObject)
+      fsmState: FsmState = Move Choice
+      fsmComponent: [Architect] False Knight (e79beb64) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatCompare
+      float1: FsmFloat = 0
+      float2: FsmFloat = 21
+      tolerance: FsmFloat = 0
+      equal: null
+      lessThan: null
+      greaterThan: FsmEvent = RUN
+      everyFrame: True
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] False Knight (e79beb64) (GameObject)
+      fsmState: FsmState = Move Choice
+      fsmComponent: [Architect] False Knight (e79beb64) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendEvent
+      eventTarget: <FsmEventTarget>
+      sendEvent: FsmEvent = TEST
+      delay: FsmFloat = 0
+      everyFrame: False
+      delayedEvent: null
+      name: 
+      enabled: False
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] False Knight (e79beb64) (GameObject)
+      fsmState: FsmState = Move Choice
+      fsmComponent: [Architect] False Knight (e79beb64) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendRandomEvent
+      events: <FsmEvent[]>
+      weights: <FsmFloat[]>
+      delay: FsmFloat = 0
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] False Knight (e79beb64) (GameObject)
+      fsmState: FsmState = Move Choice
+      fsmComponent: [Architect] False Knight (e79beb64) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Jump Antic
+    - Tk2dPlayAnimation
+      gameObject: <FsmOwnerDefault>
+      animLibName: FsmString = 
+      clipName: FsmString = Jump Antic
+      _sprite: [Architect] False Knight (e79beb64) (tk2dSpriteAnimator)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] False Knight (e79beb64) (GameObject)
+      fsmState: FsmState = Jump Antic
+      fsmComponent: [Architect] False Knight (e79beb64) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - Tk2dWatchAnimationEvents
+      gameObject: <FsmOwnerDefault>
+      animationTriggerEvent: null
+      animationCompleteEvent: FsmEvent = FINISHED
+      _sprite: [Architect] False Knight (e79beb64) (tk2dSpriteAnimator)
+      name: 
+      enabled: True
+      isOpen: True
+      active: True
+      finished: False
+      autoName: False
+      owner: [Architect] False Knight (e79beb64) (GameObject)
+      fsmState: FsmState = Jump Antic
+      fsmComponent: [Architect] False Knight (e79beb64) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+  State: Jump
+    - AudioPlaySimple
+      gameObject: <FsmOwnerDefault>
+      volume: FsmFloat = 1
+      oneShotClip: FsmObject = false_knight_jump (AudioClip)
+      audio: [Architect] False Knight (e79beb64) (AudioSource)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] False Knight (e79beb64) (GameObject)
+      fsmState: FsmState = Jump
+      fsmComponent: [Architect] False Knight (e79beb64) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - PlayParticleEmitter
+      gameObject: <FsmOwnerDefault>
+      emit: FsmInt = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] False Knight (e79beb64) (GameObject)
+      fsmState: FsmState = Jump
+      fsmComponent: [Architect] False Knight (e79beb64) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - PlayParticleEmitter
+      gameObject: <FsmOwnerDefault>
+      emit: FsmInt = 0
+      name: 
+      enabled: False
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] False Knight (e79beb64) (GameObject)
+      fsmState: FsmState = Jump
+      fsmComponent: [Architect] False Knight (e79beb64) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetGravity2dScale
+      gameObject: <FsmOwnerDefault>
+      gravityScale: FsmFloat = 0.125
+      cachedGameObject: [Architect] False Knight (e79beb64) (GameObject)
+      component: [Architect] False Knight (e79beb64) (Rigidbody2D)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] False Knight (e79beb64) (GameObject)
+      fsmState: FsmState = Jump
+      fsmComponent: [Architect] False Knight (e79beb64) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - Tk2dPlayAnimation
+      gameObject: <FsmOwnerDefault>
+      animLibName: FsmString = 
+      clipName: FsmString = Jump
+      _sprite: [Architect] False Knight (e79beb64) (tk2dSpriteAnimator)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] False Knight (e79beb64) (GameObject)
+      fsmState: FsmState = Jump
+      fsmComponent: [Architect] False Knight (e79beb64) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - SetVelocity2d
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector2 = <Vector2>
+      x: FsmFloat = -5
+      y: FsmFloat = 90
+      everyFrame: False
+      cachedGameObject: [Architect] False Knight (e79beb64) (GameObject)
+      component: [Architect] False Knight (e79beb64) (Rigidbody2D)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] False Knight (e79beb64) (GameObject)
+      fsmState: FsmState = Jump
+      fsmComponent: [Architect] False Knight (e79beb64) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - SendEventByName
+      eventTarget: <FsmEventTarget>
+      sendEvent: FsmString = EnemyKillShake
+      delay: FsmFloat = 0
+      everyFrame: False
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] False Knight (e79beb64) (GameObject)
+      fsmState: FsmState = Jump
+      fsmComponent: [Architect] False Knight (e79beb64) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - SpawnObjectFromGlobalPool
+      gameObject: FsmGameObject = Dust Land Large R (GameObject)
+      spawnPoint: FsmGameObject = [Architect] False Knight (e79beb64) (GameObject)
+      position: FsmVector3 = <Vector3>
+      rotation: FsmVector3 = <Vector3>
+      storeObject: FsmGameObject = Dust Land Large R(Clone) (GameObject)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] False Knight (e79beb64) (GameObject)
+      fsmState: FsmState = Jump
+      fsmComponent: [Architect] False Knight (e79beb64) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+  State: Fall
+    - GetVelocity2d
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector2 = <Vector2>
+      x: FsmFloat = -5
+      y: FsmFloat = -241.6935
+      space: World
+      everyFrame: True
+      cachedGameObject: [Architect] False Knight (e79beb64) (GameObject)
+      component: [Architect] False Knight (e79beb64) (Rigidbody2D)
+      name: 
+      enabled: True
+      isOpen: True
+      active: True
+      finished: False
+      autoName: False
+      owner: [Architect] False Knight (e79beb64) (GameObject)
+      fsmState: FsmState = Fall
+      fsmComponent: [Architect] False Knight (e79beb64) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - FloatMultiplyV2
+      floatVariable: FsmFloat = -241.6935
+      multiplyBy: FsmFloat = 1.15
+      everyFrame: True
+      fixedUpdate: True
+      name: 
+      enabled: True
+      isOpen: True
+      active: True
+      finished: False
+      autoName: False
+      owner: [Architect] False Knight (e79beb64) (GameObject)
+      fsmState: FsmState = Fall
+      fsmComponent: [Architect] False Knight (e79beb64) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - SetVelocity2d
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector2 = <Vector2>
+      x: FsmFloat = 0
+      y: FsmFloat = -241.6935
+      everyFrame: True
+      cachedGameObject: [Architect] False Knight (e79beb64) (GameObject)
+      component: [Architect] False Knight (e79beb64) (Rigidbody2D)
+      name: 
+      enabled: True
+      isOpen: True
+      active: True
+      finished: False
+      autoName: False
+      owner: [Architect] False Knight (e79beb64) (GameObject)
+      fsmState: FsmState = Fall
+      fsmComponent: [Architect] False Knight (e79beb64) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - CheckCollisionSideEnter
+      topHit: FsmBool = False
+      rightHit: FsmBool = False
+      bottomHit: FsmBool = True
+      leftHit: FsmBool = False
+      topHitEvent: null
+      rightHitEvent: null
+      bottomHitEvent: FsmEvent = FALL
+      leftHitEvent: null
+      otherLayer: False
+      otherLayerNumber: 0
+      ignoreTriggers: FsmBool = False
+      _proxy: [Architect] False Knight (e79beb64) (PlayMakerUnity2DProxy)
+      col2d: [Architect] False Knight (e79beb64) (BoxCollider2D)
+      topRays: <List`1>
+      rightRays: <List`1>
+      bottomRays: <List`1>
+      leftRays: <List`1>
+      name: 
+      enabled: True
+      isOpen: True
+      active: True
+      finished: False
+      autoName: False
+      owner: [Architect] False Knight (e79beb64) (GameObject)
+      fsmState: FsmState = Fall
+      fsmComponent: [Architect] False Knight (e79beb64) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - CheckCollisionSide
+      topHit: FsmBool = False
+      rightHit: FsmBool = False
+      bottomHit: FsmBool = False
+      leftHit: FsmBool = False
+      topHitEvent: null
+      rightHitEvent: null
+      bottomHitEvent: FsmEvent = FALL
+      leftHitEvent: null
+      otherLayer: False
+      otherLayerNumber: 0
+      ignoreTriggers: FsmBool = False
+      _proxy: [Architect] False Knight (e79beb64) (PlayMakerUnity2DProxy)
+      col2d: [Architect] False Knight (e79beb64) (BoxCollider2D)
+      topRays: <List`1>
+      rightRays: <List`1>
+      bottomRays: <List`1>
+      leftRays: <List`1>
+      checkUp: False
+      checkDown: True
+      checkLeft: False
+      checkRight: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: True
+      finished: False
+      autoName: False
+      owner: [Architect] False Knight (e79beb64) (GameObject)
+      fsmState: FsmState = Fall
+      fsmComponent: [Architect] False Knight (e79beb64) (PlayMakerFSM)
+      ... (additional fields omitted)
+  State: Land
+    - SetVelocity2d
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector2 = <Vector2>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      everyFrame: False
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] False Knight (e79beb64) (GameObject)
+      fsmState: FsmState = Land
+      fsmComponent: [Architect] False Knight (e79beb64) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Tk2dPlayAnimation
+      gameObject: <FsmOwnerDefault>
+      animLibName: FsmString = 
+      clipName: FsmString = Land
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] False Knight (e79beb64) (GameObject)
+      fsmState: FsmState = Land
+      fsmComponent: [Architect] False Knight (e79beb64) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Tk2dWatchAnimationEvents
+      gameObject: <FsmOwnerDefault>
+      animationTriggerEvent: null
+      animationCompleteEvent: FsmEvent = FINISHED
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] False Knight (e79beb64) (GameObject)
+      fsmState: FsmState = Land
+      fsmComponent: [Architect] False Knight (e79beb64) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Determine Jump
+    - IntCompare
+      integer1: FsmInt = 0
+      integer2: FsmInt = 0
+      equal: null
+      lessThan: null
+      greaterThan: FsmEvent = RETURN
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] False Knight (e79beb64) (GameObject)
+      fsmState: FsmState = Determine Jump
+      fsmComponent: [Architect] False Knight (e79beb64) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - IntCompare
+      integer1: FsmInt = 0
+      integer2: FsmInt = 2
+      equal: FsmEvent = RETURN
+      lessThan: null
+      greaterThan: null
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] False Knight (e79beb64) (GameObject)
+      fsmState: FsmState = Determine Jump
+      fsmComponent: [Architect] False Knight (e79beb64) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - IntAdd
+      intVariable: FsmInt = 0
+      add: FsmInt = 1
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] False Knight (e79beb64) (GameObject)
+      fsmState: FsmState = Determine Jump
+      fsmComponent: [Architect] False Knight (e79beb64) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendRandomEvent
+      events: <FsmEvent[]>
+      weights: <FsmFloat[]>
+      delay: FsmFloat = 0
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] False Knight (e79beb64) (GameObject)
+      fsmState: FsmState = Determine Jump
+      fsmComponent: [Architect] False Knight (e79beb64) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Random
+    - RandomFloat
+      min: FsmFloat = -10
+      max: FsmFloat = 10
+      storeResult: FsmFloat = -5
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] False Knight (e79beb64) (GameObject)
+      fsmState: FsmState = Random
+      fsmComponent: [Architect] False Knight (e79beb64) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - FloatCompare
+      float1: FsmFloat = -5
+      float2: FsmFloat = 0
+      tolerance: FsmFloat = 0
+      equal: FsmEvent = LEFT
+      lessThan: FsmEvent = LEFT
+      greaterThan: FsmEvent = RIGHT
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] False Knight (e79beb64) (GameObject)
+      fsmState: FsmState = Random
+      fsmComponent: [Architect] False Knight (e79beb64) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+  State: Towards
+    - GetPosition
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector3 = <Vector3>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      z: FsmFloat = 0
+      space: World
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] False Knight (e79beb64) (GameObject)
+      fsmState: FsmState = Towards
+      fsmComponent: [Architect] False Knight (e79beb64) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatClamp
+      floatVariable: FsmFloat = 0
+      minValue: FsmFloat = 15
+      maxValue: FsmFloat = 42
+      everyFrame: False
+      name: 
+      enabled: False
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] False Knight (e79beb64) (GameObject)
+      fsmState: FsmState = Towards
+      fsmComponent: [Architect] False Knight (e79beb64) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - GetPosition
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector3 = <Vector3>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      z: FsmFloat = 0
+      space: World
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] False Knight (e79beb64) (GameObject)
+      fsmState: FsmState = Towards
+      fsmComponent: [Architect] False Knight (e79beb64) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetFloatValue
+      floatVariable: FsmFloat = -5
+      floatValue: FsmFloat = 0
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] False Knight (e79beb64) (GameObject)
+      fsmState: FsmState = Towards
+      fsmComponent: [Architect] False Knight (e79beb64) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatSubtract
+      floatVariable: FsmFloat = -5
+      subtract: FsmFloat = 0
+      everyFrame: False
+      perSecond: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] False Knight (e79beb64) (GameObject)
+      fsmState: FsmState = Towards
+      fsmComponent: [Architect] False Knight (e79beb64) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatMultiply
+      floatVariable: FsmFloat = -5
+      multiplyBy: FsmFloat = 0.9
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] False Knight (e79beb64) (GameObject)
+      fsmState: FsmState = Towards
+      fsmComponent: [Architect] False Knight (e79beb64) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatClamp
+      floatVariable: FsmFloat = -5
+      minValue: FsmFloat = -12
+      maxValue: FsmFloat = 12
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] False Knight (e79beb64) (GameObject)
+      fsmState: FsmState = Towards
+      fsmComponent: [Architect] False Knight (e79beb64) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Random Left
+    - FloatClamp
+      floatVariable: FsmFloat = -5
+      minValue: FsmFloat = -999
+      maxValue: FsmFloat = -5
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] False Knight (e79beb64) (GameObject)
+      fsmState: FsmState = Random Left
+      fsmComponent: [Architect] False Knight (e79beb64) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+  State: Random Right
+    - FloatClamp
+      floatVariable: FsmFloat = -5
+      minValue: FsmFloat = 5
+      maxValue: FsmFloat = 999
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] False Knight (e79beb64) (GameObject)
+      fsmState: FsmState = Random Right
+      fsmComponent: [Architect] False Knight (e79beb64) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: JA Antic
+    - SetVelocity2d
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector2 = <Vector2>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      everyFrame: False
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] False Knight (e79beb64) (GameObject)
+      fsmState: FsmState = JA Antic
+      fsmComponent: [Architect] False Knight (e79beb64) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatMultiply
+      floatVariable: FsmFloat = -5
+      multiplyBy: FsmFloat = 0.58
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] False Knight (e79beb64) (GameObject)
+      fsmState: FsmState = JA Antic
+      fsmComponent: [Architect] False Knight (e79beb64) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatClamp
+      floatVariable: FsmFloat = -5
+      minValue: FsmFloat = -12
+      maxValue: FsmFloat = 12
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] False Knight (e79beb64) (GameObject)
+      fsmState: FsmState = JA Antic
+      fsmComponent: [Architect] False Knight (e79beb64) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Tk2dPlayAnimation
+      gameObject: <FsmOwnerDefault>
+      animLibName: FsmString = 
+      clipName: FsmString = Jump Antic
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] False Knight (e79beb64) (GameObject)
+      fsmState: FsmState = JA Antic
+      fsmComponent: [Architect] False Knight (e79beb64) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Tk2dWatchAnimationEvents
+      gameObject: <FsmOwnerDefault>
+      animationTriggerEvent: null
+      animationCompleteEvent: FsmEvent = FINISHED
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] False Knight (e79beb64) (GameObject)
+      fsmState: FsmState = JA Antic
+      fsmComponent: [Architect] False Knight (e79beb64) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: JA Check Hero Pos
+    - AudioStop
+      gameObject: <FsmOwnerDefault>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] False Knight (e79beb64) (GameObject)
+      fsmState: FsmState = JA Check Hero Pos
+      fsmComponent: [Architect] False Knight (e79beb64) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetIntValue
+      intVariable: FsmInt = 0
+      intValue: FsmInt = 0
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] False Knight (e79beb64) (GameObject)
+      fsmState: FsmState = JA Check Hero Pos
+      fsmComponent: [Architect] False Knight (e79beb64) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendEventByName
+      eventTarget: <FsmEventTarget>
+      sendEvent: FsmString = StopRumble
+      delay: FsmFloat = 0
+      everyFrame: False
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] False Knight (e79beb64) (GameObject)
+      fsmState: FsmState = JA Check Hero Pos
+      fsmComponent: [Architect] False Knight (e79beb64) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetFsmBool
+      gameObject: <FsmOwnerDefault>
+      fsmName: FsmString = CameraShake
+      variableName: FsmString = RumblingMed
+      setValue: FsmBool = False
+      everyFrame: False
+      goLastFrame: null
+      fsmNameLastFrame: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] False Knight (e79beb64) (GameObject)
+      fsmState: FsmState = JA Check Hero Pos
+      fsmComponent: [Architect] False Knight (e79beb64) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - CheckTargetDirection
+      gameObject: <FsmOwnerDefault>
+      target: FsmGameObject = Knight (GameObject)
+      aboveEvent: null
+      belowEvent: null
+      rightEvent: FsmEvent = RIGHT
+      leftEvent: FsmEvent = LEFT
+      aboveBool: FsmBool = False
+      belowBool: FsmBool = False
+      rightBool: FsmBool = False
+      leftBool: FsmBool = False
+      self: null
+      x: null
+      y: null
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] False Knight (e79beb64) (GameObject)
+      fsmState: FsmState = JA Check Hero Pos
+      fsmComponent: [Architect] False Knight (e79beb64) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: JA Right
+    - GetPosition
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector3 = <Vector3>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      z: FsmFloat = 0
+      space: World
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] False Knight (e79beb64) (GameObject)
+      fsmState: FsmState = JA Right
+      fsmComponent: [Architect] False Knight (e79beb64) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - GetPosition
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector3 = <Vector3>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      z: FsmFloat = 0
+      space: World
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] False Knight (e79beb64) (GameObject)
+      fsmState: FsmState = JA Right
+      fsmComponent: [Architect] False Knight (e79beb64) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetFloatValue
+      floatVariable: FsmFloat = -5
+      floatValue: FsmFloat = 0
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] False Knight (e79beb64) (GameObject)
+      fsmState: FsmState = JA Right
+      fsmComponent: [Architect] False Knight (e79beb64) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatSubtract
+      floatVariable: FsmFloat = -5
+      subtract: FsmFloat = 3
+      everyFrame: False
+      perSecond: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] False Knight (e79beb64) (GameObject)
+      fsmState: FsmState = JA Right
+      fsmComponent: [Architect] False Knight (e79beb64) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatSubtract
+      floatVariable: FsmFloat = -5
+      subtract: FsmFloat = 0
+      everyFrame: False
+      perSecond: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] False Knight (e79beb64) (GameObject)
+      fsmState: FsmState = JA Right
+      fsmComponent: [Architect] False Knight (e79beb64) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetFloatValue
+      floatVariable: FsmFloat = 0
+      floatValue: FsmFloat = -3
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] False Knight (e79beb64) (GameObject)
+      fsmState: FsmState = JA Right
+      fsmComponent: [Architect] False Knight (e79beb64) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: JA Left
+    - GetPosition
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector3 = <Vector3>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      z: FsmFloat = 0
+      space: World
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] False Knight (e79beb64) (GameObject)
+      fsmState: FsmState = JA Left
+      fsmComponent: [Architect] False Knight (e79beb64) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - GetPosition
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector3 = <Vector3>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      z: FsmFloat = 0
+      space: World
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] False Knight (e79beb64) (GameObject)
+      fsmState: FsmState = JA Left
+      fsmComponent: [Architect] False Knight (e79beb64) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetFloatValue
+      floatVariable: FsmFloat = -5
+      floatValue: FsmFloat = 0
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] False Knight (e79beb64) (GameObject)
+      fsmState: FsmState = JA Left
+      fsmComponent: [Architect] False Knight (e79beb64) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatAdd
+      floatVariable: FsmFloat = -5
+      add: FsmFloat = 3
+      everyFrame: False
+      perSecond: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] False Knight (e79beb64) (GameObject)
+      fsmState: FsmState = JA Left
+      fsmComponent: [Architect] False Knight (e79beb64) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatSubtract
+      floatVariable: FsmFloat = -5
+      subtract: FsmFloat = 0
+      everyFrame: False
+      perSecond: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] False Knight (e79beb64) (GameObject)
+      fsmState: FsmState = JA Left
+      fsmComponent: [Architect] False Knight (e79beb64) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetFloatValue
+      floatVariable: FsmFloat = 0
+      floatValue: FsmFloat = 3
+      everyFrame: False
+      name: 
+      
+<TRUNCATED AT 60000 CHARACTERS>
