@@ -786,18 +786,24 @@ namespace EnemyFighting
 
                 bool originalEnabled = created ? false : damage.enabled;
                 int originalAmount = created ? 0 : damage.damageDealt;
+                AttackTypes originalAttackType = created ? AttackTypes.Generic : damage.attackType;
+                bool originalIgnoreInvuln = created ? true : damage.ignoreInvuln;
+                float originalMagnitudeMultiplier = created ? 1f : damage.magnitudeMult;
 
                 damage.attackType = AttackTypes.Generic;
-                damage.ignoreInvuln = true;
+                // DamageEnemies calls DoDamage every FixedUpdate while overlapping.
+                // Keep HealthManager's normal post-hit evasion timer enabled.
+                damage.ignoreInvuln = false;
                 damage.magnitudeMult = 1f;
                 damage.enabled = true;
-                mirror.Configure(source, damage, damageTarget, sameObjectCollider, GetBalancedAttackDamage(source, source.gameObject));
+                mirror.Configure(damage, GetBalancedAttackDamage(source, source.gameObject));
                 probe.Configure(damageTarget);
 
                 damageBridgeDiagnostics.Add("BRIDGE INSTALLED: " + sourcePath
                     + " | DamageEnemies=" + (created ? "created" : "reused")
                     + " | enabled=" + damage.enabled
                     + " | live damageDealt=" + damage.damageDealt
+                    + " | ignoreInvuln=" + damage.ignoreInvuln
                     + " | collider=" + sameObjectCollider.name
                     + " [L" + sameObjectCollider.gameObject.layer
                     + (sameObjectCollider.isTrigger ? ", trigger]" : ", solid]"));
@@ -812,7 +818,10 @@ namespace EnemyFighting
                     createdMirror = createdMirror,
                     createdProbe = createdProbe,
                     originalDamageEnabled = originalEnabled,
-                    originalDamageAmount = originalAmount
+                    originalDamageAmount = originalAmount,
+                    originalAttackType = originalAttackType,
+                    originalIgnoreInvuln = originalIgnoreInvuln,
+                    originalMagnitudeMultiplier = originalMagnitudeMultiplier
                 });
             }
 
@@ -919,12 +928,17 @@ namespace EnemyFighting
 
             bool originalEnabled = createdDamage ? false : damage.enabled;
             int originalAmount = createdDamage ? 0 : damage.damageDealt;
+            AttackTypes originalAttackType = createdDamage ? AttackTypes.Generic : damage.attackType;
+            bool originalIgnoreInvuln = createdDamage ? true : damage.ignoreInvuln;
+            float originalMagnitudeMultiplier = createdDamage ? 1f : damage.magnitudeMult;
 
             damage.attackType = AttackTypes.Generic;
-            damage.ignoreInvuln = true;
+            // DamageEnemies calls DoDamage every FixedUpdate while overlapping.
+            // Keep HealthManager's normal post-hit evasion timer enabled.
+            damage.ignoreInvuln = false;
             damage.magnitudeMult = 1f;
             damage.enabled = true;
-            mirror.Configure(source, damage, damageTarget, sourceCollider, GetBalancedAttackDamage(source, sourceCollider.gameObject));
+            mirror.Configure(damage, GetBalancedAttackDamage(source, sourceCollider.gameObject));
             probe.Configure(damageTarget);
 
             string path = GetHierarchyPath(bridgeObject.transform);
@@ -933,7 +947,9 @@ namespace EnemyFighting
                 + " | target=" + damageTarget.gameObject.name
                 + " | collider=L" + bridgeObject.layer
                 + (sourceCollider.isTrigger ? " trigger" : " solid")
-                + " | damage=" + source.damageDealt;
+                + " | original DamageHero.damageDealt=" + source.damageDealt
+                + " | bridge DamageEnemies.damageDealt=" + damage.damageDealt
+                + " | ignoreInvuln=" + damage.ignoreInvuln;
 
             damageBridgeDiagnostics.Add(message);
             if (runtimeHitboxScanner != null)
@@ -949,7 +965,10 @@ namespace EnemyFighting
                 createdMirror = createdMirror,
                 createdProbe = createdProbe,
                 originalDamageEnabled = originalEnabled,
-                originalDamageAmount = originalAmount
+                originalDamageAmount = originalAmount,
+                originalAttackType = originalAttackType,
+                originalIgnoreInvuln = originalIgnoreInvuln,
+                originalMagnitudeMultiplier = originalMagnitudeMultiplier
             });
         }
 
@@ -1026,6 +1045,9 @@ namespace EnemyFighting
                     else
                     {
                         record.damageEnemies.damageDealt = record.originalDamageAmount;
+                        record.damageEnemies.attackType = record.originalAttackType;
+                        record.damageEnemies.ignoreInvuln = record.originalIgnoreInvuln;
+                        record.damageEnemies.magnitudeMult = record.originalMagnitudeMultiplier;
                         record.damageEnemies.enabled = record.originalDamageEnabled;
                     }
                 }
@@ -1045,6 +1067,9 @@ namespace EnemyFighting
             public bool createdProbe;
             public bool originalDamageEnabled;
             public int originalDamageAmount;
+            public AttackTypes originalAttackType;
+            public bool originalIgnoreInvuln;
+            public float originalMagnitudeMultiplier;
         }
 
         private bool ApplyFightTarget()
@@ -1997,43 +2022,13 @@ namespace EnemyFighting
 
     internal sealed class DamageHeroEnemyMirror : MonoBehaviour
     {
-        private DamageHero source;
         private DamageEnemies damageBridge;
-        private HealthManager intendedTarget;
-        private Collider2D attackCollider;
-        private Collider2D targetCollider;
         private int balancedDamage = 1;
-        private bool wasOverlappingTarget;
-        private bool suppressUntilSeparated;
 
-        public void Configure(DamageHero damageSource, DamageEnemies bridge,
-            HealthManager target, Collider2D attackSourceCollider, int damageAmount)
+        public void Configure(DamageEnemies bridge, int damageAmount)
         {
-            source = damageSource;
             damageBridge = bridge;
-            intendedTarget = target;
-            attackCollider = attackSourceCollider != null
-                ? attackSourceCollider : GetComponent<Collider2D>();
-            targetCollider = intendedTarget != null
-                ? intendedTarget.GetComponent<Collider2D>() : null;
-
-            if (targetCollider == null && intendedTarget != null)
-            {
-                Collider2D[] colliders = intendedTarget.GetComponentsInChildren<Collider2D>(true);
-                foreach (Collider2D candidate in colliders)
-                {
-                    if (candidate != null && candidate.enabled
-                        && candidate.gameObject.activeInHierarchy && !candidate.isTrigger)
-                    {
-                        targetCollider = candidate;
-                        break;
-                    }
-                }
-            }
-
             balancedDamage = Mathf.Max(1, damageAmount);
-            wasOverlappingTarget = false;
-            suppressUntilSeparated = false;
             SyncDamage();
         }
 
@@ -2044,86 +2039,13 @@ namespace EnemyFighting
 
         private void SyncDamage()
         {
-            if (source == null || damageBridge == null)
+            if (damageBridge == null)
                 return;
 
-            if (intendedTarget == null || attackCollider == null || targetCollider == null)
-            {
-                damageBridge.damageDealt = balancedDamage;
-                return;
-            }
-
-            bool overlapping = IsOverlappingTarget();
-            bool justEntered = overlapping && !wasOverlappingTarget;
-            bool hornetGroundStunned = IsHornetGroundStunned(intendedTarget);
-
-            if (hornetGroundStunned)
-            {
-                // Normal HealthManager.Hit sends Hornet a HIT/STUN DAMAGE event,
-                // which immediately ends her grounded stagger. Suppress that
-                // route and subtract health through HealthManager's extra-damage
-                // path instead. Only apply once per contact.
-                damageBridge.damageDealt = 0;
-
-                if (overlapping)
-                {
-                    suppressUntilSeparated = true;
-                    if (justEntered)
-                        intendedTarget.ApplyExtraDamage(balancedDamage);
-                }
-                else
-                {
-                    suppressUntilSeparated = false;
-                }
-            }
-            else if (suppressUntilSeparated)
-            {
-                // Don't let the same lingering hitbox hit again as soon as
-                // Hornet's normal recovery begins.
-                damageBridge.damageDealt = 0;
-                if (!overlapping)
-                    suppressUntilSeparated = false;
-            }
-            else
-            {
-                damageBridge.damageDealt = balancedDamage;
-            }
-
-            wasOverlappingTarget = overlapping;
-        }
-
-        private bool IsOverlappingTarget()
-        {
-            if (attackCollider == null || targetCollider == null
-                || !attackCollider.enabled || !targetCollider.enabled
-                || !attackCollider.gameObject.activeInHierarchy
-                || !targetCollider.gameObject.activeInHierarchy)
-                return false;
-
-            return attackCollider.Distance(targetCollider).isOverlapped;
-        }
-
-        private static bool IsHornetGroundStunned(HealthManager target)
-        {
-            if (target == null || target.gameObject == null
-                || target.gameObject.name.IndexOf("Hornet Protector",
-                    StringComparison.OrdinalIgnoreCase) < 0)
-                return false;
-
-            PlayMakerFSM[] fsms = target.GetComponentsInChildren<PlayMakerFSM>(true);
-            foreach (PlayMakerFSM fsm in fsms)
-            {
-                if (fsm == null || !string.Equals(fsm.FsmName, "Control",
-                    StringComparison.OrdinalIgnoreCase))
-                    continue;
-
-                object fsmData = EnemyDebugOverlay.ReadMember(fsm, "Fsm", "fsm");
-                string state = EnemyDebugOverlay.GetCurrentState(fsmData);
-                return string.Equals(state, "Stun Land",
-                    StringComparison.OrdinalIgnoreCase);
-            }
-
-            return false;
+            // Preserve the normal DamageEnemies -> HitTaker -> HealthManager.Hit
+            // route. Boss FSMs rely on the normal HIT/STUN DAMAGE events during
+            // stagger; bypassing them with ApplyExtraDamage changes that behavior.
+            damageBridge.damageDealt = balancedDamage;
         }
     }
 }
