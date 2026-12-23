@@ -50,6 +50,7 @@ namespace EnemyFighting
         private GameObject originalFightTarget;
         private PlayMakerFSM fightFsm;
         private bool fightTestActive;
+        private readonly List<DamageBridgeRecord> damageBridgeRecords = new List<DamageBridgeRecord>();
         private string fightStatus = "Test mode stopped.";
         private Vector2 enemyScrollPosition;
         private Vector2 resultScrollPosition;
@@ -475,14 +476,102 @@ namespace EnemyFighting
             if (!SetFalseKnightTarget(fightFsm, fightOpponent.gameObject,
                 out originalFightTarget))
             {
-                fightStatus = "Couldn't find/set FalseyControl's Knight GameObject variable.";
+                fightStatus = "Couldn't find/set FalseyControl's GetHero target variable.";
                 fightFsm = null;
                 return false;
             }
 
             fightTestActive = true;
-            fightStatus = "Active: False Knight is targeting " + fightOpponent.gameObject.name;
+            int bridges = InstallDamageBridges(fightFsm.gameObject);
+            fightStatus = "Active: targeting " + fightOpponent.gameObject.name
+                + ". Enemy damage bridges: " + bridges;
+            if (bridges == 0)
+                fightStatus += " (no DamageHero objects with same-object colliders found)";
             return true;
+        }
+
+        private int InstallDamageBridges(GameObject enemyRoot)
+        {
+            RemoveDamageBridges();
+            DamageHero[] damageSources = enemyRoot.GetComponentsInChildren<DamageHero>(true);
+
+            foreach (DamageHero source in damageSources)
+            {
+                if (source == null || source.GetComponent<Collider2D>() == null)
+                    continue;
+
+                DamageEnemies damage = source.GetComponent<DamageEnemies>();
+                bool created = damage == null;
+                if (created)
+                    damage = source.gameObject.AddComponent<DamageEnemies>();
+
+                DamageHeroEnemyMirror mirror =
+                    source.GetComponent<DamageHeroEnemyMirror>();
+                bool createdMirror = mirror == null;
+                if (createdMirror)
+                    mirror = source.gameObject.AddComponent<DamageHeroEnemyMirror>();
+
+                damage.attackType = AttackTypes.Generic;
+                damage.ignoreInvuln = true;
+                damage.magnitudeMult = 1f;
+                damage.enabled = true;
+                mirror.Configure(source, damage);
+
+                damageBridgeRecords.Add(new DamageBridgeRecord
+                {
+                    damageHero = source,
+                    damageEnemies = damage,
+                    mirror = mirror,
+                    createdDamageEnemies = created,
+                    createdMirror = createdMirror,
+                    originalDamageEnabled = created ? false : !created && damage.enabled,
+                    originalDamageAmount = created ? 0 : damage.damageDealt
+                });
+            }
+
+            return damageBridgeRecords.Count;
+        }
+
+        private void RemoveDamageBridges()
+        {
+            foreach (DamageBridgeRecord record in damageBridgeRecords)
+            {
+                if (record == null)
+                    continue;
+
+                if (record.mirror != null)
+                {
+                    record.mirror.enabled = false;
+                    if (record.createdMirror)
+                        UnityEngine.Object.Destroy(record.mirror);
+                }
+
+                if (record.damageEnemies != null)
+                {
+                    if (record.createdDamageEnemies)
+                    {
+                        UnityEngine.Object.Destroy(record.damageEnemies);
+                    }
+                    else
+                    {
+                        record.damageEnemies.damageDealt = record.originalDamageAmount;
+                        record.damageEnemies.enabled = record.originalDamageEnabled;
+                    }
+                }
+            }
+
+            damageBridgeRecords.Clear();
+        }
+
+        private sealed class DamageBridgeRecord
+        {
+            public DamageHero damageHero;
+            public DamageEnemies damageEnemies;
+            public DamageHeroEnemyMirror mirror;
+            public bool createdDamageEnemies;
+            public bool createdMirror;
+            public bool originalDamageEnabled;
+            public int originalDamageAmount;
         }
 
         private bool ApplyFightTarget()
@@ -503,6 +592,7 @@ namespace EnemyFighting
             }
 
             fightTestActive = false;
+            RemoveDamageBridges();
             fightFsm = null;
             originalFightTarget = null;
         }
@@ -742,6 +832,30 @@ namespace EnemyFighting
             }
 
             GUILayout.EndArea();
+        }
+    }
+
+    internal sealed class DamageHeroEnemyMirror : MonoBehaviour
+    {
+        private DamageHero source;
+        private DamageEnemies damageBridge;
+
+        public void Configure(DamageHero damageSource, DamageEnemies bridge)
+        {
+            source = damageSource;
+            damageBridge = bridge;
+            SyncDamage();
+        }
+
+        private void Update()
+        {
+            SyncDamage();
+        }
+
+        private void SyncDamage()
+        {
+            if (source != null && damageBridge != null)
+                damageBridge.damageDealt = source.damageDealt;
         }
     }
 }
