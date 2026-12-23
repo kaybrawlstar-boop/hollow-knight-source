@@ -511,6 +511,12 @@ namespace EnemyFighting
                 if (createdMirror)
                     mirror = source.gameObject.AddComponent<DamageHeroEnemyMirror>();
 
+                DamageBridgeContactProbe probe =
+                    source.GetComponent<DamageBridgeContactProbe>();
+                bool createdProbe = probe == null;
+                if (createdProbe)
+                    probe = source.gameObject.AddComponent<DamageBridgeContactProbe>();
+
                 bool originalEnabled = created ? false : damage.enabled;
                 int originalAmount = created ? 0 : damage.damageDealt;
 
@@ -519,14 +525,17 @@ namespace EnemyFighting
                 damage.magnitudeMult = 1f;
                 damage.enabled = true;
                 mirror.Configure(source, damage);
+                probe.Configure(fightOpponent);
 
                 damageBridgeRecords.Add(new DamageBridgeRecord
                 {
                     damageHero = source,
                     damageEnemies = damage,
                     mirror = mirror,
+                    probe = probe,
                     createdDamageEnemies = created,
                     createdMirror = createdMirror,
+                    createdProbe = createdProbe,
                     originalDamageEnabled = originalEnabled,
                     originalDamageAmount = originalAmount
                 });
@@ -547,6 +556,13 @@ namespace EnemyFighting
                     record.mirror.enabled = false;
                     if (record.createdMirror)
                         UnityEngine.Object.Destroy(record.mirror);
+                }
+
+                if (record.probe != null)
+                {
+                    record.probe.enabled = false;
+                    if (record.createdProbe)
+                        UnityEngine.Object.Destroy(record.probe);
                 }
 
                 if (record.damageEnemies != null)
@@ -571,8 +587,10 @@ namespace EnemyFighting
             public DamageHero damageHero;
             public DamageEnemies damageEnemies;
             public DamageHeroEnemyMirror mirror;
+            public DamageBridgeContactProbe probe;
             public bool createdDamageEnemies;
             public bool createdMirror;
+            public bool createdProbe;
             public bool originalDamageEnabled;
             public int originalDamageAmount;
         }
@@ -598,6 +616,32 @@ namespace EnemyFighting
             RemoveDamageBridges();
             fightFsm = null;
             originalFightTarget = null;
+        }
+
+        private string GetDamageContactStatus()
+        {
+            int triggerContacts = 0;
+            int collisionContacts = 0;
+            string lastContact = "none";
+            int lastLayer = -1;
+
+            foreach (DamageBridgeRecord record in damageBridgeRecords)
+            {
+                if (record == null || record.probe == null)
+                    continue;
+
+                triggerContacts += record.probe.targetTriggerContacts;
+                collisionContacts += record.probe.targetCollisionContacts;
+                if (!string.IsNullOrEmpty(record.probe.lastContact))
+                {
+                    lastContact = record.probe.lastContact;
+                    lastLayer = record.probe.lastLayer;
+                }
+            }
+
+            return "TikTik contacts — triggers: " + triggerContacts
+                + ", collisions: " + collisionContacts
+                + " | last: " + lastContact + " (layer " + lastLayer + ")";
         }
 
         private void DrawFightTestControls()
@@ -656,6 +700,8 @@ namespace EnemyFighting
             GUILayout.EndHorizontal();
 
             GUILayout.Label(fightStatus);
+            if (fightTestActive)
+                GUILayout.Label(GetDamageContactStatus());
             GUILayout.Label("Select False Knight in the enemy list first, then choose another enemy as opponent.");
         }
 
@@ -835,6 +881,58 @@ namespace EnemyFighting
             }
 
             GUILayout.EndArea();
+        }
+    }
+
+    internal sealed class DamageBridgeContactProbe : MonoBehaviour
+    {
+        private HealthManager target;
+
+        public int targetTriggerContacts { get; private set; }
+        public int targetCollisionContacts { get; private set; }
+        public string lastContact { get; private set; }
+        public int lastLayer { get; private set; }
+
+        public void Configure(HealthManager intendedTarget)
+        {
+            target = intendedTarget;
+            targetTriggerContacts = 0;
+            targetCollisionContacts = 0;
+            lastContact = null;
+            lastLayer = -1;
+            enabled = true;
+        }
+
+        private HealthManager FindHealthManager(GameObject other)
+        {
+            if (other == null)
+                return null;
+
+            HealthManager health = other.GetComponent<HealthManager>();
+            return health != null ? health : other.GetComponentInParent<HealthManager>();
+        }
+
+        private void OnTriggerEnter2D(Collider2D other)
+        {
+            HealthManager health = FindHealthManager(other != null ? other.gameObject : null);
+            if (target != null && health == target)
+            {
+                targetTriggerContacts++;
+                lastContact = other.gameObject.name;
+                lastLayer = other.gameObject.layer;
+            }
+        }
+
+        private void OnCollisionEnter2D(Collision2D collision)
+        {
+            GameObject other = collision != null ? collision.gameObject : null;
+            HealthManager health = FindHealthManager(other);
+            if (target != null && health == target)
+            {
+                targetCollisionContacts++;
+                lastContact = other.name;
+                lastLayer = other.layer;
+            }
         }
     }
 
