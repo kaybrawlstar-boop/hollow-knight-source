@@ -60,6 +60,9 @@ namespace EnemyFighting
         private readonly List<DamageBridgeRecord> damageBridgeRecords = new List<DamageBridgeRecord>();
         private readonly List<string> damageBridgeDiagnostics = new List<string>();
         private RuntimeHitboxScanner runtimeHitboxScanner;
+        private float nextSpawnedAttackScan;
+        private readonly HashSet<int> inspectedSpawnedAttackColliders = new HashSet<int>();
+        private readonly HashSet<int> bridgedSpawnedAttackColliders = new HashSet<int>();
         private string fightStatus = "Test mode stopped.";
         private Vector2 enemyScrollPosition;
         private Vector2 resultScrollPosition;
@@ -100,6 +103,10 @@ namespace EnemyFighting
                 {
                     StopFightTest();
                     fightStatus = "Test stopped: couldn't update the Knight target variable.";
+                }
+                else
+                {
+                    ScanSpawnedAttackObjects();
                 }
             }
         }
@@ -599,6 +606,9 @@ namespace EnemyFighting
             }
 
             fightTestActive = true;
+            nextSpawnedAttackScan = 0f;
+            inspectedSpawnedAttackColliders.Clear();
+            bridgedSpawnedAttackColliders.Clear();
             RemoveDamageBridges();
             damageBridgeDiagnostics.Clear();
             int bridges = InstallDamageBridges(selectedTarget.gameObject, fightOpponent);
@@ -713,6 +723,137 @@ namespace EnemyFighting
             return damageBridgeRecords.Count;
         }
 
+
+        private void ScanSpawnedAttackObjects()
+        {
+            if (!fightTestActive || selectedTarget == null || fightOpponent == null
+                || Time.unscaledTime < nextSpawnedAttackScan)
+                return;
+
+            // Pooled attacks such as False Knight's shockwave are spawned outside
+            // the enemy hierarchy, so the startup child scan cannot see them.
+            nextSpawnedAttackScan = Time.unscaledTime + 0.05f;
+            Collider2D[] sceneColliders = UnityEngine.Object.FindObjectsOfType<Collider2D>();
+
+            foreach (Collider2D sourceCollider in sceneColliders)
+            {
+                if (sourceCollider == null || !sourceCollider.enabled
+                    || !sourceCollider.gameObject.activeInHierarchy)
+                    continue;
+
+                Transform sourceTransform = sourceCollider.transform;
+                if (sourceTransform == selectedTarget.transform
+                    || sourceTransform.IsChildOf(selectedTarget.transform)
+                    || sourceTransform == fightOpponent.transform
+                    || sourceTransform.IsChildOf(fightOpponent.transform))
+                    continue;
+
+                string objectName = sourceCollider.gameObject.name;
+                DamageHero damageHero = sourceCollider.GetComponent<DamageHero>();
+                if (damageHero == null)
+                    damageHero = sourceCollider.GetComponentInParent<DamageHero>();
+                if (damageHero == null)
+                    damageHero = sourceCollider.GetComponentInChildren<DamageHero>(true);
+
+                bool looksLikeSpawnedAttack = objectName.IndexOf("(Clone)",
+                    StringComparison.OrdinalIgnoreCase) >= 0
+                    || objectName.IndexOf("Shockwave", StringComparison.OrdinalIgnoreCase) >= 0;
+                if (!looksLikeSpawnedAttack && damageHero == null)
+                    continue;
+
+                float distanceToSelected = Vector2.Distance(sourceTransform.position,
+                    selectedTarget.transform.position);
+                float distanceToOpponent = Vector2.Distance(sourceTransform.position,
+                    fightOpponent.transform.position);
+
+                // Associate a newly spawned object with the fighter nearest its
+                // spawn point. The opposite fighter is the intended damage target.
+                HealthManager intendedTarget;
+                float nearestDistance;
+                if (distanceToSelected <= distanceToOpponent && distanceToSelected <= 20f)
+                {
+                    intendedTarget = fightOpponent;
+                    nearestDistance = distanceToSelected;
+                }
+                else if (distanceToOpponent < distanceToSelected && distanceToOpponent <= 20f)
+                {
+                    intendedTarget = selectedTarget;
+                    nearestDistance = distanceToOpponent;
+                }
+                else
+                {
+                    continue;
+                }
+
+                int colliderId = sourceCollider.GetInstanceID();
+                if (inspectedSpawnedAttackColliders.Add(colliderId) && runtimeHitboxScanner != null)
+                    runtimeHitboxScanner.RecordSpawnedAttackInspection(
+                        sourceCollider, damageHero, nearestDistance);
+
+                if (damageHero == null || bridgedSpawnedAttackColliders.Contains(colliderId))
+                    continue;
+
+                InstallSpawnedDamageBridge(damageHero, sourceCollider, intendedTarget);
+                if (sourceCollider.GetComponent<DamageEnemies>() != null)
+                    bridgedSpawnedAttackColliders.Add(colliderId);
+            }
+        }
+
+        private void InstallSpawnedDamageBridge(DamageHero source, Collider2D sourceCollider,
+            HealthManager damageTarget)
+        {
+            if (source == null || sourceCollider == null || damageTarget == null)
+                return;
+
+            GameObject bridgeObject = sourceCollider.gameObject;
+            DamageEnemies existingDamage = bridgeObject.GetComponent<DamageEnemies>();
+            DamageHeroEnemyMirror mirror = bridgeObject.GetComponent<DamageHeroEnemyMirror>();
+            DamageBridgeContactProbe probe = bridgeObject.GetComponent<DamageBridgeContactProbe>();
+
+            bool createdDamage = existingDamage == null;
+            bool createdMirror = mirror == null;
+            bool createdProbe = probe == null;
+            DamageEnemies damage = existingDamage;
+            if (createdDamage) damage = bridgeObject.AddComponent<DamageEnemies>();
+            if (createdMirror) mirror = bridgeObject.AddComponent<DamageHeroEnemyMirror>();
+            if (createdProbe) probe = bridgeObject.AddComponent<DamageBridgeContactProbe>();
+
+            bool originalEnabled = createdDamage ? false : damage.enabled;
+            int originalAmount = createdDamage ? 0 : damage.damageDealt;
+
+            damage.attackType = AttackTypes.Generic;
+            damage.ignoreInvuln = true;
+            damage.magnitudeMult = 1f;
+            damage.enabled = true;
+            mirror.Configure(source, damage);
+            probe.Configure(damageTarget);
+
+            string path = GetHierarchyPath(bridgeObject.transform);
+            string message = "SPAWNED BRIDGE INSTALLED: " + path
+                + " | DamageHero=" + GetHierarchyPath(source.transform)
+                + " | target=" + damageTarget.gameObject.name
+                + " | collider=L" + bridgeObject.layer
+                + (sourceCollider.isTrigger ? " trigger" : " solid")
+                + " | damage=" + source.damageDealt;
+
+            damageBridgeDiagnostics.Add(message);
+            if (runtimeHitboxScanner != null)
+                runtimeHitboxScanner.RecordDynamicBridge(message);
+
+            damageBridgeRecords.Add(new DamageBridgeRecord
+            {
+                damageHero = source,
+                damageEnemies = damage,
+                mirror = mirror,
+                probe = probe,
+                createdDamageEnemies = createdDamage,
+                createdMirror = createdMirror,
+                createdProbe = createdProbe,
+                originalDamageEnabled = originalEnabled,
+                originalDamageAmount = originalAmount
+            });
+        }
+
         private void InstallRuntimeHitboxScanner(HealthManager attacker, HealthManager target,
             List<string> bridgeDiagnostics)
         {
@@ -818,6 +959,9 @@ namespace EnemyFighting
             fightTestActive = false;
             RemoveDamageBridges();
             RemoveRuntimeHitboxScanner();
+            inspectedSpawnedAttackColliders.Clear();
+            bridgedSpawnedAttackColliders.Clear();
+            nextSpawnedAttackScan = 0f;
             RestoreFightLayerCollisions();
             fightFsm = null;
             opponentFightFsm = null;
@@ -1116,6 +1260,7 @@ namespace EnemyFighting
         private HealthManager target;
         private int scans, activeColliderCount, totalColliderCount, activeDamageHeroCount;
         private int activeAttackColliderCount, overlappingPairs, overlapFrames, previousTargetHp;
+        private int previousAttackerHp;
         private string lastOverlap = "none", activeColliderSummary = "none", closestPair = "none";
         private float closestDistance = float.MaxValue;
         private readonly List<string> events = new List<string>();
@@ -1146,6 +1291,7 @@ namespace EnemyFighting
             if (installationDiagnostics != null)
                 bridgeDiagnostics.AddRange(installationDiagnostics);
             previousTargetHp = target != null ? target.hp : 0;
+            previousAttackerHp = attacker != null ? attacker.hp : 0;
             InstallEventProbes();
             BuildComponentInventory();
             RecordEvent("TEST STARTED. Attacker=" + NameOf(attacker) + ", target=" + NameOf(target)
@@ -1177,7 +1323,9 @@ namespace EnemyFighting
             string colliderName = collider.gameObject.name;
             return colliderName.IndexOf("Hit", StringComparison.OrdinalIgnoreCase) >= 0
                 || colliderName.IndexOf("Sphere Ball", StringComparison.OrdinalIgnoreCase) >= 0
-                || colliderName.IndexOf("Needle", StringComparison.OrdinalIgnoreCase) >= 0;
+                || colliderName.IndexOf("Needle", StringComparison.OrdinalIgnoreCase) >= 0
+                || colliderName.IndexOf("Shockwave", StringComparison.OrdinalIgnoreCase) >= 0
+                || colliderName.IndexOf("Spurt", StringComparison.OrdinalIgnoreCase) >= 0;
         }
 
         private static string DescribeLayerPair(int layerA, int layerB)
@@ -1266,6 +1414,52 @@ namespace EnemyFighting
                 probe.Configure(this, collider);
                 if (!eventProbes.Contains(probe)) eventProbes.Add(probe);
             }
+        }
+
+        public void WatchExternalCollider(Collider2D collider)
+        {
+            if (collider == null)
+                return;
+
+            CombatEventProbe probe = collider.GetComponent<CombatEventProbe>();
+            if (probe == null)
+                probe = collider.gameObject.AddComponent<CombatEventProbe>();
+            probe.Configure(this, collider);
+            if (!eventProbes.Contains(probe))
+                eventProbes.Add(probe);
+        }
+
+        public void RecordSpawnedAttackInspection(Collider2D collider, DamageHero damageHero,
+            float distanceToNearestFighter)
+        {
+            if (collider == null)
+                return;
+
+            Component[] components = collider.GetComponents<Component>();
+            List<string> componentNames = new List<string>();
+            foreach (Component component in components)
+                if (component != null)
+                    componentNames.Add(component.GetType().Name);
+
+            DamageHero parentDamageHero = collider.GetComponentInParent<DamageHero>();
+            DamageHero childDamageHero = collider.GetComponentInChildren<DamageHero>(true);
+            RecordEvent("SPAWNED ATTACK INSPECTED: "
+                + EnemyDebugOverlay.GetHierarchyPath(collider.transform)
+                + " | " + DescribeCollider(collider)
+                + " | components=" + string.Join(", ", componentNames.ToArray())
+                + " | DamageHero direct=" + (collider.GetComponent<DamageHero>() != null)
+                + " parent=" + (parentDamageHero != null
+                    ? EnemyDebugOverlay.GetHierarchyPath(parentDamageHero.transform) : "none")
+                + " child=" + (childDamageHero != null
+                    ? EnemyDebugOverlay.GetHierarchyPath(childDamageHero.transform) : "none")
+                + " | nearest fighter=" + distanceToNearestFighter.ToString("0.00"));
+            WatchExternalCollider(collider);
+        }
+
+        public void RecordDynamicBridge(string message)
+        {
+            if (!string.IsNullOrEmpty(message))
+                RecordEvent(message);
         }
 
         public void RemoveEventProbes()
@@ -1446,6 +1640,12 @@ namespace EnemyFighting
             {
                 RecordEvent("TARGET HP CHANGED: " + previousTargetHp + " -> " + target.hp);
                 previousTargetHp = target.hp;
+            }
+
+            if (attacker.hp != previousAttackerHp)
+            {
+                RecordEvent("ATTACKER HP CHANGED: " + previousAttackerHp + " -> " + attacker.hp);
+                previousAttackerHp = attacker.hp;
             }
         }
 
