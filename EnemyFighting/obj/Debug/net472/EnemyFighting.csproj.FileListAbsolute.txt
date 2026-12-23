@@ -1,0 +1,6 @@
+C:\Users\Kaiden\Documents\GitHub\hollow-knight-source\EnemyFighting\obj\Debug\net472\EnemyFighting.csproj.AssemblyReference.cache
+C:\Users\Kaiden\Documents\GitHub\hollow-knight-source\EnemyFighting\obj\Debug\net472\EnemyFighting.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Kaiden\Documents\GitHub\hollow-knight-source\EnemyFighting\obj\Debug\net472\EnemyFighting.AssemblyInfoInputs.cache
+C:\Users\Kaiden\Documents\GitHub\hollow-knight-source\EnemyFighting\obj\Debug\net472\EnemyFighting.AssemblyInfo.cs
+C:\Users\Kaiden\Documents\GitHub\hollow-knight-source\EnemyFighting\obj\Debug\net472\EnemyFighting.csproj.CoreCompileInputs.cache
+C:\Users\Kaiden\Documents\GitHub\hollow-knight-source\EnemyFighting\obj\Debug\net472\EnemyFighting.sourcelink.json
