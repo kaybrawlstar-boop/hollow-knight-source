@@ -429,6 +429,28 @@ namespace EnemyFighting
                 }
             }
 
+            // Generic fallback for bosses whose target is stored in an FSM
+            // GameObject variable but is not assigned by GetHero or SetGameObject.
+            // Search all FSM-owned GameObject variables for the live Knight object.
+            foreach (PlayMakerFSM fsm in fsms)
+            {
+                if (fsm == null) continue;
+                object fsmData = ReadMember(fsm, "Fsm", "fsm");
+                object variables = ReadMember(fsmData, "Variables", "FsmVariables", "variables");
+                object gameObjectVariables = ReadMember(variables,
+                    "GameObjectVariables", "gameObjectVariables");
+                foreach (object variable in ToObjectList(gameObjectVariables))
+                {
+                    GameObject currentTarget = ReadMember(variable, "Value", "value") as GameObject;
+                    if (currentTarget != null
+                        && string.Equals(currentTarget.name, "Knight", StringComparison.OrdinalIgnoreCase))
+                    {
+                        targetFsm = fsm;
+                        return variable;
+                    }
+                }
+            }
+
             return null;
         }
 
@@ -459,7 +481,7 @@ namespace EnemyFighting
                 if (property != null && property.CanWrite)
                 {
                     property.SetValue(variable, newValue, null);
-                    return true;
+                    return ReferenceEquals(ReadMember(variable, "Value", "value"), newValue);
                 }
 
                 for (Type current = type; current != null && current != typeof(object);
@@ -470,7 +492,7 @@ namespace EnemyFighting
                     if (field != null)
                     {
                         field.SetValue(variable, newValue);
-                        return true;
+                        return ReferenceEquals(ReadMember(variable, "Value", "value"), newValue);
                     }
                 }
             }
