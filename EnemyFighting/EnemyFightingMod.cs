@@ -622,6 +622,7 @@ namespace EnemyFighting
         {
             int triggerContacts = 0;
             int collisionContacts = 0;
+            int boundsOverlaps = 0;
             string lastContact = "none";
             int lastLayer = -1;
 
@@ -632,6 +633,7 @@ namespace EnemyFighting
 
                 triggerContacts += record.probe.targetTriggerContacts;
                 collisionContacts += record.probe.targetCollisionContacts;
+                boundsOverlaps += record.probe.boundsOverlapFrames;
                 if (!string.IsNullOrEmpty(record.probe.lastContact))
                 {
                     lastContact = record.probe.lastContact;
@@ -641,6 +643,7 @@ namespace EnemyFighting
 
             return "TikTik contacts — triggers: " + triggerContacts
                 + ", collisions: " + collisionContacts
+                + ", bounds overlaps: " + boundsOverlaps
                 + " | last: " + lastContact + " (layer " + lastLayer + ")";
         }
 
@@ -887,19 +890,29 @@ namespace EnemyFighting
     internal sealed class DamageBridgeContactProbe : MonoBehaviour
     {
         private HealthManager target;
+        private Collider2D sourceCollider;
+        private Collider2D[] targetColliders = new Collider2D[0];
+        private float nextBoundsCheck;
 
         public int targetTriggerContacts { get; private set; }
         public int targetCollisionContacts { get; private set; }
+        public int boundsOverlapFrames { get; private set; }
         public string lastContact { get; private set; }
         public int lastLayer { get; private set; }
 
         public void Configure(HealthManager intendedTarget)
         {
             target = intendedTarget;
+            sourceCollider = GetComponent<Collider2D>();
+            targetColliders = target != null
+                ? target.GetComponentsInChildren<Collider2D>(true)
+                : new Collider2D[0];
             targetTriggerContacts = 0;
             targetCollisionContacts = 0;
+            boundsOverlapFrames = 0;
             lastContact = null;
             lastLayer = -1;
+            nextBoundsCheck = 0f;
             enabled = true;
         }
 
@@ -910,6 +923,35 @@ namespace EnemyFighting
 
             HealthManager health = other.GetComponent<HealthManager>();
             return health != null ? health : other.GetComponentInParent<HealthManager>();
+        }
+
+        private void Update()
+        {
+            if (target == null || sourceCollider == null || !sourceCollider.enabled
+                || !sourceCollider.gameObject.activeInHierarchy)
+                return;
+
+            // This is deliberately a bounds-only diagnostic. It detects spatial
+            // overlap even when Unity's physics callbacks are not being delivered.
+            if (Time.unscaledTime < nextBoundsCheck)
+                return;
+
+            nextBoundsCheck = Time.unscaledTime + 0.05f;
+            Bounds sourceBounds = sourceCollider.bounds;
+            foreach (Collider2D targetCollider in targetColliders)
+            {
+                if (targetCollider == null || !targetCollider.enabled
+                    || !targetCollider.gameObject.activeInHierarchy)
+                    continue;
+
+                if (sourceBounds.Intersects(targetCollider.bounds))
+                {
+                    boundsOverlapFrames++;
+                    lastContact = targetCollider.gameObject.name;
+                    lastLayer = targetCollider.gameObject.layer;
+                    break;
+                }
+            }
         }
 
         private void OnTriggerEnter2D(Collider2D other)
