@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("EnemyFighting")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("0.1.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+d62d776d1bac48aaee2166f687ff47a444bab31e")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+0c30dd6d3fe5c0b487fcbc464bd276825be1b06f")]
 [assembly: System.Reflection.AssemblyProductAttribute("EnemyFighting")]
 [assembly: System.Reflection.AssemblyTitleAttribute("EnemyFighting")]
 [assembly: System.Reflection.AssemblyVersionAttribute("0.1.0.0")]
