@@ -1610,16 +1610,22 @@ namespace EnemyFighting
 
         public string GetStateSummary()
         {
-            if (attacker == null) return "attacker missing";
+            return "attacker{" + GetFsmStateSummary(attacker)
+                + "} target{" + GetFsmStateSummary(target) + "}";
+        }
+
+        private string GetFsmStateSummary(HealthManager enemy)
+        {
+            if (enemy == null) return "missing";
             List<string> states = new List<string>();
-            foreach (PlayMakerFSM fsm in attacker.GetComponentsInChildren<PlayMakerFSM>(true))
+            foreach (PlayMakerFSM fsm in enemy.GetComponentsInChildren<PlayMakerFSM>(true))
             {
                 if (fsm == null || !fsm.gameObject.activeInHierarchy) continue;
                 object data = EnemyDebugOverlay.ReadMember(fsm, "Fsm", "fsm");
                 string state = EnemyDebugOverlay.GetCurrentState(data);
                 if (!string.IsNullOrEmpty(state) && state != "(not exposed)")
                     states.Add(fsm.FsmName + "=" + state);
-                if (states.Count >= 5) break;
+                if (states.Count >= 8) break;
             }
             return states.Count > 0 ? string.Join(" | ", states.ToArray()) : "FSM state unavailable";
         }
