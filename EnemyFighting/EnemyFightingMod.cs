@@ -307,9 +307,9 @@ namespace EnemyFighting
                 return;
             }
 
+            // Do not truncate the dump: a single FSM can exceed 60,000
+            // characters, which would silently remove every later selected FSM.
             string dump = output.ToString();
-            if (dump.Length > 60000)
-                dump = dump.Substring(0, 60000) + "\n<TRUNCATED AT 60000 CHARACTERS>";
             GUIUtility.systemCopyBuffer = dump;
             GUILayout.Label("Copied " + copiedCount + " FSM(s) to clipboard (" + dump.Length + " characters).");
             showFsmExportPicker = false;
