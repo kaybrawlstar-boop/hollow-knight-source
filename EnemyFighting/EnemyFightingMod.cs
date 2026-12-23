@@ -619,8 +619,9 @@ namespace EnemyFighting
                 return false;
 
             GameObject ignored;
+            PlayMakerFSM ignoredFsm;
             return SetEnemyTarget(selectedTarget, fightOpponent.gameObject,
-                ref fightTargetVariable, out ignored, out fightFsm);
+                ref fightTargetVariable, out ignored, out ignoredFsm);
         }
 
         private void StopFightTest()
@@ -628,8 +629,9 @@ namespace EnemyFighting
             if (fightTestActive && fightFsm != null)
             {
                 GameObject ignored;
+                PlayMakerFSM ignoredFsm;
                 SetEnemyTarget(selectedTarget, originalFightTarget,
-                    ref fightTargetVariable, out ignored, out fightFsm);
+                    ref fightTargetVariable, out ignored, out ignoredFsm);
             }
 
             fightTestActive = false;
