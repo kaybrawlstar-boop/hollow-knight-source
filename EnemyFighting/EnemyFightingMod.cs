@@ -53,6 +53,9 @@ namespace EnemyFighting
         private int selectedStateIndex;
         private string searchText = "";
         private bool visible = true;
+        private bool showFsmExportPicker;
+        private bool[] fsmExportSelection;
+        private HealthManager exportSelectionTarget;
 
         private void Update()
         {
@@ -251,7 +254,7 @@ namespace EnemyFighting
             }
         }
 
-        private void CopySelectedEnemyFsmData()
+        private void CopySelectedEnemyFsmData(bool[] selection)
         {
             if (selectedTarget == null || !IsValidEnemy(selectedTarget))
             {
@@ -266,8 +269,13 @@ namespace EnemyFighting
             output.AppendLine();
 
             PlayMakerFSM[] fsms = selectedTarget.GetComponentsInChildren<PlayMakerFSM>(true);
+            int copiedCount = 0;
             for (int f = 0; f < fsms.Length; f++)
             {
+                if (selection == null || f >= selection.Length || !selection[f])
+                    continue;
+
+                copiedCount++;
                 PlayMakerFSM fsm = fsms[f];
                 object fsmData = ReadMember(fsm, "Fsm", "fsm");
                 output.AppendLine("FSM " + (f + 1) + "/" + fsms.Length + ": " + fsm.FsmName
@@ -293,11 +301,63 @@ namespace EnemyFighting
                 output.AppendLine();
             }
 
+            if (copiedCount == 0)
+            {
+                GUILayout.Label("Select at least one FSM.");
+                return;
+            }
+
             string dump = output.ToString();
             if (dump.Length > 60000)
                 dump = dump.Substring(0, 60000) + "\n<TRUNCATED AT 60000 CHARACTERS>";
             GUIUtility.systemCopyBuffer = dump;
-            GUILayout.Label("FSM data copied to clipboard (" + dump.Length + " characters).");
+            GUILayout.Label("Copied " + copiedCount + " FSM(s) to clipboard (" + dump.Length + " characters).");
+            showFsmExportPicker = false;
+        }
+
+        private void DrawExportPicker()
+        {
+            if (!showFsmExportPicker)
+                return;
+
+            if (selectedTarget == null || !IsValidEnemy(selectedTarget))
+            {
+                showFsmExportPicker = false;
+                return;
+            }
+
+            PlayMakerFSM[] fsms = selectedTarget.GetComponentsInChildren<PlayMakerFSM>(true);
+            if (exportSelectionTarget != selectedTarget || fsmExportSelection == null
+                || fsmExportSelection.Length != fsms.Length)
+            {
+                exportSelectionTarget = selectedTarget;
+                fsmExportSelection = new bool[fsms.Length];
+            }
+
+            GUILayout.BeginVertical(GUI.skin.box);
+            GUILayout.Label("Choose which FSMs to copy:");
+            GUILayout.BeginHorizontal();
+            if (GUILayout.Button("Select all"))
+                for (int i = 0; i < fsmExportSelection.Length; i++) fsmExportSelection[i] = true;
+            if (GUILayout.Button("Select none"))
+                for (int i = 0; i < fsmExportSelection.Length; i++) fsmExportSelection[i] = false;
+            GUILayout.EndHorizontal();
+
+            for (int i = 0; i < fsms.Length; i++)
+            {
+                PlayMakerFSM fsm = fsms[i];
+                string label = "FSM " + (i + 1) + ": " + fsm.FsmName
+                    + " | " + fsm.gameObject.name;
+                fsmExportSelection[i] = GUILayout.Toggle(fsmExportSelection[i], label);
+            }
+
+            GUILayout.BeginHorizontal();
+            if (GUILayout.Button("Copy selected FSMs"))
+                CopySelectedEnemyFsmData(fsmExportSelection);
+            if (GUILayout.Button("Cancel"))
+                showFsmExportPicker = false;
+            GUILayout.EndHorizontal();
+            GUILayout.EndVertical();
         }
 
         private void DrawInspector()
@@ -450,8 +510,17 @@ namespace EnemyFighting
             }
             GUILayout.EndScrollView();
 
-            if (GUILayout.Button("Copy FSM Data"))
-                CopySelectedEnemyFsmData();
+            if (GUILayout.Button("Choose FSMs to Copy"))
+            {
+                showFsmExportPicker = true;
+                exportSelectionTarget = selectedTarget;
+                PlayMakerFSM[] exportFsms = selectedTarget != null
+                    ? selectedTarget.GetComponentsInChildren<PlayMakerFSM>(true)
+                    : new PlayMakerFSM[0];
+                fsmExportSelection = new bool[exportFsms.Length];
+            }
+
+            DrawExportPicker();
 
             GUILayout.Label("FSM inspector:");
             DrawInspector();
