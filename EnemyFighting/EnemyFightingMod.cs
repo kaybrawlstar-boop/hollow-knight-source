@@ -49,6 +49,7 @@ namespace EnemyFighting
         private HealthManager fightOpponent;
         private GameObject originalFightTarget;
         private PlayMakerFSM fightFsm;
+        private object fightTargetVariable;
         private bool fightTestActive;
         private readonly List<DamageBridgeRecord> damageBridgeRecords = new List<DamageBridgeRecord>();
         private string fightStatus = "Test mode stopped.";
@@ -415,9 +416,9 @@ namespace EnemyFighting
                         if (actionType == "SetGameObject")
                         {
                             object variable = ReadMember(action, "variable", "Variable");
-                            object variableName = ReadMember(variable, "Name", "name");
-                            if (variable != null && variableName != null
-                                && string.Equals(variableName.ToString(), "Knight", StringComparison.OrdinalIgnoreCase))
+                            GameObject currentTarget = ReadMember(variable, "Value", "value") as GameObject;
+                            if (variable != null && currentTarget != null
+                                && string.Equals(currentTarget.name, "Knight", StringComparison.OrdinalIgnoreCase))
                             {
                                 targetFsm = fsm;
                                 return variable;
@@ -431,10 +432,19 @@ namespace EnemyFighting
         }
 
         private static bool SetEnemyTarget(HealthManager enemy, GameObject newValue,
-            out GameObject oldValue, out PlayMakerFSM targetFsm)
+            ref object cachedVariable, out GameObject oldValue, out PlayMakerFSM targetFsm)
         {
             oldValue = null;
-            object variable = FindHeroTargetVariable(enemy, out targetFsm);
+            object variable = cachedVariable;
+            if (variable == null)
+            {
+                variable = FindHeroTargetVariable(enemy, out targetFsm);
+                cachedVariable = variable;
+            }
+            else
+            {
+                targetFsm = null;
+            }
             if (variable == null)
                 return false;
 
@@ -480,8 +490,9 @@ namespace EnemyFighting
                 return false;
             }
 
+            fightTargetVariable = null;
             if (!SetEnemyTarget(selectedTarget, fightOpponent.gameObject,
-                out originalFightTarget, out fightFsm))
+                ref fightTargetVariable, out originalFightTarget, out fightFsm))
             {
                 fightStatus = "No supported Knight target variable found. This enemy may use a different targeting system.";
                 fightFsm = null;
@@ -608,7 +619,8 @@ namespace EnemyFighting
                 return false;
 
             GameObject ignored;
-            return SetEnemyTarget(selectedTarget, fightOpponent.gameObject, out ignored, out fightFsm);
+            return SetEnemyTarget(selectedTarget, fightOpponent.gameObject,
+                ref fightTargetVariable, out ignored, out fightFsm);
         }
 
         private void StopFightTest()
@@ -616,12 +628,14 @@ namespace EnemyFighting
             if (fightTestActive && fightFsm != null)
             {
                 GameObject ignored;
-                SetEnemyTarget(selectedTarget, originalFightTarget, out ignored, out fightFsm);
+                SetEnemyTarget(selectedTarget, originalFightTarget,
+                    ref fightTargetVariable, out ignored, out fightFsm);
             }
 
             fightTestActive = false;
             RemoveDamageBridges();
             fightFsm = null;
+            fightTargetVariable = null;
             originalFightTarget = null;
         }
 
