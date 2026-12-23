@@ -382,34 +382,43 @@ namespace EnemyFighting
             GUILayout.EndVertical();
         }
 
-        private static object FindFalseKnightTargetVariable(PlayMakerFSM fsm)
+        private static object FindHeroTargetVariable(HealthManager enemy, out PlayMakerFSM targetFsm)
         {
-            object fsmData = ReadMember(fsm, "Fsm", "fsm");
-            object statesValue = ReadMember(fsmData, "States", "states");
-            foreach (object state in ToObjectList(statesValue))
-            {
-                foreach (object action in ToObjectList(ReadMember(state, "Actions", "actions")))
-                {
-                    if (action.GetType().Name != "GetHero")
-                        continue;
+            targetFsm = null;
+            if (enemy == null) return null;
 
-                    // GetHero's storeResult is the actual FsmGameObject reference
-                    // that receives the Hero GameObject. The displayed "Knight"
-                    // in the dump is its current value, not necessarily its variable name.
-                    object result = ReadMember(action, "storeResult", "StoreResult");
-                    if (result != null)
-                        return result;
+            PlayMakerFSM[] fsms = enemy.GetComponentsInChildren<PlayMakerFSM>(true);
+            foreach (PlayMakerFSM fsm in fsms)
+            {
+                if (fsm == null) continue;
+                object fsmData = ReadMember(fsm, "Fsm", "fsm");
+                object statesValue = ReadMember(fsmData, "States", "states");
+                foreach (object state in ToObjectList(statesValue))
+                {
+                    foreach (object action in ToObjectList(ReadMember(state, "Actions", "actions")))
+                    {
+                        if (action.GetType().Name != "GetHero")
+                            continue;
+
+                        // GetHero stores the Hero GameObject in this FSM variable.
+                        object result = ReadMember(action, "storeResult", "StoreResult");
+                        if (result != null)
+                        {
+                            targetFsm = fsm;
+                            return result;
+                        }
+                    }
                 }
             }
 
             return null;
         }
 
-        private static bool SetFalseKnightTarget(PlayMakerFSM fsm, GameObject newValue,
-            out GameObject oldValue)
+        private static bool SetEnemyTarget(HealthManager enemy, GameObject newValue,
+            out GameObject oldValue, out PlayMakerFSM targetFsm)
         {
             oldValue = null;
-            object variable = FindFalseKnightTargetVariable(fsm);
+            object variable = FindHeroTargetVariable(enemy, out targetFsm);
             if (variable == null)
                 return false;
 
@@ -440,7 +449,7 @@ namespace EnemyFighting
             }
             catch (Exception ex)
             {
-                Modding.Logger.Log("[EnemyFighting] Could not set GetHero storeResult: " + ex);
+                Modding.Logger.Log("[EnemyFighting] Could not set enemy GetHero target: " + ex);
             }
 
             return false;
@@ -455,34 +464,16 @@ namespace EnemyFighting
                 return false;
             }
 
-            PlayMakerFSM[] fsms = selectedTarget.GetComponentsInChildren<PlayMakerFSM>(true);
-            fightFsm = null;
-            foreach (PlayMakerFSM fsm in fsms)
+            if (!SetEnemyTarget(selectedTarget, fightOpponent.gameObject,
+                out originalFightTarget, out fightFsm))
             {
-                if (fsm != null && fsm.FsmName == "FalseyControl"
-                    && fsm.gameObject == selectedTarget.gameObject)
-                {
-                    fightFsm = fsm;
-                    break;
-                }
-            }
-
-            if (fightFsm == null)
-            {
-                fightStatus = "Selected source has no root FalseyControl FSM. Select False Knight as source.";
-                return false;
-            }
-
-            if (!SetFalseKnightTarget(fightFsm, fightOpponent.gameObject,
-                out originalFightTarget))
-            {
-                fightStatus = "Couldn't find/set FalseyControl's GetHero target variable.";
+                fightStatus = "No usable GetHero target variable found on this enemy. This enemy may use a different targeting system.";
                 fightFsm = null;
                 return false;
             }
 
             fightTestActive = true;
-            int bridges = InstallDamageBridges(fightFsm.gameObject);
+            int bridges = InstallDamageBridges(selectedTarget.gameObject);
             fightStatus = "Active: targeting " + fightOpponent.gameObject.name
                 + ". Enemy damage bridges: " + bridges;
             if (bridges == 0)
@@ -601,7 +592,7 @@ namespace EnemyFighting
                 return false;
 
             GameObject ignored;
-            return SetFalseKnightTarget(fightFsm, fightOpponent.gameObject, out ignored);
+            return SetEnemyTarget(selectedTarget, fightOpponent.gameObject, out ignored, out fightFsm);
         }
 
         private void StopFightTest()
@@ -609,7 +600,7 @@ namespace EnemyFighting
             if (fightTestActive && fightFsm != null)
             {
                 GameObject ignored;
-                SetFalseKnightTarget(fightFsm, originalFightTarget, out ignored);
+                SetEnemyTarget(selectedTarget, originalFightTarget, out ignored, out fightFsm);
             }
 
             fightTestActive = false;
@@ -649,7 +640,7 @@ namespace EnemyFighting
 
         private void DrawFightTestControls()
         {
-            GUILayout.Label("Experimental AI target test (False Knight only)");
+            GUILayout.Label("Experimental AI target test (enemies with GetHero targeting)");
             GUILayout.Label("Opponent: " +
                 (fightOpponent != null && IsValidEnemy(fightOpponent)
                     ? fightOpponent.gameObject.name : "(none)"));
@@ -692,7 +683,7 @@ namespace EnemyFighting
             GUILayout.BeginHorizontal();
             if (!fightTestActive)
             {
-                if (GUILayout.Button("Start False Knight Target Test"))
+                if (GUILayout.Button("Start Enemy Target Test"))
                     StartFightTest();
             }
             else if (GUILayout.Button("Stop Test"))
@@ -705,7 +696,7 @@ namespace EnemyFighting
             GUILayout.Label(fightStatus);
             if (fightTestActive)
                 GUILayout.Label(GetDamageContactStatus());
-            GUILayout.Label("Select False Knight in the enemy list first, then choose another enemy as opponent.");
+            GUILayout.Label("Select an enemy first, then choose a different enemy as opponent. Some enemies use unsupported targeting systems.");
         }
 
         private void DrawInspector()
