@@ -797,13 +797,14 @@ namespace EnemyFighting
                 // The custom probe owns contact timing. Leaving DamageEnemies active
                 // would hit every FixedUpdate and bypass the per-contact limit.
                 damage.enabled = false;
-                probe.Configure(damageTarget, source, damage, balancedDamage, damageBridgeDiagnostics);
+                probe.Configure(damageTarget, source, damage, balancedDamage, damageBridgeDiagnostics,
+                    GetContactDamageInterval(source, source.gameObject));
 
                 damageBridgeDiagnostics.Add("BRIDGE INSTALLED: " + sourcePath
                     + " | DamageEnemies=" + (created ? "created" : "reused")
                     + " | stock DamageEnemies enabled=" + damage.enabled
                     + " | contact damage=" + balancedDamage
-                    + " | one hit per continuous overlap"
+                    + " | repeat damage while contact is maintained"
                     + " | IgnoreInvulnerable=true"
                     + " | collider=" + sameObjectCollider.name
                     + " [L" + sameObjectCollider.gameObject.layer
@@ -832,14 +833,148 @@ namespace EnemyFighting
         }
 
 
+        private bool IsSupportedDamageFallbackAttack(Collider2D attackCollider)
+        {
+            if (attackCollider == null)
+                return false;
+
+            string attackName = GetHierarchyPath(attackCollider.transform).ToLowerInvariant();
+            return attackName.Contains("shockwave wave")
+                || attackName.Contains("thread")
+                || attackName.Contains("silk")
+                || attackName.Contains("spike");
+        }
+
+        private bool FighterHasFsmState(HealthManager fighter, string fsmName, string stateName)
+        {
+            if (fighter == null)
+                return false;
+
+            PlayMakerFSM[] fsms = fighter.GetComponentsInChildren<PlayMakerFSM>(true);
+            foreach (PlayMakerFSM fsm in fsms)
+            {
+                if (fsm == null || !string.Equals(fsm.FsmName, fsmName,
+                    StringComparison.OrdinalIgnoreCase))
+                    continue;
+
+                object fsmData = ReadMember(fsm, "Fsm", "fsm");
+                if (string.Equals(GetCurrentState(fsmData), stateName,
+                    StringComparison.OrdinalIgnoreCase))
+                    return true;
+            }
+
+            return false;
+        }
+
+        private HealthManager ResolveSpawnedAttackOwner(Collider2D sourceCollider,
+            out float ownerDistance)
+        {
+            ownerDistance = float.MaxValue;
+            if (sourceCollider == null || selectedTarget == null || fightOpponent == null)
+                return null;
+
+            Transform sourceTransform = sourceCollider.transform;
+            bool belongsToSelected = sourceTransform.IsChildOf(selectedTarget.transform);
+            bool belongsToOpponent = sourceTransform.IsChildOf(fightOpponent.transform);
+
+            // Runtime-created attacks parented under a fighter have an unambiguous owner.
+            if (belongsToSelected && !belongsToOpponent)
+            {
+                ownerDistance = Vector2.Distance(sourceTransform.position, selectedTarget.transform.position);
+                return selectedTarget;
+            }
+            if (belongsToOpponent && !belongsToSelected)
+            {
+                ownerDistance = Vector2.Distance(sourceTransform.position, fightOpponent.transform.position);
+                return fightOpponent;
+            }
+
+            string attackName = GetHierarchyPath(sourceTransform).ToLowerInvariant();
+
+            // False Knight creates this pooled projectile in S Attack Recover, then it
+            // travels away from its owner. Nearest-fighter attribution becomes wrong
+            // once the projectile crosses the midpoint.
+            if (attackName.Contains("shockwave wave"))
+            {
+                bool selectedOwnsShockwave = FighterHasFsmState(selectedTarget,
+                    "FalseyControl", "S Attack Recover");
+                bool opponentOwnsShockwave = FighterHasFsmState(fightOpponent,
+                    "FalseyControl", "S Attack Recover");
+
+                if (selectedOwnsShockwave && !opponentOwnsShockwave)
+                {
+                    ownerDistance = Vector2.Distance(sourceTransform.position, selectedTarget.transform.position);
+                    return selectedTarget;
+                }
+                if (opponentOwnsShockwave && !selectedOwnsShockwave)
+                {
+                    ownerDistance = Vector2.Distance(sourceTransform.position, fightOpponent.transform.position);
+                    return fightOpponent;
+                }
+            }
+
+            // For fast pooled projectiles, the fighter behind the projectile's travel
+            // direction is the owner. This remains correct after it passes the midpoint.
+            Rigidbody2D body = sourceCollider.attachedRigidbody;
+            if (body == null)
+                body = sourceCollider.GetComponentInParent<Rigidbody2D>();
+
+            if (body != null && body.velocity.sqrMagnitude >= 25f)
+            {
+                Vector2 direction = body.velocity.normalized;
+                Vector2 position = sourceCollider.bounds.center;
+                float selectedProjection = Vector2.Dot(
+                    (Vector2)selectedTarget.transform.position - position, direction);
+                float opponentProjection = Vector2.Dot(
+                    (Vector2)fightOpponent.transform.position - position, direction);
+
+                if (selectedProjection <= 0f && opponentProjection > 0f)
+                {
+                    ownerDistance = Vector2.Distance(position, selectedTarget.transform.position);
+                    return selectedTarget;
+                }
+                if (opponentProjection <= 0f && selectedProjection > 0f)
+                {
+                    ownerDistance = Vector2.Distance(position, fightOpponent.transform.position);
+                    return fightOpponent;
+                }
+                if (selectedProjection < 0f && opponentProjection < 0f
+                    && Mathf.Abs(selectedProjection - opponentProjection) > 0.5f)
+                {
+                    HealthManager owner = selectedProjection < opponentProjection
+                        ? selectedTarget : fightOpponent;
+                    ownerDistance = Vector2.Distance(position, owner.transform.position);
+                    return owner;
+                }
+            }
+
+            float distanceToSelected = Vector2.Distance(sourceTransform.position,
+                selectedTarget.transform.position);
+            float distanceToOpponent = Vector2.Distance(sourceTransform.position,
+                fightOpponent.transform.position);
+
+            if (distanceToSelected <= distanceToOpponent && distanceToSelected <= 20f)
+            {
+                ownerDistance = distanceToSelected;
+                return selectedTarget;
+            }
+            if (distanceToOpponent < distanceToSelected && distanceToOpponent <= 20f)
+            {
+                ownerDistance = distanceToOpponent;
+                return fightOpponent;
+            }
+
+            return null;
+        }
+
         private void ScanSpawnedAttackObjects()
         {
             if (!fightTestActive || selectedTarget == null || fightOpponent == null
                 || Time.unscaledTime < nextSpawnedAttackScan)
                 return;
 
-            // Pooled attacks such as False Knight's shockwave are spawned outside
-            // the enemy hierarchy, so the startup child scan cannot see them.
+            // Pooled attacks and runtime-created child hitboxes may appear after the
+            // initial DamageHero scan. Inspect them frequently while the fight runs.
             nextSpawnedAttackScan = Time.unscaledTime + 0.05f;
             Collider2D[] sceneColliders = UnityEngine.Object.FindObjectsOfType<Collider2D>();
 
@@ -851,63 +986,55 @@ namespace EnemyFighting
 
                 Transform sourceTransform = sourceCollider.transform;
                 if (sourceTransform == selectedTarget.transform
-                    || sourceTransform.IsChildOf(selectedTarget.transform)
-                    || sourceTransform == fightOpponent.transform
-                    || sourceTransform.IsChildOf(fightOpponent.transform))
+                    || sourceTransform == fightOpponent.transform)
                     continue;
 
-                string objectName = sourceCollider.gameObject.name;
                 DamageHero damageHero = sourceCollider.GetComponent<DamageHero>();
                 if (damageHero == null)
                     damageHero = sourceCollider.GetComponentInParent<DamageHero>();
                 if (damageHero == null)
                     damageHero = sourceCollider.GetComponentInChildren<DamageHero>(true);
 
+                bool supportedFallback = IsSupportedDamageFallbackAttack(sourceCollider);
+                bool belongsToSelected = sourceTransform.IsChildOf(selectedTarget.transform);
+                bool belongsToOpponent = sourceTransform.IsChildOf(fightOpponent.transform);
+
+                // Do not reinstall bridges created by the startup scan. Do allow new
+                // thread/silk hitboxes parented under either fighter.
+                if ((belongsToSelected || belongsToOpponent)
+                    && sourceCollider.GetComponent<DamageBridgeContactProbe>() != null)
+                    continue;
+
+                string objectName = sourceCollider.gameObject.name;
                 bool looksLikeSpawnedAttack = objectName.IndexOf("(Clone)",
                     StringComparison.OrdinalIgnoreCase) >= 0
-                    || objectName.IndexOf("Shockwave", StringComparison.OrdinalIgnoreCase) >= 0;
-                if (!looksLikeSpawnedAttack && damageHero == null)
+                    || objectName.IndexOf("Shockwave", StringComparison.OrdinalIgnoreCase) >= 0
+                    || supportedFallback || damageHero != null;
+                if (!looksLikeSpawnedAttack)
                     continue;
 
-                float distanceToSelected = Vector2.Distance(sourceTransform.position,
-                    selectedTarget.transform.position);
-                float distanceToOpponent = Vector2.Distance(sourceTransform.position,
-                    fightOpponent.transform.position);
-
-                // Associate a newly spawned object with the fighter nearest its
-                // spawn point. The opposite fighter is the intended damage target.
-                HealthManager intendedTarget;
-                float nearestDistance;
-                if (distanceToSelected <= distanceToOpponent && distanceToSelected <= 20f)
-                {
-                    intendedTarget = fightOpponent;
-                    nearestDistance = distanceToSelected;
-                }
-                else if (distanceToOpponent < distanceToSelected && distanceToOpponent <= 20f)
-                {
-                    intendedTarget = selectedTarget;
-                    nearestDistance = distanceToOpponent;
-                }
-                else
-                {
+                float ownerDistance;
+                HealthManager owner = ResolveSpawnedAttackOwner(sourceCollider, out ownerDistance);
+                if (owner == null)
                     continue;
-                }
 
+                HealthManager intendedTarget = owner == selectedTarget ? fightOpponent : selectedTarget;
+                bool ownerIsSelected = owner == selectedTarget;
                 int colliderId = sourceCollider.GetInstanceID();
-                bool nearestIsSelected = distanceToSelected <= distanceToOpponent;
                 bool newlyInspected = inspectedSpawnedAttackColliders.Add(colliderId);
+
                 if (newlyInspected && runtimeHitboxScanner != null)
                     runtimeHitboxScanner.RecordSpawnedAttackInspection(
-                        sourceCollider, damageHero, nearestDistance, nearestIsSelected, intendedTarget);
+                        sourceCollider, damageHero, ownerDistance, ownerIsSelected, intendedTarget);
 
-                if (damageHero == null)
+                if (damageHero == null && !supportedFallback)
                 {
                     if (newlyInspected)
                     {
                         string skipped = "SPAWNED BRIDGE SKIPPED: "
                             + GetHierarchyPath(sourceCollider.transform)
-                            + " | reason=no DamageHero found on collider, parent, or children"
-                            + " | nearest fighter=" + (nearestIsSelected ? "selected attacker" : "opponent")
+                            + " | reason=no DamageHero and no recognized thread/silk/spike/shockwave fallback"
+                            + " | owner=" + owner.gameObject.name
                             + " | mapped target=" + intendedTarget.gameObject.name;
                         damageBridgeDiagnostics.Add(skipped);
                         if (runtimeHitboxScanner != null)
@@ -919,16 +1046,16 @@ namespace EnemyFighting
                 if (bridgedSpawnedAttackColliders.Contains(colliderId))
                     continue;
 
-                InstallSpawnedDamageBridge(damageHero, sourceCollider, intendedTarget);
+                InstallSpawnedDamageBridge(damageHero, sourceCollider, owner, intendedTarget);
                 if (sourceCollider.GetComponent<DamageEnemies>() != null)
                     bridgedSpawnedAttackColliders.Add(colliderId);
             }
         }
 
         private void InstallSpawnedDamageBridge(DamageHero source, Collider2D sourceCollider,
-            HealthManager damageTarget)
+            HealthManager damageOwner, HealthManager damageTarget)
         {
-            if (source == null || sourceCollider == null || damageTarget == null)
+            if (sourceCollider == null || damageOwner == null || damageTarget == null)
                 return;
 
             GameObject bridgeObject = sourceCollider.gameObject;
@@ -948,24 +1075,28 @@ namespace EnemyFighting
             bool originalIgnoreInvuln = createdDamage ? true : damage.ignoreInvuln;
             float originalMagnitudeMultiplier = createdDamage ? 1f : damage.magnitudeMult;
             int balancedDamage = GetBalancedAttackDamage(source, sourceCollider.gameObject);
+            float hitInterval = GetContactDamageInterval(source, sourceCollider.gameObject);
 
             damage.attackType = AttackTypes.Generic;
             damage.damageDealt = balancedDamage;
             damage.ignoreInvuln = true;
             damage.magnitudeMult = 1f;
             damage.enabled = false;
-            probe.Configure(damageTarget, source, damage, balancedDamage, damageBridgeDiagnostics);
+            probe.Configure(damageTarget, source, damage, balancedDamage, damageBridgeDiagnostics,
+                hitInterval);
 
             string path = GetHierarchyPath(bridgeObject.transform);
             string message = "SPAWNED BRIDGE INSTALLED: " + path
-                + " | DamageHero=" + GetHierarchyPath(source.transform)
+                + " | DamageHero=" + (source != null ? GetHierarchyPath(source.transform) : "missing; fallback bridge")
+                + " | owner=" + damageOwner.gameObject.name
                 + " | target=" + damageTarget.gameObject.name
                 + " | collider=L" + bridgeObject.layer
                 + (sourceCollider.isTrigger ? " trigger" : " solid")
-                + " | original DamageHero.damageDealt=" + source.damageDealt
                 + " | contact damage=" + balancedDamage
+                + " | repeat interval=" + hitInterval.ToString("0.00") + "s while overlapping"
+                + (path.ToLowerInvariant().Contains("shockwave wave")
+                    ? " | ground-level contact only (feet within 0.25 units of wave base)" : "")
                 + " | stock DamageEnemies enabled=" + damage.enabled
-                + " | one hit per continuous overlap"
                 + " | IgnoreInvulnerable=true";
 
             damageBridgeDiagnostics.Add(message);
@@ -997,16 +1128,33 @@ namespace EnemyFighting
                 attackName += GetHierarchyPath(attackObject.transform);
             attackName = attackName.ToLowerInvariant();
 
-            // Heavy attacks get a modest bump; everything else stays low.
-            if (attackName.Contains("shockwave"))
+            if (attackName.Contains("shockwave") || attackName.Contains("spike"))
                 return 4;
             if (attackName.Contains("armour smash") || attackName.Contains("armor smash")
                 || attackName.Contains("overhead slam"))
                 return 3;
-            if (attackName.Contains("sphere") || attackName.Contains("thread"))
+            if (attackName.Contains("sphere") || attackName.Contains("thread")
+                || attackName.Contains("silk"))
                 return 2;
 
             return 1;
+        }
+
+        private float GetContactDamageInterval(DamageHero source, GameObject attackObject)
+        {
+            string attackName = "";
+            if (source != null)
+                attackName += GetHierarchyPath(source.transform) + " ";
+            if (attackObject != null)
+                attackName += GetHierarchyPath(attackObject.transform);
+            attackName = attackName.ToLowerInvariant();
+
+            if (attackName.Contains("thread") || attackName.Contains("silk"))
+                return 0.25f;
+            if (attackName.Contains("shockwave") || attackName.Contains("spike"))
+                return 0.30f;
+
+            return 0.40f;
         }
 
         private void InstallRuntimeHitboxScanner(HealthManager attacker, HealthManager target,
@@ -1979,7 +2127,11 @@ namespace EnemyFighting
         private Collider2D[] targetColliders = new Collider2D[0];
         private RuntimeHitboxScanner scanner;
         private List<string> diagnostics;
+        private float repeatHitInterval = 0.4f;
+        private float nextContactHitTime;
         private float nextTargetRefresh;
+        private bool groundWaveOnly;
+        private float lastGroundFootGap;
         private bool wasOverlappingTarget;
         private int balancedDamage = 1;
 
@@ -1991,14 +2143,19 @@ namespace EnemyFighting
         public int lastLayer { get; private set; }
 
         public void Configure(HealthManager intendedTarget, DamageHero source,
-            DamageEnemies bridgeSettings, int damageAmount, List<string> diagnosticLog)
+            DamageEnemies bridgeSettings, int damageAmount, List<string> diagnosticLog,
+            float damageRepeatInterval)
         {
             target = intendedTarget;
             damageSource = source;
             damageSettings = bridgeSettings;
             sourceCollider = GetComponent<Collider2D>();
+            repeatHitInterval = Mathf.Max(0.1f, damageRepeatInterval);
             balancedDamage = Mathf.Max(1, damageAmount);
             diagnostics = diagnosticLog;
+            string attackPath = EnemyDebugOverlay.GetHierarchyPath(transform).ToLowerInvariant();
+            groundWaveOnly = attackPath.Contains("shockwave wave");
+            lastGroundFootGap = float.MaxValue;
             targetColliders = target != null
                 ? target.GetComponentsInChildren<Collider2D>(true)
                 : new Collider2D[0];
@@ -2009,6 +2166,7 @@ namespace EnemyFighting
             lastContact = null;
             lastLayer = -1;
             nextTargetRefresh = 0f;
+            nextContactHitTime = 0f;
             wasOverlappingTarget = false;
             enabled = true;
         }
@@ -2039,6 +2197,32 @@ namespace EnemyFighting
             nextTargetRefresh = Time.unscaledTime + 0.25f;
         }
 
+        private bool IsGroundWaveContact(Collider2D targetCollider)
+        {
+            if (sourceCollider == null || targetCollider == null)
+                return false;
+
+            Bounds attackBounds = sourceCollider.bounds;
+            Bounds targetBounds = targetCollider.bounds;
+            lastGroundFootGap = targetBounds.min.y - attackBounds.min.y;
+
+            // Only the lowest part of the wave is allowed to hurt an enemy. The
+            // feet must stay close to the wave's base; the tall upper collider
+            // cannot hit an enemy that is clearly airborne.
+            float footTolerance = Mathf.Clamp(attackBounds.size.y * 0.15f, 0.15f, 0.25f);
+            if (Mathf.Abs(lastGroundFootGap) > footTolerance)
+                return false;
+
+            float bandHeight = Mathf.Clamp(attackBounds.size.y * 0.20f, 0.12f, 0.28f);
+            float bandTop = attackBounds.min.y + bandHeight;
+            bool horizontalOverlap = targetBounds.min.x <= attackBounds.max.x
+                && targetBounds.max.x >= attackBounds.min.x;
+            bool feetReachGroundBand = targetBounds.min.y <= bandTop
+                && targetBounds.max.y >= attackBounds.min.y - 0.05f;
+
+            return horizontalOverlap && feetReachGroundBand;
+        }
+
         private void FixedUpdate()
         {
             if (target == null || sourceCollider == null
@@ -2060,12 +2244,16 @@ namespace EnemyFighting
                     || FindHealthManager(targetCollider.gameObject) != target)
                     continue;
 
-                if (sourceCollider.Distance(targetCollider).isOverlapped)
-                {
-                    overlappingTarget = true;
-                    contactCollider = targetCollider;
-                    break;
-                }
+                bool colliderOverlap = sourceCollider.Distance(targetCollider).isOverlapped;
+                if (!colliderOverlap)
+                    continue;
+
+                if (groundWaveOnly && !IsGroundWaveContact(targetCollider))
+                    continue;
+
+                overlappingTarget = true;
+                contactCollider = targetCollider;
+                break;
             }
 
             if (overlappingTarget)
@@ -2077,10 +2265,17 @@ namespace EnemyFighting
                     lastLayer = contactCollider.gameObject.layer;
                 }
 
-                // One hit when this attack collider first overlaps the enemy. A
-                // separate projectile/attack collider gets its own independent hit.
-                if (!wasOverlappingTarget)
+                // Persistent hitboxes tick while contact is maintained. A gap fully
+                // resets the timer, so re-entering the attack always hits immediately.
+                if (!wasOverlappingTarget || Time.unscaledTime >= nextContactHitTime)
+                {
                     ApplyContactHit();
+                    nextContactHitTime = Time.unscaledTime + repeatHitInterval;
+                }
+            }
+            else
+            {
+                nextContactHitTime = 0f;
             }
 
             wasOverlappingTarget = overlappingTarget;
@@ -2092,14 +2287,15 @@ namespace EnemyFighting
                 return;
 
             int hpBefore = target.hp;
+            FSMUtility.SendEventToGameObject(target.gameObject, "TAKE DAMAGE");
             HitTaker.Hit(target.gameObject, new HitInstance
             {
-                Source = damageSource != null ? damageSource.gameObject : gameObject,
+                Source = gameObject,
                 AttackType = damageSettings.attackType,
                 CircleDirection = damageSettings.circleDirection,
                 DamageDealt = Mathf.Max(1, balancedDamage),
                 Direction = damageSettings.direction,
-                // The probe limits this collider to one hit per continuous contact.
+                // The probe controls repeat timing independently per attack collider.
                 // Do not let HealthManager's shared evasion timer suppress other attacks.
                 IgnoreInvulnerable = true,
                 MagnitudeMultiplier = damageSettings.magnitudeMult,
@@ -2117,7 +2313,8 @@ namespace EnemyFighting
                 + " -> " + target.gameObject.name
                 + " | damage=" + balancedDamage
                 + " | HP=" + hpBefore + " -> " + hpAfter
-                + " | collider contact hit count=" + contactHits;
+                + " | collider contact hit count=" + contactHits
+                + " | repeat interval=" + repeatHitInterval.ToString("0.00") + "s";
 
             if (diagnostics != null)
             {
