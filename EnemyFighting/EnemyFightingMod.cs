@@ -511,6 +511,9 @@ namespace EnemyFighting
                 if (createdMirror)
                     mirror = source.gameObject.AddComponent<DamageHeroEnemyMirror>();
 
+                bool originalEnabled = created ? false : damage.enabled;
+                int originalAmount = created ? 0 : damage.damageDealt;
+
                 damage.attackType = AttackTypes.Generic;
                 damage.ignoreInvuln = true;
                 damage.magnitudeMult = 1f;
@@ -524,8 +527,8 @@ namespace EnemyFighting
                     mirror = mirror,
                     createdDamageEnemies = created,
                     createdMirror = createdMirror,
-                    originalDamageEnabled = created ? false : !created && damage.enabled,
-                    originalDamageAmount = created ? 0 : damage.damageDealt
+                    originalDamageEnabled = originalEnabled,
+                    originalDamageAmount = originalAmount
                 });
             }
 
