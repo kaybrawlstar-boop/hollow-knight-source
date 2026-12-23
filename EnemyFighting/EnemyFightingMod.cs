@@ -796,15 +796,18 @@ namespace EnemyFighting
                 damage.magnitudeMult = 1f;
                 // The custom probe owns contact timing. Leaving DamageEnemies active
                 // would hit every FixedUpdate and bypass the per-contact limit.
-                damage.enabled = false;
-                probe.Configure(damageTarget, source, damage, balancedDamage, damageBridgeDiagnostics,
-                    GetContactDamageInterval(source, source.gameObject));
+                damage.enabled = true;
+                probe.enabled = false;
+                DamageHeroEnemyMirror mirror = source.GetComponent<DamageHeroEnemyMirror>();
+                if (mirror == null)
+                    mirror = source.gameObject.AddComponent<DamageHeroEnemyMirror>();
+                mirror.Configure(source, damage, balancedDamage);
 
                 damageBridgeDiagnostics.Add("BRIDGE INSTALLED: " + sourcePath
                     + " | DamageEnemies=" + (created ? "created" : "reused")
                     + " | stock DamageEnemies enabled=" + damage.enabled
-                    + " | contact damage=" + balancedDamage
-                    + " | repeat damage while contact is maintained"
+                    + " | native DamageEnemies contact handling"
+                    + " | stagger events use the normal game damage path"
                     + " | IgnoreInvulnerable=true"
                     + " | collider=" + sameObjectCollider.name
                     + " [L" + sameObjectCollider.gameObject.layer
@@ -1081,9 +1084,15 @@ namespace EnemyFighting
             damage.damageDealt = balancedDamage;
             damage.ignoreInvuln = true;
             damage.magnitudeMult = 1f;
-            damage.enabled = false;
-            probe.Configure(damageTarget, source, damage, balancedDamage, damageBridgeDiagnostics,
-                hitInterval);
+            damage.enabled = true;
+            probe.enabled = false;
+            if (source != null)
+            {
+                DamageHeroEnemyMirror mirror = bridgeObject.GetComponent<DamageHeroEnemyMirror>();
+                if (mirror == null)
+                    mirror = bridgeObject.AddComponent<DamageHeroEnemyMirror>();
+                mirror.Configure(source, damage, balancedDamage);
+            }
 
             string path = GetHierarchyPath(bridgeObject.transform);
             string message = "SPAWNED BRIDGE INSTALLED: " + path
@@ -1093,7 +1102,7 @@ namespace EnemyFighting
                 + " | collider=L" + bridgeObject.layer
                 + (sourceCollider.isTrigger ? " trigger" : " solid")
                 + " | contact damage=" + balancedDamage
-                + " | repeat interval=" + hitInterval.ToString("0.00") + "s while overlapping"
+                + " | native DamageEnemies contact handling"
                 + (path.ToLowerInvariant().Contains("shockwave wave")
                     ? " | ground-level contact only (feet within 0.25 units of wave base)" : "")
                 + " | stock DamageEnemies enabled=" + damage.enabled
@@ -2115,6 +2124,32 @@ namespace EnemyFighting
         {
             if (scanner != null && collision != null)
                 scanner.RecordPhysicsEvent("COLLISION STAY", ownCollider, collision.collider);
+        }
+    }
+
+    internal sealed class DamageHeroEnemyMirror : MonoBehaviour
+    {
+        private DamageHero source;
+        private DamageEnemies damageBridge;
+        private int balancedDamage = 1;
+
+        public void Configure(DamageHero damageSource, DamageEnemies bridge, int damageAmount)
+        {
+            source = damageSource;
+            damageBridge = bridge;
+            balancedDamage = Mathf.Max(1, damageAmount);
+            SyncDamage();
+        }
+
+        private void Update()
+        {
+            SyncDamage();
+        }
+
+        private void SyncDamage()
+        {
+            if (source != null && damageBridge != null)
+                damageBridge.damageDealt = balancedDamage;
         }
     }
 
