@@ -397,15 +397,31 @@ namespace EnemyFighting
                 {
                     foreach (object action in ToObjectList(ReadMember(state, "Actions", "actions")))
                     {
-                        if (action.GetType().Name != "GetHero")
-                            continue;
+                        string actionType = action.GetType().Name;
 
-                        // GetHero stores the Hero GameObject in this FSM variable.
-                        object result = ReadMember(action, "storeResult", "StoreResult");
-                        if (result != null)
+                        // Standard enemies often use GetHero to populate their target.
+                        if (actionType == "GetHero")
                         {
-                            targetFsm = fsm;
-                            return result;
+                            object result = ReadMember(action, "storeResult", "StoreResult");
+                            if (result != null)
+                            {
+                                targetFsm = fsm;
+                                return result;
+                            }
+                        }
+
+                        // Hornet Protector initializes its shared Knight target with SetGameObject.
+                        // The same FsmGameObject variable is then referenced by her movement/attack actions.
+                        if (actionType == "SetGameObject")
+                        {
+                            object variable = ReadMember(action, "variable", "Variable");
+                            object variableName = ReadMember(variable, "Name", "name");
+                            if (variable != null && variableName != null
+                                && string.Equals(variableName.ToString(), "Knight", StringComparison.OrdinalIgnoreCase))
+                            {
+                                targetFsm = fsm;
+                                return variable;
+                            }
                         }
                     }
                 }
@@ -449,7 +465,7 @@ namespace EnemyFighting
             }
             catch (Exception ex)
             {
-                Modding.Logger.Log("[EnemyFighting] Could not set enemy GetHero target: " + ex);
+                Modding.Logger.Log("[EnemyFighting] Could not set enemy target variable: " + ex);
             }
 
             return false;
@@ -467,7 +483,7 @@ namespace EnemyFighting
             if (!SetEnemyTarget(selectedTarget, fightOpponent.gameObject,
                 out originalFightTarget, out fightFsm))
             {
-                fightStatus = "No usable GetHero target variable found on this enemy. This enemy may use a different targeting system.";
+                fightStatus = "No supported Knight target variable found. This enemy may use a different targeting system.";
                 fightFsm = null;
                 return false;
             }
@@ -640,7 +656,7 @@ namespace EnemyFighting
 
         private void DrawFightTestControls()
         {
-            GUILayout.Label("Experimental AI target test (enemies with GetHero targeting)");
+            GUILayout.Label("Experimental AI target test (GetHero / Knight-variable targeting)");
             GUILayout.Label("Opponent: " +
                 (fightOpponent != null && IsValidEnemy(fightOpponent)
                     ? fightOpponent.gameObject.name : "(none)"));
