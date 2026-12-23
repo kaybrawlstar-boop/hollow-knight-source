@@ -798,7 +798,7 @@ namespace EnemyFighting
                 // would hit every FixedUpdate and bypass the per-contact limit.
                 damage.enabled = false;
                 probe.Configure(damageTarget, source, damage, balancedDamage, damageBridgeDiagnostics,
-                    enemyRoot, GetContactDamageInterval(source, source.gameObject));
+                    GetContactDamageInterval(source, source.gameObject));
 
                 damageBridgeDiagnostics.Add("BRIDGE INSTALLED: " + sourcePath
                     + " | DamageEnemies=" + (created ? "created" : "reused")
@@ -1083,7 +1083,7 @@ namespace EnemyFighting
             damage.magnitudeMult = 1f;
             damage.enabled = false;
             probe.Configure(damageTarget, source, damage, balancedDamage, damageBridgeDiagnostics,
-                damageOwner.gameObject, hitInterval);
+                hitInterval);
 
             string path = GetHierarchyPath(bridgeObject.transform);
             string message = "SPAWNED BRIDGE INSTALLED: " + path
@@ -1094,6 +1094,8 @@ namespace EnemyFighting
                 + (sourceCollider.isTrigger ? " trigger" : " solid")
                 + " | contact damage=" + balancedDamage
                 + " | repeat interval=" + hitInterval.ToString("0.00") + "s while overlapping"
+                + (path.ToLowerInvariant().Contains("shockwave wave")
+                    ? " | ground-level contact only (feet within 0.40 units of wave base)" : "")
                 + " | stock DamageEnemies enabled=" + damage.enabled
                 + " | IgnoreInvulnerable=true";
 
@@ -2125,10 +2127,11 @@ namespace EnemyFighting
         private Collider2D[] targetColliders = new Collider2D[0];
         private RuntimeHitboxScanner scanner;
         private List<string> diagnostics;
-        private GameObject sourceObject;
         private float repeatHitInterval = 0.4f;
         private float nextContactHitTime;
         private float nextTargetRefresh;
+        private bool groundWaveOnly;
+        private float lastGroundFootGap;
         private bool wasOverlappingTarget;
         private int balancedDamage = 1;
 
@@ -2141,16 +2144,18 @@ namespace EnemyFighting
 
         public void Configure(HealthManager intendedTarget, DamageHero source,
             DamageEnemies bridgeSettings, int damageAmount, List<string> diagnosticLog,
-            GameObject attackerObject, float damageRepeatInterval)
+            float damageRepeatInterval)
         {
             target = intendedTarget;
             damageSource = source;
             damageSettings = bridgeSettings;
             sourceCollider = GetComponent<Collider2D>();
-            sourceObject = attackerObject;
             repeatHitInterval = Mathf.Max(0.1f, damageRepeatInterval);
             balancedDamage = Mathf.Max(1, damageAmount);
             diagnostics = diagnosticLog;
+            string attackPath = EnemyDebugOverlay.GetHierarchyPath(transform).ToLowerInvariant();
+            groundWaveOnly = attackPath.Contains("shockwave wave");
+            lastGroundFootGap = float.MaxValue;
             targetColliders = target != null
                 ? target.GetComponentsInChildren<Collider2D>(true)
                 : new Collider2D[0];
@@ -2192,6 +2197,32 @@ namespace EnemyFighting
             nextTargetRefresh = Time.unscaledTime + 0.25f;
         }
 
+        private bool IsGroundWaveContact(Collider2D targetCollider)
+        {
+            if (sourceCollider == null || targetCollider == null)
+                return false;
+
+            Bounds attackBounds = sourceCollider.bounds;
+            Bounds targetBounds = targetCollider.bounds;
+            lastGroundFootGap = targetBounds.min.y - attackBounds.min.y;
+
+            // Only the lowest part of the wave is allowed to hurt an enemy. The
+            // feet must stay close to the wave's base; the tall upper collider
+            // cannot hit an enemy that is clearly airborne.
+            float footTolerance = Mathf.Clamp(attackBounds.size.y * 0.25f, 0.25f, 0.40f);
+            if (Mathf.Abs(lastGroundFootGap) > footTolerance)
+                return false;
+
+            float bandHeight = Mathf.Clamp(attackBounds.size.y * 0.20f, 0.12f, 0.28f);
+            float bandTop = attackBounds.min.y + bandHeight;
+            bool horizontalOverlap = targetBounds.min.x <= attackBounds.max.x
+                && targetBounds.max.x >= attackBounds.min.x;
+            bool feetReachGroundBand = targetBounds.min.y <= bandTop
+                && targetBounds.max.y >= attackBounds.min.y - 0.05f;
+
+            return horizontalOverlap && feetReachGroundBand;
+        }
+
         private void FixedUpdate()
         {
             if (target == null || sourceCollider == null
@@ -2213,12 +2244,16 @@ namespace EnemyFighting
                     || FindHealthManager(targetCollider.gameObject) != target)
                     continue;
 
-                if (sourceCollider.Distance(targetCollider).isOverlapped)
-                {
-                    overlappingTarget = true;
-                    contactCollider = targetCollider;
-                    break;
-                }
+                bool colliderOverlap = sourceCollider.Distance(targetCollider).isOverlapped;
+                if (!colliderOverlap)
+                    continue;
+
+                if (groundWaveOnly && !IsGroundWaveContact(targetCollider))
+                    continue;
+
+                overlappingTarget = true;
+                contactCollider = targetCollider;
+                break;
             }
 
             if (overlappingTarget)
@@ -2252,15 +2287,15 @@ namespace EnemyFighting
                 return;
 
             int hpBefore = target.hp;
+            FSMUtility.SendEventToGameObject(target.gameObject, "TAKE DAMAGE");
             HitTaker.Hit(target.gameObject, new HitInstance
             {
-                Source = sourceObject != null ? sourceObject
-                    : (damageSource != null ? damageSource.gameObject : gameObject),
+                Source = gameObject,
                 AttackType = damageSettings.attackType,
                 CircleDirection = damageSettings.circleDirection,
                 DamageDealt = Mathf.Max(1, balancedDamage),
                 Direction = damageSettings.direction,
-                // The probe limits this collider to one hit per continuous contact.
+                // The probe controls repeat timing independently per attack collider.
                 // Do not let HealthManager's shared evasion timer suppress other attacks.
                 IgnoreInvulnerable = true,
                 MagnitudeMultiplier = damageSettings.magnitudeMult,
