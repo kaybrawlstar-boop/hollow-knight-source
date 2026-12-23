@@ -51,6 +51,9 @@ namespace EnemyFighting
         private PlayMakerFSM fightFsm;
         private object fightTargetVariable;
         private bool fightTestActive;
+        private bool fightLayerCollisionOverridesActive;
+        private bool originalLayer22To11Ignored;
+        private bool originalLayer22To22Ignored;
         private readonly List<DamageBridgeRecord> damageBridgeRecords = new List<DamageBridgeRecord>();
         private readonly List<string> damageBridgeDiagnostics = new List<string>();
         private RuntimeHitboxScanner runtimeHitboxScanner;
@@ -96,6 +99,12 @@ namespace EnemyFighting
                     fightStatus = "Test stopped: couldn't update the Knight target variable.";
                 }
             }
+        }
+
+        private void OnDestroy()
+        {
+            // Ensure temporary global physics settings are restored if the mod unloads.
+            StopFightTest();
         }
 
         private void RefreshEnemies()
@@ -517,6 +526,36 @@ namespace EnemyFighting
             return false;
         }
 
+        private void EnableFightLayerCollisions()
+        {
+            if (fightLayerCollisionOverridesActive)
+                return;
+
+            // Preserve the game's current matrix so stopping the test restores it exactly.
+            originalLayer22To11Ignored = Physics2D.GetIgnoreLayerCollision(22, 11);
+            originalLayer22To22Ignored = Physics2D.GetIgnoreLayerCollision(22, 22);
+
+            // Hornet's attack hitboxes use layer 22. Enemy body and Hitter colliders
+            // may use layers 11 and 22 respectively.
+            Physics2D.IgnoreLayerCollision(22, 11, false);
+            Physics2D.IgnoreLayerCollision(22, 22, false);
+            fightLayerCollisionOverridesActive = true;
+
+            Modding.Logger.Log("[EnemyFighting] Temporarily enabled collision pairs L22<->L11 and L22<->L22.");
+        }
+
+        private void RestoreFightLayerCollisions()
+        {
+            if (!fightLayerCollisionOverridesActive)
+                return;
+
+            Physics2D.IgnoreLayerCollision(22, 11, originalLayer22To11Ignored);
+            Physics2D.IgnoreLayerCollision(22, 22, originalLayer22To22Ignored);
+            fightLayerCollisionOverridesActive = false;
+
+            Modding.Logger.Log("[EnemyFighting] Restored the original L22<->L11 and L22<->L22 collision settings.");
+        }
+
         private bool StartFightTest()
         {
             if (!IsValidEnemy(selectedTarget) || !IsValidEnemy(fightOpponent)
@@ -537,6 +576,7 @@ namespace EnemyFighting
 
             fightTestActive = true;
             int bridges = InstallDamageBridges(selectedTarget.gameObject);
+            EnableFightLayerCollisions();
             InstallRuntimeHitboxScanner(selectedTarget, fightOpponent, damageBridgeDiagnostics);
             fightStatus = "Active: targeting " + fightOpponent.gameObject.name
                 + ". Enemy damage bridges: " + bridges;
@@ -745,6 +785,7 @@ namespace EnemyFighting
             fightTestActive = false;
             RemoveDamageBridges();
             RemoveRuntimeHitboxScanner();
+            RestoreFightLayerCollisions();
             fightFsm = null;
             fightTargetVariable = null;
             originalFightTarget = null;
