@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Reflection;
+using HutongGames.PlayMaker;
 using Modding;
 using UnityEngine;
 
@@ -43,7 +44,8 @@ namespace EnemyFighting
         private float nextRefresh;
         private readonly List<HealthManager> enemies = new List<HealthManager>();
         private HealthManager selectedTarget;
-        private Vector2 scrollPosition;
+        private Vector2 enemyScrollPosition;
+        private Vector2 fsmScrollPosition;
         private bool visible = true;
 
         private void Update()
@@ -100,19 +102,18 @@ namespace EnemyFighting
                 return;
             }
 
-            GUILayout.BeginArea(new Rect(12f, 12f, 360f, 460f), GUI.skin.box);
+            GUILayout.BeginArea(new Rect(12f, 12f, 390f, 560f), GUI.skin.box);
             GUILayout.BeginHorizontal();
-            GUILayout.Label("Enemy Fighting - target debug");
+            GUILayout.Label("Enemy Fighting - AI diagnostics");
             if (GUILayout.Button("Hide", GUILayout.Width(55f)))
                 visible = false;
             GUILayout.EndHorizontal();
 
-            GUILayout.Label("Detected live HealthManager objects: " + enemies.Count);
-            GUILayout.Label("Detection/selection only; AI is NOT redirected.");
-            GUILayout.Label("Selected test target: " +
+            GUILayout.Label("Detected live enemies: " + enemies.Count);
+            GUILayout.Label("Selected: " +
                 (selectedTarget != null ? selectedTarget.gameObject.name : "(none)"));
 
-            scrollPosition = GUILayout.BeginScrollView(scrollPosition, GUILayout.Height(330f));
+            enemyScrollPosition = GUILayout.BeginScrollView(enemyScrollPosition, GUILayout.Height(220f));
             foreach (HealthManager enemy in enemies)
             {
                 if (!IsValidEnemy(enemy))
@@ -127,6 +128,28 @@ namespace EnemyFighting
                     selectedTarget = enemy;
             }
             GUILayout.EndScrollView();
+
+            GUILayout.Label("PlayMaker FSMs on selected enemy:");
+            if (selectedTarget != null && IsValidEnemy(selectedTarget))
+            {
+                PlayMakerFSM[] fsms = selectedTarget.GetComponents<PlayMakerFSM>();
+                fsmScrollPosition = GUILayout.BeginScrollView(fsmScrollPosition, GUILayout.Height(180f));
+
+                if (fsms.Length == 0)
+                    GUILayout.Label("(No PlayMaker FSMs attached)");
+
+                foreach (PlayMakerFSM fsm in fsms)
+                {
+                    if (fsm != null)
+                        GUILayout.Label("- " + fsm.FsmName);
+                }
+
+                GUILayout.EndScrollView();
+            }
+            else
+            {
+                GUILayout.Label("Select an enemy above to inspect its FSMs.");
+            }
 
             if (GUILayout.Button("Clear selected target"))
                 selectedTarget = null;
