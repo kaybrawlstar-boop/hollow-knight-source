@@ -732,7 +732,7 @@ namespace EnemyFighting
 
             // Pooled attacks such as False Knight's shockwave are spawned outside
             // the enemy hierarchy, so the startup child scan cannot see them.
-            nextSpawnedAttackScan = Time.unscaledTime + 0.15f;
+            nextSpawnedAttackScan = Time.unscaledTime + 0.05f;
             Collider2D[] sceneColliders = UnityEngine.Object.FindObjectsOfType<Collider2D>();
 
             foreach (Collider2D sourceCollider in sceneColliders)
