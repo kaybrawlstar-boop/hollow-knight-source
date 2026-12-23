@@ -1095,7 +1095,7 @@ namespace EnemyFighting
                 + " | contact damage=" + balancedDamage
                 + " | repeat interval=" + hitInterval.ToString("0.00") + "s while overlapping"
                 + (path.ToLowerInvariant().Contains("shockwave wave")
-                    ? " | ground-level contact only (feet within 0.40 units of wave base)" : "")
+                    ? " | ground-level contact only (feet within 0.25 units of wave base)" : "")
                 + " | stock DamageEnemies enabled=" + damage.enabled
                 + " | IgnoreInvulnerable=true";
 
@@ -2209,7 +2209,7 @@ namespace EnemyFighting
             // Only the lowest part of the wave is allowed to hurt an enemy. The
             // feet must stay close to the wave's base; the tall upper collider
             // cannot hit an enemy that is clearly airborne.
-            float footTolerance = Mathf.Clamp(attackBounds.size.y * 0.25f, 0.25f, 0.40f);
+            float footTolerance = Mathf.Clamp(attackBounds.size.y * 0.15f, 0.15f, 0.25f);
             if (Mathf.Abs(lastGroundFootGap) > footTolerance)
                 return false;
 
