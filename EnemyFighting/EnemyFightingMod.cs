@@ -381,49 +381,65 @@ namespace EnemyFighting
             GUILayout.EndVertical();
         }
 
-        private static bool SetGameObjectVariable(PlayMakerFSM fsm, string variableName,
-            GameObject newValue, out GameObject oldValue)
+        private static object FindFalseKnightTargetVariable(PlayMakerFSM fsm)
+        {
+            object fsmData = ReadMember(fsm, "Fsm", "fsm");
+            object statesValue = ReadMember(fsmData, "States", "states");
+            foreach (object state in ToObjectList(statesValue))
+            {
+                foreach (object action in ToObjectList(ReadMember(state, "Actions", "actions")))
+                {
+                    if (action.GetType().Name != "GetHero")
+                        continue;
+
+                    // GetHero's storeResult is the actual FsmGameObject reference
+                    // that receives the Hero GameObject. The displayed "Knight"
+                    // in the dump is its current value, not necessarily its variable name.
+                    object result = ReadMember(action, "storeResult", "StoreResult");
+                    if (result != null)
+                        return result;
+                }
+            }
+
+            return null;
+        }
+
+        private static bool SetFalseKnightTarget(PlayMakerFSM fsm, GameObject newValue,
+            out GameObject oldValue)
         {
             oldValue = null;
-            if (fsm == null)
+            object variable = FindFalseKnightTargetVariable(fsm);
+            if (variable == null)
                 return false;
 
-            object fsmData = ReadMember(fsm, "Fsm", "fsm");
-            object variables = ReadMember(fsmData, "Variables", "variables");
-            List<object> gameObjectVariables =
-                ToObjectList(ReadMember(variables, "GameObjectVariables", "gameObjectVariables"));
+            oldValue = ReadMember(variable, "Value", "value") as GameObject;
+            Type type = variable.GetType();
+            const BindingFlags flags = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
 
-            foreach (object variable in gameObjectVariables)
+            try
             {
-                object nameValue = ReadMember(variable, "Name", "name");
-                if (nameValue == null || !string.Equals(nameValue.ToString(), variableName,
-                    StringComparison.Ordinal))
-                    continue;
-
-                oldValue = ReadMember(variable, "Value", "value") as GameObject;
-                Type type = variable.GetType();
-                const BindingFlags flags = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
-                try
+                PropertyInfo property = type.GetProperty("Value", flags);
+                if (property != null && property.CanWrite)
                 {
-                    PropertyInfo property = type.GetProperty("Value", flags);
-                    if (property != null && property.CanWrite)
-                    {
-                        property.SetValue(variable, newValue, null);
-                        return true;
-                    }
+                    property.SetValue(variable, newValue, null);
+                    return true;
+                }
 
-                    FieldInfo field = type.GetField("value", flags) ?? type.GetField("Value", flags);
+                for (Type current = type; current != null && current != typeof(object);
+                    current = current.BaseType)
+                {
+                    FieldInfo field = current.GetField("value", flags | BindingFlags.DeclaredOnly)
+                        ?? current.GetField("Value", flags | BindingFlags.DeclaredOnly);
                     if (field != null)
                     {
                         field.SetValue(variable, newValue);
                         return true;
                     }
                 }
-                catch (Exception ex)
-                {
-                    Modding.Logger.Log("[EnemyFighting] Could not set FSM variable: " + ex);
-                }
-                return false;
+            }
+            catch (Exception ex)
+            {
+                Modding.Logger.Log("[EnemyFighting] Could not set GetHero storeResult: " + ex);
             }
 
             return false;
@@ -456,7 +472,7 @@ namespace EnemyFighting
                 return false;
             }
 
-            if (!SetGameObjectVariable(fightFsm, "Knight", fightOpponent.gameObject,
+            if (!SetFalseKnightTarget(fightFsm, fightOpponent.gameObject,
                 out originalFightTarget))
             {
                 fightStatus = "Couldn't find/set FalseyControl's Knight GameObject variable.";
@@ -475,7 +491,7 @@ namespace EnemyFighting
                 return false;
 
             GameObject ignored;
-            return SetGameObjectVariable(fightFsm, "Knight", fightOpponent.gameObject, out ignored);
+            return SetFalseKnightTarget(fightFsm, fightOpponent.gameObject, out ignored);
         }
 
         private void StopFightTest()
@@ -483,7 +499,7 @@ namespace EnemyFighting
             if (fightTestActive && fightFsm != null)
             {
                 GameObject ignored;
-                SetGameObjectVariable(fightFsm, "Knight", originalFightTarget, out ignored);
+                SetFalseKnightTarget(fightFsm, originalFightTarget, out ignored);
             }
 
             fightTestActive = false;
