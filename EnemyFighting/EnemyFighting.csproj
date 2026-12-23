@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
+    <AssemblyName>EnemyFighting</AssemblyName>
+    <RootNamespace>EnemyFighting</RootNamespace>
+    <AssemblyVersion>0.1.0.0</AssemblyVersion>
+    <LangVersion>latest</LangVersion>
+    <OutputPath>bin\$(Configuration)\</OutputPath>
+    <HollowKnightRefs Condition="'$(HollowKnightRefs)' == ''">..\HollowKnightManaged</HollowKnightRefs>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Assembly-CSharp">
+      <HintPath>$(HollowKnightRefs)\Assembly-CSharp.dll</HintPath>
+    </Reference>
+    <Reference Include="Modding">
+      <HintPath>$(HollowKnightRefs)\Modding.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine">
+      <HintPath>$(HollowKnightRefs)\UnityEngine.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+</Project>
