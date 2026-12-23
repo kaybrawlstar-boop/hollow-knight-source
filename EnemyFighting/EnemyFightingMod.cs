@@ -187,6 +187,119 @@ namespace EnemyFighting
             return false;
         }
 
+
+        private static string FormatDiagnosticValue(object value, int depth)
+        {
+            if (value == null)
+                return "null";
+
+            if (value is string || value is bool || value is int || value is float
+                || value is double || value is long || value.GetType().IsEnum)
+                return value.ToString();
+
+            UnityEngine.Object unityObject = value as UnityEngine.Object;
+            if (unityObject != null)
+                return unityObject.name + " (" + value.GetType().Name + ")";
+
+            Type type = value.GetType();
+            if (depth <= 0)
+                return "<" + type.Name + ">";
+
+            // PlayMaker variable wrappers commonly expose their useful value
+            // through a Value/value property or field.
+            if (type.Namespace != null && type.Namespace.StartsWith("HutongGames.PlayMaker"))
+            {
+                object inner = ReadMember(value, "Value", "value", "Name", "name");
+                if (inner != null && !ReferenceEquals(inner, value))
+                    return type.Name + " = " + FormatDiagnosticValue(inner, depth - 1);
+            }
+
+            return "<" + type.Name + ">";
+        }
+
+        private static void AppendActionDetails(System.Text.StringBuilder output, object action)
+        {
+            Type type = action.GetType();
+            output.AppendLine("    - " + type.Name);
+
+            const BindingFlags flags = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic
+                | BindingFlags.DeclaredOnly;
+            int shown = 0;
+            for (Type current = type; current != null && current != typeof(object); current = current.BaseType)
+            {
+                FieldInfo[] fields = current.GetFields(flags);
+                foreach (FieldInfo field in fields)
+                {
+                    if (field.IsStatic || field.Name == "fsm" || field.Name == "Owner")
+                        continue;
+                    if (shown++ >= 30)
+                    {
+                        output.AppendLine("      ... (additional fields omitted)");
+                        return;
+                    }
+
+                    try
+                    {
+                        object value = field.GetValue(action);
+                        output.AppendLine("      " + field.Name + ": " + FormatDiagnosticValue(value, 2));
+                    }
+                    catch
+                    {
+                        output.AppendLine("      " + field.Name + ": <unreadable>");
+                    }
+                }
+            }
+        }
+
+        private void CopySelectedEnemyFsmData()
+        {
+            if (selectedTarget == null || !IsValidEnemy(selectedTarget))
+            {
+                GUILayout.Label("Select an enemy first.");
+                return;
+            }
+
+            System.Text.StringBuilder output = new System.Text.StringBuilder();
+            output.AppendLine("Enemy Fighting FSM dump");
+            output.AppendLine("Enemy: " + selectedTarget.gameObject.name);
+            output.AppendLine("Health: " + selectedTarget.hp);
+            output.AppendLine();
+
+            PlayMakerFSM[] fsms = selectedTarget.GetComponentsInChildren<PlayMakerFSM>(true);
+            for (int f = 0; f < fsms.Length; f++)
+            {
+                PlayMakerFSM fsm = fsms[f];
+                object fsmData = ReadMember(fsm, "Fsm", "fsm");
+                output.AppendLine("FSM " + (f + 1) + "/" + fsms.Length + ": " + fsm.FsmName
+                    + " | Object: " + fsm.gameObject.name);
+                if (fsmData == null)
+                {
+                    output.AppendLine("  <FSM data unavailable>");
+                    output.AppendLine();
+                    continue;
+                }
+
+                output.AppendLine("  Current state: " + GetCurrentState(fsmData));
+                List<object> states = ToObjectList(ReadMember(fsmData, "States", "FsmStates", "states"));
+                foreach (object state in states)
+                {
+                    output.AppendLine("  State: " + ReadName(state));
+                    List<object> actions = ToObjectList(ReadMember(state, "Actions", "actions"));
+                    if (actions.Count == 0)
+                        output.AppendLine("    (no actions)");
+                    foreach (object action in actions)
+                        AppendActionDetails(output, action);
+                }
+                output.AppendLine();
+            }
+
+            string dump = output.ToString();
+            if (dump.Length > 60000)
+                dump = dump.Substring(0, 60000) + "\n<TRUNCATED AT 60000 CHARACTERS>";
+            GUIUtility.systemCopyBuffer = dump;
+            GUILayout.Label("FSM data copied to clipboard (" + dump.Length + " characters).");
+        }
+
         private void DrawInspector()
         {
             if (selectedTarget == null || !IsValidEnemy(selectedTarget))
@@ -336,6 +449,9 @@ namespace EnemyFighting
                 }
             }
             GUILayout.EndScrollView();
+
+            if (GUILayout.Button("Copy FSM Data"))
+                CopySelectedEnemyFsmData();
 
             GUILayout.Label("FSM inspector:");
             DrawInspector();
