@@ -791,7 +791,7 @@ namespace EnemyFighting
                 damage.ignoreInvuln = true;
                 damage.magnitudeMult = 1f;
                 damage.enabled = true;
-                mirror.Configure(source, damage, GetBalancedAttackDamage(source, source.gameObject));
+                mirror.Configure(source, damage, damageTarget, sameObjectCollider, GetBalancedAttackDamage(source, source.gameObject));
                 probe.Configure(damageTarget);
 
                 damageBridgeDiagnostics.Add("BRIDGE INSTALLED: " + sourcePath
@@ -924,7 +924,7 @@ namespace EnemyFighting
             damage.ignoreInvuln = true;
             damage.magnitudeMult = 1f;
             damage.enabled = true;
-            mirror.Configure(source, damage, GetBalancedAttackDamage(source, sourceCollider.gameObject));
+            mirror.Configure(source, damage, damageTarget, sourceCollider, GetBalancedAttackDamage(source, sourceCollider.gameObject));
             probe.Configure(damageTarget);
 
             string path = GetHierarchyPath(bridgeObject.transform);
@@ -1999,13 +1999,41 @@ namespace EnemyFighting
     {
         private DamageHero source;
         private DamageEnemies damageBridge;
+        private HealthManager intendedTarget;
+        private Collider2D attackCollider;
+        private Collider2D targetCollider;
         private int balancedDamage = 1;
+        private bool wasOverlappingTarget;
+        private bool suppressUntilSeparated;
 
-        public void Configure(DamageHero damageSource, DamageEnemies bridge, int damageAmount)
+        public void Configure(DamageHero damageSource, DamageEnemies bridge,
+            HealthManager target, Collider2D attackSourceCollider, int damageAmount)
         {
             source = damageSource;
             damageBridge = bridge;
+            intendedTarget = target;
+            attackCollider = attackSourceCollider != null
+                ? attackSourceCollider : GetComponent<Collider2D>();
+            targetCollider = intendedTarget != null
+                ? intendedTarget.GetComponent<Collider2D>() : null;
+
+            if (targetCollider == null && intendedTarget != null)
+            {
+                Collider2D[] colliders = intendedTarget.GetComponentsInChildren<Collider2D>(true);
+                foreach (Collider2D candidate in colliders)
+                {
+                    if (candidate != null && candidate.enabled
+                        && candidate.gameObject.activeInHierarchy && !candidate.isTrigger)
+                    {
+                        targetCollider = candidate;
+                        break;
+                    }
+                }
+            }
+
             balancedDamage = Mathf.Max(1, damageAmount);
+            wasOverlappingTarget = false;
+            suppressUntilSeparated = false;
             SyncDamage();
         }
 
@@ -2016,8 +2044,86 @@ namespace EnemyFighting
 
         private void SyncDamage()
         {
-            if (source != null && damageBridge != null)
+            if (source == null || damageBridge == null)
+                return;
+
+            if (intendedTarget == null || attackCollider == null || targetCollider == null)
+            {
                 damageBridge.damageDealt = balancedDamage;
+                return;
+            }
+
+            bool overlapping = IsOverlappingTarget();
+            bool justEntered = overlapping && !wasOverlappingTarget;
+            bool hornetGroundStunned = IsHornetGroundStunned(intendedTarget);
+
+            if (hornetGroundStunned)
+            {
+                // Normal HealthManager.Hit sends Hornet a HIT/STUN DAMAGE event,
+                // which immediately ends her grounded stagger. Suppress that
+                // route and subtract health through HealthManager's extra-damage
+                // path instead. Only apply once per contact.
+                damageBridge.damageDealt = 0;
+
+                if (overlapping)
+                {
+                    suppressUntilSeparated = true;
+                    if (justEntered)
+                        intendedTarget.ApplyExtraDamage(balancedDamage);
+                }
+                else
+                {
+                    suppressUntilSeparated = false;
+                }
+            }
+            else if (suppressUntilSeparated)
+            {
+                // Don't let the same lingering hitbox hit again as soon as
+                // Hornet's normal recovery begins.
+                damageBridge.damageDealt = 0;
+                if (!overlapping)
+                    suppressUntilSeparated = false;
+            }
+            else
+            {
+                damageBridge.damageDealt = balancedDamage;
+            }
+
+            wasOverlappingTarget = overlapping;
+        }
+
+        private bool IsOverlappingTarget()
+        {
+            if (attackCollider == null || targetCollider == null
+                || !attackCollider.enabled || !targetCollider.enabled
+                || !attackCollider.gameObject.activeInHierarchy
+                || !targetCollider.gameObject.activeInHierarchy)
+                return false;
+
+            return attackCollider.Distance(targetCollider).isOverlapped;
+        }
+
+        private static bool IsHornetGroundStunned(HealthManager target)
+        {
+            if (target == null || target.gameObject == null
+                || target.gameObject.name.IndexOf("Hornet Protector",
+                    StringComparison.OrdinalIgnoreCase) < 0)
+                return false;
+
+            PlayMakerFSM[] fsms = target.GetComponentsInChildren<PlayMakerFSM>(true);
+            foreach (PlayMakerFSM fsm in fsms)
+            {
+                if (fsm == null || !string.Equals(fsm.FsmName, "Control",
+                    StringComparison.OrdinalIgnoreCase))
+                    continue;
+
+                object fsmData = EnemyDebugOverlay.ReadMember(fsm, "Fsm", "fsm");
+                string state = EnemyDebugOverlay.GetCurrentState(fsmData);
+                return string.Equals(state, "Stun Land",
+                    StringComparison.OrdinalIgnoreCase);
+            }
+
+            return false;
         }
     }
 }
