@@ -123,7 +123,7 @@ namespace EnemyFighting
                 (Vector2)health.transform.position);
         }
 
-        private static object ReadMember(object target, params string[] names)
+        internal static object ReadMember(object target, params string[] names)
         {
             if (target == null)
                 return null;
@@ -170,7 +170,7 @@ namespace EnemyFighting
             return result;
         }
 
-        private static string GetCurrentState(object fsmData)
+        internal static string GetCurrentState(object fsmData)
         {
             object active = ReadMember(fsmData, "ActiveStateName", "activeStateName");
             if (active != null)
@@ -578,6 +578,7 @@ namespace EnemyFighting
         {
             if (runtimeHitboxScanner != null)
             {
+                runtimeHitboxScanner.RemoveEventProbes();
                 runtimeHitboxScanner.enabled = false;
                 UnityEngine.Object.Destroy(runtimeHitboxScanner);
                 runtimeHitboxScanner = null;
@@ -752,9 +753,17 @@ namespace EnemyFighting
             if (fightTestActive)
             {
                 GUILayout.Label(GetDamageContactStatus());
-                GUILayout.Label(runtimeHitboxScanner != null
-                    ? runtimeHitboxScanner.GetStatus()
-                    : "Runtime hitbox scanner unavailable.");
+                GUILayout.Label(runtimeHitboxScanner != null ? runtimeHitboxScanner.GetStatus() : "Runtime hitbox scanner unavailable.");
+                GUILayout.BeginHorizontal();
+                if (GUILayout.Button("Copy Combat Event Log") && runtimeHitboxScanner != null)
+                {
+                    GUIUtility.systemCopyBuffer = runtimeHitboxScanner.GetEventLog();
+                    fightStatus = "Copied combat event log to clipboard.";
+                }
+                if (GUILayout.Button("Clear Event Log") && runtimeHitboxScanner != null)
+                    runtimeHitboxScanner.ClearEventLog();
+                GUILayout.EndHorizontal();
+                GUILayout.Label(runtimeHitboxScanner != null ? runtimeHitboxScanner.GetRecentEvent() : "");
             }
             GUILayout.Label("Select an enemy first, then choose a different enemy as opponent. Some enemies use unsupported targeting systems.");
         }
@@ -943,102 +952,196 @@ namespace EnemyFighting
     {
         private HealthManager attacker;
         private HealthManager target;
-        private float nextScan;
-        private int scans;
-        private int activeColliderCount;
-        private int totalColliderCount;
-        private int activeDamageHeroCount;
-        private int overlappingPairs;
-        private int overlapFrames;
-        private string lastOverlap = "none";
-        private string activeColliderSummary = "none";
+        private int scans, activeColliderCount, totalColliderCount, activeDamageHeroCount;
+        private int overlappingPairs, overlapFrames, previousTargetHp;
+        private string lastOverlap = "none", activeColliderSummary = "none", closestPair = "none";
+        private float closestDistance = float.MaxValue;
+        private readonly List<string> events = new List<string>();
+        private readonly Dictionary<int, bool> colliderStates = new Dictionary<int, bool>();
+        private readonly Dictionary<int, int> damageValues = new Dictionary<int, int>();
+        private readonly List<CombatEventProbe> eventProbes = new List<CombatEventProbe>();
+        private const int MaxEvents = 150;
 
         public void Configure(HealthManager source, HealthManager intendedTarget)
         {
-            attacker = source;
-            target = intendedTarget;
-            nextScan = 0f;
-            scans = 0;
-            activeColliderCount = 0;
-            totalColliderCount = 0;
-            activeDamageHeroCount = 0;
-            overlappingPairs = 0;
-            overlapFrames = 0;
-            lastOverlap = "none";
-            activeColliderSummary = "none";
+            attacker = source; target = intendedTarget;
+            scans = activeColliderCount = totalColliderCount = activeDamageHeroCount = 0;
+            overlappingPairs = overlapFrames = 0;
+            lastOverlap = "none"; activeColliderSummary = "none"; closestPair = "none";
+            closestDistance = float.MaxValue;
+            events.Clear(); colliderStates.Clear(); damageValues.Clear(); eventProbes.Clear();
+            previousTargetHp = target != null ? target.hp : 0;
+            InstallEventProbes();
+            RecordEvent("TEST STARTED. Attacker=" + NameOf(attacker) + ", target=" + NameOf(target)
+                + ", target HP=" + previousTargetHp);
             enabled = true;
+        }
+
+        private static string NameOf(HealthManager health)
+        {
+            return health != null ? health.gameObject.name : "(missing)";
+        }
+
+        private void InstallEventProbes()
+        {
+            if (attacker == null) return;
+            foreach (Collider2D collider in attacker.GetComponentsInChildren<Collider2D>(true))
+            {
+                if (collider == null) continue;
+                CombatEventProbe probe = collider.GetComponent<CombatEventProbe>();
+                if (probe == null) probe = collider.gameObject.AddComponent<CombatEventProbe>();
+                probe.Configure(this);
+                if (!eventProbes.Contains(probe)) eventProbes.Add(probe);
+            }
+        }
+
+        public void RemoveEventProbes()
+        {
+            foreach (CombatEventProbe probe in eventProbes)
+                if (probe != null) { probe.enabled = false; UnityEngine.Object.Destroy(probe); }
+            eventProbes.Clear();
+        }
+
+        public string GetStateSummary()
+        {
+            if (attacker == null) return "attacker missing";
+            List<string> states = new List<string>();
+            foreach (PlayMakerFSM fsm in attacker.GetComponentsInChildren<PlayMakerFSM>(true))
+            {
+                if (fsm == null || !fsm.gameObject.activeInHierarchy) continue;
+                object data = EnemyDebugOverlay.ReadMember(fsm, "Fsm", "fsm");
+                string state = EnemyDebugOverlay.GetCurrentState(data);
+                if (!string.IsNullOrEmpty(state) && state != "(not exposed)")
+                    states.Add(fsm.FsmName + "=" + state);
+                if (states.Count >= 5) break;
+            }
+            return states.Count > 0 ? string.Join(" | ", states.ToArray()) : "FSM state unavailable";
+        }
+
+        public void RecordPhysicsEvent(string eventName, GameObject other)
+        {
+            if (target == null || other == null) return;
+            HealthManager hit = other.GetComponent<HealthManager>();
+            if (hit == null) hit = other.GetComponentInParent<HealthManager>();
+            if (hit == target) RecordEvent(eventName + ": " + other.name);
+        }
+
+        private void RecordEvent(string message)
+        {
+            events.Add("[" + Time.time.ToString("0.000") + "s] " + message + " | state: " + GetStateSummary());
+            if (events.Count > MaxEvents) events.RemoveAt(0);
         }
 
         private void Update()
         {
-            if (attacker == null || target == null || Time.unscaledTime < nextScan)
-                return;
-
-            nextScan = Time.unscaledTime + 0.1f;
+            if (attacker == null || target == null) return;
             scans++;
-
-            Collider2D[] sourceColliders =
-                attacker.GetComponentsInChildren<Collider2D>(true);
-            Collider2D[] targetColliders =
-                target.GetComponentsInChildren<Collider2D>(true);
-
-            totalColliderCount = sourceColliders.Length;
-            activeColliderCount = 0;
-            activeDamageHeroCount = 0;
-            overlappingPairs = 0;
-            lastOverlap = "none";
-
+            Collider2D[] sources = attacker.GetComponentsInChildren<Collider2D>(true);
+            Collider2D[] targets = target.GetComponentsInChildren<Collider2D>(true);
+            totalColliderCount = sources.Length;
+            activeColliderCount = activeDamageHeroCount = overlappingPairs = 0;
+            closestDistance = float.MaxValue; lastOverlap = "none";
             List<string> activeNames = new List<string>();
-            foreach (Collider2D source in sourceColliders)
+
+            foreach (Collider2D source in sources)
             {
-                if (source == null || !source.enabled
-                    || !source.gameObject.activeInHierarchy)
-                    continue;
+                if (source == null) continue;
+                bool active = source.enabled && source.gameObject.activeInHierarchy;
+                int id = source.GetInstanceID();
+                bool oldActive;
+                if (colliderStates.TryGetValue(id, out oldActive) && oldActive != active)
+                    RecordEvent("COLLIDER " + (active ? "ENABLED: " : "DISABLED: ") + source.name);
+                colliderStates[id] = active;
+                if (!active) continue;
 
                 activeColliderCount++;
-                if (source.GetComponent<DamageHero>() != null)
+                DamageHero dh = source.GetComponent<DamageHero>();
+                if (dh != null)
+                {
                     activeDamageHeroCount++;
-
-                if (activeNames.Count < 5)
-                {
-                    activeNames.Add(source.gameObject.name + " [L"
-                        + source.gameObject.layer + (source.isTrigger ? ", trigger]" : ", solid]"));
+                    int amount = dh.damageDealt, previous;
+                    if (damageValues.TryGetValue(id, out previous) && previous != amount)
+                        RecordEvent("DAMAGE VALUE CHANGED: " + source.name + " " + previous + " -> " + amount);
+                    else if (!damageValues.ContainsKey(id))
+                        RecordEvent("DAMAGE SOURCE FOUND: " + source.name + " damage=" + amount);
+                    damageValues[id] = amount;
                 }
+                if (activeNames.Count < 8)
+                    activeNames.Add(source.name + " [L" + source.gameObject.layer
+                        + (source.isTrigger ? ", trigger]" : ", solid]"));
 
-                Bounds sourceBounds = source.bounds;
-                foreach (Collider2D other in targetColliders)
+                Bounds ab = source.bounds;
+                foreach (Collider2D other in targets)
                 {
-                    if (other == null || !other.enabled
-                        || !other.gameObject.activeInHierarchy)
-                        continue;
-
-                    if (sourceBounds.Intersects(other.bounds))
+                    if (other == null || !other.enabled || !other.gameObject.activeInHierarchy) continue;
+                    Bounds bb = other.bounds;
+                    float dx = Mathf.Max(0f, Mathf.Abs(ab.center.x - bb.center.x) - ab.extents.x - bb.extents.x);
+                    float dy = Mathf.Max(0f, Mathf.Abs(ab.center.y - bb.center.y) - ab.extents.y - bb.extents.y);
+                    float distance = Mathf.Sqrt(dx * dx + dy * dy);
+                    if (distance < closestDistance)
                     {
-                        overlappingPairs++;
-                        lastOverlap = source.gameObject.name + " -> "
-                            + other.gameObject.name + " (layers "
-                            + source.gameObject.layer + "/" + other.gameObject.layer + ")";
+                        closestDistance = distance;
+                        closestPair = source.name + " -> " + other.name + " (" + distance.ToString("0.00") + " units)";
                     }
+                    if (ab.Intersects(bb)) { overlappingPairs++; lastOverlap = source.name + " -> " + other.name; }
                 }
             }
 
-            if (overlappingPairs > 0)
-                overlapFrames++;
+            if (overlappingPairs > 0 && overlapFrames == 0)
+                RecordEvent("COLLIDER BOUNDS OVERLAP: " + lastOverlap);
+            if (overlappingPairs > 0) overlapFrames++;
+            activeColliderSummary = activeNames.Count > 0 ? string.Join(", ", activeNames.ToArray()) : "none";
 
-            activeColliderSummary = activeNames.Count > 0
-                ? string.Join(", ", activeNames.ToArray())
-                : "none";
+            if (target.hp != previousTargetHp)
+            {
+                RecordEvent("TARGET HP CHANGED: " + previousTargetHp + " -> " + target.hp);
+                previousTargetHp = target.hp;
+            }
         }
 
         public string GetStatus()
         {
-            return "HITBOX SCAN — active colliders: " + activeColliderCount
-                + "/" + totalColliderCount
-                + " | DamageHero on active: " + activeDamageHeroCount
-                + " | overlapping pairs now: " + overlappingPairs
-                + " | overlap scans: " + overlapFrames
-                + " | last: " + lastOverlap
-                + " | active: " + activeColliderSummary;
+            string gap = closestDistance == float.MaxValue ? "n/a" : closestDistance.ToString("0.00");
+            return "HITBOX SCAN — active: " + activeColliderCount + "/" + totalColliderCount
+                + " | DamageHero active: " + activeDamageHeroCount + " | overlaps: " + overlappingPairs
+                + " | overlap scans: " + overlapFrames + " | closest gap: " + gap
+                + " | closest: " + closestPair + " | active: " + activeColliderSummary;
+        }
+
+        public string GetRecentEvent()
+        {
+            return events.Count > 0 ? "Latest event: " + events[events.Count - 1] : "No events recorded.";
+        }
+
+        public string GetEventLog()
+        {
+            System.Text.StringBuilder output = new System.Text.StringBuilder();
+            output.AppendLine("Enemy Fighting combat event log");
+            output.AppendLine("Attacker: " + NameOf(attacker) + " | Target: " + NameOf(target));
+            output.AppendLine("Scans: " + scans + " | Target HP: " + (target != null ? target.hp.ToString() : "missing"));
+            output.AppendLine("Events: " + events.Count);
+            foreach (string line in events) output.AppendLine(line);
+            return output.ToString();
+        }
+
+        public void ClearEventLog()
+        {
+            events.Clear();
+            RecordEvent("EVENT LOG CLEARED");
+        }
+    }
+
+    internal sealed class CombatEventProbe : MonoBehaviour
+    {
+        private RuntimeHitboxScanner scanner;
+        public void Configure(RuntimeHitboxScanner owner) { scanner = owner; enabled = true; }
+        private void OnTriggerEnter2D(Collider2D other)
+        {
+            if (scanner != null) scanner.RecordPhysicsEvent("TRIGGER ENTER", other != null ? other.gameObject : null);
+        }
+        private void OnCollisionEnter2D(Collision2D collision)
+        {
+            if (scanner != null) scanner.RecordPhysicsEvent("COLLISION ENTER", collision != null ? collision.gameObject : null);
         }
     }
 
