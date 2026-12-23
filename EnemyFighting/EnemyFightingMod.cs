@@ -1,6 +1,4 @@
-using System;
 using System.Collections.Generic;
-using System.Linq;
 using System.Reflection;
 using Modding;
 using UnityEngine;
@@ -71,12 +69,7 @@ namespace EnemyFighting
                     enemies.Add(health);
             }
 
-            enemies.Sort((a, b) =>
-            {
-                float da = DistanceFromKnight(a);
-                float db = DistanceFromKnight(b);
-                return da.CompareTo(db);
-            });
+            enemies.Sort((a, b) => DistanceFromKnight(a).CompareTo(DistanceFromKnight(b)));
         }
 
         private bool IsValidEnemy(HealthManager health)
@@ -101,7 +94,11 @@ namespace EnemyFighting
         private void OnGUI()
         {
             if (!visible)
+            {
+                if (GUI.Button(new Rect(12f, 12f, 120f, 28f), "Enemy Debug"))
+                    visible = true;
                 return;
+            }
 
             GUILayout.BeginArea(new Rect(12f, 12f, 360f, 460f), GUI.skin.box);
             GUILayout.BeginHorizontal();
@@ -110,66 +107,8 @@ namespace EnemyFighting
                 visible = false;
             GUILayout.EndHorizontal();
 
-            GUILayout.Label("Detected HealthManager objects: " + enemies.Count);
-            GUILayout.Label("This build only detects/selects a test target.");
-            GUILayout.Label("It does NOT redirect enemy AI yet.");
-
-            string selectedName = selectedTarget != null
-                ? selectedTarget.gameObject.name
-                : "(none)";
-            GUILayout.Label("Selected test target: " + selectedName);
-
-            scrollPosition = GUILayout.BeginScrollView(scrollPosition, GUILayout.Height(330f));
-            foreach (HealthManager enemy in enemies)
-            {
-                if (!IsValidEnemy(enemy))
-                    continue;
-
-                float distance = DistanceFromKnight(enemy);
-                string label = enemy.gameObject.name + "  [" + distance.ToString("0.0") + "]";
-                if (enemy == selectedTarget)
-                    label = "> " + label;
-
-                if (GUILayout.Button(label))
-                    selectedTarget = enemy;
-            }
-            GUILayout.EndScrollView();
-
-            if (GUILayout.Button("Clear selected target"))
-                selectedTarget = null;
-
-            GUILayout.EndArea();
-        }
-
-        private void OnGUIShowButton()
-        {
-            if (!visible && GUI.Button(new Rect(12f, 12f, 120f, 28f), "Enemy Debug"))
-                visible = true;
-        }
-
-        private void OnGUI()
-        {
-            if (visible)
-            {
-                DrawPanel();
-            }
-            else
-            {
-                OnGUIShowButton();
-            }
-        }
-
-        private void DrawPanel()
-        {
-            GUILayout.BeginArea(new Rect(12f, 12f, 360f, 460f), GUI.skin.box);
-            GUILayout.BeginHorizontal();
-            GUILayout.Label("Enemy Fighting - target debug");
-            if (GUILayout.Button("Hide", GUILayout.Width(55f)))
-                visible = false;
-            GUILayout.EndHorizontal();
-
-            GUILayout.Label("Detected HealthManager objects: " + enemies.Count);
-            GUILayout.Label("Detection/selection test only; AI is not redirected yet.");
+            GUILayout.Label("Detected live HealthManager objects: " + enemies.Count);
+            GUILayout.Label("Detection/selection only; AI is NOT redirected.");
             GUILayout.Label("Selected test target: " +
                 (selectedTarget != null ? selectedTarget.gameObject.name : "(none)"));
 
