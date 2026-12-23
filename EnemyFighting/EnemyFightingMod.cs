@@ -52,6 +52,7 @@ namespace EnemyFighting
         private object fightTargetVariable;
         private bool fightTestActive;
         private readonly List<DamageBridgeRecord> damageBridgeRecords = new List<DamageBridgeRecord>();
+        private RuntimeHitboxScanner runtimeHitboxScanner;
         private string fightStatus = "Test mode stopped.";
         private Vector2 enemyScrollPosition;
         private Vector2 resultScrollPosition;
@@ -501,6 +502,7 @@ namespace EnemyFighting
 
             fightTestActive = true;
             int bridges = InstallDamageBridges(selectedTarget.gameObject);
+            InstallRuntimeHitboxScanner(selectedTarget, fightOpponent);
             fightStatus = "Active: targeting " + fightOpponent.gameObject.name
                 + ". Enemy damage bridges: " + bridges;
             if (bridges == 0)
@@ -560,6 +562,26 @@ namespace EnemyFighting
             }
 
             return damageBridgeRecords.Count;
+        }
+
+        private void InstallRuntimeHitboxScanner(HealthManager attacker, HealthManager target)
+        {
+            RemoveRuntimeHitboxScanner();
+            if (attacker == null || target == null)
+                return;
+
+            runtimeHitboxScanner = attacker.gameObject.AddComponent<RuntimeHitboxScanner>();
+            runtimeHitboxScanner.Configure(attacker, target);
+        }
+
+        private void RemoveRuntimeHitboxScanner()
+        {
+            if (runtimeHitboxScanner != null)
+            {
+                runtimeHitboxScanner.enabled = false;
+                UnityEngine.Object.Destroy(runtimeHitboxScanner);
+                runtimeHitboxScanner = null;
+            }
         }
 
         private void RemoveDamageBridges()
@@ -636,6 +658,7 @@ namespace EnemyFighting
 
             fightTestActive = false;
             RemoveDamageBridges();
+            RemoveRuntimeHitboxScanner();
             fightFsm = null;
             fightTargetVariable = null;
             originalFightTarget = null;
@@ -664,7 +687,7 @@ namespace EnemyFighting
                 }
             }
 
-            return "TikTik contacts — triggers: " + triggerContacts
+            return (fightOpponent != null ? fightOpponent.gameObject.name : "Target") + " contacts — triggers: " + triggerContacts
                 + ", collisions: " + collisionContacts
                 + ", bounds overlaps: " + boundsOverlaps
                 + " | last: " + lastContact + " (layer " + lastLayer + ")";
@@ -727,7 +750,12 @@ namespace EnemyFighting
 
             GUILayout.Label(fightStatus);
             if (fightTestActive)
+            {
                 GUILayout.Label(GetDamageContactStatus());
+                GUILayout.Label(runtimeHitboxScanner != null
+                    ? runtimeHitboxScanner.GetStatus()
+                    : "Runtime hitbox scanner unavailable.");
+            }
             GUILayout.Label("Select an enemy first, then choose a different enemy as opponent. Some enemies use unsupported targeting systems.");
         }
 
@@ -907,6 +935,110 @@ namespace EnemyFighting
             }
 
             GUILayout.EndArea();
+        }
+    }
+
+
+    internal sealed class RuntimeHitboxScanner : MonoBehaviour
+    {
+        private HealthManager attacker;
+        private HealthManager target;
+        private float nextScan;
+        private int scans;
+        private int activeColliderCount;
+        private int totalColliderCount;
+        private int activeDamageHeroCount;
+        private int overlappingPairs;
+        private int overlapFrames;
+        private string lastOverlap = "none";
+        private string activeColliderSummary = "none";
+
+        public void Configure(HealthManager source, HealthManager intendedTarget)
+        {
+            attacker = source;
+            target = intendedTarget;
+            nextScan = 0f;
+            scans = 0;
+            activeColliderCount = 0;
+            totalColliderCount = 0;
+            activeDamageHeroCount = 0;
+            overlappingPairs = 0;
+            overlapFrames = 0;
+            lastOverlap = "none";
+            activeColliderSummary = "none";
+            enabled = true;
+        }
+
+        private void Update()
+        {
+            if (attacker == null || target == null || Time.unscaledTime < nextScan)
+                return;
+
+            nextScan = Time.unscaledTime + 0.1f;
+            scans++;
+
+            Collider2D[] sourceColliders =
+                attacker.GetComponentsInChildren<Collider2D>(true);
+            Collider2D[] targetColliders =
+                target.GetComponentsInChildren<Collider2D>(true);
+
+            totalColliderCount = sourceColliders.Length;
+            activeColliderCount = 0;
+            activeDamageHeroCount = 0;
+            overlappingPairs = 0;
+            lastOverlap = "none";
+
+            List<string> activeNames = new List<string>();
+            foreach (Collider2D source in sourceColliders)
+            {
+                if (source == null || !source.enabled
+                    || !source.gameObject.activeInHierarchy)
+                    continue;
+
+                activeColliderCount++;
+                if (source.GetComponent<DamageHero>() != null)
+                    activeDamageHeroCount++;
+
+                if (activeNames.Count < 5)
+                {
+                    activeNames.Add(source.gameObject.name + " [L"
+                        + source.gameObject.layer + (source.isTrigger ? ", trigger]" : ", solid]"));
+                }
+
+                Bounds sourceBounds = source.bounds;
+                foreach (Collider2D other in targetColliders)
+                {
+                    if (other == null || !other.enabled
+                        || !other.gameObject.activeInHierarchy)
+                        continue;
+
+                    if (sourceBounds.Intersects(other.bounds))
+                    {
+                        overlappingPairs++;
+                        lastOverlap = source.gameObject.name + " -> "
+                            + other.gameObject.name + " (layers "
+                            + source.gameObject.layer + "/" + other.gameObject.layer + ")";
+                    }
+                }
+            }
+
+            if (overlappingPairs > 0)
+                overlapFrames++;
+
+            activeColliderSummary = activeNames.Count > 0
+                ? string.Join(", ", activeNames.ToArray())
+                : "none";
+        }
+
+        public string GetStatus()
+        {
+            return "HITBOX SCAN — active colliders: " + activeColliderCount
+                + "/" + totalColliderCount
+                + " | DamageHero on active: " + activeDamageHeroCount
+                + " | overlapping pairs now: " + overlappingPairs
+                + " | overlap scans: " + overlapFrames
+                + " | last: " + lastOverlap
+                + " | active: " + activeColliderSummary;
         }
     }
 
