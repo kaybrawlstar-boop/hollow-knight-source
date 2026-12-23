@@ -74,9 +74,15 @@ namespace EnemyFighting
         private bool showFsmExportPicker;
         private bool[] fsmExportSelection;
         private HealthManager exportSelectionTarget;
+        private readonly List<GameObject> arenaWalls = new List<GameObject>();
+        private bool wallPlacementMode;
+        private bool wallDragging;
+        private Vector2 wallDragStart;
+        private GameObject wallPreview;
 
         private void Update()
         {
+            HandleArenaWallPlacement();
             if (Time.unscaledTime >= nextRefresh)
             {
                 RefreshEnemies();
@@ -111,10 +117,103 @@ namespace EnemyFighting
             }
         }
 
+        private void HandleArenaWallPlacement()
+        {
+            if (!wallPlacementMode || Camera.main == null)
+                return;
+
+            Vector3 mouseGui = new Vector3(Input.mousePosition.x, Screen.height - Input.mousePosition.y, 0f);
+            if (Input.GetMouseButtonDown(0))
+            {
+                // Keep clicks on the diagnostics panel from placing a wall.
+                if (mouseGui.x <= 472f && mouseGui.y <= 712f)
+                    return;
+
+                wallDragStart = ScreenToWorld(Input.mousePosition);
+                wallDragging = true;
+                CreateWallPreview();
+            }
+
+            if (wallDragging && wallPreview != null)
+                UpdateWallVisual(wallPreview, wallDragStart, ScreenToWorld(Input.mousePosition));
+
+            if (wallDragging && Input.GetMouseButtonUp(0))
+            {
+                UpdateWallVisual(wallPreview, wallDragStart, ScreenToWorld(Input.mousePosition));
+                BoxCollider2D collider = wallPreview != null ? wallPreview.GetComponent<BoxCollider2D>() : null;
+                if (collider != null && collider.size.x * wallPreview.transform.localScale.x >= 0.5f
+                    && collider.size.y * wallPreview.transform.localScale.y >= 0.5f)
+                {
+                    wallPreview.name = "EnemyFighting_ArenaWall";
+                    arenaWalls.Add(wallPreview);
+                    wallPreview = null;
+                }
+                else if (wallPreview != null)
+                {
+                    UnityEngine.Object.Destroy(wallPreview);
+                    wallPreview = null;
+                }
+
+                wallDragging = false;
+            }
+        }
+
+        private Vector2 ScreenToWorld(Vector3 screenPosition)
+        {
+            Camera camera = Camera.main;
+            screenPosition.z = -camera.transform.position.z;
+            Vector3 world = camera.ScreenToWorldPoint(screenPosition);
+            return new Vector2(world.x, world.y);
+        }
+
+        private void CreateWallPreview()
+        {
+            if (wallPreview != null)
+                UnityEngine.Object.Destroy(wallPreview);
+
+            wallPreview = new GameObject("EnemyFighting_ArenaWall_Preview");
+            wallPreview.layer = 8;
+            SpriteRenderer renderer = wallPreview.AddComponent<SpriteRenderer>();
+            renderer.sprite = Sprite.Create(Texture2D.whiteTexture,
+                new Rect(0f, 0f, 1f, 1f), new Vector2(0.5f, 0.5f), 1f);
+            renderer.color = new Color(0.2f, 0.8f, 1f, 0.35f);
+            renderer.sortingOrder = 500;
+            wallPreview.AddComponent<BoxCollider2D>();
+        }
+
+        private void UpdateWallVisual(GameObject wall, Vector2 start, Vector2 end)
+        {
+            if (wall == null)
+                return;
+
+            Vector2 size = new Vector2(Mathf.Max(Mathf.Abs(end.x - start.x), 0.1f),
+                Mathf.Max(Mathf.Abs(end.y - start.y), 0.1f));
+            wall.transform.position = new Vector3((start.x + end.x) * 0.5f,
+                (start.y + end.y) * 0.5f, 0f);
+            wall.transform.localScale = new Vector3(size.x, size.y, 1f);
+            BoxCollider2D collider = wall.GetComponent<BoxCollider2D>();
+            if (collider != null)
+                collider.size = Vector2.one;
+        }
+
+        private void ClearArenaWalls()
+        {
+            if (wallPreview != null)
+                UnityEngine.Object.Destroy(wallPreview);
+            wallPreview = null;
+            wallDragging = false;
+
+            foreach (GameObject wall in arenaWalls)
+                if (wall != null)
+                    UnityEngine.Object.Destroy(wall);
+            arenaWalls.Clear();
+        }
+
         private void OnDestroy()
         {
-            // Ensure temporary global physics settings are restored if the mod unloads.
+            // Restore test-only physics settings and remove temporary arena objects when the mod unloads.
             StopFightTest();
+            ClearArenaWalls();
         }
 
         private void RefreshEnemies()
@@ -1237,6 +1336,25 @@ namespace EnemyFighting
             DrawExportPicker();
 
             DrawFightTestControls();
+
+            GUILayout.BeginHorizontal();
+            if (GUILayout.Button(wallPlacementMode ? "Stop Placing Walls" : "Place Arena Wall"))
+            {
+                wallPlacementMode = !wallPlacementMode;
+                wallDragging = false;
+                if (!wallPlacementMode && wallPreview != null)
+                {
+                    UnityEngine.Object.Destroy(wallPreview);
+                    wallPreview = null;
+                }
+            }
+            if (GUILayout.Button("Clear Walls (" + arenaWalls.Count + ")"))
+                ClearArenaWalls();
+            GUILayout.EndHorizontal();
+            if (wallPlacementMode)
+                GUILayout.Label("Wall placement ON: click and drag in the game view to draw a solid wall. Repeat to build an arena.");
+            else
+                GUILayout.Label("Temporary arena walls: " + arenaWalls.Count);
 
             GUILayout.Label("FSM inspector:");
             DrawInspector();
