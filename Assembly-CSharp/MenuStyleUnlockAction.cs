@@ -1,0 +1,24 @@
+﻿// Decompiled with JetBrains decompiler
+// Type: MenuStyleUnlockAction
+// Assembly: Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+// MVID: 2B54CDAF-7A93-4F0E-B297-D50C4090EA9F
+// Assembly location: D:\SteamLibrary\steamapps\common\Hollow Knight\hollow_knight_Data\Managed\Assembly-CSharp.dll
+// XML documentation location: D:\SteamLibrary\steamapps\common\Hollow Knight\hollow_knight_Data\Managed\Assembly-CSharp.xml
+
+using HutongGames.PlayMaker;
+
+#nullable disable
+[ActionCategory("Hollow Knight")]
+public class MenuStyleUnlockAction : FsmStateAction
+{
+  public FsmString unlockKey;
+
+  public override void Reset() => this.unlockKey = (FsmString) null;
+
+  public override void OnEnter()
+  {
+    if (!string.IsNullOrEmpty(this.unlockKey.Value))
+      MenuStyleUnlock.Unlock(this.unlockKey.Value);
+    this.Finish();
+  }
+}

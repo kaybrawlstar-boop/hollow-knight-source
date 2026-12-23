@@ -1,0 +1,68 @@
+﻿// Decompiled with JetBrains decompiler
+// Type: HutongGames.PlayMaker.ActionCategory
+// Assembly: PlayMaker, Version=1.6.0.0, Culture=neutral, PublicKeyToken=null
+// MVID: 29EB59FA-5C99-43CD-8F33-6DB074533D31
+// Assembly location: D:\SteamLibrary\steamapps\common\Hollow Knight\hollow_knight_Data\Managed\PlayMaker.dll
+
+#nullable disable
+namespace HutongGames.PlayMaker;
+
+public enum ActionCategory
+{
+  Animation,
+  Audio,
+  Debug,
+  Events,
+  GameObject,
+  GUI,
+  Input,
+  Math,
+  Movement,
+  Physics,
+  Renderer,
+  ScriptControl,
+  StateMachine,
+  Effects,
+  Transform,
+  GameLogic,
+  String,
+  Convert,
+  GUIElement,
+  Vector3,
+  Material,
+  Lights,
+  Camera,
+  RenderSettings,
+  Color,
+  Level,
+  GUILayout,
+  Logic,
+  World,
+  Screen,
+  Movie,
+  Time,
+  Character,
+  Device,
+  Controller,
+  CharacterController,
+  iTween,
+  AnimateVariables,
+  InputDevice,
+  Rect,
+  UnityObject,
+  Application,
+  NavMesh,
+  NavMeshAgent,
+  Network,
+  Vector2,
+  Array,
+  Mecanim,
+  Animator,
+  Quaternion,
+  Enum,
+  Physics2D,
+  Trigonometry,
+  Scene,
+  UI,
+  Tween,
+}

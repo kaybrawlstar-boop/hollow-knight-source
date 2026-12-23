@@ -1,0 +1,63 @@
+﻿// Decompiled with JetBrains decompiler
+// Type: HutongGames.PlayMaker.Actions.EaseFloat
+// Assembly: Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+// MVID: 2B54CDAF-7A93-4F0E-B297-D50C4090EA9F
+// Assembly location: D:\SteamLibrary\steamapps\common\Hollow Knight\hollow_knight_Data\Managed\Assembly-CSharp.dll
+// XML documentation location: D:\SteamLibrary\steamapps\common\Hollow Knight\hollow_knight_Data\Managed\Assembly-CSharp.xml
+
+#nullable disable
+namespace HutongGames.PlayMaker.Actions;
+
+[ActionCategory(ActionCategory.AnimateVariables)]
+[Tooltip("Easing Animation - Float")]
+public class EaseFloat : EaseFsmAction
+{
+  [RequiredField]
+  public FsmFloat fromValue;
+  [RequiredField]
+  public FsmFloat toValue;
+  [UIHint(UIHint.Variable)]
+  public FsmFloat floatVariable;
+  private bool finishInNextStep;
+
+  public override void Reset()
+  {
+    base.Reset();
+    this.floatVariable = (FsmFloat) null;
+    this.fromValue = (FsmFloat) null;
+    this.toValue = (FsmFloat) null;
+    this.finishInNextStep = false;
+  }
+
+  public override void OnEnter()
+  {
+    base.OnEnter();
+    this.fromFloats = new float[1];
+    this.fromFloats[0] = this.fromValue.Value;
+    this.toFloats = new float[1];
+    this.toFloats[0] = this.toValue.Value;
+    this.resultFloats = new float[1];
+    this.finishInNextStep = false;
+    this.floatVariable.Value = this.fromValue.Value;
+  }
+
+  public override void OnExit() => base.OnExit();
+
+  public override void OnUpdate()
+  {
+    base.OnUpdate();
+    if (!this.floatVariable.IsNone && this.isRunning)
+      this.floatVariable.Value = this.resultFloats[0];
+    if (this.finishInNextStep)
+    {
+      this.Finish();
+      if (this.finishEvent != null)
+        this.Fsm.Event(this.finishEvent);
+    }
+    if (!this.finishAction || this.finishInNextStep)
+      return;
+    if (!this.floatVariable.IsNone)
+      this.floatVariable.Value = this.reverse.IsNone ? this.toValue.Value : (this.reverse.Value ? this.fromValue.Value : this.toValue.Value);
+    this.finishInNextStep = true;
+  }
+}

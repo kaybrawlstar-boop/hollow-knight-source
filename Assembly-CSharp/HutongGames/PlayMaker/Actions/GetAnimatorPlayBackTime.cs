@@ -1,0 +1,69 @@
+﻿// Decompiled with JetBrains decompiler
+// Type: HutongGames.PlayMaker.Actions.GetAnimatorPlayBackTime
+// Assembly: Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+// MVID: 2B54CDAF-7A93-4F0E-B297-D50C4090EA9F
+// Assembly location: D:\SteamLibrary\steamapps\common\Hollow Knight\hollow_knight_Data\Managed\Assembly-CSharp.dll
+// XML documentation location: D:\SteamLibrary\steamapps\common\Hollow Knight\hollow_knight_Data\Managed\Assembly-CSharp.xml
+
+using UnityEngine;
+
+#nullable disable
+namespace HutongGames.PlayMaker.Actions;
+
+[ActionCategory(ActionCategory.Animator)]
+[HutongGames.PlayMaker.Tooltip("Gets the playback position in the recording buffer. When in playback mode (use  AnimatorStartPlayback), this value is used for controlling the current playback position in the buffer (in seconds). The value can range between recordingStartTime and recordingStopTime See Also: StartPlayback, StopPlayback.")]
+public class GetAnimatorPlayBackTime : FsmStateAction
+{
+  [RequiredField]
+  [CheckForComponent(typeof (Animator))]
+  [HutongGames.PlayMaker.Tooltip("The Target. An Animator component is required")]
+  public FsmOwnerDefault gameObject;
+  [ActionSection("Result")]
+  [RequiredField]
+  [UIHint(UIHint.Variable)]
+  [HutongGames.PlayMaker.Tooltip("The playBack time of the animator.")]
+  public FsmFloat playBackTime;
+  [HutongGames.PlayMaker.Tooltip("Repeat every frame. Useful when value is subject to change over time.")]
+  public bool everyFrame;
+  private Animator _animator;
+
+  public override void Reset()
+  {
+    this.gameObject = (FsmOwnerDefault) null;
+    this.playBackTime = (FsmFloat) null;
+    this.everyFrame = false;
+  }
+
+  public override void OnEnter()
+  {
+    GameObject ownerDefaultTarget = this.Fsm.GetOwnerDefaultTarget(this.gameObject);
+    if ((Object) ownerDefaultTarget == (Object) null)
+    {
+      this.Finish();
+    }
+    else
+    {
+      this._animator = ownerDefaultTarget.GetComponent<Animator>();
+      if ((Object) this._animator == (Object) null)
+      {
+        this.Finish();
+      }
+      else
+      {
+        this.GetPlayBackTime();
+        if (this.everyFrame)
+          return;
+        this.Finish();
+      }
+    }
+  }
+
+  public override void OnUpdate() => this.GetPlayBackTime();
+
+  private void GetPlayBackTime()
+  {
+    if (!((Object) this._animator != (Object) null))
+      return;
+    this.playBackTime.Value = this._animator.playbackTime;
+  }
+}

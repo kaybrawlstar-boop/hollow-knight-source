@@ -1,0 +1,62 @@
+﻿// Decompiled with JetBrains decompiler
+// Type: HutongGames.PlayMaker.Actions.uGuiInputFieldSetHideMobileInput
+// Assembly: Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+// MVID: 2B54CDAF-7A93-4F0E-B297-D50C4090EA9F
+// Assembly location: D:\SteamLibrary\steamapps\common\Hollow Knight\hollow_knight_Data\Managed\Assembly-CSharp.dll
+// XML documentation location: D:\SteamLibrary\steamapps\common\Hollow Knight\hollow_knight_Data\Managed\Assembly-CSharp.xml
+
+using UnityEngine;
+using UnityEngine.UI;
+
+#nullable disable
+namespace HutongGames.PlayMaker.Actions;
+
+[ActionCategory("uGui")]
+[HutongGames.PlayMaker.Tooltip("Sets the hide mobile Input value of a UGui InputField component.")]
+public class uGuiInputFieldSetHideMobileInput : FsmStateAction
+{
+  [RequiredField]
+  [CheckForComponent(typeof (InputField))]
+  [HutongGames.PlayMaker.Tooltip("The GameObject with the InputField ui component.")]
+  public FsmOwnerDefault gameObject;
+  [RequiredField]
+  [UIHint(UIHint.TextArea)]
+  [HutongGames.PlayMaker.Tooltip("The hide Mobile flag value of the UGui InputField component.")]
+  public FsmBool hideMobileInput;
+  [HutongGames.PlayMaker.Tooltip("Reset when exiting this state.")]
+  public FsmBool resetOnExit;
+  private InputField _inputField;
+  private bool _originalValue;
+
+  public override void Reset()
+  {
+    this.gameObject = (FsmOwnerDefault) null;
+    this.hideMobileInput = (FsmBool) null;
+    this.resetOnExit = (FsmBool) null;
+  }
+
+  public override void OnEnter()
+  {
+    GameObject ownerDefaultTarget = this.Fsm.GetOwnerDefaultTarget(this.gameObject);
+    if ((Object) ownerDefaultTarget != (Object) null)
+      this._inputField = ownerDefaultTarget.GetComponent<InputField>();
+    if (this.resetOnExit.Value)
+      this._originalValue = this._inputField.shouldHideMobileInput;
+    this.DoSetValue();
+    this.Finish();
+  }
+
+  private void DoSetValue()
+  {
+    if (!((Object) this._inputField != (Object) null))
+      return;
+    this._inputField.shouldHideMobileInput = this.hideMobileInput.Value;
+  }
+
+  public override void OnExit()
+  {
+    if ((Object) this._inputField == (Object) null || !this.resetOnExit.Value)
+      return;
+    this._inputField.shouldHideMobileInput = this._originalValue;
+  }
+}

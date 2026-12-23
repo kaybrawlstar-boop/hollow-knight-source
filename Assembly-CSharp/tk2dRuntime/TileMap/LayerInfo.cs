@@ -1,0 +1,36 @@
+﻿// Decompiled with JetBrains decompiler
+// Type: tk2dRuntime.TileMap.LayerInfo
+// Assembly: Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+// MVID: 2B54CDAF-7A93-4F0E-B297-D50C4090EA9F
+// Assembly location: D:\SteamLibrary\steamapps\common\Hollow Knight\hollow_knight_Data\Managed\Assembly-CSharp.dll
+// XML documentation location: D:\SteamLibrary\steamapps\common\Hollow Knight\hollow_knight_Data\Managed\Assembly-CSharp.xml
+
+using System;
+using UnityEngine;
+
+#nullable disable
+namespace tk2dRuntime.TileMap;
+
+[Serializable]
+public class LayerInfo
+{
+  public string name;
+  public int hash;
+  public bool useColor;
+  public bool generateCollider;
+  public float z = 0.1f;
+  public int unityLayer;
+  public string sortingLayerName = "";
+  public int sortingOrder;
+  public bool skipMeshGeneration;
+  public PhysicMaterial physicMaterial;
+  public PhysicsMaterial2D physicsMaterial2D;
+
+  public LayerInfo()
+  {
+    this.unityLayer = 0;
+    this.useColor = true;
+    this.generateCollider = true;
+    this.skipMeshGeneration = false;
+  }
+}

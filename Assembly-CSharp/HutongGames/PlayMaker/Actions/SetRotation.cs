@@ -1,0 +1,104 @@
+﻿// Decompiled with JetBrains decompiler
+// Type: HutongGames.PlayMaker.Actions.SetRotation
+// Assembly: Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+// MVID: 2B54CDAF-7A93-4F0E-B297-D50C4090EA9F
+// Assembly location: D:\SteamLibrary\steamapps\common\Hollow Knight\hollow_knight_Data\Managed\Assembly-CSharp.dll
+// XML documentation location: D:\SteamLibrary\steamapps\common\Hollow Knight\hollow_knight_Data\Managed\Assembly-CSharp.xml
+
+using UnityEngine;
+
+#nullable disable
+namespace HutongGames.PlayMaker.Actions;
+
+[ActionCategory(ActionCategory.Transform)]
+[HutongGames.PlayMaker.Tooltip("Sets the Rotation of a Game Object. To leave any axis unchanged, set variable to 'None'.")]
+public class SetRotation : FsmStateAction
+{
+  [RequiredField]
+  [HutongGames.PlayMaker.Tooltip("The GameObject to rotate.")]
+  public FsmOwnerDefault gameObject;
+  [UIHint(UIHint.Variable)]
+  [HutongGames.PlayMaker.Tooltip("Use a stored quaternion, or vector angles below.")]
+  public FsmQuaternion quaternion;
+  [UIHint(UIHint.Variable)]
+  [Title("Euler Angles")]
+  [HutongGames.PlayMaker.Tooltip("Use euler angles stored in a Vector3 variable, and/or set each axis below.")]
+  public FsmVector3 vector;
+  public FsmFloat xAngle;
+  public FsmFloat yAngle;
+  public FsmFloat zAngle;
+  [HutongGames.PlayMaker.Tooltip("Use local or world space.")]
+  public Space space;
+  [HutongGames.PlayMaker.Tooltip("Repeat every frame.")]
+  public bool everyFrame;
+  [HutongGames.PlayMaker.Tooltip("Perform in LateUpdate. This is useful if you want to override the position of objects that are animated or otherwise positioned in Update.")]
+  public bool lateUpdate;
+
+  public override void Reset()
+  {
+    this.gameObject = (FsmOwnerDefault) null;
+    this.quaternion = (FsmQuaternion) null;
+    this.vector = (FsmVector3) null;
+    FsmFloat fsmFloat1 = new FsmFloat();
+    fsmFloat1.UseVariable = true;
+    this.xAngle = fsmFloat1;
+    FsmFloat fsmFloat2 = new FsmFloat();
+    fsmFloat2.UseVariable = true;
+    this.yAngle = fsmFloat2;
+    FsmFloat fsmFloat3 = new FsmFloat();
+    fsmFloat3.UseVariable = true;
+    this.zAngle = fsmFloat3;
+    this.space = Space.World;
+    this.everyFrame = false;
+    this.lateUpdate = false;
+  }
+
+  public override void OnPreprocess()
+  {
+    if (!this.lateUpdate)
+      return;
+    this.Fsm.HandleLateUpdate = true;
+  }
+
+  public override void OnEnter()
+  {
+    if (this.everyFrame || this.lateUpdate)
+      return;
+    this.DoSetRotation();
+    this.Finish();
+  }
+
+  public override void OnUpdate()
+  {
+    if (this.lateUpdate)
+      return;
+    this.DoSetRotation();
+  }
+
+  public override void OnLateUpdate()
+  {
+    if (this.lateUpdate)
+      this.DoSetRotation();
+    if (this.everyFrame)
+      return;
+    this.Finish();
+  }
+
+  private void DoSetRotation()
+  {
+    GameObject ownerDefaultTarget = this.Fsm.GetOwnerDefaultTarget(this.gameObject);
+    if ((Object) ownerDefaultTarget == (Object) null)
+      return;
+    Vector3 vector3 = this.quaternion.IsNone ? (this.vector.IsNone ? (this.space == Space.Self ? ownerDefaultTarget.transform.localEulerAngles : ownerDefaultTarget.transform.eulerAngles) : this.vector.Value) : this.quaternion.Value.eulerAngles;
+    if (!this.xAngle.IsNone)
+      vector3.x = this.xAngle.Value;
+    if (!this.yAngle.IsNone)
+      vector3.y = this.yAngle.Value;
+    if (!this.zAngle.IsNone)
+      vector3.z = this.zAngle.Value;
+    if (this.space == Space.Self)
+      ownerDefaultTarget.transform.localEulerAngles = vector3;
+    else
+      ownerDefaultTarget.transform.eulerAngles = vector3;
+  }
+}
