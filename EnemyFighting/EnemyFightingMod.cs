@@ -1,3 +1,5 @@
+using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Reflection;
 using HutongGames.PlayMaker;
@@ -25,7 +27,7 @@ namespace EnemyFighting
             overlayObject = new GameObject("EnemyFighting_DebugOverlay");
             UnityEngine.Object.DontDestroyOnLoad(overlayObject);
             overlayObject.AddComponent<EnemyDebugOverlay>();
-            Log("Enemy Fighting debug overlay loaded.");
+            Log("Enemy Fighting FSM diagnostics loaded.");
         }
 
         public void Unload()
@@ -93,6 +95,109 @@ namespace EnemyFighting
                 (Vector2)health.transform.position);
         }
 
+        private static object ReadMember(object target, params string[] names)
+        {
+            if (target == null)
+                return null;
+
+            Type type = target.GetType();
+            const BindingFlags flags = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
+
+            foreach (string name in names)
+            {
+                try
+                {
+                    PropertyInfo property = type.GetProperty(name, flags);
+                    if (property != null && property.GetIndexParameters().Length == 0)
+                        return property.GetValue(target, null);
+
+                    FieldInfo field = type.GetField(name, flags);
+                    if (field != null)
+                        return field.GetValue(target);
+                }
+                catch
+                {
+                    // Some PlayMaker members may not be readable in every game/API version.
+                }
+            }
+
+            return null;
+        }
+
+        private static string ReadName(object target)
+        {
+            object value = ReadMember(target, "Name", "name");
+            return value != null ? value.ToString() : target.GetType().Name;
+        }
+
+        private static IEnumerable AsEnumerable(object value)
+        {
+            return value as IEnumerable;
+        }
+
+        private void DrawFsmDetails(PlayMakerFSM fsm)
+        {
+            if (fsm == null)
+                return;
+
+            GUILayout.Label("FSM: " + fsm.FsmName);
+
+            object fsmData = ReadMember(fsm, "Fsm", "fsm");
+            if (fsmData == null)
+            {
+                GUILayout.Label("  Could not read FSM data.");
+                return;
+            }
+
+            object active = ReadMember(fsmData, "ActiveStateName", "activeStateName");
+            if (active == null)
+            {
+                object activeState = ReadMember(fsmData, "ActiveState", "activeState");
+                if (activeState != null)
+                    active = ReadName(activeState);
+            }
+
+            GUILayout.Label("  Current state: " + (active != null ? active.ToString() : "(not exposed)"));
+
+            object statesObject = ReadMember(fsmData, "States", "FsmStates", "states");
+            IEnumerable states = AsEnumerable(statesObject);
+            if (states == null)
+            {
+                GUILayout.Label("  States could not be read.");
+                return;
+            }
+
+            foreach (object state in states)
+            {
+                if (state == null)
+                    continue;
+
+                string stateName = ReadName(state);
+                GUILayout.Label("  State: " + stateName);
+
+                object actionsObject = ReadMember(state, "Actions", "actions");
+                IEnumerable actions = AsEnumerable(actionsObject);
+                if (actions == null)
+                {
+                    GUILayout.Label("    (Actions unavailable)");
+                    continue;
+                }
+
+                int actionCount = 0;
+                foreach (object action in actions)
+                {
+                    if (action == null)
+                        continue;
+
+                    actionCount++;
+                    GUILayout.Label("    - " + action.GetType().Name);
+                }
+
+                if (actionCount == 0)
+                    GUILayout.Label("    (No actions)");
+            }
+        }
+
         private void OnGUI()
         {
             if (!visible)
@@ -102,7 +207,7 @@ namespace EnemyFighting
                 return;
             }
 
-            GUILayout.BeginArea(new Rect(12f, 12f, 390f, 560f), GUI.skin.box);
+            GUILayout.BeginArea(new Rect(12f, 12f, 460f, 760f), GUI.skin.box);
             GUILayout.BeginHorizontal();
             GUILayout.Label("Enemy Fighting - AI diagnostics");
             if (GUILayout.Button("Hide", GUILayout.Width(55f)))
@@ -113,7 +218,7 @@ namespace EnemyFighting
             GUILayout.Label("Selected: " +
                 (selectedTarget != null ? selectedTarget.gameObject.name : "(none)"));
 
-            enemyScrollPosition = GUILayout.BeginScrollView(enemyScrollPosition, GUILayout.Height(220f));
+            enemyScrollPosition = GUILayout.BeginScrollView(enemyScrollPosition, GUILayout.Height(180f));
             foreach (HealthManager enemy in enemies)
             {
                 if (!IsValidEnemy(enemy))
@@ -129,20 +234,17 @@ namespace EnemyFighting
             }
             GUILayout.EndScrollView();
 
-            GUILayout.Label("PlayMaker FSMs on selected enemy:");
+            GUILayout.Label("FSM states and actions on selected enemy:");
             if (selectedTarget != null && IsValidEnemy(selectedTarget))
             {
-                PlayMakerFSM[] fsms = selectedTarget.GetComponents<PlayMakerFSM>();
-                fsmScrollPosition = GUILayout.BeginScrollView(fsmScrollPosition, GUILayout.Height(180f));
+                PlayMakerFSM[] fsms = selectedTarget.GetComponentsInChildren<PlayMakerFSM>(true);
+                fsmScrollPosition = GUILayout.BeginScrollView(fsmScrollPosition, GUILayout.Height(330f));
 
                 if (fsms.Length == 0)
                     GUILayout.Label("(No PlayMaker FSMs attached)");
 
                 foreach (PlayMakerFSM fsm in fsms)
-                {
-                    if (fsm != null)
-                        GUILayout.Label("- " + fsm.FsmName);
-                }
+                    DrawFsmDetails(fsm);
 
                 GUILayout.EndScrollView();
             }
