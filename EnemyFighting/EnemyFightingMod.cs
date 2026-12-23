@@ -295,7 +295,7 @@ namespace EnemyFighting
 
             string dump = output.ToString();
             if (dump.Length > 60000)
-                dump = dump.Substring(0, 60000) + "\\n<TRUNCATED AT 60000 CHARACTERS>";
+                dump = dump.Substring(0, 60000) + "\n<TRUNCATED AT 60000 CHARACTERS>";
             GUIUtility.systemCopyBuffer = dump;
             GUILayout.Label("FSM data copied to clipboard (" + dump.Length + " characters).");
         }
@@ -450,7 +450,10 @@ namespace EnemyFighting
             }
             GUILayout.EndScrollView();
 
-            if (GUILayout.Button("Copy FSM Data"))\n                CopySelectedEnemyFsmData();\n\n            GUILayout.Label("FSM inspector:");
+            if (GUILayout.Button("Copy FSM Data"))
+                CopySelectedEnemyFsmData();
+
+            GUILayout.Label("FSM inspector:");
             DrawInspector();
 
             if (GUILayout.Button("Clear selected target"))
