@@ -2154,31 +2154,4 @@ namespace EnemyFighting
             }
         }
     }
-    {
-        private DamageEnemies damageBridge;
-        private int balancedDamage = 1;
-
-        public void Configure(DamageEnemies bridge, int damageAmount)
-        {
-            damageBridge = bridge;
-            balancedDamage = Mathf.Max(1, damageAmount);
-            SyncDamage();
-        }
-
-        private void Update()
-        {
-            SyncDamage();
-        }
-
-        private void SyncDamage()
-        {
-            if (damageBridge == null)
-                return;
-
-            // Preserve the normal DamageEnemies -> HitTaker -> HealthManager.Hit
-            // route. Boss FSMs rely on the normal HIT/STUN DAMAGE events during
-            // stagger; bypassing them with ApplyExtraDamage changes that behavior.
-            damageBridge.damageDealt = balancedDamage;
-        }
-    }
 }
