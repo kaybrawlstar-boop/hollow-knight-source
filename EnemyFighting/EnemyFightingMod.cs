@@ -791,7 +791,7 @@ namespace EnemyFighting
                 damage.ignoreInvuln = true;
                 damage.magnitudeMult = 1f;
                 damage.enabled = true;
-                mirror.Configure(source, damage);
+                mirror.Configure(source, damage, GetBalancedAttackDamage(source, source.gameObject));
                 probe.Configure(damageTarget);
 
                 damageBridgeDiagnostics.Add("BRIDGE INSTALLED: " + sourcePath
@@ -924,7 +924,7 @@ namespace EnemyFighting
             damage.ignoreInvuln = true;
             damage.magnitudeMult = 1f;
             damage.enabled = true;
-            mirror.Configure(source, damage);
+            mirror.Configure(source, damage, GetBalancedAttackDamage(source, sourceCollider.gameObject));
             probe.Configure(damageTarget);
 
             string path = GetHierarchyPath(bridgeObject.transform);
@@ -951,6 +951,27 @@ namespace EnemyFighting
                 originalDamageEnabled = originalEnabled,
                 originalDamageAmount = originalAmount
             });
+        }
+
+        private int GetBalancedAttackDamage(DamageHero source, GameObject attackObject)
+        {
+            string attackName = "";
+            if (source != null)
+                attackName += GetHierarchyPath(source.transform) + " ";
+            if (attackObject != null)
+                attackName += GetHierarchyPath(attackObject.transform);
+            attackName = attackName.ToLowerInvariant();
+
+            // Heavy attacks get a modest bump; everything else stays low.
+            if (attackName.Contains("shockwave"))
+                return 4;
+            if (attackName.Contains("armour smash") || attackName.Contains("armor smash")
+                || attackName.Contains("overhead slam"))
+                return 3;
+            if (attackName.Contains("sphere") || attackName.Contains("thread"))
+                return 2;
+
+            return 1;
         }
 
         private void InstallRuntimeHitboxScanner(HealthManager attacker, HealthManager target,
@@ -1972,11 +1993,13 @@ namespace EnemyFighting
     {
         private DamageHero source;
         private DamageEnemies damageBridge;
+        private int balancedDamage = 1;
 
-        public void Configure(DamageHero damageSource, DamageEnemies bridge)
+        public void Configure(DamageHero damageSource, DamageEnemies bridge, int damageAmount)
         {
             source = damageSource;
             damageBridge = bridge;
+            balancedDamage = Mathf.Max(1, damageAmount);
             SyncDamage();
         }
 
@@ -1988,7 +2011,7 @@ namespace EnemyFighting
         private void SyncDamage()
         {
             if (source != null && damageBridge != null)
-                damageBridge.damageDealt = source.damageDealt;
+                damageBridge.damageDealt = balancedDamage;
         }
     }
 }
