@@ -50,6 +50,9 @@ namespace EnemyFighting
         private GameObject originalFightTarget;
         private PlayMakerFSM fightFsm;
         private object fightTargetVariable;
+        private object opponentTargetVariable;
+        private GameObject originalOpponentFightTarget;
+        private PlayMakerFSM opponentFightFsm;
         private bool fightTestActive;
         private bool fightLayerCollisionOverridesActive;
         private bool originalLayer22To11Ignored;
@@ -423,11 +426,14 @@ namespace EnemyFighting
                     {
                         string actionType = action.GetType().Name;
 
-                        // Standard enemies often use GetHero to populate their target.
+                        // GetHero also appears in unrelated helper/effect actions.
+                        // Only use the result variable that currently contains Knight.
                         if (actionType == "GetHero")
                         {
                             object result = ReadMember(action, "storeResult", "StoreResult");
-                            if (result != null)
+                            GameObject currentTarget = ReadMember(result, "Value", "value") as GameObject;
+                            if (result != null && currentTarget != null
+                                && string.Equals(currentTarget.name, "Knight", StringComparison.OrdinalIgnoreCase))
                             {
                                 targetFsm = fsm;
                                 return result;
@@ -566,29 +572,48 @@ namespace EnemyFighting
             }
 
             fightTargetVariable = null;
+            opponentTargetVariable = null;
             if (!SetEnemyTarget(selectedTarget, fightOpponent.gameObject,
                 ref fightTargetVariable, out originalFightTarget, out fightFsm))
             {
-                fightStatus = "No supported Knight target variable found. This enemy may use a different targeting system.";
+                fightStatus = "Could not find " + selectedTarget.gameObject.name
+                    + "'s live Knight target variable.";
                 fightFsm = null;
                 return false;
             }
 
+            if (!SetEnemyTarget(fightOpponent, selectedTarget.gameObject,
+                ref opponentTargetVariable, out originalOpponentFightTarget, out opponentFightFsm))
+            {
+                GameObject ignored;
+                PlayMakerFSM ignoredFsm;
+                SetEnemyTarget(selectedTarget, originalFightTarget,
+                    ref fightTargetVariable, out ignored, out ignoredFsm);
+                fightStatus = "Redirected " + selectedTarget.gameObject.name
+                    + ", but could not find " + fightOpponent.gameObject.name
+                    + "'s live Knight target variable.";
+                fightFsm = null;
+                fightTargetVariable = null;
+                originalFightTarget = null;
+                return false;
+            }
+
             fightTestActive = true;
-            int bridges = InstallDamageBridges(selectedTarget.gameObject);
+            RemoveDamageBridges();
+            damageBridgeDiagnostics.Clear();
+            int bridges = InstallDamageBridges(selectedTarget.gameObject, fightOpponent);
+            bridges += InstallDamageBridges(fightOpponent.gameObject, selectedTarget);
             EnableFightLayerCollisions();
             InstallRuntimeHitboxScanner(selectedTarget, fightOpponent, damageBridgeDiagnostics);
-            fightStatus = "Active: targeting " + fightOpponent.gameObject.name
-                + ". Enemy damage bridges: " + bridges;
+            fightStatus = "Active: " + selectedTarget.gameObject.name + " targets "
+                + fightOpponent.gameObject.name + " and vice versa. Enemy damage bridges: " + bridges;
             if (bridges == 0)
-                fightStatus += " (no DamageHero objects with same-object colliders found)";
+                fightStatus += " (no compatible DamageHero/collider pairs found)";
             return true;
         }
 
-        private int InstallDamageBridges(GameObject enemyRoot)
+        private int InstallDamageBridges(GameObject enemyRoot, HealthManager damageTarget)
         {
-            RemoveDamageBridges();
-            damageBridgeDiagnostics.Clear();
             DamageHero[] damageSources = enemyRoot.GetComponentsInChildren<DamageHero>(true);
             damageBridgeDiagnostics.Add("DamageHero components found: " + damageSources.Length);
 
@@ -658,7 +683,7 @@ namespace EnemyFighting
                 damage.magnitudeMult = 1f;
                 damage.enabled = true;
                 mirror.Configure(source, damage);
-                probe.Configure(fightOpponent);
+                probe.Configure(damageTarget);
 
                 damageBridgeDiagnostics.Add("BRIDGE INSTALLED: " + sourcePath
                     + " | DamageEnemies=" + (created ? "created" : "reused")
@@ -763,23 +788,31 @@ namespace EnemyFighting
 
         private bool ApplyFightTarget()
         {
-            if (fightFsm == null || fightOpponent == null)
+            if (fightFsm == null || opponentFightFsm == null
+                || fightOpponent == null || selectedTarget == null)
                 return false;
 
             GameObject ignored;
             PlayMakerFSM ignoredFsm;
-            return SetEnemyTarget(selectedTarget, fightOpponent.gameObject,
+            bool first = SetEnemyTarget(selectedTarget, fightOpponent.gameObject,
                 ref fightTargetVariable, out ignored, out ignoredFsm);
+            bool second = SetEnemyTarget(fightOpponent, selectedTarget.gameObject,
+                ref opponentTargetVariable, out ignored, out ignoredFsm);
+            return first && second;
         }
 
         private void StopFightTest()
         {
-            if (fightTestActive && fightFsm != null)
+            if (fightTestActive)
             {
                 GameObject ignored;
                 PlayMakerFSM ignoredFsm;
-                SetEnemyTarget(selectedTarget, originalFightTarget,
-                    ref fightTargetVariable, out ignored, out ignoredFsm);
+                if (selectedTarget != null && fightTargetVariable != null)
+                    SetEnemyTarget(selectedTarget, originalFightTarget,
+                        ref fightTargetVariable, out ignored, out ignoredFsm);
+                if (fightOpponent != null && opponentTargetVariable != null)
+                    SetEnemyTarget(fightOpponent, originalOpponentFightTarget,
+                        ref opponentTargetVariable, out ignored, out ignoredFsm);
             }
 
             fightTestActive = false;
@@ -787,8 +820,11 @@ namespace EnemyFighting
             RemoveRuntimeHitboxScanner();
             RestoreFightLayerCollisions();
             fightFsm = null;
+            opponentFightFsm = null;
             fightTargetVariable = null;
+            opponentTargetVariable = null;
             originalFightTarget = null;
+            originalOpponentFightTarget = null;
         }
 
         private string GetDamageContactStatus()
