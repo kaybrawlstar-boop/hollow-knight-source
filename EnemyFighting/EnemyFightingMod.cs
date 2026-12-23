@@ -786,6 +786,9 @@ namespace EnemyFighting
 
                 bool originalEnabled = created ? false : damage.enabled;
                 int originalAmount = created ? 0 : damage.damageDealt;
+                AttackTypes originalAttackType = created ? AttackTypes.Generic : damage.attackType;
+                bool originalIgnoreInvuln = created ? true : damage.ignoreInvuln;
+                float originalMagnitudeMultiplier = created ? 1f : damage.magnitudeMult;
 
                 damage.attackType = AttackTypes.Generic;
                 // DamageEnemies calls DoDamage every FixedUpdate while overlapping.
@@ -815,7 +818,10 @@ namespace EnemyFighting
                     createdMirror = createdMirror,
                     createdProbe = createdProbe,
                     originalDamageEnabled = originalEnabled,
-                    originalDamageAmount = originalAmount
+                    originalDamageAmount = originalAmount,
+                    originalAttackType = originalAttackType,
+                    originalIgnoreInvuln = originalIgnoreInvuln,
+                    originalMagnitudeMultiplier = originalMagnitudeMultiplier
                 });
             }
 
@@ -922,11 +928,14 @@ namespace EnemyFighting
 
             bool originalEnabled = createdDamage ? false : damage.enabled;
             int originalAmount = createdDamage ? 0 : damage.damageDealt;
+            AttackTypes originalAttackType = createdDamage ? AttackTypes.Generic : damage.attackType;
+            bool originalIgnoreInvuln = createdDamage ? true : damage.ignoreInvuln;
+            float originalMagnitudeMultiplier = createdDamage ? 1f : damage.magnitudeMult;
 
             damage.attackType = AttackTypes.Generic;
             // DamageEnemies calls DoDamage every FixedUpdate while overlapping.
-                // Keep HealthManager's normal post-hit evasion timer enabled.
-                damage.ignoreInvuln = false;
+            // Keep HealthManager's normal post-hit evasion timer enabled.
+            damage.ignoreInvuln = false;
             damage.magnitudeMult = 1f;
             damage.enabled = true;
             mirror.Configure(damage, GetBalancedAttackDamage(source, sourceCollider.gameObject));
@@ -956,7 +965,10 @@ namespace EnemyFighting
                 createdMirror = createdMirror,
                 createdProbe = createdProbe,
                 originalDamageEnabled = originalEnabled,
-                originalDamageAmount = originalAmount
+                originalDamageAmount = originalAmount,
+                originalAttackType = originalAttackType,
+                originalIgnoreInvuln = originalIgnoreInvuln,
+                originalMagnitudeMultiplier = originalMagnitudeMultiplier
             });
         }
 
@@ -1033,6 +1045,9 @@ namespace EnemyFighting
                     else
                     {
                         record.damageEnemies.damageDealt = record.originalDamageAmount;
+                        record.damageEnemies.attackType = record.originalAttackType;
+                        record.damageEnemies.ignoreInvuln = record.originalIgnoreInvuln;
+                        record.damageEnemies.magnitudeMult = record.originalMagnitudeMultiplier;
                         record.damageEnemies.enabled = record.originalDamageEnabled;
                     }
                 }
@@ -1052,6 +1067,9 @@ namespace EnemyFighting
             public bool createdProbe;
             public bool originalDamageEnabled;
             public int originalDamageAmount;
+            public AttackTypes originalAttackType;
+            public bool originalIgnoreInvuln;
+            public float originalMagnitudeMultiplier;
         }
 
         private bool ApplyFightTarget()
