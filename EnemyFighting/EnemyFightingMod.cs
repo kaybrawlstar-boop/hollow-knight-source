@@ -714,6 +714,9 @@ namespace EnemyFighting
             bridges += InstallDamageBridges(fightOpponent.gameObject, selectedTarget);
             EnableFightLayerCollisions();
             InstallRuntimeHitboxScanner(selectedTarget, fightOpponent, damageBridgeDiagnostics);
+            foreach (DamageBridgeRecord record in damageBridgeRecords)
+                if (record != null && record.probe != null)
+                    record.probe.SetScanner(runtimeHitboxScanner);
             fightStatus = "Active: " + selectedTarget.gameObject.name + " targets "
                 + fightOpponent.gameObject.name + " and vice versa. Enemy damage bridges: " + bridges;
             if (bridges == 0)
@@ -774,13 +777,9 @@ namespace EnemyFighting
                 if (created)
                     damage = source.gameObject.AddComponent<DamageEnemies>();
 
-                DamageHeroEnemyMirror mirror = source.GetComponent<DamageHeroEnemyMirror>();
-                bool createdMirror = mirror == null;
-                if (createdMirror)
-                    mirror = source.gameObject.AddComponent<DamageHeroEnemyMirror>();
-
                 DamageBridgeContactProbe probe = source.GetComponent<DamageBridgeContactProbe>();
                 bool createdProbe = probe == null;
+                bool originalProbeEnabled = createdProbe ? false : probe.enabled;
                 if (createdProbe)
                     probe = source.gameObject.AddComponent<DamageBridgeContactProbe>();
 
@@ -789,21 +788,23 @@ namespace EnemyFighting
                 AttackTypes originalAttackType = created ? AttackTypes.Generic : damage.attackType;
                 bool originalIgnoreInvuln = created ? true : damage.ignoreInvuln;
                 float originalMagnitudeMultiplier = created ? 1f : damage.magnitudeMult;
+                int balancedDamage = GetBalancedAttackDamage(source, source.gameObject);
 
                 damage.attackType = AttackTypes.Generic;
-                // DamageEnemies calls DoDamage every FixedUpdate while overlapping.
-                // Keep HealthManager's normal post-hit evasion timer enabled.
-                damage.ignoreInvuln = false;
+                damage.damageDealt = balancedDamage;
+                damage.ignoreInvuln = true;
                 damage.magnitudeMult = 1f;
-                damage.enabled = true;
-                mirror.Configure(damage, GetBalancedAttackDamage(source, source.gameObject));
-                probe.Configure(damageTarget);
+                // The custom probe owns contact timing. Leaving DamageEnemies active
+                // would hit every FixedUpdate and bypass the per-contact limit.
+                damage.enabled = false;
+                probe.Configure(damageTarget, source, damage, balancedDamage, damageBridgeDiagnostics);
 
                 damageBridgeDiagnostics.Add("BRIDGE INSTALLED: " + sourcePath
                     + " | DamageEnemies=" + (created ? "created" : "reused")
-                    + " | enabled=" + damage.enabled
-                    + " | live damageDealt=" + damage.damageDealt
-                    + " | ignoreInvuln=" + damage.ignoreInvuln
+                    + " | stock DamageEnemies enabled=" + damage.enabled
+                    + " | contact damage=" + balancedDamage
+                    + " | one hit per continuous overlap"
+                    + " | IgnoreInvulnerable=true"
                     + " | collider=" + sameObjectCollider.name
                     + " [L" + sameObjectCollider.gameObject.layer
                     + (sameObjectCollider.isTrigger ? ", trigger]" : ", solid]"));
@@ -812,16 +813,15 @@ namespace EnemyFighting
                 {
                     damageHero = source,
                     damageEnemies = damage,
-                    mirror = mirror,
                     probe = probe,
                     createdDamageEnemies = created,
-                    createdMirror = createdMirror,
                     createdProbe = createdProbe,
                     originalDamageEnabled = originalEnabled,
                     originalDamageAmount = originalAmount,
                     originalAttackType = originalAttackType,
                     originalIgnoreInvuln = originalIgnoreInvuln,
-                    originalMagnitudeMultiplier = originalMagnitudeMultiplier
+                    originalMagnitudeMultiplier = originalMagnitudeMultiplier,
+                    originalProbeEnabled = originalProbeEnabled
                 });
             }
 
@@ -894,11 +894,29 @@ namespace EnemyFighting
                 }
 
                 int colliderId = sourceCollider.GetInstanceID();
-                if (inspectedSpawnedAttackColliders.Add(colliderId) && runtimeHitboxScanner != null)
+                bool nearestIsSelected = distanceToSelected <= distanceToOpponent;
+                bool newlyInspected = inspectedSpawnedAttackColliders.Add(colliderId);
+                if (newlyInspected && runtimeHitboxScanner != null)
                     runtimeHitboxScanner.RecordSpawnedAttackInspection(
-                        sourceCollider, damageHero, nearestDistance);
+                        sourceCollider, damageHero, nearestDistance, nearestIsSelected, intendedTarget);
 
-                if (damageHero == null || bridgedSpawnedAttackColliders.Contains(colliderId))
+                if (damageHero == null)
+                {
+                    if (newlyInspected)
+                    {
+                        string skipped = "SPAWNED BRIDGE SKIPPED: "
+                            + GetHierarchyPath(sourceCollider.transform)
+                            + " | reason=no DamageHero found on collider, parent, or children"
+                            + " | nearest fighter=" + (nearestIsSelected ? "selected attacker" : "opponent")
+                            + " | mapped target=" + intendedTarget.gameObject.name;
+                        damageBridgeDiagnostics.Add(skipped);
+                        if (runtimeHitboxScanner != null)
+                            runtimeHitboxScanner.RecordDynamicBridge(skipped);
+                    }
+                    continue;
+                }
+
+                if (bridgedSpawnedAttackColliders.Contains(colliderId))
                     continue;
 
                 InstallSpawnedDamageBridge(damageHero, sourceCollider, intendedTarget);
@@ -915,15 +933,13 @@ namespace EnemyFighting
 
             GameObject bridgeObject = sourceCollider.gameObject;
             DamageEnemies existingDamage = bridgeObject.GetComponent<DamageEnemies>();
-            DamageHeroEnemyMirror mirror = bridgeObject.GetComponent<DamageHeroEnemyMirror>();
             DamageBridgeContactProbe probe = bridgeObject.GetComponent<DamageBridgeContactProbe>();
 
             bool createdDamage = existingDamage == null;
-            bool createdMirror = mirror == null;
             bool createdProbe = probe == null;
+            bool originalProbeEnabled = createdProbe ? false : probe.enabled;
             DamageEnemies damage = existingDamage;
             if (createdDamage) damage = bridgeObject.AddComponent<DamageEnemies>();
-            if (createdMirror) mirror = bridgeObject.AddComponent<DamageHeroEnemyMirror>();
             if (createdProbe) probe = bridgeObject.AddComponent<DamageBridgeContactProbe>();
 
             bool originalEnabled = createdDamage ? false : damage.enabled;
@@ -931,15 +947,14 @@ namespace EnemyFighting
             AttackTypes originalAttackType = createdDamage ? AttackTypes.Generic : damage.attackType;
             bool originalIgnoreInvuln = createdDamage ? true : damage.ignoreInvuln;
             float originalMagnitudeMultiplier = createdDamage ? 1f : damage.magnitudeMult;
+            int balancedDamage = GetBalancedAttackDamage(source, sourceCollider.gameObject);
 
             damage.attackType = AttackTypes.Generic;
-            // DamageEnemies calls DoDamage every FixedUpdate while overlapping.
-            // Keep HealthManager's normal post-hit evasion timer enabled.
-            damage.ignoreInvuln = false;
+            damage.damageDealt = balancedDamage;
+            damage.ignoreInvuln = true;
             damage.magnitudeMult = 1f;
-            damage.enabled = true;
-            mirror.Configure(damage, GetBalancedAttackDamage(source, sourceCollider.gameObject));
-            probe.Configure(damageTarget);
+            damage.enabled = false;
+            probe.Configure(damageTarget, source, damage, balancedDamage, damageBridgeDiagnostics);
 
             string path = GetHierarchyPath(bridgeObject.transform);
             string message = "SPAWNED BRIDGE INSTALLED: " + path
@@ -948,8 +963,10 @@ namespace EnemyFighting
                 + " | collider=L" + bridgeObject.layer
                 + (sourceCollider.isTrigger ? " trigger" : " solid")
                 + " | original DamageHero.damageDealt=" + source.damageDealt
-                + " | bridge DamageEnemies.damageDealt=" + damage.damageDealt
-                + " | ignoreInvuln=" + damage.ignoreInvuln;
+                + " | contact damage=" + balancedDamage
+                + " | stock DamageEnemies enabled=" + damage.enabled
+                + " | one hit per continuous overlap"
+                + " | IgnoreInvulnerable=true";
 
             damageBridgeDiagnostics.Add(message);
             if (runtimeHitboxScanner != null)
@@ -959,16 +976,15 @@ namespace EnemyFighting
             {
                 damageHero = source,
                 damageEnemies = damage,
-                mirror = mirror,
                 probe = probe,
                 createdDamageEnemies = createdDamage,
-                createdMirror = createdMirror,
                 createdProbe = createdProbe,
                 originalDamageEnabled = originalEnabled,
                 originalDamageAmount = originalAmount,
                 originalAttackType = originalAttackType,
                 originalIgnoreInvuln = originalIgnoreInvuln,
-                originalMagnitudeMultiplier = originalMagnitudeMultiplier
+                originalMagnitudeMultiplier = originalMagnitudeMultiplier,
+                originalProbeEnabled = originalProbeEnabled
             });
         }
 
@@ -1022,18 +1038,17 @@ namespace EnemyFighting
                 if (record == null)
                     continue;
 
-                if (record.mirror != null)
-                {
-                    record.mirror.enabled = false;
-                    if (record.createdMirror)
-                        UnityEngine.Object.Destroy(record.mirror);
-                }
-
                 if (record.probe != null)
                 {
-                    record.probe.enabled = false;
                     if (record.createdProbe)
+                    {
+                        record.probe.enabled = false;
                         UnityEngine.Object.Destroy(record.probe);
+                    }
+                    else
+                    {
+                        record.probe.enabled = record.originalProbeEnabled;
+                    }
                 }
 
                 if (record.damageEnemies != null)
@@ -1060,11 +1075,10 @@ namespace EnemyFighting
         {
             public DamageHero damageHero;
             public DamageEnemies damageEnemies;
-            public DamageHeroEnemyMirror mirror;
             public DamageBridgeContactProbe probe;
             public bool createdDamageEnemies;
-            public bool createdMirror;
             public bool createdProbe;
+            public bool originalProbeEnabled;
             public bool originalDamageEnabled;
             public int originalDamageAmount;
             public AttackTypes originalAttackType;
@@ -1121,6 +1135,7 @@ namespace EnemyFighting
             int triggerContacts = 0;
             int collisionContacts = 0;
             int boundsOverlaps = 0;
+            int bridgeHits = 0;
             string lastContact = "none";
             int lastLayer = -1;
 
@@ -1132,6 +1147,7 @@ namespace EnemyFighting
                 triggerContacts += record.probe.targetTriggerContacts;
                 collisionContacts += record.probe.targetCollisionContacts;
                 boundsOverlaps += record.probe.boundsOverlapFrames;
+                bridgeHits += record.probe.contactHits;
                 if (!string.IsNullOrEmpty(record.probe.lastContact))
                 {
                     lastContact = record.probe.lastContact;
@@ -1142,6 +1158,7 @@ namespace EnemyFighting
             return (fightOpponent != null ? fightOpponent.gameObject.name : "Target") + " contacts — triggers: " + triggerContacts
                 + ", collisions: " + collisionContacts
                 + ", bounds overlaps: " + boundsOverlaps
+                + ", bridge hits: " + bridgeHits
                 + " | last: " + lastContact + " (layer " + lastLayer + ")";
         }
 
@@ -1424,7 +1441,7 @@ namespace EnemyFighting
         private HealthManager target;
         private int scans, activeColliderCount, totalColliderCount, activeDamageHeroCount;
         private int activeAttackColliderCount, overlappingPairs, overlapFrames, previousTargetHp;
-        private int previousAttackerHp;
+        private int previousAttackerHp, targetHpAtStart, attackerHpAtStart;
         private string lastOverlap = "none", activeColliderSummary = "none", closestPair = "none";
         private float closestDistance = float.MaxValue;
         private readonly List<string> events = new List<string>();
@@ -1456,10 +1473,13 @@ namespace EnemyFighting
                 bridgeDiagnostics.AddRange(installationDiagnostics);
             previousTargetHp = target != null ? target.hp : 0;
             previousAttackerHp = attacker != null ? attacker.hp : 0;
+            targetHpAtStart = previousTargetHp;
+            attackerHpAtStart = previousAttackerHp;
             InstallEventProbes();
             BuildComponentInventory();
-            RecordEvent("TEST STARTED. Attacker=" + NameOf(attacker) + ", target=" + NameOf(target)
-                + ", target HP=" + previousTargetHp);
+            RecordEvent("TEST STARTED. Attacker=" + NameOf(attacker)
+                + " HP=" + attackerHpAtStart + ", target=" + NameOf(target)
+                + " HP=" + targetHpAtStart);
             RecordEvent("PHYSICS LAYER MATRIX: " + DescribeLayerPair(22, 11)
                 + " | " + DescribeLayerPair(22, 22));
             enabled = true;
@@ -1594,7 +1614,7 @@ namespace EnemyFighting
         }
 
         public void RecordSpawnedAttackInspection(Collider2D collider, DamageHero damageHero,
-            float distanceToNearestFighter)
+            float distanceToNearestFighter, bool nearestIsSelected, HealthManager intendedTarget)
         {
             if (collider == null)
                 return;
@@ -1616,14 +1636,33 @@ namespace EnemyFighting
                     ? EnemyDebugOverlay.GetHierarchyPath(parentDamageHero.transform) : "none")
                 + " child=" + (childDamageHero != null
                     ? EnemyDebugOverlay.GetHierarchyPath(childDamageHero.transform) : "none")
-                + " | nearest fighter=" + distanceToNearestFighter.ToString("0.00"));
+                + " | nearest fighter=" + (nearestIsSelected ? "selected attacker" : "opponent")
+                + " | mapped target=" + NameOf(intendedTarget)
+                + " | nearest distance=" + distanceToNearestFighter.ToString("0.00"));
             WatchExternalCollider(collider);
         }
 
         public void RecordDynamicBridge(string message)
         {
-            if (!string.IsNullOrEmpty(message))
-                RecordEvent(message);
+            if (string.IsNullOrEmpty(message))
+                return;
+
+            if (!bridgeDiagnostics.Contains(message))
+                bridgeDiagnostics.Add(message);
+            RecordEvent(message);
+        }
+
+        public void RecordDamageBridgeHit(string sourcePath, HealthManager hitTarget,
+            int damageAmount, int hpBefore, int hpAfter, int contactHitNumber)
+        {
+            string message = "CONTACT HIT: " + sourcePath
+                + " -> " + NameOf(hitTarget)
+                + " | damage=" + damageAmount
+                + " | HP=" + hpBefore + " -> " + hpAfter
+                + " | collider contact hit count=" + contactHitNumber;
+            if (!bridgeDiagnostics.Contains(message))
+                bridgeDiagnostics.Add(message);
+            RecordEvent(message);
         }
 
         public void RemoveEventProbes()
@@ -1842,7 +1881,9 @@ namespace EnemyFighting
             System.Text.StringBuilder output = new System.Text.StringBuilder();
             output.AppendLine("Enemy Fighting combat event log");
             output.AppendLine("Attacker: " + NameOf(attacker) + " | Target: " + NameOf(target));
-            output.AppendLine("Scans: " + scans + " | Target HP: " + (target != null ? target.hp.ToString() : "missing"));
+            output.AppendLine("Scans: " + scans
+                + " | Attacker HP: " + attackerHpAtStart + " -> " + (attacker != null ? attacker.hp.ToString() : "missing")
+                + " | Target HP: " + targetHpAtStart + " -> " + (target != null ? target.hp.ToString() : "missing"));
             output.AppendLine("FINAL ATTACK COLLIDER SUMMARY: " + GetStatus());
             output.AppendLine("PHYSICS LAYER MATRIX:");
             output.AppendLine("  " + DescribeLayerPair(22, 11));
@@ -1932,30 +1973,49 @@ namespace EnemyFighting
     internal sealed class DamageBridgeContactProbe : MonoBehaviour
     {
         private HealthManager target;
+        private DamageHero damageSource;
+        private DamageEnemies damageSettings;
         private Collider2D sourceCollider;
         private Collider2D[] targetColliders = new Collider2D[0];
-        private float nextBoundsCheck;
+        private RuntimeHitboxScanner scanner;
+        private List<string> diagnostics;
+        private float nextTargetRefresh;
+        private bool wasOverlappingTarget;
+        private int balancedDamage = 1;
 
         public int targetTriggerContacts { get; private set; }
         public int targetCollisionContacts { get; private set; }
         public int boundsOverlapFrames { get; private set; }
+        public int contactHits { get; private set; }
         public string lastContact { get; private set; }
         public int lastLayer { get; private set; }
 
-        public void Configure(HealthManager intendedTarget)
+        public void Configure(HealthManager intendedTarget, DamageHero source,
+            DamageEnemies bridgeSettings, int damageAmount, List<string> diagnosticLog)
         {
             target = intendedTarget;
+            damageSource = source;
+            damageSettings = bridgeSettings;
             sourceCollider = GetComponent<Collider2D>();
+            balancedDamage = Mathf.Max(1, damageAmount);
+            diagnostics = diagnosticLog;
             targetColliders = target != null
                 ? target.GetComponentsInChildren<Collider2D>(true)
                 : new Collider2D[0];
             targetTriggerContacts = 0;
             targetCollisionContacts = 0;
             boundsOverlapFrames = 0;
+            contactHits = 0;
             lastContact = null;
             lastLayer = -1;
-            nextBoundsCheck = 0f;
+            nextTargetRefresh = 0f;
+            wasOverlappingTarget = false;
             enabled = true;
+        }
+
+        public void SetScanner(RuntimeHitboxScanner owner)
+        {
+            scanner = owner;
         }
 
         private HealthManager FindHealthManager(GameObject other)
@@ -1967,33 +2027,108 @@ namespace EnemyFighting
             return health != null ? health : other.GetComponentInParent<HealthManager>();
         }
 
-        private void Update()
+        private void RefreshTargetColliders()
         {
-            if (target == null || sourceCollider == null || !sourceCollider.enabled
-                || !sourceCollider.gameObject.activeInHierarchy)
+            if (target == null)
+            {
+                targetColliders = new Collider2D[0];
                 return;
+            }
 
-            // This is deliberately a bounds-only diagnostic. It detects spatial
-            // overlap even when Unity's physics callbacks are not being delivered.
-            if (Time.unscaledTime < nextBoundsCheck)
+            targetColliders = target.GetComponentsInChildren<Collider2D>(true);
+            nextTargetRefresh = Time.unscaledTime + 0.25f;
+        }
+
+        private void FixedUpdate()
+        {
+            if (target == null || sourceCollider == null
+                || !sourceCollider.enabled || !sourceCollider.gameObject.activeInHierarchy)
+            {
+                wasOverlappingTarget = false;
                 return;
+            }
 
-            nextBoundsCheck = Time.unscaledTime + 0.05f;
-            Bounds sourceBounds = sourceCollider.bounds;
+            if (Time.unscaledTime >= nextTargetRefresh)
+                RefreshTargetColliders();
+
+            bool overlappingTarget = false;
+            Collider2D contactCollider = null;
             foreach (Collider2D targetCollider in targetColliders)
             {
                 if (targetCollider == null || !targetCollider.enabled
-                    || !targetCollider.gameObject.activeInHierarchy)
+                    || !targetCollider.gameObject.activeInHierarchy
+                    || FindHealthManager(targetCollider.gameObject) != target)
                     continue;
 
-                if (sourceBounds.Intersects(targetCollider.bounds))
+                if (sourceCollider.Distance(targetCollider).isOverlapped)
                 {
-                    boundsOverlapFrames++;
-                    lastContact = targetCollider.gameObject.name;
-                    lastLayer = targetCollider.gameObject.layer;
+                    overlappingTarget = true;
+                    contactCollider = targetCollider;
                     break;
                 }
             }
+
+            if (overlappingTarget)
+            {
+                boundsOverlapFrames++;
+                if (contactCollider != null)
+                {
+                    lastContact = contactCollider.gameObject.name;
+                    lastLayer = contactCollider.gameObject.layer;
+                }
+
+                // One hit when this attack collider first overlaps the enemy. A
+                // separate projectile/attack collider gets its own independent hit.
+                if (!wasOverlappingTarget)
+                    ApplyContactHit();
+            }
+
+            wasOverlappingTarget = overlappingTarget;
+        }
+
+        private void ApplyContactHit()
+        {
+            if (target == null || damageSettings == null || damageSettings.damageDealt <= 0)
+                return;
+
+            int hpBefore = target.hp;
+            HitTaker.Hit(target.gameObject, new HitInstance
+            {
+                Source = damageSource != null ? damageSource.gameObject : gameObject,
+                AttackType = damageSettings.attackType,
+                CircleDirection = damageSettings.circleDirection,
+                DamageDealt = Mathf.Max(1, balancedDamage),
+                Direction = damageSettings.direction,
+                // The probe limits this collider to one hit per continuous contact.
+                // Do not let HealthManager's shared evasion timer suppress other attacks.
+                IgnoreInvulnerable = true,
+                MagnitudeMultiplier = damageSettings.magnitudeMult,
+                MoveAngle = 0f,
+                MoveDirection = damageSettings.moveDirection,
+                Multiplier = 1f,
+                SpecialType = damageSettings.specialType,
+                IsExtraDamage = false
+            }, 3);
+
+            contactHits++;
+            int hpAfter = target.hp;
+            string sourcePath = EnemyDebugOverlay.GetHierarchyPath(transform);
+            string message = "CONTACT HIT: " + sourcePath
+                + " -> " + target.gameObject.name
+                + " | damage=" + balancedDamage
+                + " | HP=" + hpBefore + " -> " + hpAfter
+                + " | collider contact hit count=" + contactHits;
+
+            if (diagnostics != null)
+            {
+                diagnostics.Add(message);
+                if (diagnostics.Count > 250)
+                    diagnostics.RemoveAt(0);
+            }
+
+            if (scanner != null)
+                scanner.RecordDamageBridgeHit(sourcePath, target, balancedDamage,
+                    hpBefore, hpAfter, contactHits);
         }
 
         private void OnTriggerEnter2D(Collider2D other)
@@ -2019,8 +2154,6 @@ namespace EnemyFighting
             }
         }
     }
-
-    internal sealed class DamageHeroEnemyMirror : MonoBehaviour
     {
         private DamageEnemies damageBridge;
         private int balancedDamage = 1;
