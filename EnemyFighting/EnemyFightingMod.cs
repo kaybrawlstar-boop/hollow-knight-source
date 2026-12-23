@@ -46,6 +46,11 @@ namespace EnemyFighting
         private float nextRefresh;
         private readonly List<HealthManager> enemies = new List<HealthManager>();
         private HealthManager selectedTarget;
+        private HealthManager fightOpponent;
+        private GameObject originalFightTarget;
+        private PlayMakerFSM fightFsm;
+        private bool fightTestActive;
+        private string fightStatus = "Test mode stopped.";
         private Vector2 enemyScrollPosition;
         private Vector2 resultScrollPosition;
         private Vector2 actionScrollPosition;
@@ -67,9 +72,25 @@ namespace EnemyFighting
 
             if (selectedTarget == null || !IsValidEnemy(selectedTarget))
             {
+                StopFightTest();
                 selectedTarget = null;
                 selectedFsmIndex = 0;
                 selectedStateIndex = 0;
+            }
+
+            if (fightTestActive)
+            {
+                if (fightOpponent == null || !IsValidEnemy(fightOpponent)
+                    || selectedTarget == null || fightOpponent == selectedTarget)
+                {
+                    StopFightTest();
+                    fightStatus = "Test stopped: source or target is no longer valid.";
+                }
+                else if (!ApplyFightTarget())
+                {
+                    StopFightTest();
+                    fightStatus = "Test stopped: couldn't update the Knight target variable.";
+                }
             }
         }
 
@@ -360,6 +381,175 @@ namespace EnemyFighting
             GUILayout.EndVertical();
         }
 
+        private static bool SetGameObjectVariable(PlayMakerFSM fsm, string variableName,
+            GameObject newValue, out GameObject oldValue)
+        {
+            oldValue = null;
+            if (fsm == null)
+                return false;
+
+            object fsmData = ReadMember(fsm, "Fsm", "fsm");
+            object variables = ReadMember(fsmData, "Variables", "variables");
+            List<object> gameObjectVariables =
+                ToObjectList(ReadMember(variables, "GameObjectVariables", "gameObjectVariables"));
+
+            foreach (object variable in gameObjectVariables)
+            {
+                object nameValue = ReadMember(variable, "Name", "name");
+                if (nameValue == null || !string.Equals(nameValue.ToString(), variableName,
+                    StringComparison.Ordinal))
+                    continue;
+
+                oldValue = ReadMember(variable, "Value", "value") as GameObject;
+                Type type = variable.GetType();
+                const BindingFlags flags = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
+                try
+                {
+                    PropertyInfo property = type.GetProperty("Value", flags);
+                    if (property != null && property.CanWrite)
+                    {
+                        property.SetValue(variable, newValue, null);
+                        return true;
+                    }
+
+                    FieldInfo field = type.GetField("value", flags) ?? type.GetField("Value", flags);
+                    if (field != null)
+                    {
+                        field.SetValue(variable, newValue);
+                        return true;
+                    }
+                }
+                catch (Exception ex)
+                {
+                    Modding.Logger.Log("[EnemyFighting] Could not set FSM variable: " + ex);
+                }
+                return false;
+            }
+
+            return false;
+        }
+
+        private bool StartFightTest()
+        {
+            if (!IsValidEnemy(selectedTarget) || !IsValidEnemy(fightOpponent)
+                || selectedTarget == fightOpponent)
+            {
+                fightStatus = "Select two different live enemies first.";
+                return false;
+            }
+
+            PlayMakerFSM[] fsms = selectedTarget.GetComponentsInChildren<PlayMakerFSM>(true);
+            fightFsm = null;
+            foreach (PlayMakerFSM fsm in fsms)
+            {
+                if (fsm != null && fsm.FsmName == "FalseyControl"
+                    && fsm.gameObject == selectedTarget.gameObject)
+                {
+                    fightFsm = fsm;
+                    break;
+                }
+            }
+
+            if (fightFsm == null)
+            {
+                fightStatus = "Selected source has no root FalseyControl FSM. Select False Knight as source.";
+                return false;
+            }
+
+            if (!SetGameObjectVariable(fightFsm, "Knight", fightOpponent.gameObject,
+                out originalFightTarget))
+            {
+                fightStatus = "Couldn't find/set FalseyControl's Knight GameObject variable.";
+                fightFsm = null;
+                return false;
+            }
+
+            fightTestActive = true;
+            fightStatus = "Active: False Knight is targeting " + fightOpponent.gameObject.name;
+            return true;
+        }
+
+        private bool ApplyFightTarget()
+        {
+            if (fightFsm == null || fightOpponent == null)
+                return false;
+
+            GameObject ignored;
+            return SetGameObjectVariable(fightFsm, "Knight", fightOpponent.gameObject, out ignored);
+        }
+
+        private void StopFightTest()
+        {
+            if (fightTestActive && fightFsm != null)
+            {
+                GameObject ignored;
+                SetGameObjectVariable(fightFsm, "Knight", originalFightTarget, out ignored);
+            }
+
+            fightTestActive = false;
+            fightFsm = null;
+            originalFightTarget = null;
+        }
+
+        private void DrawFightTestControls()
+        {
+            GUILayout.Label("Experimental AI target test (False Knight only)");
+            GUILayout.Label("Opponent: " +
+                (fightOpponent != null && IsValidEnemy(fightOpponent)
+                    ? fightOpponent.gameObject.name : "(none)"));
+
+            GUILayout.BeginHorizontal();
+            if (GUILayout.Button("< Target", GUILayout.Width(100f)))
+            {
+                if (enemies.Count > 0)
+                {
+                    int index = enemies.IndexOf(fightOpponent);
+                    for (int step = 1; step <= enemies.Count; step++)
+                    {
+                        int candidate = (index - step + enemies.Count * 2) % enemies.Count;
+                        if (enemies[candidate] != selectedTarget)
+                        {
+                            fightOpponent = enemies[candidate];
+                            break;
+                        }
+                    }
+                }
+            }
+            if (GUILayout.Button("Target >", GUILayout.Width(100f)))
+            {
+                if (enemies.Count > 0)
+                {
+                    int index = enemies.IndexOf(fightOpponent);
+                    for (int step = 1; step <= enemies.Count; step++)
+                    {
+                        int candidate = (index + step + enemies.Count) % enemies.Count;
+                        if (enemies[candidate] != selectedTarget)
+                        {
+                            fightOpponent = enemies[candidate];
+                            break;
+                        }
+                    }
+                }
+            }
+            GUILayout.EndHorizontal();
+
+            GUILayout.BeginHorizontal();
+            if (!fightTestActive)
+            {
+                if (GUILayout.Button("Start False Knight Target Test"))
+                    StartFightTest();
+            }
+            else if (GUILayout.Button("Stop Test"))
+            {
+                StopFightTest();
+                fightStatus = "Test stopped; original target restored.";
+            }
+            GUILayout.EndHorizontal();
+
+            GUILayout.Label(fightStatus);
+            GUILayout.Label("Select False Knight in the enemy list first, then choose another enemy as opponent.");
+        }
+
         private void DrawInspector()
         {
             if (selectedTarget == null || !IsValidEnemy(selectedTarget))
@@ -521,6 +711,8 @@ namespace EnemyFighting
             }
 
             DrawExportPicker();
+
+            DrawFightTestControls();
 
             GUILayout.Label("FSM inspector:");
             DrawInspector();
