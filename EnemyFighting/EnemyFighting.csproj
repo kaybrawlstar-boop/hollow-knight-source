@@ -24,5 +24,8 @@
     <Reference Include="UnityEngine.IMGUIModule">
       <HintPath>$(HollowKnightRefs)\UnityEngine.IMGUIModule.dll</HintPath>
     </Reference>
+    <Reference Include="UnityEngine.Physics2DModule">
+      <HintPath>D:\SteamLibrary\steamapps\common\Hollow Knight\hollow_knight_Data\Managed\UnityEngine.Physics2DModule.dll</HintPath>
+    </Reference>
   </ItemGroup>
 </Project>
