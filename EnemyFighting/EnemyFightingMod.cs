@@ -52,6 +52,7 @@ namespace EnemyFighting
         private object fightTargetVariable;
         private bool fightTestActive;
         private readonly List<DamageBridgeRecord> damageBridgeRecords = new List<DamageBridgeRecord>();
+        private readonly List<string> damageBridgeDiagnostics = new List<string>();
         private RuntimeHitboxScanner runtimeHitboxScanner;
         private string fightStatus = "Test mode stopped.";
         private Vector2 enemyScrollPosition;
@@ -121,6 +122,18 @@ namespace EnemyFighting
 
             return Vector2.Distance((Vector2)HeroController.instance.transform.position,
                 (Vector2)health.transform.position);
+        }
+
+        internal static string GetHierarchyPath(Transform current)
+        {
+            if (current == null) return "(missing)";
+            string path = current.name;
+            while (current.parent != null)
+            {
+                current = current.parent;
+                path = current.name + "/" + path;
+            }
+            return path;
         }
 
         internal static object ReadMember(object target, params string[] names)
@@ -524,7 +537,7 @@ namespace EnemyFighting
 
             fightTestActive = true;
             int bridges = InstallDamageBridges(selectedTarget.gameObject);
-            InstallRuntimeHitboxScanner(selectedTarget, fightOpponent);
+            InstallRuntimeHitboxScanner(selectedTarget, fightOpponent, damageBridgeDiagnostics);
             fightStatus = "Active: targeting " + fightOpponent.gameObject.name
                 + ". Enemy damage bridges: " + bridges;
             if (bridges == 0)
@@ -535,26 +548,64 @@ namespace EnemyFighting
         private int InstallDamageBridges(GameObject enemyRoot)
         {
             RemoveDamageBridges();
+            damageBridgeDiagnostics.Clear();
             DamageHero[] damageSources = enemyRoot.GetComponentsInChildren<DamageHero>(true);
+            damageBridgeDiagnostics.Add("DamageHero components found: " + damageSources.Length);
 
             foreach (DamageHero source in damageSources)
             {
-                if (source == null || source.GetComponent<Collider2D>() == null)
+                if (source == null)
+                {
+                    damageBridgeDiagnostics.Add("DAMAGEHERO: null component entry.");
                     continue;
+                }
 
-                DamageEnemies damage = source.GetComponent<DamageEnemies>();
+                Collider2D sameObjectCollider = source.GetComponent<Collider2D>();
+                Collider2D parentCollider = source.GetComponentInParent<Collider2D>();
+                Collider2D[] childColliders = source.GetComponentsInChildren<Collider2D>(true);
+                DamageEnemies existingDamage = source.GetComponent<DamageEnemies>();
+                string sourcePath = GetHierarchyPath(source.transform);
+                string colliderInfo = sameObjectCollider != null
+                    ? sameObjectCollider.GetType().Name + " '" + sameObjectCollider.name
+                        + "' layer=" + sameObjectCollider.gameObject.layer
+                        + " trigger=" + sameObjectCollider.isTrigger
+                    : "none";
+
+                damageBridgeDiagnostics.Add("DAMAGEHERO: " + sourcePath
+                    + " | enabled=" + source.enabled
+                    + " | active=" + source.gameObject.activeInHierarchy
+                    + " | damageDealt=" + source.damageDealt
+                    + " | same-object collider=" + colliderInfo
+                    + " | parent collider=" + (parentCollider != null
+                        ? GetHierarchyPath(parentCollider.transform) + " [L" + parentCollider.gameObject.layer + "]"
+                        : "none")
+                    + " | subtree colliders=" + childColliders.Length
+                    + " | existing DamageEnemies=" + (existingDamage != null
+                        ? ("yes, enabled=" + existingDamage.enabled + ", damage=" + existingDamage.damageDealt)
+                        : "no"));
+
+                // Keep the current installation rule unchanged in this diagnostic build.
+                if (sameObjectCollider == null)
+                {
+                    damageBridgeDiagnostics.Add("BRIDGE SKIPPED: " + sourcePath
+                        + " | reason=DamageHero and Collider2D are not on the same GameObject"
+                        + " | parent collider=" + (parentCollider != null
+                            ? GetHierarchyPath(parentCollider.transform) : "none")
+                        + " | child collider count=" + childColliders.Length);
+                    continue;
+                }
+
+                DamageEnemies damage = existingDamage;
                 bool created = damage == null;
                 if (created)
                     damage = source.gameObject.AddComponent<DamageEnemies>();
 
-                DamageHeroEnemyMirror mirror =
-                    source.GetComponent<DamageHeroEnemyMirror>();
+                DamageHeroEnemyMirror mirror = source.GetComponent<DamageHeroEnemyMirror>();
                 bool createdMirror = mirror == null;
                 if (createdMirror)
                     mirror = source.gameObject.AddComponent<DamageHeroEnemyMirror>();
 
-                DamageBridgeContactProbe probe =
-                    source.GetComponent<DamageBridgeContactProbe>();
+                DamageBridgeContactProbe probe = source.GetComponent<DamageBridgeContactProbe>();
                 bool createdProbe = probe == null;
                 if (createdProbe)
                     probe = source.gameObject.AddComponent<DamageBridgeContactProbe>();
@@ -568,6 +619,14 @@ namespace EnemyFighting
                 damage.enabled = true;
                 mirror.Configure(source, damage);
                 probe.Configure(fightOpponent);
+
+                damageBridgeDiagnostics.Add("BRIDGE INSTALLED: " + sourcePath
+                    + " | DamageEnemies=" + (created ? "created" : "reused")
+                    + " | enabled=" + damage.enabled
+                    + " | live damageDealt=" + damage.damageDealt
+                    + " | collider=" + sameObjectCollider.name
+                    + " [L" + sameObjectCollider.gameObject.layer
+                    + (sameObjectCollider.isTrigger ? ", trigger]" : ", solid]"));
 
                 damageBridgeRecords.Add(new DamageBridgeRecord
                 {
@@ -583,17 +642,21 @@ namespace EnemyFighting
                 });
             }
 
+            if (damageSources.Length == 0)
+                damageBridgeDiagnostics.Add("No DamageHero components found under attacker.");
+
             return damageBridgeRecords.Count;
         }
 
-        private void InstallRuntimeHitboxScanner(HealthManager attacker, HealthManager target)
+        private void InstallRuntimeHitboxScanner(HealthManager attacker, HealthManager target,
+            List<string> bridgeDiagnostics)
         {
             RemoveRuntimeHitboxScanner();
             if (attacker == null || target == null)
                 return;
 
             runtimeHitboxScanner = attacker.gameObject.AddComponent<RuntimeHitboxScanner>();
-            runtimeHitboxScanner.Configure(attacker, target);
+            runtimeHitboxScanner.Configure(attacker, target, bridgeDiagnostics);
         }
 
         private void RemoveRuntimeHitboxScanner()
@@ -975,33 +1038,144 @@ namespace EnemyFighting
         private HealthManager attacker;
         private HealthManager target;
         private int scans, activeColliderCount, totalColliderCount, activeDamageHeroCount;
-        private int overlappingPairs, overlapFrames, previousTargetHp;
+        private int activeAttackColliderCount, overlappingPairs, overlapFrames, previousTargetHp;
         private string lastOverlap = "none", activeColliderSummary = "none", closestPair = "none";
         private float closestDistance = float.MaxValue;
         private readonly List<string> events = new List<string>();
+        private readonly List<string> bridgeDiagnostics = new List<string>();
         private readonly Dictionary<int, bool> colliderStates = new Dictionary<int, bool>();
         private readonly Dictionary<int, int> damageValues = new Dictionary<int, int>();
         private readonly List<CombatEventProbe> eventProbes = new List<CombatEventProbe>();
-        private const int MaxEvents = 150;
+        private readonly HashSet<string> physicsContactKeys = new HashSet<string>();
+        private const int MaxEvents = 200;
 
-        public void Configure(HealthManager source, HealthManager intendedTarget)
+        public void Configure(HealthManager source, HealthManager intendedTarget,
+            List<string> installationDiagnostics)
         {
-            attacker = source; target = intendedTarget;
+            attacker = source;
+            target = intendedTarget;
             scans = activeColliderCount = totalColliderCount = activeDamageHeroCount = 0;
-            overlappingPairs = overlapFrames = 0;
-            lastOverlap = "none"; activeColliderSummary = "none"; closestPair = "none";
+            activeAttackColliderCount = overlappingPairs = overlapFrames = 0;
+            lastOverlap = "none";
+            activeColliderSummary = "none";
+            closestPair = "none";
             closestDistance = float.MaxValue;
-            events.Clear(); colliderStates.Clear(); damageValues.Clear(); eventProbes.Clear();
+            events.Clear();
+            bridgeDiagnostics.Clear();
+            colliderStates.Clear();
+            damageValues.Clear();
+            eventProbes.Clear();
+            physicsContactKeys.Clear();
+            if (installationDiagnostics != null)
+                bridgeDiagnostics.AddRange(installationDiagnostics);
             previousTargetHp = target != null ? target.hp : 0;
             InstallEventProbes();
+            BuildComponentInventory();
             RecordEvent("TEST STARTED. Attacker=" + NameOf(attacker) + ", target=" + NameOf(target)
                 + ", target HP=" + previousTargetHp);
+            RecordEvent("PHYSICS LAYER MATRIX: " + DescribeLayerPair(22, 11)
+                + " | " + DescribeLayerPair(22, 22));
             enabled = true;
         }
 
         private static string NameOf(HealthManager health)
         {
             return health != null ? health.gameObject.name : "(missing)";
+        }
+
+        private static HealthManager FindHealthManager(GameObject obj)
+        {
+            if (obj == null) return null;
+            HealthManager health = obj.GetComponent<HealthManager>();
+            return health != null ? health : obj.GetComponentInParent<HealthManager>();
+        }
+
+        private static bool IsAttackCollider(Collider2D collider)
+        {
+            if (collider == null) return false;
+            if (collider.GetComponent<DamageHero>() != null
+                || collider.GetComponent<DamageEnemies>() != null)
+                return true;
+
+            string colliderName = collider.gameObject.name;
+            return colliderName.IndexOf("Hit", StringComparison.OrdinalIgnoreCase) >= 0
+                || colliderName.IndexOf("Sphere Ball", StringComparison.OrdinalIgnoreCase) >= 0
+                || colliderName.IndexOf("Needle", StringComparison.OrdinalIgnoreCase) >= 0;
+        }
+
+        private static string DescribeLayerPair(int layerA, int layerB)
+        {
+            try
+            {
+                bool ignored = Physics2D.GetIgnoreLayerCollision(layerA, layerB);
+                return "L" + layerA + "<->L" + layerB
+                    + " ignored=" + ignored + ", collisionEnabled=" + !ignored;
+            }
+            catch (Exception ex)
+            {
+                return "L" + layerA + "<->L" + layerB
+                    + " unavailable: " + ex.GetType().Name;
+            }
+        }
+
+        private void BuildComponentInventory()
+        {
+            if (attacker == null) return;
+
+            DamageHero[] heroSources = attacker.GetComponentsInChildren<DamageHero>(true);
+            RecordEvent("COMPONENT INVENTORY: DamageHero count=" + heroSources.Length);
+            foreach (DamageHero heroDamage in heroSources)
+            {
+                if (heroDamage == null) continue;
+                Collider2D ownCollider = heroDamage.GetComponent<Collider2D>();
+                Collider2D parentCollider = heroDamage.GetComponentInParent<Collider2D>();
+                Collider2D[] childColliders = heroDamage.GetComponentsInChildren<Collider2D>(true);
+                DamageEnemies sameObjectDamage = heroDamage.GetComponent<DamageEnemies>();
+                RecordEvent("DAMAGEHERO INVENTORY: "
+                    + EnemyDebugOverlay.GetHierarchyPath(heroDamage.transform)
+                    + " | enabled=" + heroDamage.enabled
+                    + " | active=" + heroDamage.gameObject.activeInHierarchy
+                    + " | damageDealt=" + heroDamage.damageDealt
+                    + " | ownCollider=" + (ownCollider != null
+                        ? ownCollider.GetType().Name + "/L" + ownCollider.gameObject.layer
+                        : "none")
+                    + " | parentCollider=" + (parentCollider != null
+                        ? EnemyDebugOverlay.GetHierarchyPath(parentCollider.transform) : "none")
+                    + " | subtreeColliders=" + childColliders.Length
+                    + " | sameObjectDamageEnemies=" + (sameObjectDamage != null
+                        ? ("enabled=" + sameObjectDamage.enabled + ", damage=" + sameObjectDamage.damageDealt)
+                        : "none"));
+            }
+
+            DamageEnemies[] enemyDamageSources = attacker.GetComponentsInChildren<DamageEnemies>(true);
+            RecordEvent("COMPONENT INVENTORY: DamageEnemies count=" + enemyDamageSources.Length);
+            foreach (DamageEnemies enemyDamage in enemyDamageSources)
+            {
+                if (enemyDamage == null) continue;
+                RecordEvent("DAMAGEENEMIES INVENTORY: "
+                    + EnemyDebugOverlay.GetHierarchyPath(enemyDamage.transform)
+                    + " | enabled=" + enemyDamage.enabled
+                    + " | active=" + enemyDamage.gameObject.activeInHierarchy
+                    + " | damageDealt=" + enemyDamage.damageDealt
+                    + " | attackType=" + enemyDamage.attackType
+                    + " | ignoreInvuln=" + enemyDamage.ignoreInvuln
+                    + " | colliderOnSameObject=" + (enemyDamage.GetComponent<Collider2D>() != null));
+            }
+
+            Collider2D[] colliders = attacker.GetComponentsInChildren<Collider2D>(true);
+            int listed = 0;
+            foreach (Collider2D collider in colliders)
+            {
+                if (collider == null || !IsAttackCollider(collider)) continue;
+                RecordEvent("ATTACK COLLIDER INVENTORY: "
+                    + EnemyDebugOverlay.GetHierarchyPath(collider.transform)
+                    + " | " + DescribeCollider(collider)
+                    + " | direct DamageHero=" + (collider.GetComponent<DamageHero>() != null)
+                    + " | direct DamageEnemies=" + (collider.GetComponent<DamageEnemies>() != null));
+                listed++;
+            }
+            RecordEvent("ATTACK COLLIDER INVENTORY END: listed=" + listed
+                + ", all source colliders=" + colliders.Length);
         }
 
         private void InstallEventProbes()
@@ -1012,7 +1186,7 @@ namespace EnemyFighting
                 if (collider == null) continue;
                 CombatEventProbe probe = collider.GetComponent<CombatEventProbe>();
                 if (probe == null) probe = collider.gameObject.AddComponent<CombatEventProbe>();
-                probe.Configure(this);
+                probe.Configure(this, collider);
                 if (!eventProbes.Contains(probe)) eventProbes.Add(probe);
             }
         }
@@ -1040,12 +1214,21 @@ namespace EnemyFighting
             return states.Count > 0 ? string.Join(" | ", states.ToArray()) : "FSM state unavailable";
         }
 
-        public void RecordPhysicsEvent(string eventName, GameObject other)
+        public void RecordPhysicsEvent(string eventName, Collider2D self, Collider2D other)
         {
-            if (target == null || other == null) return;
-            HealthManager hit = other.GetComponent<HealthManager>();
-            if (hit == null) hit = other.GetComponentInParent<HealthManager>();
-            if (hit == target) RecordEvent(eventName + ": " + other.name);
+            if (self == null || other == null) return;
+            HealthManager otherHealth = FindHealthManager(other.gameObject);
+            bool targetMatch = target != null && otherHealth == target;
+            bool attackSource = IsAttackCollider(self);
+            if (!targetMatch && !attackSource) return;
+
+            string key = eventName + ":" + self.GetInstanceID() + ":" + other.GetInstanceID();
+            if (!physicsContactKeys.Add(key)) return;
+
+            RecordEvent("PHYSICS " + eventName + ": SELF="
+                + EnemyDebugOverlay.GetHierarchyPath(self.transform) + " " + DescribeCollider(self)
+                + " -> OTHER=" + EnemyDebugOverlay.GetHierarchyPath(other.transform) + " "
+                + DescribeCollider(other) + " | targetHealthMatch=" + targetMatch);
         }
 
         private static string DescribeCollider(Collider2D collider)
@@ -1054,7 +1237,8 @@ namespace EnemyFighting
             Bounds bounds = collider.bounds;
             Rigidbody2D body = collider.attachedRigidbody;
             string bodyInfo = body == null ? "Rigidbody2D=none"
-                : "Rigidbody2D=" + body.bodyType + ", simulated=" + body.simulated;
+                : "Rigidbody2D=" + body.bodyType + ", simulated=" + body.simulated
+                    + ", object=" + body.gameObject.name;
             return collider.gameObject.name + " [" + collider.GetType().Name
                 + ", layer=" + collider.gameObject.layer
                 + ", enabled=" + collider.enabled
@@ -1069,18 +1253,22 @@ namespace EnemyFighting
         private void RecordAttackSnapshot(Collider2D source)
         {
             if (source == null) return;
-            RecordEvent("ATTACK COLLIDER SNAPSHOT: " + DescribeCollider(source));
-
+            RecordEvent("ATTACK COLLIDER ACTIVATED: "
+                + EnemyDebugOverlay.GetHierarchyPath(source.transform)
+                + " | " + DescribeCollider(source));
             if (target == null) return;
+
             Collider2D[] targetParts = target.GetComponentsInChildren<Collider2D>(true);
             int shown = 0;
             foreach (Collider2D part in targetParts)
             {
-                if (part == null || shown >= 8) continue;
-                RecordEvent("TARGET COLLIDER: " + DescribeCollider(part));
+                if (part == null || shown >= 12) continue;
+                RecordEvent("TARGET COLLIDER AT ATTACK: "
+                    + EnemyDebugOverlay.GetHierarchyPath(part.transform)
+                    + " | " + DescribeCollider(part)
+                    + " | " + DescribeLayerPair(source.gameObject.layer, part.gameObject.layer));
                 shown++;
             }
-
             if (shown == 0)
                 RecordEvent("TARGET COLLIDER SNAPSHOT: no Collider2D components found");
         }
@@ -1098,8 +1286,9 @@ namespace EnemyFighting
             Collider2D[] sources = attacker.GetComponentsInChildren<Collider2D>(true);
             Collider2D[] targets = target.GetComponentsInChildren<Collider2D>(true);
             totalColliderCount = sources.Length;
-            activeColliderCount = activeDamageHeroCount = overlappingPairs = 0;
-            closestDistance = float.MaxValue; lastOverlap = "none";
+            activeColliderCount = activeDamageHeroCount = activeAttackColliderCount = overlappingPairs = 0;
+            closestDistance = float.MaxValue;
+            lastOverlap = "none";
             List<string> activeNames = new List<string>();
 
             foreach (Collider2D source in sources)
@@ -1110,51 +1299,71 @@ namespace EnemyFighting
                 bool oldActive;
                 if (colliderStates.TryGetValue(id, out oldActive) && oldActive != active)
                 {
-                    RecordEvent("COLLIDER " + (active ? "ENABLED: " : "DISABLED: ") + source.name);
-                    if (active && (source.name.IndexOf("Hit", StringComparison.OrdinalIgnoreCase) >= 0
-                        || source.name.IndexOf("Sphere Ball", StringComparison.OrdinalIgnoreCase) >= 0))
+                    RecordEvent("COLLIDER " + (active ? "ENABLED: " : "DISABLED: ")
+                        + EnemyDebugOverlay.GetHierarchyPath(source.transform)
+                        + " | " + DescribeCollider(source));
+                    if (active && IsAttackCollider(source))
                         RecordAttackSnapshot(source);
                 }
                 colliderStates[id] = active;
                 if (!active) continue;
 
                 activeColliderCount++;
+                bool isAttack = IsAttackCollider(source);
+                if (isAttack) activeAttackColliderCount++;
+
                 DamageHero dh = source.GetComponent<DamageHero>();
                 if (dh != null)
                 {
                     activeDamageHeroCount++;
                     int amount = dh.damageDealt, previous;
                     if (damageValues.TryGetValue(id, out previous) && previous != amount)
-                        RecordEvent("DAMAGE VALUE CHANGED: " + source.name + " " + previous + " -> " + amount);
+                        RecordEvent("DAMAGE VALUE CHANGED: "
+                            + EnemyDebugOverlay.GetHierarchyPath(source.transform)
+                            + " " + previous + " -> " + amount);
                     else if (!damageValues.ContainsKey(id))
-                        RecordEvent("DAMAGE SOURCE FOUND: " + source.name + " damage=" + amount);
+                        RecordEvent("DAMAGE SOURCE FOUND: "
+                            + EnemyDebugOverlay.GetHierarchyPath(source.transform)
+                            + " damage=" + amount);
                     damageValues[id] = amount;
                 }
-                if (activeNames.Count < 8)
-                    activeNames.Add(source.name + " [L" + source.gameObject.layer
-                        + (source.isTrigger ? ", trigger]" : ", solid]"));
 
-                Bounds ab = source.bounds;
+                if (activeNames.Count < 10)
+                    activeNames.Add(source.name + " [L" + source.gameObject.layer
+                        + (source.isTrigger ? ", trigger]" : ", solid]")
+                        + (isAttack ? " {ATTACK}" : ""));
+
+                // Detection ranges are deliberately excluded from attack overlap calculations.
+                if (!isAttack) continue;
+                Bounds sourceBounds = source.bounds;
                 foreach (Collider2D other in targets)
                 {
                     if (other == null || !other.enabled || !other.gameObject.activeInHierarchy) continue;
-                    Bounds bb = other.bounds;
-                    float dx = Mathf.Max(0f, Mathf.Abs(ab.center.x - bb.center.x) - ab.extents.x - bb.extents.x);
-                    float dy = Mathf.Max(0f, Mathf.Abs(ab.center.y - bb.center.y) - ab.extents.y - bb.extents.y);
+                    Bounds targetBounds = other.bounds;
+                    float dx = Mathf.Max(0f, Mathf.Abs(sourceBounds.center.x - targetBounds.center.x)
+                        - sourceBounds.extents.x - targetBounds.extents.x);
+                    float dy = Mathf.Max(0f, Mathf.Abs(sourceBounds.center.y - targetBounds.center.y)
+                        - sourceBounds.extents.y - targetBounds.extents.y);
                     float distance = Mathf.Sqrt(dx * dx + dy * dy);
                     if (distance < closestDistance)
                     {
                         closestDistance = distance;
-                        closestPair = source.name + " -> " + other.name + " (" + distance.ToString("0.00") + " units)";
+                        closestPair = source.name + " -> " + other.name
+                            + " (AABB gap " + distance.ToString("0.00") + " units)";
                     }
-                    if (ab.Intersects(bb)) { overlappingPairs++; lastOverlap = source.name + " -> " + other.name; }
+                    if (sourceBounds.Intersects(targetBounds))
+                    {
+                        overlappingPairs++;
+                        lastOverlap = source.name + " -> " + other.name;
+                    }
                 }
             }
 
             if (overlappingPairs > 0 && overlapFrames == 0)
-                RecordEvent("COLLIDER BOUNDS OVERLAP: " + lastOverlap);
+                RecordEvent("ATTACK COLLIDER AABB OVERLAP: " + lastOverlap);
             if (overlappingPairs > 0) overlapFrames++;
-            activeColliderSummary = activeNames.Count > 0 ? string.Join(", ", activeNames.ToArray()) : "none";
+            activeColliderSummary = activeNames.Count > 0
+                ? string.Join(", ", activeNames.ToArray()) : "none";
 
             if (target.hp != previousTargetHp)
             {
@@ -1166,10 +1375,14 @@ namespace EnemyFighting
         public string GetStatus()
         {
             string gap = closestDistance == float.MaxValue ? "n/a" : closestDistance.ToString("0.00");
-            return "HITBOX SCAN — active: " + activeColliderCount + "/" + totalColliderCount
-                + " | DamageHero active: " + activeDamageHeroCount + " | overlaps: " + overlappingPairs
-                + " | overlap scans: " + overlapFrames + " | closest gap: " + gap
-                + " | closest: " + closestPair + " | active: " + activeColliderSummary;
+            return "HITBOX SCAN — active colliders: " + activeColliderCount + "/" + totalColliderCount
+                + " | active attack colliders: " + activeAttackColliderCount
+                + " | direct DamageHero colliders: " + activeDamageHeroCount
+                + " | attack AABB overlaps: " + overlappingPairs
+                + " | overlap scans: " + overlapFrames
+                + " | closest attack AABB gap: " + gap
+                + " | closest attack pair: " + closestPair
+                + " | active: " + activeColliderSummary;
         }
 
         public string GetRecentEvent()
@@ -1183,21 +1396,45 @@ namespace EnemyFighting
             output.AppendLine("Enemy Fighting combat event log");
             output.AppendLine("Attacker: " + NameOf(attacker) + " | Target: " + NameOf(target));
             output.AppendLine("Scans: " + scans + " | Target HP: " + (target != null ? target.hp.ToString() : "missing"));
-            output.AppendLine("FINAL COLLIDER SUMMARY: " + GetStatus());
+            output.AppendLine("FINAL ATTACK COLLIDER SUMMARY: " + GetStatus());
+            output.AppendLine("PHYSICS LAYER MATRIX:");
+            output.AppendLine("  " + DescribeLayerPair(22, 11));
+            output.AppendLine("  " + DescribeLayerPair(22, 22));
+            output.AppendLine("DAMAGE BRIDGE INSTALLATION:");
+            if (bridgeDiagnostics.Count == 0)
+                output.AppendLine("  (no installation diagnostics)");
+            foreach (string line in bridgeDiagnostics)
+                output.AppendLine("  " + line);
+
+            if (attacker != null)
+            {
+                output.AppendLine("ATTACK COLLIDERS AT COPY TIME:");
+                Collider2D[] sourceParts = attacker.GetComponentsInChildren<Collider2D>(true);
+                int shownSources = 0;
+                foreach (Collider2D part in sourceParts)
+                {
+                    if (part == null || !IsAttackCollider(part)) continue;
+                    output.AppendLine("  " + EnemyDebugOverlay.GetHierarchyPath(part.transform)
+                        + " | " + DescribeCollider(part)
+                        + " | direct DamageHero=" + (part.GetComponent<DamageHero>() != null)
+                        + " | direct DamageEnemies=" + (part.GetComponent<DamageEnemies>() != null));
+                    shownSources++;
+                }
+                output.AppendLine("  Attack collider count=" + shownSources
+                    + " / all source colliders=" + sourceParts.Length);
+            }
+
             if (target != null)
             {
                 Collider2D[] targetParts = target.GetComponentsInChildren<Collider2D>(true);
                 output.AppendLine("TARGET COLLIDERS AT COPY TIME:");
-                int shown = 0;
                 foreach (Collider2D part in targetParts)
-                {
-                    if (part == null || shown >= 12) continue;
-                    output.AppendLine("  " + DescribeCollider(part));
-                    shown++;
-                }
-                if (shown == 0) output.AppendLine("  (none found)");
+                    if (part != null)
+                        output.AppendLine("  " + EnemyDebugOverlay.GetHierarchyPath(part.transform)
+                            + " | " + DescribeCollider(part));
             }
-            output.AppendLine("Events: " + events.Count);
+
+            output.AppendLine("EVENTS: " + events.Count);
             foreach (string line in events) output.AppendLine(line);
             return output.ToString();
         }
@@ -1205,6 +1442,7 @@ namespace EnemyFighting
         public void ClearEventLog()
         {
             events.Clear();
+            physicsContactKeys.Clear();
             RecordEvent("EVENT LOG CLEARED");
         }
     }
@@ -1212,14 +1450,35 @@ namespace EnemyFighting
     internal sealed class CombatEventProbe : MonoBehaviour
     {
         private RuntimeHitboxScanner scanner;
-        public void Configure(RuntimeHitboxScanner owner) { scanner = owner; enabled = true; }
+        private Collider2D ownCollider;
+
+        public void Configure(RuntimeHitboxScanner owner, Collider2D attachedCollider)
+        {
+            scanner = owner;
+            ownCollider = attachedCollider;
+            enabled = true;
+        }
+
         private void OnTriggerEnter2D(Collider2D other)
         {
-            if (scanner != null) scanner.RecordPhysicsEvent("TRIGGER ENTER", other != null ? other.gameObject : null);
+            if (scanner != null) scanner.RecordPhysicsEvent("TRIGGER ENTER", ownCollider, other);
         }
+
+        private void OnTriggerStay2D(Collider2D other)
+        {
+            if (scanner != null) scanner.RecordPhysicsEvent("TRIGGER STAY", ownCollider, other);
+        }
+
         private void OnCollisionEnter2D(Collision2D collision)
         {
-            if (scanner != null) scanner.RecordPhysicsEvent("COLLISION ENTER", collision != null ? collision.gameObject : null);
+            if (scanner != null && collision != null)
+                scanner.RecordPhysicsEvent("COLLISION ENTER", ownCollider, collision.collider);
+        }
+
+        private void OnCollisionStay2D(Collision2D collision)
+        {
+            if (scanner != null && collision != null)
+                scanner.RecordPhysicsEvent("COLLISION STAY", ownCollider, collision.collider);
         }
     }
 
