@@ -47,7 +47,9 @@ namespace EnemyFighting
         private readonly List<HealthManager> enemies = new List<HealthManager>();
         private HealthManager selectedTarget;
         private Vector2 enemyScrollPosition;
-        private Vector2 fsmScrollPosition;
+        private Vector2 actionScrollPosition;
+        private int selectedFsmIndex;
+        private int selectedStateIndex;
         private bool visible = true;
 
         private void Update()
@@ -59,30 +61,29 @@ namespace EnemyFighting
             }
 
             if (selectedTarget == null || !IsValidEnemy(selectedTarget))
+            {
                 selectedTarget = null;
+                selectedFsmIndex = 0;
+                selectedStateIndex = 0;
+            }
         }
 
         private void RefreshEnemies()
         {
             enemies.Clear();
-
             HealthManager[] found = UnityEngine.Object.FindObjectsOfType<HealthManager>();
             foreach (HealthManager health in found)
             {
                 if (IsValidEnemy(health) && !enemies.Contains(health))
                     enemies.Add(health);
             }
-
             enemies.Sort((a, b) => DistanceFromKnight(a).CompareTo(DistanceFromKnight(b)));
         }
 
         private bool IsValidEnemy(HealthManager health)
         {
-            return health != null
-                && health.gameObject != null
-                && health.gameObject.activeInHierarchy
-                && !health.isDead
-                && health.hp > 0;
+            return health != null && health.gameObject != null
+                && health.gameObject.activeInHierarchy && !health.isDead && health.hp > 0;
         }
 
         private float DistanceFromKnight(HealthManager health)
@@ -90,8 +91,7 @@ namespace EnemyFighting
             if (health == null || HeroController.instance == null)
                 return float.MaxValue;
 
-            return Vector2.Distance(
-                (Vector2)HeroController.instance.transform.position,
+            return Vector2.Distance((Vector2)HeroController.instance.transform.position,
                 (Vector2)health.transform.position);
         }
 
@@ -102,7 +102,6 @@ namespace EnemyFighting
 
             Type type = target.GetType();
             const BindingFlags flags = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
-
             foreach (string name in names)
             {
                 try
@@ -117,10 +116,9 @@ namespace EnemyFighting
                 }
                 catch
                 {
-                    // Some PlayMaker members may not be readable in every game/API version.
+                    // Continue trying alternate member names.
                 }
             }
-
             return null;
         }
 
@@ -130,72 +128,99 @@ namespace EnemyFighting
             return value != null ? value.ToString() : target.GetType().Name;
         }
 
-        private static IEnumerable AsEnumerable(object value)
+        private static List<object> ToObjectList(object value)
         {
-            return value as IEnumerable;
+            List<object> result = new List<object>();
+            IEnumerable enumerable = value as IEnumerable;
+            if (enumerable == null)
+                return result;
+
+            foreach (object item in enumerable)
+                if (item != null)
+                    result.Add(item);
+
+            return result;
         }
 
-        private void DrawFsmDetails(PlayMakerFSM fsm)
+        private static string GetCurrentState(object fsmData)
         {
-            if (fsm == null)
+            object active = ReadMember(fsmData, "ActiveStateName", "activeStateName");
+            if (active != null)
+                return active.ToString();
+
+            object activeState = ReadMember(fsmData, "ActiveState", "activeState");
+            return activeState != null ? ReadName(activeState) : "(not exposed)";
+        }
+
+        private void DrawInspector()
+        {
+            if (selectedTarget == null || !IsValidEnemy(selectedTarget))
+            {
+                GUILayout.Label("Select an enemy above to inspect its FSMs.");
                 return;
+            }
 
-            GUILayout.Label("FSM: " + fsm.FsmName);
+            PlayMakerFSM[] fsms = selectedTarget.GetComponentsInChildren<PlayMakerFSM>(true);
+            if (fsms.Length == 0)
+            {
+                GUILayout.Label("(No PlayMaker FSMs attached)");
+                return;
+            }
 
-            object fsmData = ReadMember(fsm, "Fsm", "fsm");
+            selectedFsmIndex = Mathf.Clamp(selectedFsmIndex, 0, fsms.Length - 1);
+            PlayMakerFSM selectedFsm = fsms[selectedFsmIndex];
+
+            GUILayout.BeginHorizontal();
+            if (GUILayout.Button("< FSM", GUILayout.Width(75f)))
+                selectedFsmIndex = (selectedFsmIndex - 1 + fsms.Length) % fsms.Length;
+            GUILayout.Label((selectedFsmIndex + 1) + "/" + fsms.Length + ": " + selectedFsm.FsmName);
+            if (GUILayout.Button("FSM >", GUILayout.Width(75f)))
+                selectedFsmIndex = (selectedFsmIndex + 1) % fsms.Length;
+            GUILayout.EndHorizontal();
+
+            object fsmData = ReadMember(selectedFsm, "Fsm", "fsm");
             if (fsmData == null)
             {
-                GUILayout.Label("  Could not read FSM data.");
+                GUILayout.Label("Could not read FSM data.");
                 return;
             }
 
-            object active = ReadMember(fsmData, "ActiveStateName", "activeStateName");
-            if (active == null)
-            {
-                object activeState = ReadMember(fsmData, "ActiveState", "activeState");
-                if (activeState != null)
-                    active = ReadName(activeState);
-            }
+            string currentState = GetCurrentState(fsmData);
+            GUILayout.Label("Current state: " + currentState);
 
-            GUILayout.Label("  Current state: " + (active != null ? active.ToString() : "(not exposed)"));
-
-            object statesObject = ReadMember(fsmData, "States", "FsmStates", "states");
-            IEnumerable states = AsEnumerable(statesObject);
-            if (states == null)
+            List<object> states = ToObjectList(ReadMember(fsmData, "States", "FsmStates", "states"));
+            if (states.Count == 0)
             {
-                GUILayout.Label("  States could not be read.");
+                GUILayout.Label("No states could be read.");
                 return;
             }
 
-            foreach (object state in states)
+            selectedStateIndex = Mathf.Clamp(selectedStateIndex, 0, states.Count - 1);
+            object selectedState = states[selectedStateIndex];
+            string selectedStateName = ReadName(selectedState);
+
+            GUILayout.BeginHorizontal();
+            if (GUILayout.Button("< State", GUILayout.Width(75f)))
+                selectedStateIndex = (selectedStateIndex - 1 + states.Count) % states.Count;
+            GUILayout.Label((selectedStateIndex + 1) + "/" + states.Count + ": " + selectedStateName);
+            if (GUILayout.Button("State >", GUILayout.Width(75f)))
+                selectedStateIndex = (selectedStateIndex + 1) % states.Count;
+            GUILayout.EndHorizontal();
+
+            if (selectedStateName == currentState)
+                GUILayout.Label("This is the CURRENT state.");
+
+            GUILayout.Label("Actions in " + selectedStateName + ":");
+            List<object> actions = ToObjectList(ReadMember(selectedState, "Actions", "actions"));
+            actionScrollPosition = GUILayout.BeginScrollView(actionScrollPosition, GUILayout.Height(190f));
+            if (actions.Count == 0)
+                GUILayout.Label("(No actions found)");
+            else
             {
-                if (state == null)
-                    continue;
-
-                string stateName = ReadName(state);
-                GUILayout.Label("  State: " + stateName);
-
-                object actionsObject = ReadMember(state, "Actions", "actions");
-                IEnumerable actions = AsEnumerable(actionsObject);
-                if (actions == null)
-                {
-                    GUILayout.Label("    (Actions unavailable)");
-                    continue;
-                }
-
-                int actionCount = 0;
                 foreach (object action in actions)
-                {
-                    if (action == null)
-                        continue;
-
-                    actionCount++;
-                    GUILayout.Label("    - " + action.GetType().Name);
-                }
-
-                if (actionCount == 0)
-                    GUILayout.Label("    (No actions)");
+                    GUILayout.Label("- " + action.GetType().Name);
             }
+            GUILayout.EndScrollView();
         }
 
         private void OnGUI()
@@ -207,7 +232,7 @@ namespace EnemyFighting
                 return;
             }
 
-            GUILayout.BeginArea(new Rect(12f, 12f, 460f, 760f), GUI.skin.box);
+            GUILayout.BeginArea(new Rect(12f, 12f, 460f, 650f), GUI.skin.box);
             GUILayout.BeginHorizontal();
             GUILayout.Label("Enemy Fighting - AI diagnostics");
             if (GUILayout.Button("Hide", GUILayout.Width(55f)))
@@ -218,43 +243,37 @@ namespace EnemyFighting
             GUILayout.Label("Selected: " +
                 (selectedTarget != null ? selectedTarget.gameObject.name : "(none)"));
 
-            enemyScrollPosition = GUILayout.BeginScrollView(enemyScrollPosition, GUILayout.Height(180f));
+            enemyScrollPosition = GUILayout.BeginScrollView(enemyScrollPosition, GUILayout.Height(150f));
             foreach (HealthManager enemy in enemies)
             {
                 if (!IsValidEnemy(enemy))
                     continue;
 
-                string label = enemy.gameObject.name + "  [" +
-                    DistanceFromKnight(enemy).ToString("0.0") + "]";
+                string label = enemy.gameObject.name + " [" + DistanceFromKnight(enemy).ToString("0.0") + "]";
                 if (enemy == selectedTarget)
                     label = "> " + label;
 
                 if (GUILayout.Button(label))
-                    selectedTarget = enemy;
+                {
+                    if (selectedTarget != enemy)
+                    {
+                        selectedTarget = enemy;
+                        selectedFsmIndex = 0;
+                        selectedStateIndex = 0;
+                    }
+                }
             }
             GUILayout.EndScrollView();
 
-            GUILayout.Label("FSM states and actions on selected enemy:");
-            if (selectedTarget != null && IsValidEnemy(selectedTarget))
-            {
-                PlayMakerFSM[] fsms = selectedTarget.GetComponentsInChildren<PlayMakerFSM>(true);
-                fsmScrollPosition = GUILayout.BeginScrollView(fsmScrollPosition, GUILayout.Height(330f));
-
-                if (fsms.Length == 0)
-                    GUILayout.Label("(No PlayMaker FSMs attached)");
-
-                foreach (PlayMakerFSM fsm in fsms)
-                    DrawFsmDetails(fsm);
-
-                GUILayout.EndScrollView();
-            }
-            else
-            {
-                GUILayout.Label("Select an enemy above to inspect its FSMs.");
-            }
+            GUILayout.Label("FSM inspector (one FSM and state at a time):");
+            DrawInspector();
 
             if (GUILayout.Button("Clear selected target"))
+            {
                 selectedTarget = null;
+                selectedFsmIndex = 0;
+                selectedStateIndex = 0;
+            }
 
             GUILayout.EndArea();
         }
