@@ -1048,6 +1048,43 @@ namespace EnemyFighting
             if (hit == target) RecordEvent(eventName + ": " + other.name);
         }
 
+        private static string DescribeCollider(Collider2D collider)
+        {
+            if (collider == null) return "(missing collider)";
+            Bounds bounds = collider.bounds;
+            Rigidbody2D body = collider.attachedRigidbody;
+            string bodyInfo = body == null ? "Rigidbody2D=none"
+                : "Rigidbody2D=" + body.bodyType + ", simulated=" + body.simulated;
+            return collider.gameObject.name + " [" + collider.GetType().Name
+                + ", layer=" + collider.gameObject.layer
+                + ", enabled=" + collider.enabled
+                + ", active=" + collider.gameObject.activeInHierarchy
+                + ", trigger=" + collider.isTrigger
+                + ", pos=" + collider.transform.position.ToString("F2")
+                + ", boundsCenter=" + bounds.center.ToString("F2")
+                + ", boundsSize=" + bounds.size.ToString("F2")
+                + ", " + bodyInfo + "]";
+        }
+
+        private void RecordAttackSnapshot(Collider2D source)
+        {
+            if (source == null) return;
+            RecordEvent("ATTACK COLLIDER SNAPSHOT: " + DescribeCollider(source));
+
+            if (target == null) return;
+            Collider2D[] targetParts = target.GetComponentsInChildren<Collider2D>(true);
+            int shown = 0;
+            foreach (Collider2D part in targetParts)
+            {
+                if (part == null || shown >= 8) continue;
+                RecordEvent("TARGET COLLIDER: " + DescribeCollider(part));
+                shown++;
+            }
+
+            if (shown == 0)
+                RecordEvent("TARGET COLLIDER SNAPSHOT: no Collider2D components found");
+        }
+
         private void RecordEvent(string message)
         {
             events.Add("[" + Time.time.ToString("0.000") + "s] " + message + " | state: " + GetStateSummary());
@@ -1072,7 +1109,12 @@ namespace EnemyFighting
                 int id = source.GetInstanceID();
                 bool oldActive;
                 if (colliderStates.TryGetValue(id, out oldActive) && oldActive != active)
+                {
                     RecordEvent("COLLIDER " + (active ? "ENABLED: " : "DISABLED: ") + source.name);
+                    if (active && (source.name.IndexOf("Hit", StringComparison.OrdinalIgnoreCase) >= 0
+                        || source.name.IndexOf("Sphere Ball", StringComparison.OrdinalIgnoreCase) >= 0))
+                        RecordAttackSnapshot(source);
+                }
                 colliderStates[id] = active;
                 if (!active) continue;
 
@@ -1141,6 +1183,20 @@ namespace EnemyFighting
             output.AppendLine("Enemy Fighting combat event log");
             output.AppendLine("Attacker: " + NameOf(attacker) + " | Target: " + NameOf(target));
             output.AppendLine("Scans: " + scans + " | Target HP: " + (target != null ? target.hp.ToString() : "missing"));
+            output.AppendLine("FINAL COLLIDER SUMMARY: " + GetStatus());
+            if (target != null)
+            {
+                Collider2D[] targetParts = target.GetComponentsInChildren<Collider2D>(true);
+                output.AppendLine("TARGET COLLIDERS AT COPY TIME:");
+                int shown = 0;
+                foreach (Collider2D part in targetParts)
+                {
+                    if (part == null || shown >= 12) continue;
+                    output.AppendLine("  " + DescribeCollider(part));
+                    shown++;
+                }
+                if (shown == 0) output.AppendLine("  (none found)");
+            }
             output.AppendLine("Events: " + events.Count);
             foreach (string line in events) output.AppendLine(line);
             return output.ToString();
