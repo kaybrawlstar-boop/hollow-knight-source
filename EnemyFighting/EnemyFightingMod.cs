@@ -47,9 +47,11 @@ namespace EnemyFighting
         private readonly List<HealthManager> enemies = new List<HealthManager>();
         private HealthManager selectedTarget;
         private Vector2 enemyScrollPosition;
+        private Vector2 resultScrollPosition;
         private Vector2 actionScrollPosition;
         private int selectedFsmIndex;
         private int selectedStateIndex;
+        private string searchText = "";
         private bool visible = true;
 
         private void Update()
@@ -73,10 +75,9 @@ namespace EnemyFighting
             enemies.Clear();
             HealthManager[] found = UnityEngine.Object.FindObjectsOfType<HealthManager>();
             foreach (HealthManager health in found)
-            {
                 if (IsValidEnemy(health) && !enemies.Contains(health))
                     enemies.Add(health);
-            }
+
             enemies.Sort((a, b) => DistanceFromKnight(a).CompareTo(DistanceFromKnight(b)));
         }
 
@@ -116,7 +117,7 @@ namespace EnemyFighting
                 }
                 catch
                 {
-                    // Continue trying alternate member names.
+                    // Try the next possible member name.
                 }
             }
             return null;
@@ -152,6 +153,40 @@ namespace EnemyFighting
             return activeState != null ? ReadName(activeState) : "(not exposed)";
         }
 
+        private static bool ContainsIgnoreCase(string value, string query)
+        {
+            return !string.IsNullOrEmpty(value)
+                && value.IndexOf(query, StringComparison.OrdinalIgnoreCase) >= 0;
+        }
+
+        private static bool StateMatches(object state, string query, out string matchingActions)
+        {
+            matchingActions = "";
+            if (string.IsNullOrEmpty(query))
+                return true;
+
+            string stateName = ReadName(state);
+            if (ContainsIgnoreCase(stateName, query))
+                return true;
+
+            List<object> actions = ToObjectList(ReadMember(state, "Actions", "actions"));
+            List<string> matches = new List<string>();
+            foreach (object action in actions)
+            {
+                string actionName = action.GetType().Name;
+                if (ContainsIgnoreCase(actionName, query))
+                    matches.Add(actionName);
+            }
+
+            if (matches.Count > 0)
+            {
+                matchingActions = "  matches: " + string.Join(", ", matches.ToArray());
+                return true;
+            }
+
+            return false;
+        }
+
         private void DrawInspector()
         {
             if (selectedTarget == null || !IsValidEnemy(selectedTarget))
@@ -172,10 +207,16 @@ namespace EnemyFighting
 
             GUILayout.BeginHorizontal();
             if (GUILayout.Button("< FSM", GUILayout.Width(75f)))
+            {
                 selectedFsmIndex = (selectedFsmIndex - 1 + fsms.Length) % fsms.Length;
+                selectedStateIndex = 0;
+            }
             GUILayout.Label((selectedFsmIndex + 1) + "/" + fsms.Length + ": " + selectedFsm.FsmName);
             if (GUILayout.Button("FSM >", GUILayout.Width(75f)))
+            {
                 selectedFsmIndex = (selectedFsmIndex + 1) % fsms.Length;
+                selectedStateIndex = 0;
+            }
             GUILayout.EndHorizontal();
 
             object fsmData = ReadMember(selectedFsm, "Fsm", "fsm");
@@ -195,6 +236,38 @@ namespace EnemyFighting
                 return;
             }
 
+            GUILayout.Label("Search state names and action types:");
+            searchText = GUILayout.TextField(searchText ?? "", GUILayout.Height(25f));
+
+            List<int> matchingStateIndexes = new List<int>();
+            List<string> matchDescriptions = new List<string>();
+            for (int i = 0; i < states.Count; i++)
+            {
+                string matchingActions;
+                if (StateMatches(states[i], searchText.Trim(), out matchingActions))
+                {
+                    matchingStateIndexes.Add(i);
+                    matchDescriptions.Add(ReadName(states[i]) + matchingActions);
+                }
+            }
+
+            if (!string.IsNullOrEmpty(searchText.Trim()))
+            {
+                GUILayout.Label("Matches: " + matchingStateIndexes.Count);
+                resultScrollPosition = GUILayout.BeginScrollView(resultScrollPosition, GUILayout.Height(125f));
+                for (int i = 0; i < matchingStateIndexes.Count; i++)
+                {
+                    int stateIndex = matchingStateIndexes[i];
+                    string label = matchDescriptions[i];
+                    if (stateIndex == selectedStateIndex)
+                        label = "> " + label;
+
+                    if (GUILayout.Button(label))
+                        selectedStateIndex = stateIndex;
+                }
+                GUILayout.EndScrollView();
+            }
+
             selectedStateIndex = Mathf.Clamp(selectedStateIndex, 0, states.Count - 1);
             object selectedState = states[selectedStateIndex];
             string selectedStateName = ReadName(selectedState);
@@ -212,14 +285,12 @@ namespace EnemyFighting
 
             GUILayout.Label("Actions in " + selectedStateName + ":");
             List<object> actions = ToObjectList(ReadMember(selectedState, "Actions", "actions"));
-            actionScrollPosition = GUILayout.BeginScrollView(actionScrollPosition, GUILayout.Height(190f));
+            actionScrollPosition = GUILayout.BeginScrollView(actionScrollPosition, GUILayout.Height(145f));
             if (actions.Count == 0)
                 GUILayout.Label("(No actions found)");
             else
-            {
                 foreach (object action in actions)
                     GUILayout.Label("- " + action.GetType().Name);
-            }
             GUILayout.EndScrollView();
         }
 
@@ -232,7 +303,7 @@ namespace EnemyFighting
                 return;
             }
 
-            GUILayout.BeginArea(new Rect(12f, 12f, 460f, 650f), GUI.skin.box);
+            GUILayout.BeginArea(new Rect(12f, 12f, 460f, 700f), GUI.skin.box);
             GUILayout.BeginHorizontal();
             GUILayout.Label("Enemy Fighting - AI diagnostics");
             if (GUILayout.Button("Hide", GUILayout.Width(55f)))
@@ -243,7 +314,7 @@ namespace EnemyFighting
             GUILayout.Label("Selected: " +
                 (selectedTarget != null ? selectedTarget.gameObject.name : "(none)"));
 
-            enemyScrollPosition = GUILayout.BeginScrollView(enemyScrollPosition, GUILayout.Height(150f));
+            enemyScrollPosition = GUILayout.BeginScrollView(enemyScrollPosition, GUILayout.Height(125f));
             foreach (HealthManager enemy in enemies)
             {
                 if (!IsValidEnemy(enemy))
@@ -260,12 +331,13 @@ namespace EnemyFighting
                         selectedTarget = enemy;
                         selectedFsmIndex = 0;
                         selectedStateIndex = 0;
+                        searchText = "";
                     }
                 }
             }
             GUILayout.EndScrollView();
 
-            GUILayout.Label("FSM inspector (one FSM and state at a time):");
+            GUILayout.Label("FSM inspector:");
             DrawInspector();
 
             if (GUILayout.Button("Clear selected target"))
@@ -273,6 +345,7 @@ namespace EnemyFighting
                 selectedTarget = null;
                 selectedFsmIndex = 0;
                 selectedStateIndex = 0;
+                searchText = "";
             }
 
             GUILayout.EndArea();
