@@ -145,11 +145,6 @@ namespace EnemyFighting
                 return;
             }
 
-            SuppressSentinelRunAway(selectedTarget);
-            foreach (FightOpponentTargetRecord record in fightOpponentRecords)
-                if (record != null && IsValidEnemy(record.enemy))
-                    SuppressSentinelRunAway(record.enemy);
-
             if (!ApplyFightTarget())
             {
                 CacheCombatEventLog();
@@ -157,6 +152,10 @@ namespace EnemyFighting
                 fightStatus = "Fight stopped: a boss target adapter failed to update. Combat log saved.";
                 return;
             }
+
+            // Suppress Hornet's runaway sensor only while the False Knight exposed
+            // target lock is active. Restore its original settings immediately after.
+            UpdateHeadTargetRunAwaySuppression();
             ScanSpawnedAttackObjects();
         }
 
@@ -1176,10 +1175,6 @@ namespace EnemyFighting
             inspectedSpawnedAttackColliders.Clear();
             bridgedSpawnedAttackColliders.Clear();
             spawnedAttackOwners.Clear();
-            SuppressSentinelRunAway(selectedTarget);
-            foreach (FightOpponentTargetRecord record in fightOpponentRecords)
-                if (record != null && IsValidEnemy(record.enemy))
-                    SuppressSentinelRunAway(record.enemy);
             RemoveDamageBridges();
             damageBridgeDiagnostics.Clear();
             damageBridgeDiagnostics.Add("TARGET ADAPTER: attacker=" + selectedTarget.gameObject.name
@@ -1744,12 +1739,12 @@ namespace EnemyFighting
 
         private void SuppressSentinelRunAway(HealthManager fighter)
         {
-            if (!IsSentinelHornet(fighter))
+            if (!IsHornet(fighter))
                 return;
 
-            // Sentinel has a dedicated child trigger named "Run Away Check".
-            // Disable only that sensor during fight mode; keep its evade sensors,
-            // attack ranges, and normal combat movement intact.
+            // Hornet variants can have a child trigger named "Run Away Check".
+            // Disable only that sensor while the False Knight exposed-target lock
+            // is active; keep evade sensors and normal combat movement intact.
             Transform[] transforms = fighter.GetComponentsInChildren<Transform>(true);
             foreach (Transform child in transforms)
             {
@@ -1831,6 +1826,21 @@ namespace EnemyFighting
                         TryWriteFsmValue(variable, false);
                 }
             }
+        }
+
+        private void UpdateHeadTargetRunAwaySuppression()
+        {
+            bool shouldSuppress = fightTestActive
+                && selectedTarget != null
+                && activeFalseKnightStaggerOwner != null
+                && activeFalseKnightAttackTarget != null
+                && IsValidEnemy(activeFalseKnightStaggerOwner)
+                && IsFalseKnightStaggered(activeFalseKnightStaggerOwner);
+
+            if (shouldSuppress)
+                SuppressSentinelRunAway(selectedTarget);
+            else
+                RestoreSentinelRunAwayOverrides();
         }
 
         private void RestoreSentinelRunAwayOverrides()
