@@ -82,6 +82,8 @@ namespace EnemyFighting
         private float spectateZoom;
         private int spectateOriginalCullingMask;
         private bool spectateCullingMaskCaptured;
+        private readonly Dictionary<Renderer, bool> spectateForegroundRendererStates =
+            new Dictionary<Renderer, bool>();
         private HeroController spectateHero;
         private Vector3 spectateOriginalHeroPosition;
         private Rigidbody2D spectateHeroBody;
@@ -324,6 +326,36 @@ namespace EnemyFighting
             spectateCullingMaskCaptured = false;
         }
 
+        private void HideSpectateForegroundRenderers()
+        {
+            Renderer[] renderers = UnityEngine.Object.FindObjectsOfType<Renderer>();
+            foreach (Renderer renderer in renderers)
+            {
+                if (renderer == null)
+                    continue;
+
+                string sortingLayerName = renderer.sortingLayerName;
+                if (string.IsNullOrEmpty(sortingLayerName)
+                    || sortingLayerName.IndexOf("foreground",
+                        StringComparison.OrdinalIgnoreCase) < 0)
+                    continue;
+
+                if (!spectateForegroundRendererStates.ContainsKey(renderer))
+                    spectateForegroundRendererStates.Add(renderer, renderer.enabled);
+
+                renderer.enabled = false;
+            }
+        }
+
+        private void RestoreSpectateForegroundRenderers()
+        {
+            foreach (KeyValuePair<Renderer, bool> entry in spectateForegroundRendererStates)
+                if (entry.Key != null)
+                    entry.Key.enabled = entry.Value;
+
+            spectateForegroundRendererStates.Clear();
+        }
+
         private void StartSpectating(HealthManager target)
         {
             if (!IsValidEnemy(target) || Camera.main == null || HeroController.instance == null)
@@ -338,6 +370,7 @@ namespace EnemyFighting
                 spectateZoom = spectateCamera.orthographic
                     ? Mathf.Clamp(Mathf.Max(spectateOriginalZoom, 10f), 4f, 24f) : 0f;
                 ApplySpectateCameraCullingMask();
+                HideSpectateForegroundRenderers();
                 CaptureHeroForSpectating();
                 spectateActive = true;
             }
@@ -406,6 +439,7 @@ namespace EnemyFighting
         private void StopSpectating()
         {
             RestoreSpectateCameraCullingMask();
+            RestoreSpectateForegroundRenderers();
             if (spectateCamera != null)
             {
                 spectateCamera.transform.position = spectateOriginalPosition;
@@ -1870,38 +1904,6 @@ namespace EnemyFighting
             fightOpponent = null;
         }
 
-        private string GetDamageContactStatus()
-        {
-            int triggerContacts = 0;
-            int collisionContacts = 0;
-            int boundsOverlaps = 0;
-            int bridgeHits = 0;
-            string lastContact = "none";
-            int lastLayer = -1;
-
-            foreach (DamageBridgeRecord record in damageBridgeRecords)
-            {
-                if (record == null || record.probe == null)
-                    continue;
-
-                triggerContacts += record.probe.targetTriggerContacts;
-                collisionContacts += record.probe.targetCollisionContacts;
-                boundsOverlaps += record.probe.boundsOverlapFrames;
-                bridgeHits += record.probe.contactHits;
-                if (!string.IsNullOrEmpty(record.probe.lastContact))
-                {
-                    lastContact = record.probe.lastContact;
-                    lastLayer = record.probe.lastLayer;
-                }
-            }
-
-            return (fightOpponent != null ? fightOpponent.gameObject.name : "Target") + " contacts — triggers: " + triggerContacts
-                + ", collisions: " + collisionContacts
-                + ", bounds overlaps: " + boundsOverlaps
-                + ", bridge hits: " + bridgeHits
-                + " | last: " + lastContact + " (layer " + lastLayer + ")";
-        }
-
                 private void DrawFightTestControls()
         {
             GUILayout.Label("Experimental AI fight test (boss-specific FSM target adapters)");
@@ -1940,9 +1942,6 @@ namespace EnemyFighting
                 }
             }
             GUILayout.Label(fightStatus);
-            if (fightTestActive)
-            {
-            }
             if (runtimeHitboxScanner != null || !string.IsNullOrEmpty(lastCombatEventLog))
             {
                 if (GUILayout.Button("Copy Combat Event Log"))
