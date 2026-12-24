@@ -1137,16 +1137,17 @@ namespace EnemyFighting
                 attackName += GetHierarchyPath(attackObject.transform);
             attackName = attackName.ToLowerInvariant();
 
+            // Global enemy-vs-enemy damage increase: double every attack tier.
             if (attackName.Contains("shockwave") || attackName.Contains("spike"))
-                return 4;
+                return 8;
             if (attackName.Contains("armour smash") || attackName.Contains("armor smash")
                 || attackName.Contains("overhead slam"))
-                return 3;
+                return 6;
             if (attackName.Contains("sphere") || attackName.Contains("thread")
                 || attackName.Contains("silk"))
-                return 2;
+                return 4;
 
-            return 1;
+            return 2;
         }
 
         private float GetContactDamageInterval(DamageHero source, GameObject attackObject)
