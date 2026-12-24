@@ -49,6 +49,10 @@ namespace EnemyFighting
         private HealthManager selectedTarget;
         private HealthManager fightOpponent;
         private HealthManager activeFalseKnightHeadTarget;
+        private HealthManager activeFalseKnightHeadOwner;
+        private GameObject falseKnightHeadApproachTarget;
+        private HealthManager falseKnightHeadApproachOwner;
+        private float falseKnightHeadApproachSide = 1f;
         private FighterTargetBindingSet selectedFighterBindings;
         private readonly List<HealthManager> selectedOpponents = new List<HealthManager>();
         private readonly List<FightOpponentTargetRecord> fightOpponentRecords = new List<FightOpponentTargetRecord>();
@@ -64,6 +68,14 @@ namespace EnemyFighting
         private float nextSpawnedAttackScan;
         private readonly HashSet<int> inspectedSpawnedAttackColliders = new HashSet<int>();
         private readonly HashSet<int> bridgedSpawnedAttackColliders = new HashSet<int>();
+        private readonly Dictionary<Collider2D, HealthManager> spawnedAttackOwners =
+            new Dictionary<Collider2D, HealthManager>();
+        private readonly List<OwnerCollisionIgnoreRecord> ownerCollisionIgnoreRecords =
+            new List<OwnerCollisionIgnoreRecord>();
+        private readonly List<ColliderEnabledRecord> disabledRunAwaySensorColliders =
+            new List<ColliderEnabledRecord>();
+        private readonly List<FsmBoolOverrideRecord> fsmBoolOverrides =
+            new List<FsmBoolOverrideRecord>();
         private string fightStatus = "Test mode stopped.";
         private Vector2 mainScrollPosition;
         private bool visible = true;
@@ -135,6 +147,12 @@ namespace EnemyFighting
                 fightStatus = "Fight ended: all selected opponents were defeated. Combat log saved.";
                 return;
             }
+
+            SuppressSentinelRunAway(selectedTarget);
+            foreach (FightOpponentTargetRecord record in fightOpponentRecords)
+                if (record != null && IsValidEnemy(record.enemy))
+                    SuppressSentinelRunAway(record.enemy);
+
             if (!ApplyFightTarget())
             {
                 CacheCombatEventLog();
@@ -916,10 +934,35 @@ namespace EnemyFighting
         {
             if (selectedTarget == null) return null;
 
-            // An exposed False Knight head takes priority over every other selected
-            // opponent. Measure distance to the actual head, not the armor's root.
-            HealthManager nearestExposedFalseKnight = null;
-            float nearestExposedHeadDistance = float.MaxValue;
+            // Once the False Knight enters its knockdown sequence, keep it as the
+            // selected opponent for the entire exposed-head window. Do not allow
+            // another selected enemy or a distance check to steal target priority.
+            if (activeFalseKnightHeadOwner != null)
+            {
+                bool ownerStillSelected = false;
+                foreach (FightOpponentTargetRecord record in fightOpponentRecords)
+                    if (record != null && record.enemy == activeFalseKnightHeadOwner)
+                    {
+                        ownerStillSelected = true;
+                        break;
+                    }
+
+                if (ownerStillSelected && IsValidEnemy(activeFalseKnightHeadOwner)
+                    && IsFalseKnightStaggered(activeFalseKnightHeadOwner))
+                {
+                    HealthManager currentHead = FindActiveFalseKnightHead(activeFalseKnightHeadOwner);
+                    if (currentHead != null)
+                    {
+                        activeFalseKnightHeadTarget = currentHead;
+                        return activeFalseKnightHeadOwner;
+                    }
+                }
+
+                ReleaseFalseKnightHeadLock();
+            }
+
+            // A staggered False Knight takes absolute priority over all other
+            // selected opponents, even if it is not the closest enemy.
             foreach (FightOpponentTargetRecord record in fightOpponentRecords)
             {
                 if (record == null || !IsValidEnemy(record.enemy))
@@ -929,17 +972,14 @@ namespace EnemyFighting
                 if (exposedHead == null)
                     continue;
 
-                float headDistance = Vector2.Distance(selectedTarget.transform.position,
-                    exposedHead.transform.position);
-                if (headDistance < nearestExposedHeadDistance)
-                {
-                    nearestExposedHeadDistance = headDistance;
-                    nearestExposedFalseKnight = record.enemy;
-                }
+                activeFalseKnightHeadOwner = record.enemy;
+                activeFalseKnightHeadTarget = exposedHead;
+                damageBridgeDiagnostics.Add("FALSE KNIGHT HEAD PRIORITY LOCKED: "
+                    + record.enemy.gameObject.name + " | state=knockdown"
+                    + " | head HP=" + exposedHead.hp
+                    + " | head position=" + exposedHead.transform.position);
+                return record.enemy;
             }
-
-            if (nearestExposedFalseKnight != null)
-                return nearestExposedFalseKnight;
 
             HealthManager nearest = null;
             float nearestDistance = float.MaxValue;
@@ -958,6 +998,89 @@ namespace EnemyFighting
             }
 
             return nearest;
+        }
+
+        private void ReleaseFalseKnightHeadLock()
+        {
+            if (activeFalseKnightHeadOwner != null)
+                damageBridgeDiagnostics.Add("FALSE KNIGHT HEAD PRIORITY RELEASED: "
+                    + activeFalseKnightHeadOwner.gameObject.name
+                    + " | head defeated or boss left its knockdown states.");
+
+            activeFalseKnightHeadOwner = null;
+            activeFalseKnightHeadTarget = null;
+            ClearFalseKnightHeadApproachTarget();
+        }
+
+        private GameObject GetFalseKnightHeadApproachTarget(
+            HealthManager attacker, HealthManager falseKnight, HealthManager head)
+        {
+            if (attacker == null || falseKnight == null || head == null)
+                return head != null ? head.gameObject :
+                    (falseKnight != null ? falseKnight.gameObject : null);
+
+            Collider2D[] colliders = falseKnight.GetComponentsInChildren<Collider2D>(true);
+            Bounds bodyBounds = new Bounds(falseKnight.transform.position,
+                new Vector3(2f, 1f, 0.1f));
+            bool foundBodyCollider = false;
+
+            foreach (Collider2D collider in colliders)
+            {
+                if (collider == null || !collider.enabled || !collider.gameObject.activeInHierarchy)
+                    continue;
+
+                HealthManager colliderOwner = collider.GetComponent<HealthManager>();
+                if (colliderOwner == null)
+                    colliderOwner = collider.GetComponentInParent<HealthManager>();
+                if (colliderOwner != falseKnight)
+                    continue;
+
+                if (!foundBodyCollider)
+                {
+                    bodyBounds = collider.bounds;
+                    foundBodyCollider = true;
+                }
+                else
+                {
+                    bodyBounds.Encapsulate(collider.bounds);
+                }
+            }
+
+            if (falseKnightHeadApproachTarget == null
+                || falseKnightHeadApproachOwner != falseKnight)
+            {
+                ClearFalseKnightHeadApproachTarget();
+                falseKnightHeadApproachTarget =
+                    new GameObject("EnemyFighting_FalseKnightHeadApproachTarget");
+                falseKnightHeadApproachTarget.transform.SetParent(falseKnight.transform, true);
+                falseKnightHeadApproachOwner = falseKnight;
+
+                // Latch the attacker's side once when the stagger starts. Recomputing
+                // this every frame lets an overshoot flip the target across the boss.
+                falseKnightHeadApproachSide =
+                    attacker.transform.position.x >= bodyBounds.center.x ? 1f : -1f;
+            }
+
+            float sideOffset = Mathf.Max(0.2f, bodyBounds.size.x * 0.06f);
+            float approachX = falseKnightHeadApproachSide > 0f
+                ? bodyBounds.max.x + sideOffset
+                : bodyBounds.min.x - sideOffset;
+
+            // The approach point follows the Head's actual floor height while
+            // staying just outside the armor, so Hornet approaches the exposed head
+            // instead of dashing through the body to its center.
+            falseKnightHeadApproachTarget.transform.position = new Vector3(
+                approachX, head.transform.position.y, falseKnight.transform.position.z);
+            return falseKnightHeadApproachTarget;
+        }
+
+        private void ClearFalseKnightHeadApproachTarget()
+        {
+            if (falseKnightHeadApproachTarget != null)
+                UnityEngine.Object.Destroy(falseKnightHeadApproachTarget);
+
+            falseKnightHeadApproachTarget = null;
+            falseKnightHeadApproachOwner = null;
         }
 
         private HealthManager FindOpponentForTransform(Transform candidate)
@@ -1129,6 +1252,11 @@ namespace EnemyFighting
             nextSpawnedAttackScan = 0f;
             inspectedSpawnedAttackColliders.Clear();
             bridgedSpawnedAttackColliders.Clear();
+            spawnedAttackOwners.Clear();
+            SuppressSentinelRunAway(selectedTarget);
+            foreach (FightOpponentTargetRecord record in fightOpponentRecords)
+                if (record != null && IsValidEnemy(record.enemy))
+                    SuppressSentinelRunAway(record.enemy);
             RemoveDamageBridges();
             damageBridgeDiagnostics.Clear();
             damageBridgeDiagnostics.Add("TARGET ADAPTER: attacker=" + selectedTarget.gameObject.name
@@ -1228,6 +1356,7 @@ namespace EnemyFighting
                 bool originalIgnoreInvuln = created ? true : damage.ignoreInvuln;
                 float originalMagnitudeMultiplier = created ? 1f : damage.magnitudeMult;
                 HealthManager damageOwner = enemyRoot.GetComponent<HealthManager>();
+                IgnoreOwnerCollisionPairs(sameObjectCollider, damageOwner);
                 int balancedDamage = GetBalancedAttackDamage(
                     source, source.gameObject, damageOwner, damageTarget);
                 damage.attackType = AttackTypes.Generic;
@@ -1410,7 +1539,20 @@ namespace EnemyFighting
                 if (!looksLikeAttack) continue;
 
                 float ownerDistance;
-                HealthManager owner = ResolveSpawnedAttackOwner(c, out ownerDistance);
+                HealthManager owner;
+                if (!spawnedAttackOwners.TryGetValue(c, out owner) || owner == null)
+                {
+                    owner = ResolveSpawnedAttackOwner(c, out ownerDistance);
+                    if (owner != null)
+                        spawnedAttackOwners[c] = owner;
+                }
+                else
+                {
+                    // Detached traps/projectiles keep the identity of the fighter
+                    // that spawned them. Never reassign ownership just because an
+                    // opponent walks closer to a stationary attack.
+                    ownerDistance = Vector2.Distance(c.bounds.center, owner.transform.position);
+                }
                 if (owner == null) continue;
                 HealthManager target = owner == selectedTarget ? GetNearestFightOpponent() : selectedTarget;
                 if (target == null) continue;
@@ -1442,6 +1584,7 @@ namespace EnemyFighting
             if (sourceCollider == null || damageOwner == null || damageTarget == null)
                 return;
 
+            IgnoreOwnerCollisionPairs(sourceCollider, damageOwner);
             GameObject bridgeObject = sourceCollider.gameObject;
             DamageEnemies existingDamage = bridgeObject.GetComponent<DamageEnemies>();
             DamageBridgeContactProbe probe = bridgeObject.GetComponent<DamageBridgeContactProbe>();
@@ -1551,37 +1694,267 @@ namespace EnemyFighting
             return body != null && Mathf.Abs(body.velocity.y) > 0.35f;
         }
 
-        internal static HealthManager FindExposedFalseKnightHead(HealthManager fighter)
+        private static bool TryWriteFsmValue(object variable, object newValue)
+        {
+            if (variable == null || newValue == null)
+                return false;
+
+            Type type = variable.GetType();
+            const BindingFlags flags = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
+            try
+            {
+                PropertyInfo property = type.GetProperty("Value", flags);
+                if (property != null && property.CanWrite)
+                {
+                    property.SetValue(variable, newValue, null);
+                    object check = ReadMember(variable, "Value", "value");
+                    return check != null && check.Equals(newValue);
+                }
+
+                for (Type current = type; current != null && current != typeof(object);
+                    current = current.BaseType)
+                {
+                    FieldInfo field = current.GetField("value", flags | BindingFlags.DeclaredOnly)
+                        ?? current.GetField("Value", flags | BindingFlags.DeclaredOnly);
+                    if (field != null)
+                    {
+                        field.SetValue(variable, newValue);
+                        object check = ReadMember(variable, "Value", "value");
+                        return check != null && check.Equals(newValue);
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Modding.Logger.Log("[EnemyFighting] Could not write FSM variable: " + ex.GetType().Name);
+            }
+
+            return false;
+        }
+
+        private void SuppressSentinelRunAway(HealthManager fighter)
         {
             if (fighter == null)
-                return null;
+                return;
 
-            string fighterPath = GetHierarchyPath(fighter.transform).ToLowerInvariant();
-            if (!fighterPath.Contains("false knight") && !fighterPath.Contains("falsey"))
+            string path = GetHierarchyPath(fighter.transform);
+            if (path.IndexOf("Hornet", StringComparison.OrdinalIgnoreCase) < 0
+                || path.IndexOf("Sentinel", StringComparison.OrdinalIgnoreCase) < 0)
+                return;
+
+            // Sentinel has a dedicated child trigger named "Run Away Check".
+            // Disable only that sensor during fight mode; keep its evade sensors,
+            // attack ranges, and normal combat movement intact.
+            Transform[] transforms = fighter.GetComponentsInChildren<Transform>(true);
+            foreach (Transform child in transforms)
+            {
+                if (child == null || child == fighter.transform
+                    || child.name.IndexOf("Run Away Check", StringComparison.OrdinalIgnoreCase) < 0)
+                    continue;
+
+                Collider2D[] colliders = child.GetComponentsInChildren<Collider2D>(true);
+                foreach (Collider2D collider in colliders)
+                {
+                    if (collider == null)
+                        continue;
+
+                    bool alreadyTracked = false;
+                    foreach (ColliderEnabledRecord record in disabledRunAwaySensorColliders)
+                        if (record != null && record.collider == collider)
+                        {
+                            alreadyTracked = true;
+                            break;
+                        }
+
+                    if (!alreadyTracked)
+                    {
+                        disabledRunAwaySensorColliders.Add(new ColliderEnabledRecord
+                        {
+                            collider = collider,
+                            originalEnabled = collider.enabled
+                        });
+                    }
+
+                    if (collider.enabled)
+                        collider.enabled = false;
+                }
+            }
+
+            // Clear a stale true value in case the trigger had already fired before
+            // the fight began. The original value is restored when the fight stops.
+            PlayMakerFSM[] fsms = fighter.GetComponentsInChildren<PlayMakerFSM>(true);
+            foreach (PlayMakerFSM fsm in fsms)
+            {
+                if (fsm == null || !string.Equals(fsm.FsmName, "Control",
+                    StringComparison.OrdinalIgnoreCase))
+                    continue;
+
+                object fsmData = ReadMember(fsm, "Fsm", "fsm");
+                object variables = ReadMember(fsmData, "Variables", "FsmVariables", "variables");
+                object boolVariables = ReadMember(variables, "BoolVariables", "boolVariables");
+                foreach (object variable in ToObjectList(boolVariables))
+                {
+                    string variableName = ReadMember(variable, "Name", "name") as string;
+                    if (!string.Equals(variableName, "Run Away Check",
+                        StringComparison.OrdinalIgnoreCase))
+                        continue;
+
+                    object current = ReadMember(variable, "Value", "value");
+                    if (!(current is bool))
+                        continue;
+
+                    bool tracked = false;
+                    foreach (FsmBoolOverrideRecord record in fsmBoolOverrides)
+                        if (record != null && ReferenceEquals(record.variable, variable))
+                        {
+                            tracked = true;
+                            break;
+                        }
+
+                    if (!tracked)
+                    {
+                        fsmBoolOverrides.Add(new FsmBoolOverrideRecord
+                        {
+                            variable = variable,
+                            originalValue = (bool)current
+                        });
+                    }
+
+                    if ((bool)current)
+                        TryWriteFsmValue(variable, false);
+                }
+            }
+        }
+
+        private void RestoreSentinelRunAwayOverrides()
+        {
+            foreach (ColliderEnabledRecord record in disabledRunAwaySensorColliders)
+                if (record != null && record.collider != null)
+                    record.collider.enabled = record.originalEnabled;
+            disabledRunAwaySensorColliders.Clear();
+
+            foreach (FsmBoolOverrideRecord record in fsmBoolOverrides)
+                if (record != null && record.variable != null)
+                    TryWriteFsmValue(record.variable, record.originalValue);
+            fsmBoolOverrides.Clear();
+        }
+
+        private void IgnoreOwnerCollisionPairs(Collider2D attackCollider, HealthManager owner)
+        {
+            if (attackCollider == null || owner == null)
+                return;
+
+            Collider2D[] ownerColliders = owner.GetComponentsInChildren<Collider2D>(true);
+            foreach (Collider2D ownerCollider in ownerColliders)
+            {
+                if (ownerCollider == null || ownerCollider == attackCollider)
+                    continue;
+
+                bool alreadyTracked = false;
+                foreach (OwnerCollisionIgnoreRecord record in ownerCollisionIgnoreRecords)
+                    if (record != null && record.attackCollider == attackCollider
+                        && record.ownerCollider == ownerCollider)
+                    {
+                        alreadyTracked = true;
+                        break;
+                    }
+
+                if (alreadyTracked)
+                    continue;
+
+                try
+                {
+                    bool wasIgnored = Physics2D.GetIgnoreCollision(attackCollider, ownerCollider);
+                    ownerCollisionIgnoreRecords.Add(new OwnerCollisionIgnoreRecord
+                    {
+                        attackCollider = attackCollider,
+                        ownerCollider = ownerCollider,
+                        originalIgnored = wasIgnored
+                    });
+
+                    if (!wasIgnored)
+                        Physics2D.IgnoreCollision(attackCollider, ownerCollider, true);
+                }
+                catch (Exception ex)
+                {
+                    Modding.Logger.Log("[EnemyFighting] Could not filter an owner's attack collider: "
+                        + ex.GetType().Name);
+                }
+            }
+        }
+
+        private void RestoreOwnerCollisionPairs()
+        {
+            foreach (OwnerCollisionIgnoreRecord record in ownerCollisionIgnoreRecords)
+            {
+                if (record == null || record.attackCollider == null || record.ownerCollider == null)
+                    continue;
+
+                try
+                {
+                    Physics2D.IgnoreCollision(record.attackCollider, record.ownerCollider,
+                        record.originalIgnored);
+                }
+                catch
+                {
+                    // Colliders can be destroyed with pooled attacks before the fight stops.
+                }
+            }
+
+            ownerCollisionIgnoreRecords.Clear();
+        }
+
+        private static HealthManager FindActiveFalseKnightHead(HealthManager fighter)
+        {
+            if (fighter == null || !IsFalseKnight(fighter))
                 return null;
 
             HealthManager[] childHealth = fighter.GetComponentsInChildren<HealthManager>(true);
             foreach (HealthManager child in childHealth)
             {
-                if (child == null || child.gameObject.name != "Head"
-                    || !child.gameObject.activeInHierarchy || child.isDead || child.hp <= 0)
-                    continue;
-
-                PlayMakerFSM[] fsms = child.GetComponentsInChildren<PlayMakerFSM>(true);
-                foreach (PlayMakerFSM fsm in fsms)
-                {
-                    if (fsm == null || !string.Equals(fsm.FsmName, "Health Check",
-                        StringComparison.OrdinalIgnoreCase))
-                        continue;
-
-                    object fsmData = ReadMember(fsm, "Fsm", "fsm");
-                    if (string.Equals(GetCurrentState(fsmData), "State 1",
-                        StringComparison.OrdinalIgnoreCase))
-                        return child;
-                }
+                if (child != null
+                    && string.Equals(child.gameObject.name, "Head", StringComparison.OrdinalIgnoreCase)
+                    && child.gameObject.activeInHierarchy
+                    && !child.isDead && child.hp > 0)
+                    return child;
             }
 
             return null;
+        }
+
+        internal static bool IsFalseKnightStaggered(HealthManager fighter)
+        {
+            if (fighter == null || !IsFalseKnight(fighter))
+                return false;
+
+            PlayMakerFSM[] fsms = fighter.GetComponentsInChildren<PlayMakerFSM>(true);
+            foreach (PlayMakerFSM fsm in fsms)
+            {
+                if (fsm == null || !string.Equals(fsm.FsmName, "FalseyControl",
+                    StringComparison.OrdinalIgnoreCase))
+                    continue;
+
+                string state = GetCurrentState(ReadMember(fsm, "Fsm", "fsm"));
+                return string.Equals(state, "Stun Start", StringComparison.OrdinalIgnoreCase)
+                    || string.Equals(state, "Stun Turn L", StringComparison.OrdinalIgnoreCase)
+                    || string.Equals(state, "Stun Turn R", StringComparison.OrdinalIgnoreCase)
+                    || string.Equals(state, "Stun In Air", StringComparison.OrdinalIgnoreCase)
+                    || string.Equals(state, "Stun Land", StringComparison.OrdinalIgnoreCase)
+                    || string.Equals(state, "Roll End", StringComparison.OrdinalIgnoreCase)
+                    || string.Equals(state, "Open Uuup", StringComparison.OrdinalIgnoreCase);
+            }
+
+            return false;
+        }
+
+        internal static HealthManager FindExposedFalseKnightHead(HealthManager fighter)
+        {
+            // The Head's Health Check FSM "State 1" is the post-hit/reset state:
+            // it restores the Head to 40 HP and sends STUN END. It is not the
+            // exposed window. The parent FalseyControl FSM owns the real stagger.
+            return IsFalseKnightStaggered(fighter)
+                ? FindActiveFalseKnightHead(fighter)
+                : null;
         }
 
         private string GetAttackName(DamageHero source, GameObject attackObject)
@@ -1742,6 +2115,25 @@ namespace EnemyFighting
             public FighterTargetBindingSet targetBindings;
         }
 
+        private sealed class OwnerCollisionIgnoreRecord
+        {
+            public Collider2D attackCollider;
+            public Collider2D ownerCollider;
+            public bool originalIgnored;
+        }
+
+        private sealed class ColliderEnabledRecord
+        {
+            public Collider2D collider;
+            public bool originalEnabled;
+        }
+
+        private sealed class FsmBoolOverrideRecord
+        {
+            public object variable;
+            public bool originalValue;
+        }
+
         private sealed class DamageBridgeRecord
         {
             public DamageHero damageHero;
@@ -1770,32 +2162,9 @@ namespace EnemyFighting
 
             fightOpponent = nearest;
             GameObject targetObject = nearest.gameObject;
-            HealthManager exposedHead = FindExposedFalseKnightHead(nearest);
-
-            if (exposedHead != null)
-            {
-                // Use the real, independently-health-managed Head object. Its
-                // transform moves from the armor to the floor during the stagger.
-                // Reapplying this target each frame keeps the attacker locked onto
-                // it until the head dies or the boss stands back up.
-                targetObject = exposedHead.gameObject;
-
-                if (activeFalseKnightHeadTarget != exposedHead)
-                {
-                    damageBridgeDiagnostics.Add("FALSE KNIGHT HEAD TARGET LOCKED: "
-                        + nearest.gameObject.name + " -> " + exposedHead.gameObject.name
-                        + " | head HP=" + exposedHead.hp
-                        + " | world position=" + exposedHead.transform.position);
-                    activeFalseKnightHeadTarget = exposedHead;
-                }
-            }
-            else if (activeFalseKnightHeadTarget != null)
-            {
-                damageBridgeDiagnostics.Add("FALSE KNIGHT HEAD TARGET RELEASED: "
-                    + activeFalseKnightHeadTarget.gameObject.name
-                    + " | head defeated or False Knight stood back up.");
-                activeFalseKnightHeadTarget = null;
-            }
+            if (activeFalseKnightHeadOwner == nearest && activeFalseKnightHeadTarget != null)
+                targetObject = GetFalseKnightHeadApproachTarget(
+                    selectedTarget, nearest, activeFalseKnightHeadTarget);
 
             bool allSet = SetTargetBindingSet(selectedFighterBindings, targetObject);
             foreach (FightOpponentTargetRecord record in fightOpponentRecords)
@@ -1834,9 +2203,12 @@ namespace EnemyFighting
                     if (r != null) RestoreTargetBindings(r.targetBindings);
             }
             fightTestActive = false;
-            activeFalseKnightHeadTarget = null;
+            ReleaseFalseKnightHeadLock();
             RemoveDamageBridges();
             RemoveRuntimeHitboxScanner();
+            RestoreOwnerCollisionPairs();
+            RestoreSentinelRunAwayOverrides();
+            spawnedAttackOwners.Clear();
             inspectedSpawnedAttackColliders.Clear();
             bridgedSpawnedAttackColliders.Clear();
             nextSpawnedAttackScan = 0f;
