@@ -1,0 +1,6121 @@
+Enemy Fighting FSM dump
+Enemy: [Architect] Watcher Knight (8c94a383)
+Health: 350
+
+FSM 1/6: Black Knight | Object: [Architect] Watcher Knight (8c94a383)
+  Current state: Bugs In
+  State: Init
+    - GetOwner
+      storeGameObject: FsmGameObject = [Architect] Watcher Knight (8c94a383) (GameObject)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - FindChild
+      gameObject: <FsmOwnerDefault>
+      childName: FsmString = Roll Audio
+      storeResult: FsmGameObject = Roll Audio (GameObject)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - FindChild
+      gameObject: <FsmOwnerDefault>
+      childName: FsmString = Spinjump Audio
+      storeResult: FsmGameObject = Spinjump Audio (GameObject)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+  State: Rest
+    - CustomFsmAction
+      method: <Action>
+      name: null
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Rest
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+  State: Bugs In
+    - PlayParticleEmitter
+      gameObject: <FsmOwnerDefault>
+      emit: FsmInt = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Bugs In
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - PlayParticleEmitter
+      gameObject: <FsmOwnerDefault>
+      emit: FsmInt = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Bugs In
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - PlayParticleEmitter
+      gameObject: <FsmOwnerDefault>
+      emit: FsmInt = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Bugs In
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - Wait
+      time: FsmFloat = 1
+      finishEvent: FsmEvent = FINISHED
+      realTime: False
+      startTime: 1462.848
+      timer: 0.7910123
+      name: 
+      enabled: True
+      isOpen: True
+      active: True
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Bugs In
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - AudioPlayerOneShot
+      audioPlayer: FsmGameObject = Audio Player Actor (GameObject)
+      spawnPoint: FsmGameObject = [Architect] Watcher Knight (8c94a383) (GameObject)
+      audioClips: <AudioClip[]>
+      weights: <FsmFloat[]>
+      pitchMin: FsmFloat = 1
+      pitchMax: FsmFloat = 1
+      volume: FsmFloat = 1
+      delay: FsmFloat = 0
+      storePlayer: FsmGameObject = Audio Player Actor(Clone) (GameObject)
+      audio: Audio Player Actor(Clone) (AudioSource)
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Bugs In
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+  State: Cloud Stop
+    - Wait
+      time: FsmFloat = 1
+      finishEvent: FsmEvent = FINISHED
+      realTime: False
+      startTime: 0
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Cloud Stop
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - StopParticleEmitter
+      gameObject: <FsmOwnerDefault>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Cloud Stop
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - StopParticleEmitter
+      gameObject: <FsmOwnerDefault>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Cloud Stop
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendEventByName
+      eventTarget: <FsmEventTarget>
+      sendEvent: FsmString = SmallRumble
+      delay: FsmFloat = 0
+      everyFrame: False
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Cloud Stop
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetFsmBool
+      gameObject: <FsmOwnerDefault>
+      fsmName: FsmString = CameraShake
+      variableName: FsmString = RumblingSmall
+      setValue: FsmBool = True
+      everyFrame: False
+      goLastFrame: null
+      fsmNameLastFrame: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Cloud Stop
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Bugs In End
+    - StopParticleEmitter
+      gameObject: <FsmOwnerDefault>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Bugs In End
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - StopParticleEmitter
+      gameObject: <FsmOwnerDefault>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Bugs In End
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Wait
+      time: FsmFloat = 1
+      finishEvent: FsmEvent = FINISHED
+      realTime: False
+      startTime: 0
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Bugs In End
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Roar
+    - SetFsmBool
+      gameObject: <FsmOwnerDefault>
+      fsmName: FsmString = CameraShake
+      variableName: FsmString = RumblingSmall
+      setValue: FsmBool = False
+      everyFrame: False
+      goLastFrame: null
+      fsmNameLastFrame: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Roar
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Tk2dPlayAnimationWithEvents
+      gameObject: <FsmOwnerDefault>
+      clipName: FsmString = Roar
+      animationTriggerEvent: null
+      animationCompleteEvent: null
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Roar
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetFsmGameObject
+      gameObject: <FsmOwnerDefault>
+      fsmName: FsmString = Roar Lock
+      variableName: FsmString = Roar Object
+      setValue: FsmGameObject = Roar Point (GameObject)
+      everyFrame: False
+      goLastFrame: null
+      fsmNameLastFrame: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Roar
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendEventByName
+      eventTarget: <FsmEventTarget>
+      sendEvent: FsmString = ROAR ENTER
+      delay: FsmFloat = 0
+      everyFrame: False
+      delayedEvent: null
+      name: 
+      enabled: False
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Roar
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - CreateObject
+      gameObject: FsmGameObject = Roar Wave Emitter (GameObject)
+      spawnPoint: FsmGameObject = Roar Point (GameObject)
+      position: FsmVector3 = <Vector3>
+      rotation: FsmVector3 = <Vector3>
+      storeObject: <FsmGameObject>
+      networkInstantiate: FsmBool = False
+      networkGroup: FsmInt = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Roar
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendEventByName
+      eventTarget: <FsmEventTarget>
+      sendEvent: FsmString = BigShake
+      delay: FsmFloat = 0
+      everyFrame: False
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Roar
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - PlayParticleEmitter
+      gameObject: <FsmOwnerDefault>
+      emit: FsmInt = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Roar
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - PlayParticleEmitter
+      gameObject: <FsmOwnerDefault>
+      emit: FsmInt = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Roar
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Wait
+      time: FsmFloat = 1
+      finishEvent: FsmEvent = FINISHED
+      realTime: False
+      startTime: 0
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Roar
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - CreateObject
+      gameObject: FsmGameObject = Death Wave Infected (GameObject)
+      spawnPoint: FsmGameObject = [Architect] Watcher Knight (8c94a383) (GameObject)
+      position: FsmVector3 = <Vector3>
+      rotation: FsmVector3 = <Vector3>
+      storeObject: <FsmGameObject>
+      networkInstantiate: FsmBool = False
+      networkGroup: FsmInt = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Roar
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetScale
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector3 = <Vector3>
+      x: FsmFloat = 2
+      y: FsmFloat = 2
+      z: FsmFloat = 0
+      everyFrame: False
+      lateUpdate: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Roar
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendMessage
+      gameObject: <FsmOwnerDefault>
+      delivery: SendMessage
+      options: DontRequireReceiver
+      functionCall: <FunctionCall>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Roar
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Roar End
+    - ActivateGameObject
+      gameObject: <FsmOwnerDefault>
+      activate: FsmBool = False
+      recursive: FsmBool = False
+      resetOnExit: False
+      everyFrame: False
+      activatedGameObject: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Roar End
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - ActivateGameObject
+      gameObject: <FsmOwnerDefault>
+      activate: FsmBool = False
+      recursive: FsmBool = False
+      resetOnExit: False
+      everyFrame: False
+      activatedGameObject: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Roar End
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Tk2dPlayAnimationWithEvents
+      gameObject: <FsmOwnerDefault>
+      clipName: FsmString = RoarToIdle
+      animationTriggerEvent: null
+      animationCompleteEvent: null
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Roar End
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetTag
+      gameObject: <FsmOwnerDefault>
+      tag: FsmString = Boss
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Roar End
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendEventByName
+      eventTarget: <FsmEventTarget>
+      sendEvent: FsmString = ROAR EXIT
+      delay: FsmFloat = 0
+      everyFrame: False
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Roar End
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendEventByName
+      eventTarget: <FsmEventTarget>
+      sendEvent: FsmString = END
+      delay: FsmFloat = 0
+      everyFrame: False
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Roar End
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Wait
+      time: FsmFloat = 0.75
+      finishEvent: FsmEvent = FINISHED
+      realTime: False
+      startTime: 0
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Roar End
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetDamageHeroAmount
+      target: <FsmOwnerDefault>
+      damageDealt: FsmInt = 1
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Roar End
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetInvincible
+      target: <FsmOwnerDefault>
+      Invincible: FsmBool = False
+      InvincibleFromDirection: FsmInt = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Roar End
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetTag
+      gameObject: <FsmOwnerDefault>
+      tag: FsmString = Spell Vulnerable
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Roar End
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetLayer
+      gameObject: <FsmOwnerDefault>
+      layer: 11
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Roar End
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Idle
+    - CheckTargetDirection
+      gameObject: <FsmOwnerDefault>
+      target: FsmGameObject = Knight (GameObject)
+      aboveEvent: null
+      belowEvent: null
+      rightEvent: null
+      leftEvent: null
+      aboveBool: FsmBool = False
+      belowBool: FsmBool = False
+      rightBool: FsmBool = False
+      leftBool: FsmBool = False
+      self: null
+      x: null
+      y: null
+      everyFrame: True
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Idle
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - BoolTestMulti
+      boolVariables: <FsmBool[]>
+      boolStates: <FsmBool[]>
+      trueEvent: FsmEvent = TURN
+      falseEvent: null
+      storeResult: FsmBool = False
+      everyFrame: True
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Idle
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - BoolTestMulti
+      boolVariables: <FsmBool[]>
+      boolStates: <FsmBool[]>
+      trueEvent: FsmEvent = TURN
+      falseEvent: null
+      storeResult: FsmBool = False
+      everyFrame: True
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Idle
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Tk2dPlayAnimation
+      gameObject: <FsmOwnerDefault>
+      animLibName: FsmString = 
+      clipName: FsmString = Idle
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Idle
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - WaitRandom
+      timeMin: FsmFloat = 0.4
+      timeMax: FsmFloat = 0.8
+      finishEvent: FsmEvent = MOVE CHOICE
+      realTime: False
+      time: 0
+      startTime: 0
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Idle
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - BoolTest
+      boolVariable: FsmBool = False
+      isTrue: FsmEvent = RANGE CHOICE
+      isFalse: null
+      everyFrame: True
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Idle
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Roar Start
+    - Tk2dPlayAnimationWithEvents
+      gameObject: <FsmOwnerDefault>
+      clipName: FsmString = Roar Start
+      animationTriggerEvent: null
+      animationCompleteEvent: FsmEvent = FINISHED
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Roar Start
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - StopParticleEmitter
+      gameObject: <FsmOwnerDefault>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Roar Start
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - RandomFloat
+      min: FsmFloat = 0.006
+      max: FsmFloat = 0.0079999
+      storeResult: FsmFloat = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Roar Start
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetPosition
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector3 = <Vector3>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      z: FsmFloat = 0
+      space: World
+      everyFrame: False
+      lateUpdate: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Roar Start
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetIsKinematic2d
+      gameObject: <FsmOwnerDefault>
+      isKinematic: FsmBool = False
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Roar Start
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetCollider
+      gameObject: <FsmOwnerDefault>
+      active: FsmBool = True
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Roar Start
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AudioPlayerOneShot
+      audioPlayer: FsmGameObject = Audio Player Actor (GameObject)
+      spawnPoint: FsmGameObject = [Architect] Watcher Knight (8c94a383) (GameObject)
+      audioClips: <AudioClip[]>
+      weights: <FsmFloat[]>
+      pitchMin: FsmFloat = 1
+      pitchMax: FsmFloat = 1
+      volume: FsmFloat = 1
+      delay: FsmFloat = 0
+      storePlayer: FsmGameObject = Audio Player Actor(Clone) (GameObject)
+      audio: null
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Roar Start
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AudioPlayerOneShot
+      audioPlayer: FsmGameObject = Audio Player Actor (GameObject)
+      spawnPoint: FsmGameObject = [Architect] Watcher Knight (8c94a383) (GameObject)
+      audioClips: <AudioClip[]>
+      weights: <FsmFloat[]>
+      pitchMin: FsmFloat = 1
+      pitchMax: FsmFloat = 1
+      volume: FsmFloat = 1
+      delay: FsmFloat = 0
+      storePlayer: FsmGameObject = Audio Player Actor(Clone) (GameObject)
+      audio: null
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Roar Start
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Init Facing
+    - SetBoolValue
+      boolVariable: FsmBool = False
+      boolValue: FsmBool = False
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Init Facing
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - GetScale
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector3 = <Vector3>
+      xScale: FsmFloat = 1
+      yScale: FsmFloat = 1
+      zScale: FsmFloat = 1
+      space: World
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Init Facing
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - FloatCompare
+      float1: FsmFloat = 1
+      float2: FsmFloat = 0
+      tolerance: FsmFloat = 0
+      equal: FsmEvent = FINISHED
+      lessThan: null
+      greaterThan: FsmEvent = FINISHED
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Init Facing
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - SetBoolValue
+      boolVariable: FsmBool = False
+      boolValue: FsmBool = True
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Init Facing
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Turn
+    - Tk2dPlayAnimationWithEvents
+      gameObject: <FsmOwnerDefault>
+      clipName: FsmString = Turn
+      animationTriggerEvent: null
+      animationCompleteEvent: FsmEvent = FINISHED
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Turn
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - BoolFlip
+      boolVariable: FsmBool = False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Turn
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FlipScale
+      gameObject: <FsmOwnerDefault>
+      flipHorizontally: True
+      flipVertically: False
+      everyFrame: False
+      lateUpdate: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Turn
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Charge Start
+    - BoolTest
+      boolVariable: FsmBool = False
+      isTrue: null
+      isFalse: FsmEvent = CANCEL
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Charge Start
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FaceObject
+      objectA: FsmGameObject = [Architect] Watcher Knight (8c94a383) (GameObject)
+      objectB: FsmGameObject = Knight (GameObject)
+      spriteFacesRight: FsmBool = False
+      playNewAnimation: False
+      newAnimationClip: FsmString = 
+      resetFrame: False
+      everyFrame: False
+      xScale: 0
+      vector: null
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Charge Start
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Tk2dPlayAnimationWithEvents
+      gameObject: <FsmOwnerDefault>
+      clipName: FsmString = Roll Start
+      animationTriggerEvent: null
+      animationCompleteEvent: FsmEvent = FINISHED
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Charge Start
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetVelocity2d
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector2 = <Vector2>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      everyFrame: False
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Charge Start
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Charge Antic
+    - Tk2dPlayAnimation
+      gameObject: <FsmOwnerDefault>
+      animLibName: FsmString = 
+      clipName: FsmString = Roll
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Charge Antic
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AudioPlaySimple
+      gameObject: <FsmOwnerDefault>
+      volume: FsmFloat = 1
+      oneShotClip: <FsmObject>
+      audio: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Charge Antic
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AudioPlayRandom
+      gameObject: FsmGameObject = [Architect] Watcher Knight (8c94a383) (GameObject)
+      audioClips: <AudioClip[]>
+      weights: <FsmFloat[]>
+      pitchMin: FsmFloat = 0.85
+      pitchMax: FsmFloat = 1
+      audio: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Charge Antic
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetInvincible
+      target: <FsmOwnerDefault>
+      Invincible: FsmBool = True
+      InvincibleFromDirection: FsmInt = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Charge Antic
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetFloatValue
+      floatVariable: FsmFloat = 0
+      floatValue: FsmFloat = 0
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Charge Antic
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatMultiply
+      floatVariable: FsmFloat = 0
+      multiplyBy: FsmFloat = -0.25
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Charge Antic
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetVelocity2d
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector2 = <Vector2>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      everyFrame: False
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Charge Antic
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Wait
+      time: FsmFloat = 0.4
+      finishEvent: FsmEvent = FINISHED
+      realTime: False
+      startTime: 0
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Charge Antic
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - RandomFloat
+      min: FsmFloat = 1
+      max: FsmFloat = 1.5
+      storeResult: FsmFloat = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Charge Antic
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - ActivateGameObject
+      gameObject: <FsmOwnerDefault>
+      activate: FsmBool = True
+      recursive: FsmBool = False
+      resetOnExit: False
+      everyFrame: False
+      activatedGameObject: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Charge Antic
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetScale
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector3 = <Vector3>
+      x: FsmFloat = 0.25
+      y: FsmFloat = 0.25
+      z: FsmFloat = 0
+      everyFrame: False
+      lateUpdate: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Charge Antic
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - iTweenScaleTo
+      gameObject: <FsmOwnerDefault>
+      id: FsmString = 
+      transformScale: <FsmGameObject>
+      vectorScale: FsmVector3 = <Vector3>
+      time: FsmFloat = 0.4
+      delay: FsmFloat = 0
+      speed: FsmFloat = 0
+      easeType: easeOutSine
+      loopType: none
+      startEvent: null
+      finishEvent: null
+      realTime: FsmBool = False
+      stopOnExit: FsmBool = False
+      loopDontFinish: FsmBool = True
+      itweenEvents: null
+      itweenType: 
+      itweenID: -1
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Charge Antic
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - iTweenScaleTo
+      gameObject: <FsmOwnerDefault>
+      id: FsmString = 
+      transformScale: <FsmGameObject>
+      vectorScale: FsmVector3 = <Vector3>
+      time: FsmFloat = 0.3
+      delay: FsmFloat = 0
+      speed: FsmFloat = 0
+      easeType: easeOutSine
+      loopType: none
+      startEvent: null
+      finishEvent: null
+      realTime: FsmBool = False
+      stopOnExit: FsmBool = False
+      loopDontFinish: FsmBool = True
+      itweenEvents: null
+      itweenType: 
+      itweenID: -1
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Charge Antic
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Set Dir
+    - SetFloatValue
+      floatVariable: FsmFloat = 0
+      floatValue: FsmFloat = 28
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Set Dir
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - GetScale
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector3 = <Vector3>
+      xScale: FsmFloat = 1
+      yScale: FsmFloat = 0
+      zScale: FsmFloat = 0
+      space: World
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Set Dir
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatCompare
+      float1: FsmFloat = 1
+      float2: FsmFloat = 0
+      tolerance: FsmFloat = 0
+      equal: FsmEvent = FINISHED
+      lessThan: FsmEvent = FINISHED
+      greaterThan: null
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Set Dir
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatMultiply
+      floatVariable: FsmFloat = 0
+      multiplyBy: FsmFloat = -1
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Set Dir
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Charge
+    - SetVelocity2d
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector2 = <Vector2>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      everyFrame: True
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Charge
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatAdd
+      floatVariable: FsmFloat = 0
+      add: FsmFloat = -1
+      everyFrame: True
+      perSecond: True
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Charge
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatCompare
+      float1: FsmFloat = 0
+      float2: FsmFloat = 0
+      tolerance: FsmFloat = 0
+      equal: FsmEvent = END
+      lessThan: FsmEvent = END
+      greaterThan: null
+      everyFrame: True
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Charge
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - CheckCollisionSideEnter
+      topHit: FsmBool = False
+      rightHit: FsmBool = False
+      bottomHit: FsmBool = False
+      leftHit: FsmBool = False
+      topHitEvent: null
+      rightHitEvent: FsmEvent = WALL
+      bottomHitEvent: null
+      leftHitEvent: FsmEvent = WALL
+      otherLayer: False
+      otherLayerNumber: 0
+      ignoreTriggers: FsmBool = False
+      _proxy: null
+      col2d: null
+      topRays: null
+      rightRays: null
+      bottomRays: null
+      leftRays: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Charge
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - CheckCollisionSide
+      topHit: FsmBool = False
+      rightHit: FsmBool = False
+      bottomHit: FsmBool = False
+      leftHit: FsmBool = False
+      topHitEvent: null
+      rightHitEvent: FsmEvent = WALL
+      bottomHitEvent: null
+      leftHitEvent: FsmEvent = WALL
+      otherLayer: False
+      otherLayerNumber: 0
+      ignoreTriggers: FsmBool = False
+      _proxy: null
+      col2d: null
+      topRays: null
+      rightRays: null
+      bottomRays: null
+      leftRays: null
+      checkUp: False
+      checkDown: False
+      checkLeft: False
+      checkRight: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Charge
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      ... (additional fields omitted)
+  State: Charge End
+    - Tk2dPlayAnimationWithEvents
+      gameObject: <FsmOwnerDefault>
+      clipName: FsmString = Roll End
+      animationTriggerEvent: null
+      animationCompleteEvent: FsmEvent = FINISHED
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Charge End
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - DecelerateXY
+      gameObject: <FsmOwnerDefault>
+      decelerationX: FsmFloat = 0.85
+      decelerationY: FsmFloat = 0
+      rb2d: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Charge End
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetInvincible
+      target: <FsmOwnerDefault>
+      Invincible: FsmBool = False
+      InvincibleFromDirection: FsmInt = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Charge End
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - ActivateGameObject
+      gameObject: <FsmOwnerDefault>
+      activate: FsmBool = False
+      recursive: FsmBool = False
+      resetOnExit: False
+      everyFrame: False
+      activatedGameObject: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Charge End
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AudioStop
+      gameObject: <FsmOwnerDefault>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Charge End
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Charge Recover
+    - DecelerateXY
+      gameObject: <FsmOwnerDefault>
+      decelerationX: FsmFloat = 0.85
+      decelerationY: FsmFloat = 0
+      rb2d: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Charge Recover
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Tk2dPlayAnimation
+      gameObject: <FsmOwnerDefault>
+      animLibName: FsmString = 
+      clipName: FsmString = Idle
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Charge Recover
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Wait
+      time: FsmFloat = 0.5
+      finishEvent: FsmEvent = FINISHED
+      realTime: False
+      startTime: 0
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Charge Recover
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AudioPlayRandom
+      gameObject: FsmGameObject = [Architect] Watcher Knight (8c94a383) (GameObject)
+      audioClips: <AudioClip[]>
+      weights: <FsmFloat[]>
+      pitchMin: FsmFloat = 0.85
+      pitchMax: FsmFloat = 1
+      audio: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Charge Recover
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Hit Wall
+    - AudioPlaySimple
+      gameObject: <FsmOwnerDefault>
+      volume: FsmFloat = 1
+      oneShotClip: FsmObject = zombie_guard_club (AudioClip)
+      audio: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Hit Wall
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SpawnObjectFromGlobalPool
+      gameObject: FsmGameObject = Slam Effect R (GameObject)
+      spawnPoint: FsmGameObject = Slam Origin Wall (GameObject)
+      position: FsmVector3 = <Vector3>
+      rotation: FsmVector3 = <Vector3>
+      storeObject: <FsmGameObject>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Hit Wall
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FlipScale
+      gameObject: <FsmOwnerDefault>
+      flipHorizontally: True
+      flipVertically: False
+      everyFrame: False
+      lateUpdate: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Hit Wall
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatMultiply
+      floatVariable: FsmFloat = 0
+      multiplyBy: FsmFloat = -0.75
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Hit Wall
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetVelocity2d
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector2 = <Vector2>
+      x: FsmFloat = 0
+      y: FsmFloat = 10
+      everyFrame: False
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: False
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Hit Wall
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendEventByName
+      eventTarget: <FsmEventTarget>
+      sendEvent: FsmString = AverageShake
+      delay: FsmFloat = 0
+      everyFrame: False
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Hit Wall
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatSubtract
+      floatVariable: FsmFloat = 0
+      subtract: FsmFloat = 0.5
+      everyFrame: False
+      perSecond: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Hit Wall
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Set Facing
+    - SetBoolValue
+      boolVariable: FsmBool = False
+      boolValue: FsmBool = False
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Set Facing
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - GetScale
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector3 = <Vector3>
+      xScale: FsmFloat = 1
+      yScale: FsmFloat = 0
+      zScale: FsmFloat = 0
+      space: World
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Set Facing
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatCompare
+      float1: FsmFloat = 1
+      float2: FsmFloat = 0
+      tolerance: FsmFloat = 0
+      equal: FsmEvent = FINISHED
+      lessThan: null
+      greaterThan: FsmEvent = FINISHED
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Set Facing
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetBoolValue
+      boolVariable: FsmBool = False
+      boolValue: FsmBool = True
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Set Facing
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Pause
+    - NextFrameEvent
+      sendEvent: FsmEvent = FINISHED
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Pause
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+  State: Jump Start
+    - BoolTest
+      boolVariable: FsmBool = False
+      isTrue: null
+      isFalse: FsmEvent = CANCEL
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Jump Start
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AudioPlayRandom
+      gameObject: FsmGameObject = [Architect] Watcher Knight (8c94a383) (GameObject)
+      audioClips: <AudioClip[]>
+      weights: <FsmFloat[]>
+      pitchMin: FsmFloat = 0.85
+      pitchMax: FsmFloat = 1
+      audio: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Jump Start
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FaceObject
+      objectA: FsmGameObject = [Architect] Watcher Knight (8c94a383) (GameObject)
+      objectB: FsmGameObject = Knight (GameObject)
+      spriteFacesRight: FsmBool = False
+      playNewAnimation: False
+      newAnimationClip: FsmString = 
+      resetFrame: False
+      everyFrame: False
+      xScale: 0
+      vector: null
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Jump Start
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Tk2dPlayAnimationWithEvents
+      gameObject: <FsmOwnerDefault>
+      clipName: FsmString = Roll Start
+      animationTriggerEvent: null
+      animationCompleteEvent: FsmEvent = FINISHED
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Jump Start
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetVelocity2d
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector2 = <Vector2>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      everyFrame: False
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Jump Start
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Aim
+    - GetPosition
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector3 = <Vector3>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      z: FsmFloat = 0
+      space: World
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Aim
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - GetPosition
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector3 = <Vector3>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      z: FsmFloat = 0
+      space: World
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Aim
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetFloatValue
+      floatVariable: FsmFloat = 0
+      floatValue: FsmFloat = 0
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Aim
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatSubtract
+      floatVariable: FsmFloat = 0
+      subtract: FsmFloat = 0
+      everyFrame: False
+      perSecond: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Aim
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatMultiply
+      floatVariable: FsmFloat = 0
+      multiplyBy: FsmFloat = 1.2
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Aim
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - RandomFloat
+      min: FsmFloat = -2
+      max: FsmFloat = 2
+      storeResult: FsmFloat = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Aim
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatAdd
+      floatVariable: FsmFloat = 0
+      add: FsmFloat = 0
+      everyFrame: False
+      perSecond: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Aim
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatClamp
+      floatVariable: FsmFloat = 0
+      minValue: FsmFloat = -22
+      maxValue: FsmFloat = 22
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Aim
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FaceObject
+      objectA: FsmGameObject = [Architect] Watcher Knight (8c94a383) (GameObject)
+      objectB: FsmGameObject = Knight (GameObject)
+      spriteFacesRight: FsmBool = False
+      playNewAnimation: False
+      newAnimationClip: FsmString = 
+      resetFrame: False
+      everyFrame: False
+      xScale: 0
+      vector: null
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Aim
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Jump Antic
+    - SetVelocity2d
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector2 = <Vector2>
+      x: FsmFloat = 0
+      y: FsmFloat = 20
+      everyFrame: False
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Jump Antic
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - NextFrameEvent
+      sendEvent: FsmEvent = FINISHED
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Jump Antic
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetInvincible
+      target: <FsmOwnerDefault>
+      Invincible: FsmBool = True
+      InvincibleFromDirection: FsmInt = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Jump Antic
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Tk2dPlayAnimation
+      gameObject: <FsmOwnerDefault>
+      animLibName: FsmString = 
+      clipName: FsmString = Roll
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Jump Antic
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AudioPlaySimple
+      gameObject: <FsmOwnerDefault>
+      volume: FsmFloat = 1
+      oneShotClip: <FsmObject>
+      audio: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Jump Antic
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Antic Air
+    - CheckCollisionSideEnter
+      topHit: FsmBool = False
+      rightHit: FsmBool = False
+      bottomHit: FsmBool = False
+      leftHit: FsmBool = False
+      topHitEvent: null
+      rightHitEvent: null
+      bottomHitEvent: FsmEvent = LAND
+      leftHitEvent: null
+      otherLayer: False
+      otherLayerNumber: 0
+      ignoreTriggers: FsmBool = False
+      _proxy: null
+      col2d: null
+      topRays: null
+      rightRays: null
+      bottomRays: null
+      leftRays: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Antic Air
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - CheckCollisionSide
+      topHit: FsmBool = False
+      rightHit: FsmBool = False
+      bottomHit: FsmBool = False
+      leftHit: FsmBool = False
+      topHitEvent: null
+      rightHitEvent: null
+      bottomHitEvent: FsmEvent = LAND
+      leftHitEvent: null
+      otherLayer: False
+      otherLayerNumber: 0
+      ignoreTriggers: FsmBool = False
+      _proxy: null
+      col2d: null
+      topRays: null
+      rightRays: null
+      bottomRays: null
+      leftRays: null
+      checkUp: False
+      checkDown: False
+      checkLeft: False
+      checkRight: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Antic Air
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      ... (additional fields omitted)
+  State: Jump Launch
+    - SetVelocity2d
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector2 = <Vector2>
+      x: FsmFloat = 0
+      y: FsmFloat = 50
+      everyFrame: False
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Jump Launch
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SpawnObjectFromGlobalPool
+      gameObject: FsmGameObject = Slam Effect R (GameObject)
+      spawnPoint: FsmGameObject = Slam Origin Bot (GameObject)
+      position: FsmVector3 = <Vector3>
+      rotation: FsmVector3 = <Vector3>
+      storeObject: <FsmGameObject>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Jump Launch
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - NextFrameEvent
+      sendEvent: FsmEvent = END
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Jump Launch
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendEventByName
+      eventTarget: <FsmEventTarget>
+      sendEvent: FsmString = EnemyKillShake
+      delay: FsmFloat = 0
+      everyFrame: False
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Jump Launch
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AudioStop
+      gameObject: <FsmOwnerDefault>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Jump Launch
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AudioPlayerOneShotSingle
+      audioPlayer: FsmGameObject = Audio Player Actor (GameObject)
+      spawnPoint: FsmGameObject = [Architect] Watcher Knight (8c94a383) (GameObject)
+      audioClip: FsmObject = zombie_guard_club (AudioClip)
+      pitchMin: FsmFloat = 0.85
+      pitchMax: FsmFloat = 1.15
+      volume: FsmFloat = 1
+      delay: FsmFloat = 0
+      storePlayer: FsmGameObject = Audio Player Actor(Clone) (GameObject)
+      audio: null
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Jump Launch
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Jump Air
+    - CheckCollisionSideEnter
+      topHit: FsmBool = False
+      rightHit: FsmBool = False
+      bottomHit: FsmBool = False
+      leftHit: FsmBool = False
+      topHitEvent: null
+      rightHitEvent: FsmEvent = WALL
+      bottomHitEvent: FsmEvent = LAND
+      leftHitEvent: FsmEvent = WALL
+      otherLayer: False
+      otherLayerNumber: 0
+      ignoreTriggers: FsmBool = False
+      _proxy: null
+      col2d: null
+      topRays: null
+      rightRays: null
+      bottomRays: null
+      leftRays: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Jump Air
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - CheckCollisionSide
+      topHit: FsmBool = False
+      rightHit: FsmBool = False
+      bottomHit: FsmBool = False
+      leftHit: FsmBool = False
+      topHitEvent: null
+      rightHitEvent: FsmEvent = WALL
+      bottomHitEvent: FsmEvent = LAND
+      leftHitEvent: FsmEvent = WALL
+      otherLayer: False
+      otherLayerNumber: 0
+      ignoreTriggers: FsmBool = False
+      _proxy: null
+      col2d: null
+      topRays: null
+      rightRays: null
+      bottomRays: null
+      leftRays: null
+      checkUp: False
+      checkDown: False
+      checkLeft: False
+      checkRight: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Jump Air
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      ... (additional fields omitted)
+  State: Bounce
+    - SetVelocity2d
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector2 = <Vector2>
+      x: FsmFloat = 0
+      y: FsmFloat = 40
+      everyFrame: False
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Bounce
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - NextFrameEvent
+      sendEvent: FsmEvent = END
+      name: 
+      enabled: False
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Bounce
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SpawnObjectFromGlobalPool
+      gameObject: FsmGameObject = Slam Effect R (GameObject)
+      spawnPoint: FsmGameObject = Slam Origin Bot (GameObject)
+      position: FsmVector3 = <Vector3>
+      rotation: FsmVector3 = <Vector3>
+      storeObject: <FsmGameObject>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Bounce
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendEventByName
+      eventTarget: <FsmEventTarget>
+      sendEvent: FsmString = AverageShake
+      delay: FsmFloat = 0
+      everyFrame: False
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Bounce
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AudioStop
+      gameObject: <FsmOwnerDefault>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Bounce
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AudioPlayerOneShotSingle
+      audioPlayer: FsmGameObject = Audio Player Actor (GameObject)
+      spawnPoint: FsmGameObject = [Architect] Watcher Knight (8c94a383) (GameObject)
+      audioClip: FsmObject = zombie_guard_club (AudioClip)
+      pitchMin: FsmFloat = 0.85
+      pitchMax: FsmFloat = 1.15
+      volume: FsmFloat = 1
+      delay: FsmFloat = 0
+      storePlayer: FsmGameObject = Audio Player Actor(Clone) (GameObject)
+      audio: null
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Bounce
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Wait
+      time: FsmFloat = 0.25
+      finishEvent: FsmEvent = END
+      realTime: False
+      startTime: 0
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Bounce
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Bounce Air
+    - CheckCollisionSideEnter
+      topHit: FsmBool = False
+      rightHit: FsmBool = False
+      bottomHit: FsmBool = False
+      leftHit: FsmBool = False
+      topHitEvent: null
+      rightHitEvent: null
+      bottomHitEvent: FsmEvent = LAND
+      leftHitEvent: null
+      otherLayer: False
+      otherLayerNumber: 0
+      ignoreTriggers: FsmBool = False
+      _proxy: null
+      col2d: null
+      topRays: null
+      rightRays: null
+      bottomRays: null
+      leftRays: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Bounce Air
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - CheckCollisionSide
+      topHit: FsmBool = False
+      rightHit: FsmBool = False
+      bottomHit: FsmBool = False
+      leftHit: FsmBool = False
+      topHitEvent: null
+      rightHitEvent: null
+      bottomHitEvent: FsmEvent = LAND
+      leftHitEvent: null
+      otherLayer: False
+      otherLayerNumber: 0
+      ignoreTriggers: FsmBool = False
+      _proxy: null
+      col2d: null
+      topRays: null
+      rightRays: null
+      bottomRays: null
+      leftRays: null
+      checkUp: False
+      checkDown: False
+      checkLeft: False
+      checkRight: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Bounce Air
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      ... (additional fields omitted)
+  State: Land
+    - AudioPlaySimple
+      gameObject: <FsmOwnerDefault>
+      volume: FsmFloat = 1
+      oneShotClip: FsmObject = zombie_guard_club (AudioClip)
+      audio: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Land
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetVelocity2d
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector2 = <Vector2>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      everyFrame: False
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Land
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Tk2dPlayAnimationWithEvents
+      gameObject: <FsmOwnerDefault>
+      clipName: FsmString = Roll End
+      animationTriggerEvent: null
+      animationCompleteEvent: FsmEvent = FINISHED
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Land
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetInvincible
+      target: <FsmOwnerDefault>
+      Invincible: FsmBool = False
+      InvincibleFromDirection: FsmInt = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Land
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SpawnObjectFromGlobalPool
+      gameObject: FsmGameObject = Slam Effect R (GameObject)
+      spawnPoint: FsmGameObject = Slam Origin Bot (GameObject)
+      position: FsmVector3 = <Vector3>
+      rotation: FsmVector3 = <Vector3>
+      storeObject: <FsmGameObject>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Land
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendEventByName
+      eventTarget: <FsmEventTarget>
+      sendEvent: FsmString = EnemyKillShake
+      delay: FsmFloat = 0
+      everyFrame: False
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Land
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AudioStop
+      gameObject: <FsmOwnerDefault>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Land
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Flip Jump Dir
+    - FloatMultiply
+      floatVariable: FsmFloat = 0
+      multiplyBy: FsmFloat = -1
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Flip Jump Dir
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetVelocity2d
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector2 = <Vector2>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      everyFrame: False
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Flip Jump Dir
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SpawnObjectFromGlobalPool
+      gameObject: FsmGameObject = Slam Effect R (GameObject)
+      spawnPoint: FsmGameObject = Slam Origin Wall (GameObject)
+      position: FsmVector3 = <Vector3>
+      rotation: FsmVector3 = <Vector3>
+      storeObject: <FsmGameObject>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Flip Jump Dir
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendEventByName
+      eventTarget: <FsmEventTarget>
+      sendEvent: FsmString = AverageShake
+      delay: FsmFloat = 0
+      everyFrame: False
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Flip Jump Dir
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AudioStop
+      gameObject: <FsmOwnerDefault>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Flip Jump Dir
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AudioPlayerOneShotSingle
+      audioPlayer: FsmGameObject = Audio Player Actor (GameObject)
+      spawnPoint: FsmGameObject = [Architect] Watcher Knight (8c94a383) (GameObject)
+      audioClip: FsmObject = zombie_guard_club (AudioClip)
+      pitchMin: FsmFloat = 0.85
+      pitchMax: FsmFloat = 1.15
+      volume: FsmFloat = 1
+      delay: FsmFloat = 0
+      storePlayer: FsmGameObject = Audio Player Actor(Clone) (GameObject)
+      audio: null
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Flip Jump Dir
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - GotoPreviousState
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Flip Jump Dir
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Run To
+    - AudioPlayInState
+      gameObject: <FsmOwnerDefault>
+      volume: FsmFloat = 1
+      audio: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Run To
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetVelocity2d
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector2 = <Vector2>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      everyFrame: False
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Run To
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - CheckTargetDirection
+      gameObject: <FsmOwnerDefault>
+      target: FsmGameObject = Knight (GameObject)
+      aboveEvent: null
+      belowEvent: null
+      rightEvent: null
+      leftEvent: null
+      aboveBool: FsmBool = False
+      belowBool: FsmBool = False
+      rightBool: FsmBool = False
+      leftBool: FsmBool = False
+      self: null
+      x: null
+      y: null
+      everyFrame: True
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Run To
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - BoolTestMulti
+      boolVariables: <FsmBool[]>
+      boolStates: <FsmBool[]>
+      trueEvent: FsmEvent = JUMP ROLL
+      falseEvent: null
+      storeResult: FsmBool = False
+      everyFrame: True
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Run To
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - BoolTestMulti
+      boolVariables: <FsmBool[]>
+      boolStates: <FsmBool[]>
+      trueEvent: FsmEvent = JUMP ROLL
+      falseEvent: null
+      storeResult: FsmBool = False
+      everyFrame: True
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Run To
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - BoolTest
+      boolVariable: FsmBool = False
+      isTrue: FsmEvent = SLASH
+      isFalse: null
+      everyFrame: True
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Run To
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - WaitRandom
+      timeMin: FsmFloat = 0.5
+      timeMax: FsmFloat = 0.8
+      finishEvent: FsmEvent = CHARGE ROLL
+      realTime: False
+      time: 0
+      startTime: 0
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Run To
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - WaitRandom
+      timeMin: FsmFloat = 0.5
+      timeMax: FsmFloat = 0.8
+      finishEvent: FsmEvent = JUMP ROLL
+      realTime: False
+      time: 0
+      startTime: 0
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Run To
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Start Run
+    - Tk2dPlayAnimation
+      gameObject: <FsmOwnerDefault>
+      animLibName: FsmString = 
+      clipName: FsmString = Run
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Start Run
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FaceObject
+      objectA: FsmGameObject = [Architect] Watcher Knight (8c94a383) (GameObject)
+      objectB: FsmGameObject = Knight (GameObject)
+      spriteFacesRight: FsmBool = False
+      playNewAnimation: True
+      newAnimationClip: FsmString = TurnToRun
+      resetFrame: False
+      everyFrame: False
+      xScale: 0
+      vector: null
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Start Run
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetFloatValue
+      floatVariable: FsmFloat = 0
+      floatValue: FsmFloat = 6
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Start Run
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - RandomFloat
+      min: FsmFloat = 1
+      max: FsmFloat = 1.5
+      storeResult: FsmFloat = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Start Run
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatMultiply
+      floatVariable: FsmFloat = 0
+      multiplyBy: FsmFloat = 0
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Start Run
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - GetScale
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector3 = <Vector3>
+      xScale: FsmFloat = 1
+      yScale: FsmFloat = 0
+      zScale: FsmFloat = 0
+      space: World
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Start Run
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatCompare
+      float1: FsmFloat = 1
+      float2: FsmFloat = 0
+      tolerance: FsmFloat = 0
+      equal: FsmEvent = FINISHED
+      lessThan: FsmEvent = FINISHED
+      greaterThan: null
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Start Run
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatMultiply
+      floatVariable: FsmFloat = 0
+      multiplyBy: FsmFloat = -1
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Start Run
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Slash Antic
+    - AudioPlayRandom
+      gameObject: FsmGameObject = [Architect] Watcher Knight (8c94a383) (GameObject)
+      audioClips: <AudioClip[]>
+      weights: <FsmFloat[]>
+      pitchMin: FsmFloat = 0.85
+      pitchMax: FsmFloat = 1
+      audio: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Slash Antic
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetVelocity2d
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector2 = <Vector2>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      everyFrame: False
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Slash Antic
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Tk2dPlayAnimationWithEvents
+      gameObject: <FsmOwnerDefault>
+      clipName: FsmString = Slash Antic
+      animationTriggerEvent: null
+      animationCompleteEvent: FsmEvent = FINISHED
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Slash Antic
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Slash1
+    - AudioPlaySimple
+      gameObject: <FsmOwnerDefault>
+      volume: FsmFloat = 1
+      oneShotClip: FsmObject = ruin_shield_sentry_sword_1 (AudioClip)
+      audio: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Slash1
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Tk2dPlayAnimationWithEvents
+      gameObject: <FsmOwnerDefault>
+      clipName: FsmString = Slash1
+      animationTriggerEvent: null
+      animationCompleteEvent: FsmEvent = FINISHED
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Slash1
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - ActivateGameObject
+      gameObject: <FsmOwnerDefault>
+      activate: FsmBool = True
+      recursive: FsmBool = False
+      resetOnExit: False
+      everyFrame: False
+      activatedGameObject: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Slash1
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetVelocity2d
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector2 = <Vector2>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      everyFrame: False
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Slash1
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Slash1 Recover
+    - Tk2dPlayAnimationWithEvents
+      gameObject: <FsmOwnerDefault>
+      clipName: FsmString = Slash1 Recover
+      animationTriggerEvent: null
+      animationCompleteEvent: FsmEvent = FINISHED
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Slash1 Recover
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - ActivateGameObject
+      gameObject: <FsmOwnerDefault>
+      activate: FsmBool = False
+      recursive: FsmBool = False
+      resetOnExit: False
+      everyFrame: False
+      activatedGameObject: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Slash1 Recover
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetVelocity2d
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector2 = <Vector2>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      everyFrame: False
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Slash1 Recover
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Slash2
+    - Tk2dPlayAnimationWithEvents
+      gameObject: <FsmOwnerDefault>
+      clipName: FsmString = Slash2
+      animationTriggerEvent: null
+      animationCompleteEvent: FsmEvent = FINISHED
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Slash2
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AudioPlaySimple
+      gameObject: <FsmOwnerDefault>
+      volume: FsmFloat = 1
+      oneShotClip: FsmObject = ruin_shield_sentry_sword_2 (AudioClip)
+      audio: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Slash2
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - ActivateGameObject
+      gameObject: <FsmOwnerDefault>
+      activate: FsmBool = True
+      recursive: FsmBool = False
+      resetOnExit: False
+      everyFrame: False
+      activatedGameObject: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Slash2
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetVelocity2d
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector2 = <Vector2>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      everyFrame: False
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Slash2
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Slash2 Recover
+    - Tk2dPlayAnimationWithEvents
+      gameObject: <FsmOwnerDefault>
+      clipName: FsmString = Slash2 Recover
+      animationTriggerEvent: null
+      animationCompleteEvent: FsmEvent = FINISHED
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Slash2 Recover
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - ActivateGameObject
+      gameObject: <FsmOwnerDefault>
+      activate: FsmBool = False
+      recursive: FsmBool = False
+      resetOnExit: False
+      everyFrame: False
+      activatedGameObject: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Slash2 Recover
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetVelocity2d
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector2 = <Vector2>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      everyFrame: False
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Slash2 Recover
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Recover
+    - Wait
+      time: FsmFloat = 0.4
+      finishEvent: FsmEvent = FINISHED
+      realTime: False
+      startTime: 0
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Recover
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Tk2dPlayAnimation
+      gameObject: <FsmOwnerDefault>
+      animLibName: FsmString = 
+      clipName: FsmString = Idle
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Recover
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Move Choice
+    - BoolTestMulti
+      boolVariables: <FsmBool[]>
+      boolStates: <FsmBool[]>
+      trueEvent: FsmEvent = SLASH
+      falseEvent: null
+      storeResult: FsmBool = False
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Move Choice
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendRandomEventV2
+      events: <FsmEvent[]>
+      weights: <FsmFloat[]>
+      trackingInts: <FsmInt[]>
+      eventMax: <FsmInt[]>
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Move Choice
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: In Range Choice
+    - BoolTest
+      boolVariable: FsmBool = False
+      isTrue: FsmEvent = DOUBLE
+      isFalse: null
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = In Range Choice
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendRandomEventV2
+      events: <FsmEvent[]>
+      weights: <FsmFloat[]>
+      trackingInts: <FsmInt[]>
+      eventMax: <FsmInt[]>
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = In Range Choice
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Scale Sparks
+    - iTweenScaleTo
+      gameObject: <FsmOwnerDefault>
+      id: FsmString = 
+      transformScale: <FsmGameObject>
+      vectorScale: FsmVector3 = <Vector3>
+      time: FsmFloat = 0.3
+      delay: FsmFloat = 0
+      speed: FsmFloat = 0
+      easeType: easeOutSine
+      loopType: none
+      startEvent: null
+      finishEvent: null
+      realTime: FsmBool = False
+      stopOnExit: FsmBool = False
+      loopDontFinish: FsmBool = True
+      itweenEvents: null
+      itweenType: 
+      itweenID: -1
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Scale Sparks
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Set Speed
+    - SetFloatValue
+      floatVariable: FsmFloat = 0
+      floatValue: FsmFloat = -15
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Set Speed
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendEventByScale
+      gameObject: <FsmOwnerDefault>
+      eventTarget: <FsmEventTarget>
+      xScale: True
+      positiveEvent: FsmEvent = FINISHED
+      negativeEvent: null
+      space: World
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Set Speed
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatMultiply
+      floatVariable: FsmFloat = 0
+      multiplyBy: FsmFloat = -1
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Set Speed
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Set Time
+    - SetBoolValue
+      boolVariable: FsmBool = False
+      boolValue: FsmBool = False
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Set Time
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetFloatValue
+      floatVariable: FsmFloat = 0.4
+      floatValue: FsmFloat = 0.2
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Set Time
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetFloatValue
+      floatVariable: FsmFloat = 0.8
+      floatValue: FsmFloat = 0.4
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Set Time
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - GetTagCount
+      tag: FsmString = Spell Vulnerable
+      storeResult: FsmInt = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Set Time
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - IntCompare
+      integer1: FsmInt = 0
+      integer2: FsmInt = 1
+      equal: FsmEvent = FINISHED
+      lessThan: FsmEvent = FINISHED
+      greaterThan: null
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Set Time
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetFloatValue
+      floatVariable: FsmFloat = 0.4
+      floatValue: FsmFloat = 0.6
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Set Time
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetFloatValue
+      floatVariable: FsmFloat = 0.8
+      floatValue: FsmFloat = 0.8
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Set Time
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetBoolValue
+      boolVariable: FsmBool = False
+      boolValue: FsmBool = True
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Set Time
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: In Range Double
+    - SendRandomEventV2
+      events: <FsmEvent[]>
+      weights: <FsmFloat[]>
+      trackingInts: <FsmInt[]>
+      eventMax: <FsmInt[]>
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = In Range Double
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Roll Start
+    - AudioPlayRandom
+      gameObject: FsmGameObject = [Architect] Watcher Knight (8c94a383) (GameObject)
+      audioClips: <AudioClip[]>
+      weights: <FsmFloat[]>
+      pitchMin: FsmFloat = 0.85
+      pitchMax: FsmFloat = 1
+      audio: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Roll Start
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FaceObject
+      objectA: FsmGameObject = [Architect] Watcher Knight (8c94a383) (GameObject)
+      objectB: FsmGameObject = Knight (GameObject)
+      spriteFacesRight: FsmBool = False
+      playNewAnimation: False
+      newAnimationClip: FsmString = 
+      resetFrame: False
+      everyFrame: False
+      xScale: 0
+      vector: null
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Roll Start
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Tk2dPlayAnimationWithEvents
+      gameObject: <FsmOwnerDefault>
+      clipName: FsmString = Roll Start
+      animationTriggerEvent: null
+      animationCompleteEvent: FsmEvent = FINISHED
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Roll Start
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetVelocity2d
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector2 = <Vector2>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      everyFrame: False
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Roll Start
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Set Dir 2
+    - SetFloatValue
+      floatVariable: FsmFloat = 0
+      floatValue: FsmFloat = 28
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Set Dir 2
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatMultiply
+      floatVariable: FsmFloat = 0
+      multiplyBy: FsmFloat = -1
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Set Dir 2
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - GetScale
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector3 = <Vector3>
+      xScale: FsmFloat = 1
+      yScale: FsmFloat = 0
+      zScale: FsmFloat = 0
+      space: World
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Set Dir 2
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatCompare
+      float1: FsmFloat = 1
+      float2: FsmFloat = 0
+      tolerance: FsmFloat = 0
+      equal: FsmEvent = FINISHED
+      lessThan: FsmEvent = FINISHED
+      greaterThan: null
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Set Dir 2
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatMultiply
+      floatVariable: FsmFloat = 0
+      multiplyBy: FsmFloat = -1
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Set Dir 2
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Roll
+    - SetVelocity2d
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector2 = <Vector2>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      everyFrame: False
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Roll
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Wait
+      time: FsmFloat = 0.4
+      finishEvent: FsmEvent = FINISHED
+      realTime: False
+      startTime: 0
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Roll
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetInvincible
+      target: <FsmOwnerDefault>
+      Invincible: FsmBool = True
+      InvincibleFromDirection: FsmInt = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Roll
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Tk2dPlayAnimation
+      gameObject: <FsmOwnerDefault>
+      animLibName: FsmString = 
+      clipName: FsmString = Roll
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Roll
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AudioPlaySimple
+      gameObject: <FsmOwnerDefault>
+      volume: FsmFloat = 1
+      oneShotClip: <FsmObject>
+      audio: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Roll
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Roll End
+    - Tk2dPlayAnimationWithEvents
+      gameObject: <FsmOwnerDefault>
+      clipName: FsmString = Roll End
+      animationTriggerEvent: null
+      animationCompleteEvent: FsmEvent = FINISHED
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Roll End
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetInvincible
+      target: <FsmOwnerDefault>
+      Invincible: FsmBool = False
+      InvincibleFromDirection: FsmInt = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Roll End
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetVelocity2d
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector2 = <Vector2>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      everyFrame: False
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Roll End
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AudioStop
+      gameObject: <FsmOwnerDefault>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Roll End
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Attack Range?
+    - BoolTest
+      boolVariable: FsmBool = False
+      isTrue: null
+      isFalse: FsmEvent = FINISHED
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Attack Range?
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - BoolTest
+      boolVariable: FsmBool = False
+      isTrue: FsmEvent = FINISHED
+      isFalse: FsmEvent = CANCEL
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Attack Range?
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Set Battle Inert
+    - SetCollider
+      gameObject: <FsmOwnerDefault>
+      active: FsmBool = False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Set Battle Inert
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Title?
+    - AudioStop
+      gameObject: <FsmOwnerDefault>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Title?
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - BoolTest
+      boolVariable: FsmBool = True
+      isTrue: null
+      isFalse: FsmEvent = FINISHED
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Title?
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetGameObject
+      variable: <FsmGameObject>
+      gameObject: FsmGameObject = Area Title (GameObject)
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Title?
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - ActivateGameObject
+      gameObject: <FsmOwnerDefault>
+      activate: FsmBool = True
+      recursive: FsmBool = False
+      resetOnExit: False
+      everyFrame: False
+      activatedGameObject: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Title?
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetFsmBool
+      gameObject: <FsmOwnerDefault>
+      fsmName: FsmString = 
+      variableName: FsmString = Visited
+      setValue: FsmBool = True
+      everyFrame: False
+      goLastFrame: null
+      fsmNameLastFrame: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Title?
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetFsmString
+      gameObject: <FsmOwnerDefault>
+      fsmName: FsmString = 
+      variableName: FsmString = Area Event
+      setValue: FsmString = BLACK_KNIGHT
+      everyFrame: False
+      goLastFrame: null
+      fsmNameLastFrame: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Title?
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Music?
+    - BoolTest
+      boolVariable: FsmBool = True
+      isTrue: null
+      isFalse: FsmEvent = FINISHED
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Music?
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - GGCheckIfBossScene
+      bossSceneEvent: FsmEvent = FINISHED
+      regularSceneEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Music?
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - TransitionToAudioSnapshot
+      snapshot: FsmObject = Normal (AudioMixerSnapshot)
+      transitionTime: FsmFloat = 0
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Music?
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - ApplyMusicCue
+      musicCue: FsmObject = Boss1 (MusicCue)
+      delayTime: FsmFloat = 0
+      transitionTime: FsmFloat = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Watcher Knight (8c94a383) (GameObject)
+      fsmState: FsmState = Music?
+      fsmComponent: [Architect] Watcher Knight (8c94a383) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+
+FSM 2/6: nail_clash_tink | Object: Slash1 Hit
+  Current state: 
+  State: Detecting
+    - Trigger2dEventLayer
+      trigger: OnTriggerEnter2D
+      collideTag: FsmString = 
+      collideLayer: FsmInt = 16
+      sendEvent: FsmEvent = TAKE DAMAGE
+      storeCollider: <FsmGameObject>
+      _proxy: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Initiate
+    - GetOwner
+      storeGameObject: <FsmGameObject>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - GetParent
+      gameObject: <FsmOwnerDefault>
+      storeResult: <FsmGameObject>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Blocked Hit
+    - SendMessage
+      gameObject: <FsmOwnerDefault>
+      delivery: SendMessage
+      options: DontRequireReceiver
+      functionCall: <FunctionCall>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendMessage
+      gameObject: <FsmOwnerDefault>
+      delivery: SendMessage
+      options: DontRequireReceiver
+      functionCall: <FunctionCall>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - GetParent
+      gameObject: <FsmOwnerDefault>
+      storeResult: <FsmGameObject>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - GetFsmFloat
+      gameObject: <FsmOwnerDefault>
+      fsmName: FsmString = damages_enemy
+      variableName: FsmString = direction
+      storeValue: FsmFloat = 0
+      everyFrame: False
+      goLastFrame: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendEventByName
+      eventTarget: <FsmEventTarget>
+      sendEvent: FsmString = EnemyKillShake
+      delay: FsmFloat = 0
+      everyFrame: False
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AudioPlayerOneShot
+      audioPlayer: FsmGameObject = Audio Player Actor (GameObject)
+      spawnPoint: <FsmGameObject>
+      audioClips: <AudioClip[]>
+      weights: <FsmFloat[]>
+      pitchMin: FsmFloat = 0.85
+      pitchMax: FsmFloat = 1.15
+      volume: FsmFloat = 1
+      delay: FsmFloat = 0
+      storePlayer: <FsmGameObject>
+      audio: null
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatSwitch
+      floatVariable: FsmFloat = 0
+      lessThan: <FsmFloat[]>
+      sendEvent: <FsmEvent[]>
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: No Box Down
+    - CallMethodProper
+      gameObject: <FsmOwnerDefault>
+      behaviour: FsmString = HeroController
+      methodName: FsmString = Bounce
+      parameters: <FsmVar[]>
+      storeResult: <FsmVar>
+      cachedBehaviour: null
+      cachedType: null
+      cachedMethodInfo: null
+      cachedParameterInfo: null
+      parametersArray: null
+      errorString: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SpawnObjectFromGlobalPool
+      gameObject: FsmGameObject = Nail Clash Effect (GameObject)
+      spawnPoint: FsmGameObject = Knight (GameObject)
+      position: FsmVector3 = <Vector3>
+      rotation: FsmVector3 = <Vector3>
+      storeObject: <FsmGameObject>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: No Box Up
+    - CallMethodProper
+      gameObject: <FsmOwnerDefault>
+      behaviour: FsmString = HeroController
+      methodName: FsmString = RecoilDown
+      parameters: <FsmVar[]>
+      storeResult: <FsmVar>
+      cachedBehaviour: null
+      cachedType: null
+      cachedMethodInfo: null
+      cachedParameterInfo: null
+      parametersArray: null
+      errorString: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SpawnObjectFromGlobalPool
+      gameObject: FsmGameObject = Nail Clash Effect (GameObject)
+      spawnPoint: FsmGameObject = Knight (GameObject)
+      position: FsmVector3 = <Vector3>
+      rotation: FsmVector3 = <Vector3>
+      storeObject: <FsmGameObject>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: No Box Left
+    - CallMethodProper
+      gameObject: <FsmOwnerDefault>
+      behaviour: FsmString = HeroController
+      methodName: FsmString = RecoilRight
+      parameters: <FsmVar[]>
+      storeResult: <FsmVar>
+      cachedBehaviour: null
+      cachedType: null
+      cachedMethodInfo: null
+      cachedParameterInfo: null
+      parametersArray: null
+      errorString: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SpawnObjectFromGlobalPool
+      gameObject: FsmGameObject = Nail Clash Effect (GameObject)
+      spawnPoint: FsmGameObject = Knight (GameObject)
+      position: FsmVector3 = <Vector3>
+      rotation: FsmVector3 = <Vector3>
+      storeObject: <FsmGameObject>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: No Box Right
+    - CallMethodProper
+      gameObject: <FsmOwnerDefault>
+      behaviour: FsmString = HeroController
+      methodName: FsmString = RecoilLeft
+      parameters: <FsmVar[]>
+      storeResult: <FsmVar>
+      cachedBehaviour: null
+      cachedType: null
+      cachedMethodInfo: null
+      cachedParameterInfo: null
+      parametersArray: null
+      errorString: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SpawnObjectFromGlobalPool
+      gameObject: FsmGameObject = Nail Clash Effect (GameObject)
+      spawnPoint: FsmGameObject = Knight (GameObject)
+      position: FsmVector3 = <Vector3>
+      rotation: FsmVector3 = <Vector3>
+      storeObject: <FsmGameObject>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Pause
+    - Wait
+      time: FsmFloat = 0.15
+      finishEvent: FsmEvent = FINISHED
+      realTime: False
+      startTime: 0
+      timer: 0
+      name: 
+      enabled: False
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Pause Frame
+    - NextFrameEvent
+      sendEvent: FsmEvent = FINISHED
+      name: 
+      enabled: False
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Wait
+      time: FsmFloat = 0.1
+      finishEvent: FsmEvent = FINISHED
+      realTime: False
+      startTime: 0
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: NailParryRecover
+    - SendMessage
+      gameObject: <FsmOwnerDefault>
+      delivery: SendMessage
+      options: DontRequireReceiver
+      functionCall: <FunctionCall>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - NextFrameEvent
+      sendEvent: FsmEvent = FINISHED
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendEventByName
+      eventTarget: <FsmEventTarget>
+      sendEvent: FsmString = PARRIED
+      delay: FsmFloat = 0
+      everyFrame: False
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+
+FSM 3/6: nail_clash_tink | Object: Slash2 Hit
+  Current state: 
+  State: Detecting
+    - Trigger2dEventLayer
+      trigger: OnTriggerEnter2D
+      collideTag: FsmString = 
+      collideLayer: FsmInt = 16
+      sendEvent: FsmEvent = TAKE DAMAGE
+      storeCollider: <FsmGameObject>
+      _proxy: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Initiate
+    - GetOwner
+      storeGameObject: <FsmGameObject>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - GetParent
+      gameObject: <FsmOwnerDefault>
+      storeResult: <FsmGameObject>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Blocked Hit
+    - SendMessage
+      gameObject: <FsmOwnerDefault>
+      delivery: SendMessage
+      options: DontRequireReceiver
+      functionCall: <FunctionCall>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendMessage
+      gameObject: <FsmOwnerDefault>
+      delivery: SendMessage
+      options: DontRequireReceiver
+      functionCall: <FunctionCall>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - GetParent
+      gameObject: <FsmOwnerDefault>
+      storeResult: <FsmGameObject>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - GetFsmFloat
+      gameObject: <FsmOwnerDefault>
+      fsmName: FsmString = damages_enemy
+      variableName: FsmString = direction
+      storeValue: FsmFloat = 0
+      everyFrame: False
+      goLastFrame: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendEventByName
+      eventTarget: <FsmEventTarget>
+      sendEvent: FsmString = EnemyKillShake
+      delay: FsmFloat = 0
+      everyFrame: False
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AudioPlayerOneShot
+      audioPlayer: FsmGameObject = Audio Player Actor (GameObject)
+      spawnPoint: <FsmGameObject>
+      audioClips: <AudioClip[]>
+      weights: <FsmFloat[]>
+      pitchMin: FsmFloat = 0.85
+      pitchMax: FsmFloat = 1.15
+      volume: FsmFloat = 1
+      delay: FsmFloat = 0
+      storePlayer: <FsmGameObject>
+      audio: null
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatSwitch
+      floatVariable: FsmFloat = 0
+      lessThan: <FsmFloat[]>
+      sendEvent: <FsmEvent[]>
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: No Box Down
+    - CallMethodProper
+      gameObject: <FsmOwnerDefault>
+      behaviour: FsmString = HeroController
+      methodName: FsmString = Bounce
+      parameters: <FsmVar[]>
+      storeResult: <FsmVar>
+      cachedBehaviour: null
+      cachedType: null
+      cachedMethodInfo: null
+      cachedParameterInfo: null
+      parametersArray: null
+      errorString: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SpawnObjectFromGlobalPool
+      gameObject: FsmGameObject = Nail Clash Effect (GameObject)
+      spawnPoint: FsmGameObject = Knight (GameObject)
+      position: FsmVector3 = <Vector3>
+      rotation: FsmVector3 = <Vector3>
+      storeObject: <FsmGameObject>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: No Box Up
+    - CallMethodProper
+      gameObject: <FsmOwnerDefault>
+      behaviour: FsmString = HeroController
+      methodName: FsmString = RecoilDown
+      parameters: <FsmVar[]>
+      storeResult: <FsmVar>
+      cachedBehaviour: null
+      cachedType: null
+      cachedMethodInfo: null
+      cachedParameterInfo: null
+      parametersArray: null
+      errorString: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SpawnObjectFromGlobalPool
+      gameObject: FsmGameObject = Nail Clash Effect (GameObject)
+      spawnPoint: FsmGameObject = Knight (GameObject)
+      position: FsmVector3 = <Vector3>
+      rotation: FsmVector3 = <Vector3>
+      storeObject: <FsmGameObject>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: No Box Left
+    - CallMethodProper
+      gameObject: <FsmOwnerDefault>
+      behaviour: FsmString = HeroController
+      methodName: FsmString = RecoilRight
+      parameters: <FsmVar[]>
+      storeResult: <FsmVar>
+      cachedBehaviour: null
+      cachedType: null
+      cachedMethodInfo: null
+      cachedParameterInfo: null
+      parametersArray: null
+      errorString: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SpawnObjectFromGlobalPool
+      gameObject: FsmGameObject = Nail Clash Effect (GameObject)
+      spawnPoint: FsmGameObject = Knight (GameObject)
+      position: FsmVector3 = <Vector3>
+      rotation: FsmVector3 = <Vector3>
+      storeObject: <FsmGameObject>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: No Box Right
+    - CallMethodProper
+      gameObject: <FsmOwnerDefault>
+      behaviour: FsmString = HeroController
+      methodName: FsmString = RecoilLeft
+      parameters: <FsmVar[]>
+      storeResult: <FsmVar>
+      cachedBehaviour: null
+      cachedType: null
+      cachedMethodInfo: null
+      cachedParameterInfo: null
+      parametersArray: null
+      errorString: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SpawnObjectFromGlobalPool
+      gameObject: FsmGameObject = Nail Clash Effect (GameObject)
+      spawnPoint: FsmGameObject = Knight (GameObject)
+      position: FsmVector3 = <Vector3>
+      rotation: FsmVector3 = <Vector3>
+      storeObject: <FsmGameObject>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Pause
+    - Wait
+      time: FsmFloat = 0.15
+      finishEvent: FsmEvent = FINISHED
+      realTime: False
+      startTime: 0
+      timer: 0
+      name: 
+      enabled: False
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Pause Frame
+    - NextFrameEvent
+      sendEvent: FsmEvent = FINISHED
+      name: 
+      enabled: False
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Wait
+      time: FsmFloat = 0.1
+      finishEvent: FsmEvent = FINISHED
+      realTime: False
+      startTime: 0
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: NailParryRecover
+    - SendMessage
+      gameObject: <FsmOwnerDefault>
+      delivery: SendMessage
+      options: DontRequireReceiver
+      functionCall: <FunctionCall>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - NextFrameEvent
+      sendEvent: FsmEvent = FINISHED
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendEventByName
+      eventTarget: <FsmEventTarget>
+      sendEvent: FsmString = PARRIED
+      delay: FsmFloat = 0
+      everyFrame: False
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+
+FSM 4/6: FSM | Object: Slash Range
+  Current state: Detect
+  State: Init
+    - GetOwner
+      storeGameObject: FsmGameObject = Slash Range (GameObject)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: Slash Range (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: Slash Range (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - GetParent
+      gameObject: <FsmOwnerDefault>
+      storeResult: FsmGameObject = [Architect] Watcher Knight (8c94a383) (GameObject)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: Slash Range (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: Slash Range (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+  State: Detect
+    - Trigger2dEvent
+      trigger: OnTriggerEnter2D
+      collideTag: FsmString = 
+      collideLayer: FsmString = 
+      sendEvent: FsmEvent = ENTER
+      storeCollider: <FsmGameObject>
+      _proxy: Slash Range (PlayMakerUnity2DProxy)
+      name: 
+      enabled: True
+      isOpen: True
+      active: True
+      finished: False
+      autoName: False
+      owner: Slash Range (GameObject)
+      fsmState: FsmState = Detect
+      fsmComponent: Slash Range (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - Trigger2dEvent
+      trigger: OnTriggerExit2D
+      collideTag: FsmString = 
+      collideLayer: FsmString = 
+      sendEvent: FsmEvent = EXIT
+      storeCollider: <FsmGameObject>
+      _proxy: Slash Range (PlayMakerUnity2DProxy)
+      name: 
+      enabled: True
+      isOpen: True
+      active: True
+      finished: False
+      autoName: False
+      owner: Slash Range (GameObject)
+      fsmState: FsmState = Detect
+      fsmComponent: Slash Range (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+  State: Enter
+    - SetFsmBool
+      gameObject: <FsmOwnerDefault>
+      fsmName: FsmString = Black Knight
+      variableName: FsmString = Slash Range
+      setValue: FsmBool = True
+      everyFrame: False
+      goLastFrame: null
+      fsmNameLastFrame: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Slash Range (GameObject)
+      fsmState: FsmState = Enter
+      fsmComponent: Slash Range (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Exit
+    - SetFsmBool
+      gameObject: <FsmOwnerDefault>
+      fsmName: FsmString = Black Knight
+      variableName: FsmString = Slash Range
+      setValue: FsmBool = False
+      everyFrame: False
+      goLastFrame: null
+      fsmNameLastFrame: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Slash Range (GameObject)
+      fsmState: FsmState = Exit
+      fsmComponent: Slash Range (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+
+FSM 5/6: FSM | Object: Attack Range
+  Current state: Detect
+  State: Init
+    - GetOwner
+      storeGameObject: FsmGameObject = Attack Range (GameObject)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: Attack Range (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: Attack Range (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - GetParent
+      gameObject: <FsmOwnerDefault>
+      storeResult: FsmGameObject = [Architect] Watcher Knight (8c94a383) (GameObject)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: Attack Range (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: Attack Range (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+  State: Detect
+    - Trigger2dEvent
+      trigger: OnTriggerEnter2D
+      collideTag: FsmString = 
+      collideLayer: FsmString = 
+      sendEvent: FsmEvent = ENTER
+      storeCollider: <FsmGameObject>
+      _proxy: Attack Range (PlayMakerUnity2DProxy)
+      name: 
+      enabled: True
+      isOpen: True
+      active: True
+      finished: False
+      autoName: False
+      owner: Attack Range (GameObject)
+      fsmState: FsmState = Detect
+      fsmComponent: Attack Range (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - Trigger2dEvent
+      trigger: OnTriggerExit2D
+      collideTag: FsmString = 
+      collideLayer: FsmString = 
+      sendEvent: FsmEvent = EXIT
+      storeCollider: <FsmGameObject>
+      _proxy: Attack Range (PlayMakerUnity2DProxy)
+      name: 
+      enabled: True
+      isOpen: True
+      active: True
+      finished: False
+      autoName: False
+      owner: Attack Range (GameObject)
+      fsmState: FsmState = Detect
+      fsmComponent: Attack Range (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+  State: Enter
+    - SetFsmBool
+      gameObject: <FsmOwnerDefault>
+      fsmName: FsmString = Black Knight
+      variableName: FsmString = Attack Range
+      setValue: FsmBool = True
+      everyFrame: False
+      goLastFrame: null
+      fsmNameLastFrame: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Attack Range (GameObject)
+      fsmState: FsmState = Enter
+      fsmComponent: Attack Range (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Exit
+    - SetFsmBool
+      gameObject: <FsmOwnerDefault>
+      fsmName: FsmString = Black Knight
+      variableName: FsmString = Attack Range
+      setValue: FsmBool = False
+      everyFrame: False
+      goLastFrame: null
+      fsmNameLastFrame: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Attack Range (GameObject)
+      fsmState: FsmState = Exit
+      fsmComponent: Attack Range (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+
+FSM 6/6: Corpse Black Knight | Object: Corpse Black Knight 1(Clone)
+  Current state: 
+  State: Init
+    - Translate
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector3 = <Vector3>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      z: FsmFloat = 0.12
+      space: World
+      perSecond: False
+      everyFrame: False
+      lateUpdate: False
+      fixedUpdate: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Corpse Black Knight 1(Clone) (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: Corpse Black Knight 1(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - GetOwner
+      storeGameObject: <FsmGameObject>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Corpse Black Knight 1(Clone) (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: Corpse Black Knight 1(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AudioPlayerOneShotSingle
+      audioPlayer: FsmGameObject = Audio Player Actor (GameObject)
+      spawnPoint: <FsmGameObject>
+      audioClip: FsmObject = boss_explode_clean (AudioClip)
+      pitchMin: FsmFloat = 1
+      pitchMax: FsmFloat = 1
+      volume: FsmFloat = 1
+      delay: FsmFloat = 0
+      storePlayer: <FsmGameObject>
+      audio: null
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Corpse Black Knight 1(Clone) (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: Corpse Black Knight 1(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendMessage
+      gameObject: <FsmOwnerDefault>
+      delivery: SendMessage
+      options: DontRequireReceiver
+      functionCall: <FunctionCall>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Corpse Black Knight 1(Clone) (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: Corpse Black Knight 1(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Fall
+    - CheckCollisionSideEnter
+      topHit: FsmBool = False
+      rightHit: FsmBool = False
+      bottomHit: FsmBool = False
+      leftHit: FsmBool = False
+      topHitEvent: null
+      rightHitEvent: null
+      bottomHitEvent: FsmEvent = LAND
+      leftHitEvent: null
+      otherLayer: False
+      otherLayerNumber: 0
+      ignoreTriggers: FsmBool = False
+      _proxy: null
+      col2d: null
+      topRays: null
+      rightRays: null
+      bottomRays: null
+      leftRays: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Corpse Black Knight 1(Clone) (GameObject)
+      fsmState: FsmState = Fall
+      fsmComponent: Corpse Black Knight 1(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - CheckCollisionSide
+      topHit: FsmBool = False
+      rightHit: FsmBool = False
+      bottomHit: FsmBool = False
+      leftHit: FsmBool = False
+      topHitEvent: null
+      rightHitEvent: null
+      bottomHitEvent: FsmEvent = LAND
+      leftHitEvent: null
+      otherLayer: False
+      otherLayerNumber: 0
+      ignoreTriggers: FsmBool = False
+      _proxy: null
+      col2d: null
+      topRays: null
+      rightRays: null
+      bottomRays: null
+      leftRays: null
+      checkUp: False
+      checkDown: False
+      checkLeft: False
+      checkRight: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Corpse Black Knight 1(Clone) (GameObject)
+      fsmState: FsmState = Fall
+      fsmComponent: Corpse Black Knight 1(Clone) (PlayMakerFSM)
+      ... (additional fields omitted)
+    - AudioPlayerOneShotSingle
+      audioPlayer: FsmGameObject = Audio Player Actor (GameObject)
+      spawnPoint: <FsmGameObject>
+      audioClip: FsmObject = boss_explode_clean (AudioClip)
+      pitchMin: FsmFloat = 1
+      pitchMax: FsmFloat = 1
+      volume: FsmFloat = 1
+      delay: FsmFloat = 0
+      storePlayer: <FsmGameObject>
+      audio: null
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Corpse Black Knight 1(Clone) (GameObject)
+      fsmState: FsmState = Fall
+      fsmComponent: Corpse Black Knight 1(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Land
+    - Tk2dPlayAnimationWithEvents
+      gameObject: <FsmOwnerDefault>
+      clipName: FsmString = Death Land
+      animationTriggerEvent: null
+      animationCompleteEvent: FsmEvent = FINISHED
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Corpse Black Knight 1(Clone) (GameObject)
+      fsmState: FsmState = Land
+      fsmComponent: Corpse Black Knight 1(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AudioPlayerOneShotSingle
+      audioPlayer: FsmGameObject = Audio Player Actor (GameObject)
+      spawnPoint: <FsmGameObject>
+      audioClip: FsmObject = big_fly_wall_hit (AudioClip)
+      pitchMin: FsmFloat = 1
+      pitchMax: FsmFloat = 1
+      volume: FsmFloat = 1
+      delay: FsmFloat = 0
+      storePlayer: <FsmGameObject>
+      audio: null
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Corpse Black Knight 1(Clone) (GameObject)
+      fsmState: FsmState = Land
+      fsmComponent: Corpse Black Knight 1(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Roar
+    - SetVelocity2d
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector2 = <Vector2>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      everyFrame: False
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Corpse Black Knight 1(Clone) (GameObject)
+      fsmState: FsmState = Roar
+      fsmComponent: Corpse Black Knight 1(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AudioPlayerOneShotSingle
+      audioPlayer: FsmGameObject = Audio Player Actor (GameObject)
+      spawnPoint: <FsmGameObject>
+      audioClip: FsmObject = explosion_4_wet (AudioClip)
+      pitchMin: FsmFloat = 1
+      pitchMax: FsmFloat = 1
+      volume: FsmFloat = 1
+      delay: FsmFloat = 0
+      storePlayer: <FsmGameObject>
+      audio: null
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Corpse Black Knight 1(Clone) (GameObject)
+      fsmState: FsmState = Roar
+      fsmComponent: Corpse Black Knight 1(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendEventByName
+      eventTarget: <FsmEventTarget>
+      sendEvent: FsmString = BigShake
+      delay: FsmFloat = 0
+      everyFrame: False
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Corpse Black Knight 1(Clone) (GameObject)
+      fsmState: FsmState = Roar
+      fsmComponent: Corpse Black Knight 1(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetFsmBool
+      gameObject: <FsmOwnerDefault>
+      fsmName: FsmString = CameraShake
+      variableName: FsmString = RumblingSmall
+      setValue: FsmBool = True
+      everyFrame: False
+      goLastFrame: null
+      fsmNameLastFrame: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Corpse Black Knight 1(Clone) (GameObject)
+      fsmState: FsmState = Roar
+      fsmComponent: Corpse Black Knight 1(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - PlayParticleEmitter
+      gameObject: <FsmOwnerDefault>
+      emit: FsmInt = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Corpse Black Knight 1(Clone) (GameObject)
+      fsmState: FsmState = Roar
+      fsmComponent: Corpse Black Knight 1(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - PlayParticleEmitter
+      gameObject: <FsmOwnerDefault>
+      emit: FsmInt = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Corpse Black Knight 1(Clone) (GameObject)
+      fsmState: FsmState = Roar
+      fsmComponent: Corpse Black Knight 1(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - PlayParticleEmitter
+      gameObject: <FsmOwnerDefault>
+      emit: FsmInt = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Corpse Black Knight 1(Clone) (GameObject)
+      fsmState: FsmState = Roar
+      fsmComponent: Corpse Black Knight 1(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - PlayParticleEmitter
+      gameObject: <FsmOwnerDefault>
+      emit: FsmInt = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Corpse Black Knight 1(Clone) (GameObject)
+      fsmState: FsmState = Roar
+      fsmComponent: Corpse Black Knight 1(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - PlayParticleEmitter
+      gameObject: <FsmOwnerDefault>
+      emit: FsmInt = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Corpse Black Knight 1(Clone) (GameObject)
+      fsmState: FsmState = Roar
+      fsmComponent: Corpse Black Knight 1(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Wait
+      time: FsmFloat = 1
+      finishEvent: FsmEvent = FINISHED
+      realTime: False
+      startTime: 0
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Corpse Black Knight 1(Clone) (GameObject)
+      fsmState: FsmState = Roar
+      fsmComponent: Corpse Black Knight 1(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Tk2dPlayAnimation
+      gameObject: <FsmOwnerDefault>
+      animLibName: FsmString = 
+      clipName: FsmString = Roar
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Corpse Black Knight 1(Clone) (GameObject)
+      fsmState: FsmState = Roar
+      fsmComponent: Corpse Black Knight 1(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - ActivateGameObject
+      gameObject: <FsmOwnerDefault>
+      activate: FsmBool = True
+      recursive: FsmBool = False
+      resetOnExit: False
+      everyFrame: False
+      activatedGameObject: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Corpse Black Knight 1(Clone) (GameObject)
+      fsmState: FsmState = Roar
+      fsmComponent: Corpse Black Knight 1(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Bugs Out
+    - PlayParticleEmitter
+      gameObject: <FsmOwnerDefault>
+      emit: FsmInt = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Corpse Black Knight 1(Clone) (GameObject)
+      fsmState: FsmState = Bugs Out
+      fsmComponent: Corpse Black Knight 1(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - PlayParticleEmitter
+      gameObject: <FsmOwnerDefault>
+      emit: FsmInt = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Corpse Black Knight 1(Clone) (GameObject)
+      fsmState: FsmState = Bugs Out
+      fsmComponent: Corpse Black Knight 1(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Wait
+      time: FsmFloat = 1.4
+      finishEvent: FsmEvent = FINISHED
+      realTime: False
+      startTime: 0
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Corpse Black Knight 1(Clone) (GameObject)
+      fsmState: FsmState = Bugs Out
+      fsmComponent: Corpse Black Knight 1(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AudioPlayerOneShotSingle
+      audioPlayer: FsmGameObject = Audio Player Actor (GameObject)
+      spawnPoint: <FsmGameObject>
+      audioClip: FsmObject = misc_rumble_impact (AudioClip)
+      pitchMin: FsmFloat = 1
+      pitchMax: FsmFloat = 1
+      volume: FsmFloat = 1
+      delay: FsmFloat = 0
+      storePlayer: <FsmGameObject>
+      audio: null
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Corpse Black Knight 1(Clone) (GameObject)
+      fsmState: FsmState = Bugs Out
+      fsmComponent: Corpse Black Knight 1(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Shatter
+    - StopParticleEmitter
+      gameObject: <FsmOwnerDefault>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Corpse Black Knight 1(Clone) (GameObject)
+      fsmState: FsmState = Shatter
+      fsmComponent: Corpse Black Knight 1(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - StopParticleEmitter
+      gameObject: <FsmOwnerDefault>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Corpse Black Knight 1(Clone) (GameObject)
+      fsmState: FsmState = Shatter
+      fsmComponent: Corpse Black Knight 1(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - StopParticleEmitter
+      gameObject: <FsmOwnerDefault>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Corpse Black Knight 1(Clone) (GameObject)
+      fsmState: FsmState = Shatter
+      fsmComponent: Corpse Black Knight 1(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - StopParticleEmitter
+      gameObject: <FsmOwnerDefault>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Corpse Black Knight 1(Clone) (GameObject)
+      fsmState: FsmState = Shatter
+      fsmComponent: Corpse Black Knight 1(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - StopParticleEmitter
+      gameObject: <FsmOwnerDefault>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Corpse Black Knight 1(Clone) (GameObject)
+      fsmState: FsmState = Shatter
+      fsmComponent: Corpse Black Knight 1(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - StopParticleEmitter
+      gameObject: <FsmOwnerDefault>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Corpse Black Knight 1(Clone) (GameObject)
+      fsmState: FsmState = Shatter
+      fsmComponent: Corpse Black Knight 1(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - StopParticleEmitter
+      gameObject: <FsmOwnerDefault>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Corpse Black Knight 1(Clone) (GameObject)
+      fsmState: FsmState = Shatter
+      fsmComponent: Corpse Black Knight 1(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendEventByName
+      eventTarget: <FsmEventTarget>
+      sendEvent: FsmString = BigShake
+      delay: FsmFloat = 0
+      everyFrame: False
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Corpse Black Knight 1(Clone) (GameObject)
+      fsmState: FsmState = Shatter
+      fsmComponent: Corpse Black Knight 1(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetMeshRenderer
+      gameObject: <FsmOwnerDefault>
+      active: FsmBool = False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Corpse Black Knight 1(Clone) (GameObject)
+      fsmState: FsmState = Shatter
+      fsmComponent: Corpse Black Knight 1(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - ActivateGameObject
+      gameObject: <FsmOwnerDefault>
+      activate: FsmBool = True
+      recursive: FsmBool = False
+      resetOnExit: False
+      everyFrame: False
+      activatedGameObject: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Corpse Black Knight 1(Clone) (GameObject)
+      fsmState: FsmState = Shatter
+      fsmComponent: Corpse Black Knight 1(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FlingObjects
+      containerObject: FsmGameObject = Chunks (GameObject)
+      adjustPosition: FsmVector3 = <Vector3>
+      randomisePosition: FsmBool = False
+      speedMin: FsmFloat = 4
+      speedMax: FsmFloat = 10
+      angleMin: FsmFloat = 40
+      angleMax: FsmFloat = 140
+      vectorX: 0
+      vectorY: 0
+      originAdjusted: False
+      rb2d: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Corpse Black Knight 1(Clone) (GameObject)
+      fsmState: FsmState = Shatter
+      fsmComponent: Corpse Black Knight 1(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - PlayParticleEmitter
+      gameObject: <FsmOwnerDefault>
+      emit: FsmInt = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Corpse Black Knight 1(Clone) (GameObject)
+      fsmState: FsmState = Shatter
+      fsmComponent: Corpse Black Knight 1(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetFsmBool
+      gameObject: <FsmOwnerDefault>
+      fsmName: FsmString = CameraShake
+      variableName: FsmString = RumblingSmall
+      setValue: FsmBool = False
+      everyFrame: False
+      goLastFrame: null
+      fsmNameLastFrame: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Corpse Black Knight 1(Clone) (GameObject)
+      fsmState: FsmState = Shatter
+      fsmComponent: Corpse Black Knight 1(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendEventByName
+      eventTarget: <FsmEventTarget>
+      sendEvent: FsmString = EnemyKillShake
+      delay: FsmFloat = 0
+      everyFrame: False
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Corpse Black Knight 1(Clone) (GameObject)
+      fsmState: FsmState = Shatter
+      fsmComponent: Corpse Black Knight 1(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Wait
+      time: FsmFloat = 0.5
+      finishEvent: FsmEvent = FINISHED
+      realTime: False
+      startTime: 0
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Corpse Black Knight 1(Clone) (GameObject)
+      fsmState: FsmState = Shatter
+      fsmComponent: Corpse Black Knight 1(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AudioPlayerOneShotSingle
+      audioPlayer: FsmGameObject = Audio Player Actor (GameObject)
+      spawnPoint: <FsmGameObject>
+      audioClip: FsmObject = wagon_death (AudioClip)
+      pitchMin: FsmFloat = 0.75
+      pitchMax: FsmFloat = 0.75
+      volume: FsmFloat = 1
+      delay: FsmFloat = 0
+      storePlayer: <FsmGameObject>
+      audio: null
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Corpse Black Knight 1(Clone) (GameObject)
+      fsmState: FsmState = Shatter
+      fsmComponent: Corpse Black Knight 1(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Final
+    - PlayParticleEmitter
+      gameObject: <FsmOwnerDefault>
+      emit: FsmInt = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Corpse Black Knight 1(Clone) (GameObject)
+      fsmState: FsmState = Final
+      fsmComponent: Corpse Black Knight 1(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - PlayParticleEmitter
+      gameObject: <FsmOwnerDefault>
+      emit: FsmInt = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Corpse Black Knight 1(Clone) (GameObject)
+      fsmState: FsmState = Final
+      fsmComponent: Corpse Black Knight 1(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+
