@@ -1303,9 +1303,9 @@ namespace EnemyFighting
                 damage.damageDealt = balancedDamage;
                 damage.ignoreInvuln = true;
                 damage.magnitudeMult = 1f;
-                // Use one per-collider contact controller so each attack can deal
-                // one full hit followed by controlled 25% repeat hits while contact
-                // continues. A gap or disabled hitbox resets the attack sequence.
+                // The probe owns contact damage and repeat timing for this collider.
+                // Every repeat loses 15 percentage points of the original damage,
+                // with a 15% floor and a one-damage minimum. Lost contact resets it.
                 damage.enabled = false;
                 probe.Configure(damageTarget, source, damage, balancedDamage,
                     damageBridgeDiagnostics, hitInterval);
@@ -1318,10 +1318,9 @@ namespace EnemyFighting
 
                 damageBridgeDiagnostics.Add("BRIDGE INSTALLED: " + sourcePath
                     + " | DamageEnemies=" + (created ? "created" : "reused")
-                    + " | stock DamageEnemies enabled=" + damage.enabled
-                    + " | native DamageEnemies contact handling"
-                    + " | no custom repeating shockwave probe"
-                    + " | stagger events use the normal game damage path"
+                    + " | native DamageEnemies enabled=" + damage.enabled
+                    + " | custom contact probe=" + (probe.enabled ? "enabled" : "disabled")
+                    + " | repeat damage decay=15 percentage points; minimum=1" 
                     + " | IgnoreInvulnerable=true"
                     + " | collider=" + sameObjectCollider.name
                     + " [L" + sameObjectCollider.gameObject.layer
@@ -1666,9 +1665,9 @@ namespace EnemyFighting
                 + " | collider=L" + bridgeObject.layer
                 + (sourceCollider.isTrigger ? " trigger" : " solid")
                 + " | contact damage=" + balancedDamage
-                + " | native DamageEnemies contact handling"
-                + " | no custom repeating shockwave probe"
-                + " | stock DamageEnemies enabled=" + damage.enabled
+                + " | native DamageEnemies enabled=" + damage.enabled
+                + " | custom contact probe=" + (probe.enabled ? "enabled" : "disabled")
+                + " | repeat damage decay=15 percentage points; minimum=1"
                 + " | IgnoreInvulnerable=" + damage.ignoreInvuln;
 
             damageBridgeDiagnostics.Add(message);
@@ -2133,14 +2132,14 @@ namespace EnemyFighting
             string name = GetAttackName(source, attackObject);
             bool falseKnight = IsFalseKnight(damageOwner);
             int damage;
-            if (falseKnight && name.Contains("shockwave")) damage = UnityEngine.Random.Range(3, 5);
-            else if (falseKnight && name.Contains("spike")) damage = 4;
-            else if (falseKnight && (name.Contains("armour smash") || name.Contains("armor smash") || name.Contains("overhead slam"))) damage = 6;
-            else if (name.Contains("shockwave") || name.Contains("spike")) damage = 4;
-            else if (name.Contains("armour smash") || name.Contains("armor smash") || name.Contains("overhead slam")) damage = 5;
+            if (falseKnight && name.Contains("shockwave")) damage = UnityEngine.Random.Range(4, 6);
+            else if (falseKnight && name.Contains("spike")) damage = 5;
+            else if (falseKnight && (name.Contains("armour smash") || name.Contains("armor smash") || name.Contains("overhead slam"))) damage = 7;
+            else if (name.Contains("shockwave") || name.Contains("spike")) damage = 5;
+            else if (name.Contains("armour smash") || name.Contains("armor smash") || name.Contains("overhead slam")) damage = 6;
             else if (name.Contains("sphere") || name.Contains("thread") || name.Contains("silk")
-                || name.Contains("projectile") || name.Contains("orb") || name.Contains("beam")) damage = 3;
-            else damage = 2;
+                || name.Contains("projectile") || name.Contains("orb") || name.Contains("beam")) damage = 4;
+            else damage = 3;
             return damage;
         }
 
@@ -3364,13 +3363,14 @@ namespace EnemyFighting
             if (target == null || damageSettings == null || damageSettings.damageDealt <= 0)
                 return;
 
-            // Each continuous overlap is one attack sequence: full damage on the
-            // first contact, then 25% of the current attack damage on repeat ticks.
+            // Each continuous overlap is one attack sequence. Each repeat removes
+            // 15 percentage points from the original damage: 100%, 85%, 70%,
+            // 55%, 40%, 25%, then 15% for every later hit. Never deal zero.
             // hitsThisContactSequence resets whenever this collider stops overlapping.
             int baseDamage = Mathf.Max(1, damageSettings.damageDealt);
-            int hitDamage = hitsThisContactSequence == 0
-                ? baseDamage
-                : Mathf.Max(1, Mathf.RoundToInt(baseDamage * 0.25f));
+            int damagePercent = Mathf.Max(15, 100 - (15 * hitsThisContactSequence));
+            int hitDamage = Mathf.Max(1,
+                Mathf.RoundToInt(baseDamage * (damagePercent / 100f)));
 
             int hpBefore = target.hp;
             FSMUtility.SendEventToGameObject(target.gameObject, "TAKE DAMAGE");
@@ -3398,7 +3398,7 @@ namespace EnemyFighting
             string sourcePath = EnemyDebugOverlay.GetHierarchyPath(transform);
             string message = "CONTACT HIT: " + sourcePath
                 + " -> " + target.gameObject.name
-                + " | damage=" + hitDamage + (hitsThisContactSequence == 1 ? " (full)" : " (25% repeat)")
+                + " | damage=" + hitDamage + " (" + damagePercent + "% of base)" 
                 + " | HP=" + hpBefore + " -> " + hpAfter
                 + " | collider contact hit count=" + contactHits
                 + " | repeat interval=" + repeatHitInterval.ToString("0.00") + "s";
