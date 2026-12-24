@@ -40,6 +40,7 @@ namespace EnemyFighting
         }
     }
 
+    [DefaultExecutionOrder(10000)]
     internal class EnemyDebugOverlay : MonoBehaviour
     {
         private const float RefreshInterval = 0.5f;
@@ -73,18 +74,19 @@ namespace EnemyFighting
         private int selectedStateIndex;
         private string searchText = "";
         private bool visible = true;
+        private bool spectateActive;
+        private HealthManager spectateTarget;
+        private Camera spectateCamera;
+        private Vector3 spectateOriginalPosition;
+        private float spectateOriginalZoom;
+        private float spectateZoom;
+        private Vector3 spectateVelocity;
         private bool showFsmExportPicker;
         private bool[] fsmExportSelection;
         private HealthManager exportSelectionTarget;
-        private readonly List<GameObject> arenaWalls = new List<GameObject>();
-        private bool wallPlacementMode;
-        private bool wallDragging;
-        private Vector2 wallDragStart;
-        private GameObject wallPreview;
 
                 private void Update()
         {
-            HandleArenaWallPlacement();
             if (fightTestActive && runtimeHitboxScanner != null
                 && Time.unscaledTime >= nextCombatLogSnapshot)
             {
@@ -139,103 +141,82 @@ namespace EnemyFighting
             ScanSpawnedAttackObjects();
         }
 
-        private void HandleArenaWallPlacement()
-        {
-            if (!wallPlacementMode || Camera.main == null)
-                return;
-
-            Vector3 mouseGui = new Vector3(Input.mousePosition.x, Screen.height - Input.mousePosition.y, 0f);
-            if (Input.GetMouseButtonDown(0))
-            {
-                // Keep clicks on the diagnostics panel from placing a wall.
-                if (mouseGui.x <= 472f && mouseGui.y <= 712f)
-                    return;
-
-                wallDragStart = ScreenToWorld(Input.mousePosition);
-                wallDragging = true;
-                CreateWallPreview();
-            }
-
-            if (wallDragging && wallPreview != null)
-                UpdateWallVisual(wallPreview, wallDragStart, ScreenToWorld(Input.mousePosition));
-
-            if (wallDragging && Input.GetMouseButtonUp(0))
-            {
-                UpdateWallVisual(wallPreview, wallDragStart, ScreenToWorld(Input.mousePosition));
-                BoxCollider2D collider = wallPreview != null ? wallPreview.GetComponent<BoxCollider2D>() : null;
-                if (collider != null && collider.size.x * wallPreview.transform.localScale.x >= 0.5f
-                    && collider.size.y * wallPreview.transform.localScale.y >= 0.5f)
-                {
-                    wallPreview.name = "EnemyFighting_ArenaWall";
-                    arenaWalls.Add(wallPreview);
-                    wallPreview = null;
-                }
-                else if (wallPreview != null)
-                {
-                    UnityEngine.Object.Destroy(wallPreview);
-                    wallPreview = null;
-                }
-
-                wallDragging = false;
-            }
-        }
-
-        private Vector2 ScreenToWorld(Vector3 screenPosition)
-        {
-            Camera camera = Camera.main;
-            screenPosition.z = -camera.transform.position.z;
-            Vector3 world = camera.ScreenToWorldPoint(screenPosition);
-            return new Vector2(world.x, world.y);
-        }
-
-        private void CreateWallPreview()
-        {
-            if (wallPreview != null)
-                UnityEngine.Object.Destroy(wallPreview);
-
-            wallPreview = new GameObject("EnemyFighting_ArenaWall_Preview");
-            wallPreview.layer = 8;
-            SpriteRenderer renderer = wallPreview.AddComponent<SpriteRenderer>();
-            renderer.sprite = Sprite.Create(Texture2D.whiteTexture,
-                new Rect(0f, 0f, 1f, 1f), new Vector2(0.5f, 0.5f), 1f);
-            renderer.color = new Color(0.2f, 0.8f, 1f, 0.35f);
-            renderer.sortingOrder = 500;
-            wallPreview.AddComponent<BoxCollider2D>();
-        }
-
-        private void UpdateWallVisual(GameObject wall, Vector2 start, Vector2 end)
-        {
-            if (wall == null)
-                return;
-
-            Vector2 size = new Vector2(Mathf.Max(Mathf.Abs(end.x - start.x), 0.1f),
-                Mathf.Max(Mathf.Abs(end.y - start.y), 0.1f));
-            wall.transform.position = new Vector3((start.x + end.x) * 0.5f,
-                (start.y + end.y) * 0.5f, 0f);
-            wall.transform.localScale = new Vector3(size.x, size.y, 1f);
-            BoxCollider2D collider = wall.GetComponent<BoxCollider2D>();
-            if (collider != null)
-                collider.size = Vector2.one;
-        }
-
-        private void ClearArenaWalls()
-        {
-            if (wallPreview != null)
-                UnityEngine.Object.Destroy(wallPreview);
-            wallPreview = null;
-            wallDragging = false;
-
-            foreach (GameObject wall in arenaWalls)
-                if (wall != null)
-                    UnityEngine.Object.Destroy(wall);
-            arenaWalls.Clear();
-        }
-
         private void OnDestroy()
         {
-            // Restore test-only physics settings and remove temporary arena objects when the mod unloads.
+            // Restore fight and camera state when the mod unloads.
             StopFightTest();
-            ClearArenaWalls();
+            StopSpectating();
+        }
+
+        private void StartSpectating(HealthManager target)
+        {
+            if (!IsValidEnemy(target) || Camera.main == null)
+                return;
+
+            if (!spectateActive)
+            {
+                spectateCamera = Camera.main;
+                spectateOriginalPosition = spectateCamera.transform.position;
+                spectateOriginalZoom = spectateCamera.orthographicSize;
+                spectateZoom = spectateOriginalZoom;
+            }
+            else if (Camera.main != spectateCamera)
+            {
+                spectateCamera = Camera.main;
+                spectateOriginalPosition = spectateCamera.transform.position;
+                spectateOriginalZoom = spectateCamera.orthographicSize;
+                spectateZoom = spectateOriginalZoom;
+            }
+
+            spectateTarget = target;
+            spectateActive = true;
+            spectateVelocity = Vector3.zero;
+        }
+
+        private void StopSpectating()
+        {
+            if (spectateCamera != null)
+            {
+                spectateCamera.transform.position = spectateOriginalPosition;
+                if (spectateCamera.orthographic)
+                    spectateCamera.orthographicSize = spectateOriginalZoom;
+            }
+
+            spectateActive = false;
+            spectateTarget = null;
+            spectateCamera = null;
+            spectateVelocity = Vector3.zero;
+        }
+
+        private void LateUpdate()
+        {
+            if (!spectateActive)
+                return;
+
+            if (!IsValidEnemy(spectateTarget))
+            {
+                StopSpectating();
+                return;
+            }
+
+            if (spectateCamera == null)
+                spectateCamera = Camera.main;
+            if (spectateCamera == null)
+            {
+                StopSpectating();
+                return;
+            }
+
+            Vector3 current = spectateCamera.transform.position;
+            Vector3 destination = new Vector3(spectateTarget.transform.position.x,
+                spectateTarget.transform.position.y, current.z);
+            spectateCamera.transform.position = Vector3.SmoothDamp(current, destination,
+                ref spectateVelocity, 0.12f, Mathf.Infinity, Time.unscaledDeltaTime);
+
+            if (spectateCamera.orthographic)
+                spectateCamera.orthographicSize = Mathf.MoveTowards(
+                    spectateCamera.orthographicSize, spectateZoom,
+                    Time.unscaledDeltaTime * 5f);
         }
 
         private void RefreshEnemies()
@@ -1874,6 +1855,7 @@ namespace EnemyFighting
                 if (enemy == selectedTarget)
                     label = "> " + label;
 
+                GUILayout.BeginHorizontal();
                 if (!fightTestActive && GUILayout.Button(label))
                 {
                     if (selectedTarget != enemy)
@@ -1885,10 +1867,15 @@ namespace EnemyFighting
                         searchText = "";
                     }
                 }
-                else if (fightTestActive)
+                else
                 {
                     GUILayout.Label(label);
                 }
+
+                if (GUILayout.Button(spectateTarget == enemy ? "Watching" : "Watch",
+                    GUILayout.Width(72f)))
+                    StartSpectating(enemy);
+                GUILayout.EndHorizontal();
             }
             GUILayout.EndScrollView();
 
@@ -1919,25 +1906,21 @@ namespace EnemyFighting
 
             DrawFightTestControls();
 
+            GUILayout.Label("Camera spectating:");
+            GUILayout.Label(spectateActive && spectateTarget != null
+                ? "Following: " + spectateTarget.gameObject.name
+                : "Not spectating");
             GUILayout.BeginHorizontal();
-            if (GUILayout.Button(wallPlacementMode ? "Stop Placing Walls" : "Place Arena Wall"))
-            {
-                wallPlacementMode = !wallPlacementMode;
-                wallDragging = false;
-                if (!wallPlacementMode && wallPreview != null)
-                {
-                    UnityEngine.Object.Destroy(wallPreview);
-                    wallPreview = null;
-                }
-            }
-            if (GUILayout.Button("Clear Walls (" + arenaWalls.Count + ")"))
-                ClearArenaWalls();
+            if (GUILayout.Button("Zoom -", GUILayout.Width(75f)))
+                spectateZoom = Mathf.Clamp(spectateZoom + 1f, 2f, 16f);
+            if (GUILayout.Button("Zoom +", GUILayout.Width(75f)))
+                spectateZoom = Mathf.Clamp(spectateZoom - 1f, 2f, 16f);
+            if (GUILayout.Button("Reset Zoom", GUILayout.Width(90f)) && spectateActive
+                && spectateCamera != null)
+                spectateZoom = spectateOriginalZoom;
+            if (GUILayout.Button("Stop Watching", GUILayout.Width(110f)))
+                StopSpectating();
             GUILayout.EndHorizontal();
-            if (wallPlacementMode)
-                GUILayout.Label("Wall placement ON: click and drag in the game view to draw a solid wall. Repeat to build an arena.");
-            else
-                GUILayout.Label("Temporary arena walls: " + arenaWalls.Count);
-
             GUILayout.Label("FSM inspector:");
             DrawInspector();
 
