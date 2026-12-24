@@ -1,0 +1,6346 @@
+Enemy Fighting FSM dump
+Enemy: [Architect] Nosk (36715ec4)
+Health: 680
+
+FSM 1/10: Mimic Spider | Object: [Architect] Nosk (36715ec4)
+  Current state: Roar Loop
+  State: Init
+    - GetOwner
+      storeGameObject: FsmGameObject = [Architect] Nosk (36715ec4) (GameObject)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - SetBoolValue
+      boolVariable: FsmBool = False
+      boolValue: FsmBool = False
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - CustomFsmAction
+      method: <Action>
+      name: null
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - GGCheckIfBossScene
+      bossSceneEvent: FsmEvent = GG BOSS
+      regularSceneEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Idle
+    - CustomFsmAction
+      method: <Action>
+      name: null
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Idle
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetGravity2dScale
+      gameObject: <FsmOwnerDefault>
+      gravityScale: FsmFloat = 2
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Idle
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetBoolValue
+      boolVariable: FsmBool = False
+      boolValue: FsmBool = False
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Idle
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - GetPosition
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector3 = <Vector3>
+      x: FsmFloat = 74.34
+      y: FsmFloat = 0
+      z: FsmFloat = 0
+      space: World
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Idle
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatInRange
+      floatVariable: FsmFloat = 74.34
+      lowerValue: FsmFloat = 88.32
+      upperValue: FsmFloat = 103.78
+      boolVariable: FsmBool = False
+      trueEvent: FsmEvent = NO SPIT
+      falseEvent: null
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Idle
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendRandomEventV3
+      events: <FsmEvent[]>
+      weights: <FsmFloat[]>
+      trackingInts: <FsmInt[]>
+      eventMax: <FsmInt[]>
+      trackingIntsMissed: <FsmInt[]>
+      missedMax: <FsmInt[]>
+      loops: 0
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Idle
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendEventByName
+      eventTarget: <FsmEventTarget>
+      sendEvent: FsmString = ROOF SPIT
+      delay: FsmFloat = 0
+      everyFrame: False
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Idle
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Charge Init
+    - Tk2dPlayAnimationWithEvents
+      gameObject: <FsmOwnerDefault>
+      clipName: FsmString = Charge Antic 1
+      animationTriggerEvent: null
+      animationCompleteEvent: FsmEvent = FINISHED
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Charge Init
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FaceObject
+      objectA: FsmGameObject = [Architect] Nosk (36715ec4) (GameObject)
+      objectB: FsmGameObject = Knight (GameObject)
+      spriteFacesRight: FsmBool = False
+      playNewAnimation: False
+      newAnimationClip: FsmString = 
+      resetFrame: False
+      everyFrame: False
+      xScale: 0
+      vector: null
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Charge Init
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - GetScale
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector3 = <Vector3>
+      xScale: FsmFloat = 0
+      yScale: FsmFloat = 0
+      zScale: FsmFloat = 0
+      space: World
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Charge Init
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetFloatValue
+      floatVariable: FsmFloat = 0
+      floatValue: FsmFloat = -20
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Charge Init
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatMultiply
+      floatVariable: FsmFloat = 0
+      multiplyBy: FsmFloat = 0
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Charge Init
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AudioPlaySimple
+      gameObject: <FsmOwnerDefault>
+      volume: FsmFloat = 1
+      oneShotClip: FsmObject = mimic_spider_short_scream (AudioClip)
+      audio: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Charge Init
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Charge R
+    - AudioPlayInState
+      gameObject: <FsmOwnerDefault>
+      volume: FsmFloat = 1
+      audio: null
+      name: 
+      enabled: False
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Charge R
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AudioPlaySimple
+      gameObject: <FsmOwnerDefault>
+      volume: FsmFloat = 1
+      oneShotClip: <FsmObject>
+      audio: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Charge R
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetVelocity2d
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector2 = <Vector2>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      everyFrame: True
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Charge R
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - GetPosition
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector3 = <Vector3>
+      x: FsmFloat = 74.34
+      y: FsmFloat = 0
+      z: FsmFloat = 0
+      space: World
+      everyFrame: True
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Charge R
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatCompare
+      float1: FsmFloat = 74.34
+      float2: FsmFloat = 115.55
+      tolerance: FsmFloat = 0
+      equal: FsmEvent = FINISHED
+      lessThan: null
+      greaterThan: FsmEvent = FINISHED
+      everyFrame: True
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Charge R
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatTestToBool
+      float1: FsmFloat = 74.34
+      float2: FsmFloat = 0
+      tolerance: FsmFloat = 0
+      equalBool: FsmBool = False
+      lessThanBool: FsmBool = False
+      greaterThanBool: FsmBool = False
+      everyFrame: True
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Charge R
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - BoolAllTrue
+      boolVariables: <FsmBool[]>
+      sendEvent: FsmEvent = SPIT
+      storeResult: FsmBool = False
+      everyFrame: True
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Charge R
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AudioPlayInState
+      gameObject: <FsmOwnerDefault>
+      volume: FsmFloat = 1
+      audio: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Charge R
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetParticleEmission
+      gameObject: <FsmOwnerDefault>
+      emission: FsmBool = True
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Charge R
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Wait
+    - AudioStop
+      gameObject: <FsmOwnerDefault>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Wait
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Tk2dPlayAnimation
+      gameObject: <FsmOwnerDefault>
+      animLibName: FsmString = 
+      clipName: FsmString = Antic
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Wait
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetVelocity2d
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector2 = <Vector2>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      everyFrame: False
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Wait
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Wait
+      time: FsmFloat = 0.5
+      finishEvent: FsmEvent = FINISHED
+      realTime: False
+      startTime: 0
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Wait
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendEventByName
+      eventTarget: <FsmEventTarget>
+      sendEvent: FsmString = CHARGE END
+      delay: FsmFloat = 0
+      everyFrame: False
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Wait
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetParticleEmission
+      gameObject: <FsmOwnerDefault>
+      emission: FsmBool = False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Wait
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Jump Init
+    - FaceObject
+      objectA: FsmGameObject = [Architect] Nosk (36715ec4) (GameObject)
+      objectB: FsmGameObject = Knight (GameObject)
+      spriteFacesRight: FsmBool = False
+      playNewAnimation: False
+      newAnimationClip: FsmString = 
+      resetFrame: False
+      everyFrame: False
+      xScale: 0
+      vector: null
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Jump Init
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - GetScale
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector3 = <Vector3>
+      xScale: FsmFloat = 0
+      yScale: FsmFloat = 0
+      zScale: FsmFloat = 0
+      space: World
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Jump Init
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetFloatValue
+      floatVariable: FsmFloat = 0
+      floatValue: FsmFloat = 114.31
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Jump Init
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatMultiply
+      floatVariable: FsmFloat = 0
+      multiplyBy: FsmFloat = 0
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Jump Init
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Tk2dPlayAnimationWithEvents
+      gameObject: <FsmOwnerDefault>
+      clipName: FsmString = Land
+      animationTriggerEvent: null
+      animationCompleteEvent: FsmEvent = FINISHED
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Jump Init
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Jump
+    - SetVelocity2d
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector2 = <Vector2>
+      x: FsmFloat = 0
+      y: FsmFloat = 40
+      everyFrame: False
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Jump
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Tk2dPlayAnimation
+      gameObject: <FsmOwnerDefault>
+      animLibName: FsmString = 
+      clipName: FsmString = Jump
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Jump
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Wait
+      time: FsmFloat = 0.3
+      finishEvent: FsmEvent = FINISHED
+      realTime: False
+      startTime: 0
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Jump
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Jump Land
+    - SetVelocity2d
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector2 = <Vector2>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      everyFrame: False
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Jump Land
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Tk2dPlayAnimationWithEvents
+      gameObject: <FsmOwnerDefault>
+      clipName: FsmString = Land
+      animationTriggerEvent: FsmEvent = FINISHED
+      animationCompleteEvent: FsmEvent = FINISHED
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Jump Land
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Jump Wait
+    - CheckCollisionSide
+      topHit: FsmBool = False
+      rightHit: FsmBool = False
+      bottomHit: FsmBool = False
+      leftHit: FsmBool = False
+      topHitEvent: null
+      rightHitEvent: null
+      bottomHitEvent: FsmEvent = FINISHED
+      leftHitEvent: null
+      otherLayer: False
+      otherLayerNumber: 0
+      ignoreTriggers: FsmBool = False
+      _proxy: null
+      col2d: null
+      topRays: null
+      rightRays: null
+      bottomRays: null
+      leftRays: null
+      checkUp: False
+      checkDown: False
+      checkLeft: False
+      checkRight: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Jump Wait
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      ... (additional fields omitted)
+  State: Roar Init
+    - Tk2dPlayAnimationWithEvents
+      gameObject: <FsmOwnerDefault>
+      clipName: FsmString = Roar Init
+      animationTriggerEvent: null
+      animationCompleteEvent: FsmEvent = FINISHED
+      _sprite: [Architect] Nosk (36715ec4) (tk2dSpriteAnimator)
+      name: 
+      enabled: True
+      isOpen: True
+      active: True
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Roar Init
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - SetGameObject
+      variable: FsmGameObject = Area Title (GameObject)
+      gameObject: FsmGameObject = Area Title (GameObject)
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Roar Init
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - ActivateGameObject
+      gameObject: <FsmOwnerDefault>
+      activate: FsmBool = True
+      recursive: FsmBool = False
+      resetOnExit: False
+      everyFrame: False
+      activatedGameObject: Area Title (GameObject)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Roar Init
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - SetFsmBool
+      gameObject: <FsmOwnerDefault>
+      fsmName: FsmString = 
+      variableName: FsmString = Visited
+      setValue: FsmBool = True
+      everyFrame: False
+      goLastFrame: Area Title (GameObject)
+      fsmNameLastFrame: 
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Roar Init
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - SetFsmBool
+      gameObject: <FsmOwnerDefault>
+      fsmName: FsmString = 
+      variableName: FsmString = Display Right
+      setValue: FsmBool = True
+      everyFrame: False
+      goLastFrame: Area Title (GameObject)
+      fsmNameLastFrame: 
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Roar Init
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - SetFsmString
+      gameObject: <FsmOwnerDefault>
+      fsmName: FsmString = 
+      variableName: FsmString = Area Event
+      setValue: FsmString = MIMIC_SPIDER
+      everyFrame: False
+      goLastFrame: Area Title (GameObject)
+      fsmNameLastFrame: 
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Roar Init
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+  State: Roar Loop
+    - Tk2dPlayAnimation
+      gameObject: <FsmOwnerDefault>
+      animLibName: FsmString = 
+      clipName: FsmString = Roar Loop
+      _sprite: [Architect] Nosk (36715ec4) (tk2dSpriteAnimator)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Roar Loop
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - Wait
+      time: FsmFloat = 1
+      finishEvent: FsmEvent = FINISHED
+      realTime: False
+      startTime: 1462.913
+      timer: 0.4118224
+      name: 
+      enabled: True
+      isOpen: True
+      active: True
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Roar Loop
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - SetFsmGameObject
+      gameObject: <FsmOwnerDefault>
+      fsmName: FsmString = Roar Lock
+      variableName: FsmString = Roar Object
+      setValue: FsmGameObject = [Architect] Nosk (36715ec4) (GameObject)
+      everyFrame: False
+      goLastFrame: null
+      fsmNameLastFrame: null
+      name: 
+      enabled: False
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Roar Loop
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendEventByName
+      eventTarget: <FsmEventTarget>
+      sendEvent: FsmString = ROAR ENTER
+      delay: FsmFloat = 0
+      everyFrame: False
+      delayedEvent: null
+      name: 
+      enabled: False
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Roar Loop
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AudioPlaySimple
+      gameObject: <FsmOwnerDefault>
+      volume: FsmFloat = 1
+      oneShotClip: FsmObject = mimic_spider_scream (AudioClip)
+      audio: [Architect] Nosk (36715ec4) (AudioSource)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Roar Loop
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - CreateObject
+      gameObject: FsmGameObject = Roar Wave Emitter (GameObject)
+      spawnPoint: FsmGameObject = Roar Point (GameObject)
+      position: FsmVector3 = <Vector3>
+      rotation: FsmVector3 = <Vector3>
+      storeObject: FsmGameObject = Roar Wave Emitter(Clone) (GameObject)
+      networkInstantiate: FsmBool = False
+      networkGroup: FsmInt = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Roar Loop
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - SetParent
+      gameObject: <FsmOwnerDefault>
+      parent: FsmGameObject = [Architect] Nosk (36715ec4) (GameObject)
+      resetLocalPosition: FsmBool = False
+      resetLocalRotation: FsmBool = False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Roar Loop
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+  State: Roar Finish
+    - SendEventByName
+      eventTarget: <FsmEventTarget>
+      sendEvent: FsmString = END
+      delay: FsmFloat = 0
+      everyFrame: False
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Roar Finish
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendEventByName
+      eventTarget: <FsmEventTarget>
+      sendEvent: FsmString = ROAR EXIT
+      delay: FsmFloat = 0
+      everyFrame: False
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Roar Finish
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Tk2dPlayAnimationWithEvents
+      gameObject: <FsmOwnerDefault>
+      clipName: FsmString = Roar Finish
+      animationTriggerEvent: null
+      animationCompleteEvent: FsmEvent = FINISHED
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Roar Finish
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Hollow Idle
+    - BoolTest
+      boolVariable: FsmBool = True
+      isTrue: FsmEvent = TRANSFORM
+      isFalse: null
+      everyFrame: True
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Hollow Idle
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Trans 1
+    - TransitionToAudioSnapshot
+      snapshot: FsmObject = Normal (AudioMixerSnapshot)
+      transitionTime: FsmFloat = 0
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Trans 1
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AudioPlayerOneShotSingle
+      audioPlayer: FsmGameObject = Audio Player Actor (GameObject)
+      spawnPoint: FsmGameObject = [Architect] Nosk (36715ec4) (GameObject)
+      audioClip: FsmObject = mimic_spider_scream (AudioClip)
+      pitchMin: FsmFloat = 1
+      pitchMax: FsmFloat = 1
+      volume: FsmFloat = 1
+      delay: FsmFloat = 0
+      storePlayer: <FsmGameObject>
+      audio: null
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Trans 1
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AudioPlaySimple
+      gameObject: <FsmOwnerDefault>
+      volume: FsmFloat = 1
+      oneShotClip: FsmObject = mimic_spider_transormation_stage_1 (AudioClip)
+      audio: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Trans 1
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendEventByName
+      eventTarget: <FsmEventTarget>
+      sendEvent: FsmString = MIMIC SPIDER
+      delay: FsmFloat = 0
+      everyFrame: False
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Trans 1
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - ApplyMusicCue
+      musicCue: FsmObject = MimicSpider (MusicCue)
+      delayTime: FsmFloat = 0
+      transitionTime: FsmFloat = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Trans 1
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendEventByName
+      eventTarget: <FsmEventTarget>
+      sendEvent: FsmString = BATTLE START
+      delay: FsmFloat = 0
+      everyFrame: False
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Trans 1
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Tk2dPlayAnimation
+      gameObject: <FsmOwnerDefault>
+      animLibName: FsmString = 
+      clipName: FsmString = Transform 1
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Trans 1
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetFsmGameObject
+      gameObject: <FsmOwnerDefault>
+      fsmName: FsmString = Roar Lock
+      variableName: FsmString = Roar Object
+      setValue: FsmGameObject = [Architect] Nosk (36715ec4) (GameObject)
+      everyFrame: False
+      goLastFrame: null
+      fsmNameLastFrame: null
+      name: 
+      enabled: False
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Trans 1
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendEventByName
+      eventTarget: <FsmEventTarget>
+      sendEvent: FsmString = ROAR ENTER
+      delay: FsmFloat = 0
+      everyFrame: False
+      delayedEvent: null
+      name: 
+      enabled: False
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Trans 1
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - CreateObject
+      gameObject: FsmGameObject = Roar Wave Emitter (GameObject)
+      spawnPoint: FsmGameObject = Knight Idle (GameObject)
+      position: FsmVector3 = <Vector3>
+      rotation: FsmVector3 = <Vector3>
+      storeObject: FsmGameObject = Roar Wave Emitter(Clone) (GameObject)
+      networkInstantiate: FsmBool = False
+      networkGroup: FsmInt = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Trans 1
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetParent
+      gameObject: <FsmOwnerDefault>
+      parent: FsmGameObject = [Architect] Nosk (36715ec4) (GameObject)
+      resetLocalPosition: FsmBool = False
+      resetLocalRotation: FsmBool = False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Trans 1
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - ActivateGameObject
+      gameObject: <FsmOwnerDefault>
+      activate: FsmBool = False
+      recursive: FsmBool = False
+      resetOnExit: False
+      everyFrame: False
+      activatedGameObject: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Trans 1
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Wait
+      time: FsmFloat = 3
+      finishEvent: FsmEvent = FINISHED
+      realTime: False
+      startTime: 0
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Trans 1
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetMeshRenderer
+      gameObject: <FsmOwnerDefault>
+      active: FsmBool = True
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Trans 1
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AudioPlaySimple
+      gameObject: <FsmOwnerDefault>
+      volume: FsmFloat = 1
+      oneShotClip: <FsmObject>
+      audio: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Trans 1
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Trans 2
+    - Tk2dPlayAnimation
+      gameObject: <FsmOwnerDefault>
+      animLibName: FsmString = 
+      clipName: FsmString = Transform 2
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Trans 2
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AudioPlaySimple
+      gameObject: <FsmOwnerDefault>
+      volume: FsmFloat = 1
+      oneShotClip: FsmObject = mimic_spider_transormation_stage_2 (AudioClip)
+      audio: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Trans 2
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Wait
+      time: FsmFloat = 2
+      finishEvent: FsmEvent = FINISHED
+      realTime: False
+      startTime: 0
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Trans 2
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Trans 3
+    - Tk2dPlayAnimation
+      gameObject: <FsmOwnerDefault>
+      animLibName: FsmString = 
+      clipName: FsmString = Transform 3
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Trans 3
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AudioPlaySimple
+      gameObject: <FsmOwnerDefault>
+      volume: FsmFloat = 1
+      oneShotClip: FsmObject = mimic_spider_transormation_stage_3 (AudioClip)
+      audio: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Trans 3
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Wait
+      time: FsmFloat = 2
+      finishEvent: FsmEvent = FINISHED
+      realTime: False
+      startTime: 0
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Trans 3
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Trans 4
+    - Tk2dPlayAnimation
+      gameObject: <FsmOwnerDefault>
+      animLibName: FsmString = 
+      clipName: FsmString = Transform 4
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Trans 4
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Wait
+      time: FsmFloat = 2
+      finishEvent: FsmEvent = FINISHED
+      realTime: False
+      startTime: 0
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Trans 4
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AudioPlaySimple
+      gameObject: <FsmOwnerDefault>
+      volume: FsmFloat = 1
+      oneShotClip: FsmObject = mimic_spider_transormation_stage_4 (AudioClip)
+      audio: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Trans 4
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Trans 5
+    - Tk2dPlayAnimation
+      gameObject: <FsmOwnerDefault>
+      animLibName: FsmString = 
+      clipName: FsmString = Transform 5
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Trans 5
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Wait
+      time: FsmFloat = 2
+      finishEvent: FsmEvent = FINISHED
+      realTime: False
+      startTime: 0
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Trans 5
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AudioPlaySimple
+      gameObject: <FsmOwnerDefault>
+      volume: FsmFloat = 1
+      oneShotClip: FsmObject = mimic_spider_transormation_stage_5 (AudioClip)
+      audio: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Trans 5
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Roar End
+    - SendEventByName
+      eventTarget: <FsmEventTarget>
+      sendEvent: FsmString = END
+      delay: FsmFloat = 0
+      everyFrame: False
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Roar End
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetInvincible
+      target: <FsmOwnerDefault>
+      Invincible: FsmBool = False
+      InvincibleFromDirection: FsmInt = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Roar End
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AudioStop
+      gameObject: <FsmOwnerDefault>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Roar End
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Jump Antic
+    - Tk2dPlayAnimationWithEvents
+      gameObject: <FsmOwnerDefault>
+      clipName: FsmString = Antic
+      animationTriggerEvent: null
+      animationCompleteEvent: FsmEvent = FINISHED
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Jump Antic
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Launch
+    - AudioPlaySimple
+      gameObject: <FsmOwnerDefault>
+      volume: FsmFloat = 1
+      oneShotClip: FsmObject = mimic_spider_jump (AudioClip)
+      audio: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Launch
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Tk2dPlayAnimation
+      gameObject: <FsmOwnerDefault>
+      animLibName: FsmString = 
+      clipName: FsmString = Jump
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Launch
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetVelocity2d
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector2 = <Vector2>
+      x: FsmFloat = 16.49
+      y: FsmFloat = 55
+      everyFrame: False
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Launch
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - NextFrameEvent
+      sendEvent: FsmEvent = FINISHED
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Launch
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Aim Jump
+    - GetPosition
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector3 = <Vector3>
+      x: FsmFloat = 74.34
+      y: FsmFloat = 0
+      z: FsmFloat = 0
+      space: World
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Aim Jump
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - RandomFloat
+      min: FsmFloat = 73.39
+      max: FsmFloat = 115.55
+      storeResult: FsmFloat = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Aim Jump
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatOperator
+      float1: FsmFloat = 0
+      float2: FsmFloat = 74.34
+      operation: Subtract
+      storeResult: FsmFloat = 16.49
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Aim Jump
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatMultiply
+      floatVariable: FsmFloat = 16.49
+      multiplyBy: FsmFloat = 1.65
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Aim Jump
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatClamp
+      floatVariable: FsmFloat = 16.49
+      minValue: FsmFloat = -20
+      maxValue: FsmFloat = 20
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Aim Jump
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatCompare
+      float1: FsmFloat = 16.49
+      float2: FsmFloat = 0
+      tolerance: FsmFloat = 0
+      equal: FsmEvent = LEFT
+      lessThan: FsmEvent = LEFT
+      greaterThan: FsmEvent = RIGHT
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Aim Jump
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Rising
+    - GetVelocity2d
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector2 = <Vector2>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      space: World
+      everyFrame: True
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: False
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Rising
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatMultiplyV2
+      floatVariable: FsmFloat = 0
+      multiplyBy: FsmFloat = 0.7
+      everyFrame: True
+      fixedUpdate: True
+      name: 
+      enabled: False
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Rising
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetVelocity2d
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector2 = <Vector2>
+      x: FsmFloat = 16.49
+      y: FsmFloat = 0
+      everyFrame: True
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: False
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Rising
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatCompare
+      float1: FsmFloat = 0
+      float2: FsmFloat = 0
+      tolerance: FsmFloat = 0
+      equal: FsmEvent = FINISHED
+      lessThan: FsmEvent = FINISHED
+      greaterThan: null
+      everyFrame: True
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Rising
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Falling
+    - GetVelocity2d
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector2 = <Vector2>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      space: World
+      everyFrame: True
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: False
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Falling
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatDivideV2
+      floatVariable: FsmFloat = 0
+      divideBy: FsmFloat = 0.7
+      everyFrame: True
+      fixedUpdate: True
+      name: 
+      enabled: False
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Falling
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetVelocity2d
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector2 = <Vector2>
+      x: FsmFloat = 16.49
+      y: FsmFloat = 0
+      everyFrame: True
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: False
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Falling
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - CheckCollisionSideEnter
+      topHit: FsmBool = False
+      rightHit: FsmBool = False
+      bottomHit: FsmBool = False
+      leftHit: FsmBool = False
+      topHitEvent: null
+      rightHitEvent: null
+      bottomHitEvent: FsmEvent = LAND
+      leftHitEvent: null
+      otherLayer: False
+      otherLayerNumber: 0
+      ignoreTriggers: FsmBool = False
+      _proxy: null
+      col2d: null
+      topRays: null
+      rightRays: null
+      bottomRays: null
+      leftRays: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Falling
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - CheckCollisionSide
+      topHit: FsmBool = False
+      rightHit: FsmBool = False
+      bottomHit: FsmBool = False
+      leftHit: FsmBool = False
+      topHitEvent: null
+      rightHitEvent: null
+      bottomHitEvent: FsmEvent = LAND
+      leftHitEvent: null
+      otherLayer: False
+      otherLayerNumber: 0
+      ignoreTriggers: FsmBool = False
+      _proxy: null
+      col2d: null
+      topRays: null
+      rightRays: null
+      bottomRays: null
+      leftRays: null
+      checkUp: False
+      checkDown: False
+      checkLeft: False
+      checkRight: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Falling
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      ... (additional fields omitted)
+  State: Land 2
+    - CustomFsmAction
+      method: <Action>
+      name: null
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Land 2
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AudioPlaySimple
+      gameObject: <FsmOwnerDefault>
+      volume: FsmFloat = 1
+      oneShotClip: FsmObject = mimic_spider_land (AudioClip)
+      audio: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Land 2
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetVelocity2d
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector2 = <Vector2>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      everyFrame: False
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Land 2
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Tk2dPlayAnimationWithEvents
+      gameObject: <FsmOwnerDefault>
+      clipName: FsmString = Land
+      animationTriggerEvent: null
+      animationCompleteEvent: FsmEvent = FINISHED
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Land 2
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendEventByName
+      eventTarget: <FsmEventTarget>
+      sendEvent: FsmString = AverageShake
+      delay: FsmFloat = 0
+      everyFrame: False
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Land 2
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - ActivateGameObject
+      gameObject: <FsmOwnerDefault>
+      activate: FsmBool = True
+      recursive: FsmBool = False
+      resetOnExit: False
+      everyFrame: False
+      activatedGameObject: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Land 2
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - PlayParticleEmitter
+      gameObject: <FsmOwnerDefault>
+      emit: FsmInt = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Land 2
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Face L
+    - SetScale
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector3 = <Vector3>
+      x: FsmFloat = 1
+      y: FsmFloat = 0
+      z: FsmFloat = 0
+      everyFrame: False
+      lateUpdate: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Face L
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Face R
+    - SetScale
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector3 = <Vector3>
+      x: FsmFloat = -1
+      y: FsmFloat = 0
+      z: FsmFloat = 0
+      everyFrame: False
+      lateUpdate: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Face R
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Charge Start
+    - SetBoolValue
+      boolVariable: FsmBool = False
+      boolValue: FsmBool = False
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Charge Start
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Tk2dPlayAnimation
+      gameObject: <FsmOwnerDefault>
+      animLibName: FsmString = 
+      clipName: FsmString = Run
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Charge Start
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendEventByName
+      eventTarget: <FsmEventTarget>
+      sendEvent: FsmString = CHARGE START
+      delay: FsmFloat = 0
+      everyFrame: False
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Charge Start
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatCompare
+      float1: FsmFloat = 0
+      float2: FsmFloat = 0
+      tolerance: FsmFloat = 0
+      equal: null
+      lessThan: FsmEvent = LEFT
+      greaterThan: FsmEvent = RIGHT
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Charge Start
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Charge L
+    - AudioPlayInState
+      gameObject: <FsmOwnerDefault>
+      volume: FsmFloat = 1
+      audio: null
+      name: 
+      enabled: False
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Charge L
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AudioPlaySimple
+      gameObject: <FsmOwnerDefault>
+      volume: FsmFloat = 1
+      oneShotClip: <FsmObject>
+      audio: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Charge L
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AudioPlayInState
+      gameObject: <FsmOwnerDefault>
+      volume: FsmFloat = 1
+      audio: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Charge L
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetVelocity2d
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector2 = <Vector2>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      everyFrame: True
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Charge L
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - GetPosition
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector3 = <Vector3>
+      x: FsmFloat = 74.34
+      y: FsmFloat = 0
+      z: FsmFloat = 0
+      space: World
+      everyFrame: True
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Charge L
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatCompare
+      float1: FsmFloat = 74.34
+      float2: FsmFloat = 73.39
+      tolerance: FsmFloat = 0
+      equal: FsmEvent = FINISHED
+      lessThan: FsmEvent = FINISHED
+      greaterThan: null
+      everyFrame: True
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Charge L
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatTestToBool
+      float1: FsmFloat = 74.34
+      float2: FsmFloat = 0
+      tolerance: FsmFloat = 0
+      equalBool: FsmBool = False
+      lessThanBool: FsmBool = False
+      greaterThanBool: FsmBool = False
+      everyFrame: True
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Charge L
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - BoolAllTrue
+      boolVariables: <FsmBool[]>
+      sendEvent: FsmEvent = SPIT
+      storeResult: FsmBool = False
+      everyFrame: True
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Charge L
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetParticleEmission
+      gameObject: <FsmOwnerDefault>
+      emission: FsmBool = True
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Charge L
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: C Antic 2
+    - Tk2dPlayAnimationWithEvents
+      gameObject: <FsmOwnerDefault>
+      clipName: FsmString = Charge Antic 2
+      animationTriggerEvent: null
+      animationCompleteEvent: FsmEvent = FINISHED
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = C Antic 2
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - ActivateGameObject
+      gameObject: <FsmOwnerDefault>
+      activate: FsmBool = False
+      recursive: FsmBool = False
+      resetOnExit: False
+      everyFrame: False
+      activatedGameObject: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = C Antic 2
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - ActivateGameObject
+      gameObject: <FsmOwnerDefault>
+      activate: FsmBool = True
+      recursive: FsmBool = False
+      resetOnExit: False
+      everyFrame: False
+      activatedGameObject: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = C Antic 2
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: C Antic 3
+    - Tk2dPlayAnimationWithEvents
+      gameObject: <FsmOwnerDefault>
+      clipName: FsmString = Charge Antic 3
+      animationTriggerEvent: null
+      animationCompleteEvent: FsmEvent = FINISHED
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = C Antic 3
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - ActivateGameObject
+      gameObject: <FsmOwnerDefault>
+      activate: FsmBool = True
+      recursive: FsmBool = False
+      resetOnExit: False
+      everyFrame: False
+      activatedGameObject: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = C Antic 3
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - ActivateGameObject
+      gameObject: <FsmOwnerDefault>
+      activate: FsmBool = False
+      recursive: FsmBool = False
+      resetOnExit: False
+      everyFrame: False
+      activatedGameObject: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = C Antic 3
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Encountered
+    - ActivateGameObject
+      gameObject: <FsmOwnerDefault>
+      activate: FsmBool = False
+      recursive: FsmBool = False
+      resetOnExit: False
+      everyFrame: False
+      activatedGameObject: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Encountered
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetMeshRenderer
+      gameObject: <FsmOwnerDefault>
+      active: FsmBool = True
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Encountered
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Tk2dPlayAnimation
+      gameObject: <FsmOwnerDefault>
+      animLibName: FsmString = 
+      clipName: FsmString = Idle
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Encountered
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - BoolTest
+      boolVariable: FsmBool = True
+      isTrue: FsmEvent = WAKE
+      isFalse: null
+      everyFrame: True
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Encountered
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetPosition
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector3 = <Vector3>
+      x: FsmFloat = 116.22
+      y: FsmFloat = 6.95
+      z: FsmFloat = 0
+      space: Self
+      everyFrame: False
+      lateUpdate: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Encountered
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Wake
+    - SetInvincible
+      target: <FsmOwnerDefault>
+      Invincible: FsmBool = False
+      InvincibleFromDirection: FsmInt = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Wake
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - TransitionToAudioSnapshot
+      snapshot: FsmObject = Normal (AudioMixerSnapshot)
+      transitionTime: FsmFloat = 0
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Wake
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - ApplyMusicCue
+      musicCue: FsmObject = MimicSpider (MusicCue)
+      delayTime: FsmFloat = 0
+      transitionTime: FsmFloat = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Wake
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendEventByName
+      eventTarget: <FsmEventTarget>
+      sendEvent: FsmString = MIMIC SPIDER
+      delay: FsmFloat = 0
+      everyFrame: False
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Wake
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendEventByName
+      eventTarget: <FsmEventTarget>
+      sendEvent: FsmString = BATTLE START
+      delay: FsmFloat = 0
+      everyFrame: False
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Wake
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendRandomEvent
+      events: <FsmEvent[]>
+      weights: <FsmFloat[]>
+      delay: FsmFloat = 0
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Wake
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Spit Antic
+    - SetPosition
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector3 = <Vector3>
+      x: FsmFloat = 0
+      y: FsmFloat = 8.84
+      z: FsmFloat = 0
+      space: World
+      everyFrame: False
+      lateUpdate: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Spit Antic
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetParticleEmission
+      gameObject: <FsmOwnerDefault>
+      emission: FsmBool = False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Spit Antic
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendEventByName
+      eventTarget: <FsmEventTarget>
+      sendEvent: FsmString = EnemyKillShake
+      delay: FsmFloat = 0
+      everyFrame: False
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Spit Antic
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Tk2dPlayAnimation
+      gameObject: <FsmOwnerDefault>
+      animLibName: FsmString = 
+      clipName: FsmString = Death
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Spit Antic
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AudioPlayerOneShotSingle
+      audioPlayer: FsmGameObject = Audio Player Actor (GameObject)
+      spawnPoint: FsmGameObject = [Architect] Nosk (36715ec4) (GameObject)
+      audioClip: FsmObject = mimic_spider_scream (AudioClip)
+      pitchMin: FsmFloat = 1
+      pitchMax: FsmFloat = 1
+      volume: FsmFloat = 1
+      delay: FsmFloat = 0
+      storePlayer: <FsmGameObject>
+      audio: null
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Spit Antic
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AudioPlayerOneShotSingle
+      audioPlayer: FsmGameObject = Audio Player Actor (GameObject)
+      spawnPoint: FsmGameObject = [Architect] Nosk (36715ec4) (GameObject)
+      audioClip: FsmObject = mimic_spider_transormation_stage_4 (AudioClip)
+      pitchMin: FsmFloat = 1
+      pitchMax: FsmFloat = 1
+      volume: FsmFloat = 1
+      delay: FsmFloat = 0
+      storePlayer: <FsmGameObject>
+      audio: null
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Spit Antic
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Wait
+      time: FsmFloat = 0.4
+      finishEvent: FsmEvent = FINISHED
+      realTime: False
+      startTime: 0
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Spit Antic
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FaceObject
+      objectA: FsmGameObject = [Architect] Nosk (36715ec4) (GameObject)
+      objectB: FsmGameObject = Knight (GameObject)
+      spriteFacesRight: FsmBool = False
+      playNewAnimation: False
+      newAnimationClip: FsmString = 
+      resetFrame: False
+      everyFrame: False
+      xScale: 0
+      vector: null
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Spit Antic
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetVelocity2d
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector2 = <Vector2>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      everyFrame: False
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Spit Antic
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Spit 1
+    - Wait
+      time: FsmFloat = 0.1
+      finishEvent: FsmEvent = FINISHED
+      realTime: False
+      startTime: 0
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Spit 1
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FlingObjectsFromGlobalPool
+      gameObject: FsmGameObject = Vomit Glob Nosk (GameObject)
+      spawnPoint: FsmGameObject = Shoot Point (GameObject)
+      position: FsmVector3 = <Vector3>
+      spawnMin: FsmInt = 3
+      spawnMax: FsmInt = 3
+      speedMin: FsmFloat = 10
+      speedMax: FsmFloat = 10
+      angleMin: FsmFloat = 200
+      angleMax: FsmFloat = 210
+      originVariationX: FsmFloat = 0
+      originVariationY: FsmFloat = 0
+      FSM: FsmString = 
+      FSMEvent: FsmString = 
+      vectorX: 0
+      vectorY: 0
+      originAdjusted: False
+      rb2d: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Spit 1
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FlingObjectsFromGlobalPool
+      gameObject: FsmGameObject = Vomit Glob Nosk (GameObject)
+      spawnPoint: FsmGameObject = Shoot Point (GameObject)
+      position: FsmVector3 = <Vector3>
+      spawnMin: FsmInt = 3
+      spawnMax: FsmInt = 3
+      speedMin: FsmFloat = 10
+      speedMax: FsmFloat = 10
+      angleMin: FsmFloat = 330
+      angleMax: FsmFloat = 340
+      originVariationX: FsmFloat = 0
+      originVariationY: FsmFloat = 0
+      FSM: FsmString = 
+      FSMEvent: FsmString = 
+      vectorX: 0
+      vectorY: 0
+      originAdjusted: False
+      rb2d: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Spit 1
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AudioPlayerOneShotSingle
+      audioPlayer: FsmGameObject = Audio Player Actor (GameObject)
+      spawnPoint: FsmGameObject = [Architect] Nosk (36715ec4) (GameObject)
+      audioClip: FsmObject = mawlek_spit_b (AudioClip)
+      pitchMin: FsmFloat = 1
+      pitchMax: FsmFloat = 1
+      volume: FsmFloat = 1
+      delay: FsmFloat = 0
+      storePlayer: <FsmGameObject>
+      audio: null
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Spit 1
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Spit 2
+    - Wait
+      time: FsmFloat = 0.1
+      finishEvent: FsmEvent = FINISHED
+      realTime: False
+      startTime: 0
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Spit 2
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FlingObjectsFromGlobalPoolVel
+      gameObject: FsmGameObject = Vomit Glob Nosk (GameObject)
+      spawnPoint: FsmGameObject = Shoot Point (GameObject)
+      position: FsmVector3 = <Vector3>
+      spawnMin: FsmInt = 2
+      spawnMax: FsmInt = 2
+      speedMinX: FsmFloat = -8
+      speedMaxX: FsmFloat = -6
+      speedMinY: FsmFloat = 17
+      speedMaxY: FsmFloat = 20
+      originVariationX: FsmFloat = 0
+      originVariationY: FsmFloat = 0
+      vectorX: 0
+      vectorY: 0
+      originAdjusted: False
+      rb2d: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Spit 2
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FlingObjectsFromGlobalPoolVel
+      gameObject: FsmGameObject = Vomit Glob Nosk (GameObject)
+      spawnPoint: FsmGameObject = Shoot Point (GameObject)
+      position: FsmVector3 = <Vector3>
+      spawnMin: FsmInt = 2
+      spawnMax: FsmInt = 2
+      speedMinX: FsmFloat = 6
+      speedMaxX: FsmFloat = 8
+      speedMinY: FsmFloat = 18.5
+      speedMaxY: FsmFloat = 20
+      originVariationX: FsmFloat = 0
+      originVariationY: FsmFloat = 0
+      vectorX: 0
+      vectorY: 0
+      originAdjusted: False
+      rb2d: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Spit 2
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AudioPlayerOneShotSingle
+      audioPlayer: FsmGameObject = Audio Player Actor (GameObject)
+      spawnPoint: FsmGameObject = [Architect] Nosk (36715ec4) (GameObject)
+      audioClip: FsmObject = mawlek_spit_b (AudioClip)
+      pitchMin: FsmFloat = 1.1
+      pitchMax: FsmFloat = 1.1
+      volume: FsmFloat = 1
+      delay: FsmFloat = 0
+      storePlayer: <FsmGameObject>
+      audio: null
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Spit 2
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Spit Recover
+    - Tk2dPlayAnimationWithEvents
+      gameObject: <FsmOwnerDefault>
+      clipName: FsmString = Roar Finish
+      animationTriggerEvent: null
+      animationCompleteEvent: FsmEvent = FINISHED
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Spit Recover
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetBoolValue
+      boolVariable: FsmBool = False
+      boolValue: FsmBool = False
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Spit Recover
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Spit 3
+    - Wait
+      time: FsmFloat = 0.1
+      finishEvent: FsmEvent = FINISHED
+      realTime: False
+      startTime: 0
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Spit 3
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FlingObjectsFromGlobalPoolVel
+      gameObject: FsmGameObject = Vomit Glob Nosk (GameObject)
+      spawnPoint: FsmGameObject = Shoot Point (GameObject)
+      position: FsmVector3 = <Vector3>
+      spawnMin: FsmInt = 2
+      spawnMax: FsmInt = 2
+      speedMinX: FsmFloat = -14
+      speedMaxX: FsmFloat = -12
+      speedMinY: FsmFloat = 17
+      speedMaxY: FsmFloat = 20
+      originVariationX: FsmFloat = 0
+      originVariationY: FsmFloat = 0
+      vectorX: 0
+      vectorY: 0
+      originAdjusted: False
+      rb2d: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Spit 3
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FlingObjectsFromGlobalPoolVel
+      gameObject: FsmGameObject = Vomit Glob Nosk (GameObject)
+      spawnPoint: FsmGameObject = Shoot Point (GameObject)
+      position: FsmVector3 = <Vector3>
+      spawnMin: FsmInt = 2
+      spawnMax: FsmInt = 2
+      speedMinX: FsmFloat = 12
+      speedMaxX: FsmFloat = 14
+      speedMinY: FsmFloat = 18.5
+      speedMaxY: FsmFloat = 20
+      originVariationX: FsmFloat = 0
+      originVariationY: FsmFloat = 0
+      vectorX: 0
+      vectorY: 0
+      originAdjusted: False
+      rb2d: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Spit 3
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AudioPlayerOneShotSingle
+      audioPlayer: FsmGameObject = Audio Player Actor (GameObject)
+      spawnPoint: FsmGameObject = [Architect] Nosk (36715ec4) (GameObject)
+      audioClip: FsmObject = mawlek_spit_b (AudioClip)
+      pitchMin: FsmFloat = 1.2
+      pitchMax: FsmFloat = 1.2
+      volume: FsmFloat = 1
+      delay: FsmFloat = 0
+      storePlayer: <FsmGameObject>
+      audio: null
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Spit 3
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Spit 4
+    - Wait
+      time: FsmFloat = 0.1
+      finishEvent: FsmEvent = FINISHED
+      realTime: False
+      startTime: 0
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Spit 4
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FlingObjectsFromGlobalPoolVel
+      gameObject: FsmGameObject = Vomit Glob Nosk (GameObject)
+      spawnPoint: FsmGameObject = Shoot Point (GameObject)
+      position: FsmVector3 = <Vector3>
+      spawnMin: FsmInt = 2
+      spawnMax: FsmInt = 2
+      speedMinX: FsmFloat = -20
+      speedMaxX: FsmFloat = -18
+      speedMinY: FsmFloat = 17
+      speedMaxY: FsmFloat = 20
+      originVariationX: FsmFloat = 0
+      originVariationY: FsmFloat = 0
+      vectorX: 0
+      vectorY: 0
+      originAdjusted: False
+      rb2d: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Spit 4
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FlingObjectsFromGlobalPoolVel
+      gameObject: FsmGameObject = Vomit Glob Nosk (GameObject)
+      spawnPoint: FsmGameObject = Shoot Point (GameObject)
+      position: FsmVector3 = <Vector3>
+      spawnMin: FsmInt = 2
+      spawnMax: FsmInt = 2
+      speedMinX: FsmFloat = 18
+      speedMaxX: FsmFloat = 20
+      speedMinY: FsmFloat = 18.5
+      speedMaxY: FsmFloat = 20
+      originVariationX: FsmFloat = 0
+      originVariationY: FsmFloat = 0
+      vectorX: 0
+      vectorY: 0
+      originAdjusted: False
+      rb2d: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Spit 4
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AudioPlayerOneShotSingle
+      audioPlayer: FsmGameObject = Audio Player Actor (GameObject)
+      spawnPoint: FsmGameObject = [Architect] Nosk (36715ec4) (GameObject)
+      audioClip: FsmObject = mawlek_spit_b (AudioClip)
+      pitchMin: FsmFloat = 1.3
+      pitchMax: FsmFloat = 1.3
+      volume: FsmFloat = 1
+      delay: FsmFloat = 0
+      storePlayer: <FsmGameObject>
+      audio: null
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Spit 4
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Spit 5
+    - Wait
+      time: FsmFloat = 0.2
+      finishEvent: FsmEvent = FINISHED
+      realTime: False
+      startTime: 0
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Spit 5
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FlingObjectsFromGlobalPoolVel
+      gameObject: FsmGameObject = Vomit Glob Nosk (GameObject)
+      spawnPoint: FsmGameObject = Shoot Point (GameObject)
+      position: FsmVector3 = <Vector3>
+      spawnMin: FsmInt = 2
+      spawnMax: FsmInt = 2
+      speedMinX: FsmFloat = -27
+      speedMaxX: FsmFloat = -24
+      speedMinY: FsmFloat = 17
+      speedMaxY: FsmFloat = 20
+      originVariationX: FsmFloat = 0
+      originVariationY: FsmFloat = 0
+      vectorX: 0
+      vectorY: 0
+      originAdjusted: False
+      rb2d: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Spit 5
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FlingObjectsFromGlobalPoolVel
+      gameObject: FsmGameObject = Vomit Glob Nosk (GameObject)
+      spawnPoint: FsmGameObject = Shoot Point (GameObject)
+      position: FsmVector3 = <Vector3>
+      spawnMin: FsmInt = 2
+      spawnMax: FsmInt = 2
+      speedMinX: FsmFloat = 24
+      speedMaxX: FsmFloat = 20
+      speedMinY: FsmFloat = 18.5
+      speedMaxY: FsmFloat = 27
+      originVariationX: FsmFloat = 0
+      originVariationY: FsmFloat = 0
+      vectorX: 0
+      vectorY: 0
+      originAdjusted: False
+      rb2d: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Spit 5
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AudioPlayerOneShotSingle
+      audioPlayer: FsmGameObject = Audio Player Actor (GameObject)
+      spawnPoint: FsmGameObject = [Architect] Nosk (36715ec4) (GameObject)
+      audioClip: FsmObject = mawlek_spit_b (AudioClip)
+      pitchMin: FsmFloat = 1.4
+      pitchMax: FsmFloat = 1.4
+      volume: FsmFloat = 1
+      delay: FsmFloat = 0
+      storePlayer: <FsmGameObject>
+      audio: null
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Spit 5
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Set Spit
+    - SetBoolValue
+      boolVariable: FsmBool = False
+      boolValue: FsmBool = True
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Set Spit
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - RandomFloat
+      min: FsmFloat = 92.7
+      max: FsmFloat = 99.6
+      storeResult: FsmFloat = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Set Spit
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - IntAdd
+      intVariable: FsmInt = 0
+      add: FsmInt = 3
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Set Spit
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Idle No Spit
+    - SetBoolValue
+      boolVariable: FsmBool = False
+      boolValue: FsmBool = False
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Idle No Spit
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendRandomEventV3
+      events: <FsmEvent[]>
+      weights: <FsmFloat[]>
+      trackingInts: <FsmInt[]>
+      eventMax: <FsmInt[]>
+      trackingIntsMissed: <FsmInt[]>
+      missedMax: <FsmInt[]>
+      loops: 0
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Idle No Spit
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Roof Jump?
+    - GetHP
+      target: <FsmOwnerDefault>
+      storeValue: FsmInt = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Roof Jump?
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - IntCompare
+      integer1: FsmInt = 0
+      integer2: FsmInt = 560
+      equal: null
+      lessThan: null
+      greaterThan: FsmEvent = FINISHED
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Roof Jump?
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - CustomFsmAction
+      method: <Action>
+      name: null
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Roof Jump?
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendRandomEventV3
+      events: <FsmEvent[]>
+      weights: <FsmFloat[]>
+      trackingInts: <FsmInt[]>
+      eventMax: <FsmInt[]>
+      trackingIntsMissed: <FsmInt[]>
+      missedMax: <FsmInt[]>
+      loops: 0
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Roof Jump?
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: RS Jump Antic
+    - Tk2dPlayAnimationWithEvents
+      gameObject: <FsmOwnerDefault>
+      clipName: FsmString = Antic
+      animationTriggerEvent: null
+      animationCompleteEvent: FsmEvent = FINISHED
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = RS Jump Antic
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FaceObject
+      objectA: FsmGameObject = [Architect] Nosk (36715ec4) (GameObject)
+      objectB: FsmGameObject = Knight (GameObject)
+      spriteFacesRight: FsmBool = False
+      playNewAnimation: False
+      newAnimationClip: FsmString = 
+      resetFrame: False
+      everyFrame: False
+      xScale: 0
+      vector: null
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = RS Jump Antic
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: RS Jump
+    - SetGravity2dScale
+      gameObject: <FsmOwnerDefault>
+      gravityScale: FsmFloat = 0
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = RS Jump
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AudioPlaySimple
+      gameObject: <FsmOwnerDefault>
+      volume: FsmFloat = 1
+      oneShotClip: FsmObject = mimic_spider_jump (AudioClip)
+      audio: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = RS Jump
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Tk2dPlayAnimation
+      gameObject: <FsmOwnerDefault>
+      animLibName: FsmString = 
+      clipName: FsmString = Jump
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = RS Jump
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - GetPosition
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector3 = <Vector3>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      z: FsmFloat = 0
+      space: World
+      everyFrame: True
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = RS Jump
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatCompare
+      float1: FsmFloat = 0
+      float2: FsmFloat = 21.3
+      tolerance: FsmFloat = 0
+      equal: null
+      lessThan: null
+      greaterThan: FsmEvent = LAND
+      everyFrame: True
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = RS Jump
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetVelocity2d
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector2 = <Vector2>
+      x: FsmFloat = 0
+      y: FsmFloat = 55
+      everyFrame: False
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = RS Jump
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Roof Antic
+    - SetPosition
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector3 = <Vector3>
+      x: FsmFloat = 0
+      y: FsmFloat = 21.3
+      z: FsmFloat = 0
+      space: World
+      everyFrame: False
+      lateUpdate: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Roof Antic
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetFsmBool
+      gameObject: <FsmOwnerDefault>
+      fsmName: FsmString = health_manager_enemy
+      variableName: FsmString = Invincible
+      setValue: FsmBool = True
+      everyFrame: False
+      goLastFrame: null
+      fsmNameLastFrame: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Roof Antic
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetMeshRenderer
+      gameObject: <FsmOwnerDefault>
+      active: FsmBool = False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Roof Antic
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AudioPlaySimple
+      gameObject: <FsmOwnerDefault>
+      volume: FsmFloat = 1
+      oneShotClip: FsmObject = mimic_spider_land (AudioClip)
+      audio: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Roof Antic
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendEventByName
+      eventTarget: <FsmEventTarget>
+      sendEvent: FsmString = AverageShake
+      delay: FsmFloat = 0
+      everyFrame: False
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Roof Antic
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetParticleEmission
+      gameObject: <FsmOwnerDefault>
+      emission: FsmBool = True
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Roof Antic
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Wait
+      time: FsmFloat = 0.5
+      finishEvent: FsmEvent = FINISHED
+      realTime: False
+      startTime: 0
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Roof Antic
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetVelocity2d
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector2 = <Vector2>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      everyFrame: False
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Roof Antic
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Roof Drop
+    - AudioPlayInState
+      gameObject: <FsmOwnerDefault>
+      volume: FsmFloat = 1
+      audio: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Roof Drop
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - ChaseObjectGround
+      gameObject: <FsmOwnerDefault>
+      target: FsmGameObject = Knight (GameObject)
+      speedMax: FsmFloat = 12
+      acceleration: FsmFloat = 1
+      animateTurnAndRun: False
+      runAnimation: FsmString = 
+      turnAnimation: FsmString = 
+      turnRange: FsmFloat = 0
+      self: null
+      animator: null
+      turning: False
+      rb2d: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Roof Drop
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FlingObjectsFromGlobalPoolTime
+      gameObject: FsmGameObject = Vomit Glob Nosk (GameObject)
+      spawnPoint: FsmGameObject = Shoot Point (GameObject)
+      position: FsmVector3 = <Vector3>
+      frequency: FsmFloat = 0.5
+      spawnMin: FsmInt = 1
+      spawnMax: FsmInt = 2
+      speedMin: FsmFloat = 0
+      speedMax: FsmFloat = 0
+      angleMin: FsmFloat = 0
+      angleMax: FsmFloat = 0
+      originVariationX: FsmFloat = 0.5
+      originVariationY: FsmFloat = 0
+      vectorX: 0
+      vectorY: 0
+      timer: 0
+      originAdjusted: False
+      objectPool: null
+      rb2d: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Roof Drop
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Wait
+      time: FsmFloat = 4.5
+      finishEvent: FsmEvent = FINISHED
+      realTime: False
+      startTime: 0
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Roof Drop
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Fall Antic
+    - SetVelocity2d
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector2 = <Vector2>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      everyFrame: False
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Fall Antic
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendEventByName
+      eventTarget: <FsmEventTarget>
+      sendEvent: FsmString = EnemyKillShake
+      delay: FsmFloat = 0
+      everyFrame: False
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Fall Antic
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AudioPlayerOneShotSingle
+      audioPlayer: FsmGameObject = Audio Player Actor (GameObject)
+      spawnPoint: FsmGameObject = [Architect] Nosk (36715ec4) (GameObject)
+      audioClip: FsmObject = mimic_spider_transormation_stage_5 (AudioClip)
+      pitchMin: FsmFloat = 1
+      pitchMax: FsmFloat = 1
+      volume: FsmFloat = 1
+      delay: FsmFloat = 0
+      storePlayer: <FsmGameObject>
+      audio: null
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Fall Antic
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Wait
+      time: FsmFloat = 1
+      finishEvent: FsmEvent = FINISHED
+      realTime: False
+      startTime: 0
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Fall Antic
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AudioPlaySimple
+      gameObject: <FsmOwnerDefault>
+      volume: FsmFloat = 1
+      oneShotClip: FsmObject = mimic_spider_short_scream (AudioClip)
+      audio: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Fall Antic
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: To Fall
+    - SetGravity2dScale
+      gameObject: <FsmOwnerDefault>
+      gravityScale: FsmFloat = 2
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = To Fall
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetFsmBool
+      gameObject: <FsmOwnerDefault>
+      fsmName: FsmString = health_manager_enemy
+      variableName: FsmString = Invincible
+      setValue: FsmBool = False
+      everyFrame: False
+      goLastFrame: null
+      fsmNameLastFrame: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = To Fall
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetMeshRenderer
+      gameObject: <FsmOwnerDefault>
+      active: FsmBool = True
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = To Fall
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetParticleEmission
+      gameObject: <FsmOwnerDefault>
+      emission: FsmBool = False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = To Fall
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Tk2dPlayAnimation
+      gameObject: <FsmOwnerDefault>
+      animLibName: FsmString = 
+      clipName: FsmString = Jump
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = To Fall
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AudioPlaySimple
+      gameObject: <FsmOwnerDefault>
+      volume: FsmFloat = 1
+      oneShotClip: FsmObject = mimic_spider_jump (AudioClip)
+      audio: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = To Fall
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Init R
+    - GetPosition
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector3 = <Vector3>
+      x: FsmFloat = 74.34
+      y: FsmFloat = 0
+      z: FsmFloat = 0
+      space: World
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Init R
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatCompare
+      float1: FsmFloat = 74.34
+      float2: FsmFloat = 0
+      tolerance: FsmFloat = 0
+      equal: null
+      lessThan: FsmEvent = FINISHED
+      greaterThan: null
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Init R
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetBoolValue
+      boolVariable: FsmBool = False
+      boolValue: FsmBool = False
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Init R
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetIntValue
+      intVariable: FsmInt = 0
+      intValue: FsmInt = 0
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Init R
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Init L
+    - GetPosition
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector3 = <Vector3>
+      x: FsmFloat = 74.34
+      y: FsmFloat = 0
+      z: FsmFloat = 0
+      space: World
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Init L
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatCompare
+      float1: FsmFloat = 74.34
+      float2: FsmFloat = 0
+      tolerance: FsmFloat = 0
+      equal: null
+      lessThan: null
+      greaterThan: FsmEvent = FINISHED
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Init L
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetBoolValue
+      boolVariable: FsmBool = False
+      boolValue: FsmBool = False
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Init L
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetIntValue
+      intVariable: FsmInt = 0
+      intValue: FsmInt = 0
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Init L
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: GG Pause
+    - Tk2dPlayAnimation
+      gameObject: <FsmOwnerDefault>
+      animLibName: FsmString = 
+      clipName: FsmString = Idle
+      _sprite: [Architect] Nosk (36715ec4) (tk2dSpriteAnimator)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = GG Pause
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - Wait
+      time: FsmFloat = 0.001
+      finishEvent: FsmEvent = FINISHED
+      realTime: False
+      startTime: 1461.87
+      timer: 0.01410361
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = GG Pause
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - ActivateGameObject
+      gameObject: <FsmOwnerDefault>
+      activate: FsmBool = False
+      recursive: FsmBool = False
+      resetOnExit: False
+      everyFrame: False
+      activatedGameObject: Knight Idle (GameObject)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = GG Pause
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - SetMeshRenderer
+      gameObject: <FsmOwnerDefault>
+      active: FsmBool = True
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = GG Pause
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+  State: GG Activate
+    - SetInvincible
+      target: <FsmOwnerDefault>
+      Invincible: FsmBool = False
+      InvincibleFromDirection: FsmInt = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = GG Activate
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+
+FSM 2/10: Climb | Object: [Architect] Nosk (36715ec4)
+  Current state: Idle
+  State: Init
+    (no actions)
+  State: Idle
+    (no actions)
+  State: Not Climbing
+    - CheckCollisionSide
+      topHit: FsmBool = False
+      rightHit: FsmBool = False
+      bottomHit: FsmBool = False
+      leftHit: FsmBool = False
+      topHitEvent: null
+      rightHitEvent: null
+      bottomHitEvent: null
+      leftHitEvent: null
+      otherLayer: False
+      otherLayerNumber: 0
+      ignoreTriggers: FsmBool = False
+      _proxy: null
+      col2d: null
+      topRays: null
+      rightRays: null
+      bottomRays: null
+      leftRays: null
+      checkUp: False
+      checkDown: False
+      checkLeft: False
+      checkRight: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Not Climbing
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      ... (additional fields omitted)
+    - CheckCollisionSideEnter
+      topHit: FsmBool = False
+      rightHit: FsmBool = False
+      bottomHit: FsmBool = False
+      leftHit: FsmBool = False
+      topHitEvent: null
+      rightHitEvent: null
+      bottomHitEvent: null
+      leftHitEvent: null
+      otherLayer: False
+      otherLayerNumber: 0
+      ignoreTriggers: FsmBool = False
+      _proxy: null
+      col2d: null
+      topRays: null
+      rightRays: null
+      bottomRays: null
+      leftRays: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Not Climbing
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - BoolTest
+      boolVariable: FsmBool = False
+      isTrue: FsmEvent = SWAP
+      isFalse: null
+      everyFrame: True
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Not Climbing
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - BoolTest
+      boolVariable: FsmBool = False
+      isTrue: FsmEvent = SWAP
+      isFalse: null
+      everyFrame: True
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Not Climbing
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetVelocity2d
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector2 = <Vector2>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      everyFrame: False
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Not Climbing
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Climbing
+    - CheckCollisionSide
+      topHit: FsmBool = False
+      rightHit: FsmBool = False
+      bottomHit: FsmBool = False
+      leftHit: FsmBool = False
+      topHitEvent: null
+      rightHitEvent: null
+      bottomHitEvent: null
+      leftHitEvent: null
+      otherLayer: False
+      otherLayerNumber: 0
+      ignoreTriggers: FsmBool = False
+      _proxy: null
+      col2d: null
+      topRays: null
+      rightRays: null
+      bottomRays: null
+      leftRays: null
+      checkUp: False
+      checkDown: False
+      checkLeft: False
+      checkRight: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Climbing
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      ... (additional fields omitted)
+    - CheckCollisionSideEnter
+      topHit: FsmBool = False
+      rightHit: FsmBool = False
+      bottomHit: FsmBool = False
+      leftHit: FsmBool = False
+      topHitEvent: null
+      rightHitEvent: null
+      bottomHitEvent: null
+      leftHitEvent: null
+      otherLayer: False
+      otherLayerNumber: 0
+      ignoreTriggers: FsmBool = False
+      _proxy: null
+      col2d: null
+      topRays: null
+      rightRays: null
+      bottomRays: null
+      leftRays: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Climbing
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - BoolNoneTrue
+      boolVariables: <FsmBool[]>
+      sendEvent: FsmEvent = SWAP
+      storeResult: FsmBool = False
+      everyFrame: True
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Climbing
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - BoolTest
+      boolVariable: FsmBool = False
+      isTrue: null
+      isFalse: FsmEvent = SWAP
+      everyFrame: True
+      name: 
+      enabled: False
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Climbing
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetVelocity2d
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector2 = <Vector2>
+      x: FsmFloat = 0
+      y: FsmFloat = 20
+      everyFrame: True
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Climbing
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+
+FSM 3/10: Glob Audio | Object: [Architect] Nosk (36715ec4)
+  Current state: Idle
+  State: Idle
+    (no actions)
+  State: SFX
+    - AudioPlayerOneShotSingle
+      audioPlayer: FsmGameObject = Audio Player Actor (GameObject)
+      spawnPoint: FsmGameObject = Knight (GameObject)
+      audioClip: FsmObject = mushroom_brawler_projectile_hit (AudioClip)
+      pitchMin: FsmFloat = 1
+      pitchMax: FsmFloat = 1
+      volume: FsmFloat = 1
+      delay: FsmFloat = 0
+      storePlayer: <FsmGameObject>
+      audio: null
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = SFX
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Wait
+      time: FsmFloat = 0.4
+      finishEvent: FsmEvent = FINISHED
+      realTime: False
+      startTime: 0
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = SFX
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+
+FSM 4/10: constrain_x | Object: [Architect] Nosk (36715ec4)
+  Current state: (not exposed)
+  State: Idle
+    - GetPosition
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector3 = <Vector3>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      z: FsmFloat = 0
+      space: World
+      everyFrame: True
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Idle
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatCompare
+      float1: FsmFloat = 0
+      float2: FsmFloat = 73.35
+      tolerance: FsmFloat = 0
+      equal: null
+      lessThan: FsmEvent = CONSTRAIN L
+      greaterThan: null
+      everyFrame: True
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Idle
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatCompare
+      float1: FsmFloat = 0
+      float2: FsmFloat = 115.703
+      tolerance: FsmFloat = 0
+      equal: null
+      lessThan: null
+      greaterThan: FsmEvent = CONSTRAIN R
+      everyFrame: True
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Idle
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Constrain L
+    - SetPosition
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector3 = <Vector3>
+      x: FsmFloat = 73.35
+      y: FsmFloat = 0
+      z: FsmFloat = 0
+      space: World
+      everyFrame: False
+      lateUpdate: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Constrain L
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - GotoPreviousState
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Constrain L
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Constrain R
+    - SetPosition
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector3 = <Vector3>
+      x: FsmFloat = 115.703
+      y: FsmFloat = 0
+      z: FsmFloat = 0
+      space: World
+      everyFrame: False
+      lateUpdate: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Constrain R
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - GotoPreviousState
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Constrain R
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Inert
+    (no actions)
+  State: Constrain L Only
+    - GetPosition
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector3 = <Vector3>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      z: FsmFloat = 0
+      space: World
+      everyFrame: True
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Constrain L Only
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatCompare
+      float1: FsmFloat = 0
+      float2: FsmFloat = 115.703
+      tolerance: FsmFloat = 0
+      equal: null
+      lessThan: null
+      greaterThan: FsmEvent = CONSTRAIN R
+      everyFrame: True
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Constrain L Only
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Constrain R Only
+    - GetPosition
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector3 = <Vector3>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      z: FsmFloat = 0
+      space: World
+      everyFrame: True
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Constrain R Only
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatCompare
+      float1: FsmFloat = 0
+      float2: FsmFloat = 115.703
+      tolerance: FsmFloat = 0
+      equal: null
+      lessThan: null
+      greaterThan: FsmEvent = CONSTRAIN R
+      everyFrame: True
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Nosk (36715ec4) (GameObject)
+      fsmState: FsmState = Constrain R Only
+      fsmComponent: [Architect] Nosk (36715ec4) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+
+FSM 5/10: alert_range | Object: Alert Range
+  Current state: Detect
+  State: Init
+    - GetOwner
+      storeGameObject: FsmGameObject = Alert Range (GameObject)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: Alert Range (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: Alert Range (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - GetParent
+      gameObject: <FsmOwnerDefault>
+      storeResult: FsmGameObject = [Architect] Nosk (36715ec4) (GameObject)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: Alert Range (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: Alert Range (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+  State: Detect
+    - Trigger2dEvent
+      trigger: OnTriggerEnter2D
+      collideTag: FsmString = 
+      collideLayer: FsmString = 
+      sendEvent: FsmEvent = ENTER
+      storeCollider: FsmGameObject = Knight (GameObject)
+      _proxy: Alert Range (PlayMakerUnity2DProxy)
+      name: 
+      enabled: True
+      isOpen: True
+      active: True
+      finished: False
+      autoName: False
+      owner: Alert Range (GameObject)
+      fsmState: FsmState = Detect
+      fsmComponent: Alert Range (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - Trigger2dEvent
+      trigger: OnTriggerExit2D
+      collideTag: FsmString = 
+      collideLayer: FsmString = 
+      sendEvent: FsmEvent = EXIT
+      storeCollider: <FsmGameObject>
+      _proxy: Alert Range (PlayMakerUnity2DProxy)
+      name: 
+      enabled: True
+      isOpen: True
+      active: True
+      finished: False
+      autoName: False
+      owner: Alert Range (GameObject)
+      fsmState: FsmState = Detect
+      fsmComponent: Alert Range (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+  State: Enter
+    - SetFsmBool
+      gameObject: <FsmOwnerDefault>
+      fsmName: FsmString = Mimic Spider
+      variableName: FsmString = Hero in range
+      setValue: FsmBool = True
+      everyFrame: False
+      goLastFrame: [Architect] Nosk (36715ec4) (GameObject)
+      fsmNameLastFrame: Mimic Spider
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: Alert Range (GameObject)
+      fsmState: FsmState = Enter
+      fsmComponent: Alert Range (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+  State: Exit
+    - SetFsmBool
+      gameObject: <FsmOwnerDefault>
+      fsmName: FsmString = Mimic Spider
+      variableName: FsmString = Hero in range
+      setValue: FsmBool = False
+      everyFrame: False
+      goLastFrame: null
+      fsmNameLastFrame: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Alert Range (GameObject)
+      fsmState: FsmState = Exit
+      fsmComponent: Alert Range (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+
+FSM 6/10: alert_range | Object: Alert Range Encountered
+  Current state: Detect
+  State: Init
+    - GetOwner
+      storeGameObject: FsmGameObject = Alert Range Encountered (GameObject)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: Alert Range Encountered (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: Alert Range Encountered (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - GetParent
+      gameObject: <FsmOwnerDefault>
+      storeResult: FsmGameObject = [Architect] Nosk (36715ec4) (GameObject)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: Alert Range Encountered (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: Alert Range Encountered (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+  State: Detect
+    - Trigger2dEvent
+      trigger: OnTriggerEnter2D
+      collideTag: FsmString = 
+      collideLayer: FsmString = 
+      sendEvent: FsmEvent = ENTER
+      storeCollider: FsmGameObject = Knight (GameObject)
+      _proxy: Alert Range Encountered (PlayMakerUnity2DProxy)
+      name: 
+      enabled: True
+      isOpen: True
+      active: True
+      finished: False
+      autoName: False
+      owner: Alert Range Encountered (GameObject)
+      fsmState: FsmState = Detect
+      fsmComponent: Alert Range Encountered (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - Trigger2dEvent
+      trigger: OnTriggerExit2D
+      collideTag: FsmString = 
+      collideLayer: FsmString = 
+      sendEvent: FsmEvent = EXIT
+      storeCollider: <FsmGameObject>
+      _proxy: Alert Range Encountered (PlayMakerUnity2DProxy)
+      name: 
+      enabled: True
+      isOpen: True
+      active: True
+      finished: False
+      autoName: False
+      owner: Alert Range Encountered (GameObject)
+      fsmState: FsmState = Detect
+      fsmComponent: Alert Range Encountered (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+  State: Enter
+    - SetFsmBool
+      gameObject: <FsmOwnerDefault>
+      fsmName: FsmString = Mimic Spider
+      variableName: FsmString = Encounter Range
+      setValue: FsmBool = True
+      everyFrame: False
+      goLastFrame: [Architect] Nosk (36715ec4) (GameObject)
+      fsmNameLastFrame: Mimic Spider
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: Alert Range Encountered (GameObject)
+      fsmState: FsmState = Enter
+      fsmComponent: Alert Range Encountered (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+  State: Exit
+    - SetFsmBool
+      gameObject: <FsmOwnerDefault>
+      fsmName: FsmString = Mimic Spider
+      variableName: FsmString = Encounter Range
+      setValue: FsmBool = False
+      everyFrame: False
+      goLastFrame: null
+      fsmNameLastFrame: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Alert Range Encountered (GameObject)
+      fsmState: FsmState = Exit
+      fsmComponent: Alert Range Encountered (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+
+FSM 7/10: corpse | Object: Corpse Mimic Spider(Clone)
+  Current state: 
+  State: State 1
+    (no actions)
+
+FSM 8/10: Corpse Control | Object: Corpse Mimic Spider(Clone)
+  Current state: 
+  State: Init
+    - GetOwner
+      storeGameObject: <FsmGameObject>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendMessage
+      gameObject: <FsmOwnerDefault>
+      delivery: SendMessage
+      options: DontRequireReceiver
+      functionCall: <FunctionCall>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Blow
+    - SetMeshRenderer
+      gameObject: <FsmOwnerDefault>
+      active: FsmBool = False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - ActivateGameObject
+      gameObject: <FsmOwnerDefault>
+      activate: FsmBool = True
+      recursive: FsmBool = False
+      resetOnExit: False
+      everyFrame: False
+      activatedGameObject: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FlingObject
+      flungObject: <FsmOwnerDefault>
+      speedMin: FsmFloat = 20
+      speedMax: FsmFloat = 20
+      angleMin: FsmFloat = 80
+      angleMax: FsmFloat = 100
+      vectorX: 0
+      vectorY: 0
+      originAdjusted: False
+      rb2d: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FlingObjectsFromGlobalPool
+      gameObject: FsmGameObject = Orange Glob (GameObject)
+      spawnPoint: <FsmGameObject>
+      position: FsmVector3 = <Vector3>
+      spawnMin: FsmInt = 8
+      spawnMax: FsmInt = 8
+      speedMin: FsmFloat = 5
+      speedMax: FsmFloat = 12
+      angleMin: FsmFloat = 60
+      angleMax: FsmFloat = 120
+      originVariationX: FsmFloat = 1
+      originVariationY: FsmFloat = 1
+      FSM: FsmString = 
+      FSMEvent: FsmString = 
+      vectorX: 0
+      vectorY: 0
+      originAdjusted: False
+      rb2d: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+
+FSM 9/10: Head Control | Object: Head
+  Current state: 
+  State: Init
+    - GetOwner
+      storeGameObject: <FsmGameObject>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - GetPosition
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector3 = <Vector3>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      z: FsmFloat = 0
+      space: World
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Idle
+    - ReceivedDamage
+      collideTag: FsmString = 
+      sendEvent: FsmEvent = DAMAGED
+      fsmName: FsmString = damages_enemy
+      storeGameObject: <FsmGameObject>
+      ignoreAcid: FsmBool = False
+      ignoreWater: FsmBool = False
+      _proxy: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Check Direction
+    - GetFsmFloat
+      gameObject: <FsmOwnerDefault>
+      fsmName: FsmString = damages_enemy
+      variableName: FsmString = magnitudeMult
+      storeValue: FsmFloat = 0
+      everyFrame: False
+      goLastFrame: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - GetFsmFloat
+      gameObject: <FsmOwnerDefault>
+      fsmName: FsmString = damages_enemy
+      variableName: FsmString = direction
+      storeValue: FsmFloat = 0
+      everyFrame: False
+      goLastFrame: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatSwitch
+      floatVariable: FsmFloat = 0
+      lessThan: <FsmFloat[]>
+      sendEvent: <FsmEvent[]>
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Left
+    - RandomFloat
+      min: FsmFloat = 130
+      max: FsmFloat = 140
+      storeResult: FsmFloat = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - RandomFloat
+      min: FsmFloat = 15
+      max: FsmFloat = 20
+      storeResult: FsmFloat = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatMultiply
+      floatVariable: FsmFloat = 0
+      multiplyBy: FsmFloat = 0
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetVelocityAsAngle
+      gameObject: <FsmOwnerDefault>
+      angle: FsmFloat = 0
+      speed: FsmFloat = 0
+      x: null
+      y: null
+      everyFrame: False
+      rb2d: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Right
+    - RandomFloat
+      min: FsmFloat = 40
+      max: FsmFloat = 50
+      storeResult: FsmFloat = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - RandomFloat
+      min: FsmFloat = 15
+      max: FsmFloat = 20
+      storeResult: FsmFloat = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatMultiply
+      floatVariable: FsmFloat = 0
+      multiplyBy: FsmFloat = 0
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetVelocityAsAngle
+      gameObject: <FsmOwnerDefault>
+      angle: FsmFloat = 0
+      speed: FsmFloat = 0
+      x: null
+      y: null
+      everyFrame: False
+      rb2d: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Spin
+    - GetVelocity2d
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector2 = <Vector2>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      space: World
+      everyFrame: False
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatMultiply
+      floatVariable: FsmFloat = 0
+      multiplyBy: FsmFloat = 10
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatMultiply
+      floatVariable: FsmFloat = 0
+      multiplyBy: FsmFloat = -1
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AddTorque2d
+      gameObject: <FsmOwnerDefault>
+      forceMode: Force
+      torque: FsmFloat = 0
+      everyFrame: False
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Pause
+    - Wait
+      time: FsmFloat = 0.2
+      finishEvent: FsmEvent = FINISHED
+      realTime: False
+      startTime: 0
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Up
+    - RandomFloat
+      min: FsmFloat = 85
+      max: FsmFloat = 95
+      storeResult: FsmFloat = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - RandomFloat
+      min: FsmFloat = 20
+      max: FsmFloat = 25
+      storeResult: FsmFloat = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatMultiply
+      floatVariable: FsmFloat = 0
+      multiplyBy: FsmFloat = 0
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetVelocityAsAngle
+      gameObject: <FsmOwnerDefault>
+      angle: FsmFloat = 0
+      speed: FsmFloat = 0
+      x: null
+      y: null
+      everyFrame: False
+      rb2d: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Down
+    - RandomFloat
+      min: FsmFloat = 265
+      max: FsmFloat = 275
+      storeResult: FsmFloat = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - RandomFloat
+      min: FsmFloat = 15
+      max: FsmFloat = 20
+      storeResult: FsmFloat = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatMultiply
+      floatVariable: FsmFloat = 0
+      multiplyBy: FsmFloat = 0
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetVelocityAsAngle
+      gameObject: <FsmOwnerDefault>
+      angle: FsmFloat = 0
+      speed: FsmFloat = 0
+      x: null
+      y: null
+      everyFrame: False
+      rb2d: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Hit Effects
+    - GetFsmInt
+      gameObject: <FsmOwnerDefault>
+      fsmName: FsmString = damages_enemy
+      variableName: FsmString = damageDealt
+      storeValue: FsmInt = 0
+      everyFrame: False
+      goLastFrame: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - IntCompare
+      integer1: FsmInt = 0
+      integer2: FsmInt = 0
+      equal: FsmEvent = CANCEL
+      lessThan: FsmEvent = CANCEL
+      greaterThan: null
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AudioPlayerOneShot
+      audioPlayer: FsmGameObject = Audio Player Actor (GameObject)
+      spawnPoint: <FsmGameObject>
+      audioClips: <AudioClip[]>
+      weights: <FsmFloat[]>
+      pitchMin: FsmFloat = 0.85
+      pitchMax: FsmFloat = 1.1
+      volume: FsmFloat = 1
+      delay: FsmFloat = 0
+      storePlayer: <FsmGameObject>
+      audio: null
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - CreateObject
+      gameObject: FsmGameObject = Strike Nail (GameObject)
+      spawnPoint: <FsmGameObject>
+      position: FsmVector3 = <Vector3>
+      rotation: FsmVector3 = <Vector3>
+      storeObject: <FsmGameObject>
+      networkInstantiate: FsmBool = False
+      networkGroup: FsmInt = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SpawnRandomObjects
+      gameObject: FsmGameObject = Zote Chip 2 (GameObject)
+      spawnPoint: <FsmGameObject>
+      position: FsmVector3 = <Vector3>
+      spawnMin: FsmInt = 1
+      spawnMax: FsmInt = 3
+      speedMin: FsmFloat = 15
+      speedMax: FsmFloat = 20
+      angleMin: FsmFloat = 0
+      angleMax: FsmFloat = 306
+      originVariation: FsmFloat = 0
+      vectorX: 0
+      vectorY: 0
+      rb2d: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SpawnRandomObjects
+      gameObject: FsmGameObject = Zote Chip 1 (GameObject)
+      spawnPoint: <FsmGameObject>
+      position: FsmVector3 = <Vector3>
+      spawnMin: FsmInt = 1
+      spawnMax: FsmInt = 2
+      speedMin: FsmFloat = 15
+      speedMax: FsmFloat = 20
+      angleMin: FsmFloat = 0
+      angleMax: FsmFloat = 306
+      originVariation: FsmFloat = 0
+      vectorX: 0
+      vectorY: 0
+      rb2d: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+
+FSM 10/10: emitter | Object: Roar Wave Emitter(Clone)
+  Current state: Emit
+  State: Emit
+    - DestroyObject
+      gameObject: FsmGameObject = <GameObject>
+      delay: FsmFloat = 0
+      detachChildren: FsmBool = False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: Roar Wave Emitter(Clone) (GameObject)
+      fsmState: FsmState = Emit
+      fsmComponent: Roar Wave Emitter(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - SetScale
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector3 = <Vector3>
+      x: FsmFloat = 1
+      y: FsmFloat = 1
+      z: FsmFloat = 0
+      everyFrame: False
+      lateUpdate: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: Roar Wave Emitter(Clone) (GameObject)
+      fsmState: FsmState = Emit
+      fsmComponent: Roar Wave Emitter(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - SetScale
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector3 = <Vector3>
+      x: FsmFloat = 5.5
+      y: FsmFloat = 5.5
+      z: FsmFloat = 0
+      everyFrame: False
+      lateUpdate: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: Roar Wave Emitter(Clone) (GameObject)
+      fsmState: FsmState = Emit
+      fsmComponent: Roar Wave Emitter(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - iTweenScaleBy
+      gameObject: <FsmOwnerDefault>
+      id: FsmString = 
+      vector: FsmVector3 = <Vector3>
+      time: FsmFloat = 0.15
+      delay: FsmFloat = 0
+      speed: FsmFloat = 0
+      easeType: linear
+      loopType: loop
+      startEvent: null
+      finishEvent: null
+      realTime: FsmBool = False
+      stopOnExit: FsmBool = True
+      loopDontFinish: FsmBool = True
+      itweenEvents: wave 1 (iTweenFSMEvents)
+      itweenType: scale
+      itweenID: 377
+      name: 
+      enabled: True
+      isOpen: True
+      active: True
+      finished: False
+      autoName: False
+      owner: Roar Wave Emitter(Clone) (GameObject)
+      fsmState: FsmState = Emit
+      fsmComponent: Roar Wave Emitter(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - iTweenScaleBy
+      gameObject: <FsmOwnerDefault>
+      id: FsmString = 
+      vector: FsmVector3 = <Vector3>
+      time: FsmFloat = 0.15
+      delay: FsmFloat = 0
+      speed: FsmFloat = 0
+      easeType: linear
+      loopType: loop
+      startEvent: null
+      finishEvent: null
+      realTime: FsmBool = False
+      stopOnExit: FsmBool = True
+      loopDontFinish: FsmBool = True
+      itweenEvents: wave 2 (iTweenFSMEvents)
+      itweenType: scale
+      itweenID: 378
+      name: 
+      enabled: True
+      isOpen: True
+      active: True
+      finished: False
+      autoName: False
+      owner: Roar Wave Emitter(Clone) (GameObject)
+      fsmState: FsmState = Emit
+      fsmComponent: Roar Wave Emitter(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+  State: Init
+    - SendEventByName
+      eventTarget: <FsmEventTarget>
+      sendEvent: FsmString = CLOSE INVENTORY
+      delay: FsmFloat = 0
+      everyFrame: False
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: Roar Wave Emitter(Clone) (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: Roar Wave Emitter(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - FindChild
+      gameObject: <FsmOwnerDefault>
+      childName: FsmString = Rubble Fall
+      storeResult: FsmGameObject = Rubble Fall (GameObject)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: Roar Wave Emitter(Clone) (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: Roar Wave Emitter(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - FindChild
+      gameObject: <FsmOwnerDefault>
+      childName: FsmString = wave 1
+      storeResult: FsmGameObject = wave 1 (GameObject)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: Roar Wave Emitter(Clone) (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: Roar Wave Emitter(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - FindChild
+      gameObject: <FsmOwnerDefault>
+      childName: FsmString = wave 2
+      storeResult: FsmGameObject = wave 2 (GameObject)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: Roar Wave Emitter(Clone) (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: Roar Wave Emitter(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - FindChild
+      gameObject: <FsmOwnerDefault>
+      childName: FsmString = lines
+      storeResult: FsmGameObject = <GameObject>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: Roar Wave Emitter(Clone) (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: Roar Wave Emitter(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - SetMaterialColor
+      gameObject: <FsmOwnerDefault>
+      materialIndex: FsmInt = 0
+      material: FsmMaterial = 
+      namedColor: FsmString = _Color
+      color: FsmColor = <Color>
+      everyFrame: False
+      namedColorId: 15
+      cachedGameObject: <GameObject>
+      component: <SpriteRenderer>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: Roar Wave Emitter(Clone) (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: Roar Wave Emitter(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - SetMaterialColor
+      gameObject: <FsmOwnerDefault>
+      materialIndex: FsmInt = 0
+      material: FsmMaterial = 
+      namedColor: FsmString = _Color
+      color: FsmColor = <Color>
+      everyFrame: False
+      namedColorId: 15
+      cachedGameObject: wave 1 (GameObject)
+      component: wave 1 (SpriteRenderer)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: Roar Wave Emitter(Clone) (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: Roar Wave Emitter(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - SetMaterialColor
+      gameObject: <FsmOwnerDefault>
+      materialIndex: FsmInt = 0
+      material: FsmMaterial = 
+      namedColor: FsmString = _Color
+      color: FsmColor = <Color>
+      everyFrame: False
+      namedColorId: 15
+      cachedGameObject: wave 2 (GameObject)
+      component: wave 2 (SpriteRenderer)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: Roar Wave Emitter(Clone) (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: Roar Wave Emitter(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - SetParticleEmission
+      gameObject: <FsmOwnerDefault>
+      emission: FsmBool = False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: Roar Wave Emitter(Clone) (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: Roar Wave Emitter(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+  State: Emit Start
+    - SendEventByName
+      eventTarget: <FsmEventTarget>
+      sendEvent: FsmString = ROAR WAVE START
+      delay: FsmFloat = 0
+      everyFrame: False
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: Roar Wave Emitter(Clone) (GameObject)
+      fsmState: FsmState = Emit Start
+      fsmComponent: Roar Wave Emitter(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - SetFsmBool
+      gameObject: <FsmOwnerDefault>
+      fsmName: FsmString = CameraShake
+      variableName: FsmString = RumblingMed
+      setValue: FsmBool = True
+      everyFrame: False
+      goLastFrame: CameraParent (GameObject)
+      fsmNameLastFrame: CameraShake
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: Roar Wave Emitter(Clone) (GameObject)
+      fsmState: FsmState = Emit Start
+      fsmComponent: Roar Wave Emitter(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - SendEventByName
+      eventTarget: <FsmEventTarget>
+      sendEvent: FsmString = MedRumble
+      delay: FsmFloat = 0
+      everyFrame: False
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: Roar Wave Emitter(Clone) (GameObject)
+      fsmState: FsmState = Emit Start
+      fsmComponent: Roar Wave Emitter(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - SetParticleEmission
+      gameObject: <FsmOwnerDefault>
+      emission: FsmBool = True
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: Roar Wave Emitter(Clone) (GameObject)
+      fsmState: FsmState = Emit Start
+      fsmComponent: Roar Wave Emitter(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - SetMaterialColor
+      gameObject: <FsmOwnerDefault>
+      materialIndex: FsmInt = 0
+      material: FsmMaterial = 
+      namedColor: FsmString = _Color
+      color: FsmColor = <Color>
+      everyFrame: False
+      namedColorId: 15
+      cachedGameObject: <GameObject>
+      component: <SpriteRenderer>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: Roar Wave Emitter(Clone) (GameObject)
+      fsmState: FsmState = Emit Start
+      fsmComponent: Roar Wave Emitter(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - SetMaterialColor
+      gameObject: <FsmOwnerDefault>
+      materialIndex: FsmInt = 0
+      material: FsmMaterial = 
+      namedColor: FsmString = _Color
+      color: FsmColor = <Color>
+      everyFrame: False
+      namedColorId: 15
+      cachedGameObject: wave 1 (GameObject)
+      component: wave 1 (SpriteRenderer)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: Roar Wave Emitter(Clone) (GameObject)
+      fsmState: FsmState = Emit Start
+      fsmComponent: Roar Wave Emitter(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - iTweenScaleBy
+      gameObject: <FsmOwnerDefault>
+      id: FsmString = 
+      vector: FsmVector3 = <Vector3>
+      time: FsmFloat = 0.15
+      delay: FsmFloat = 0
+      speed: FsmFloat = 0
+      easeType: linear
+      loopType: none
+      startEvent: null
+      finishEvent: null
+      realTime: FsmBool = False
+      stopOnExit: FsmBool = True
+      loopDontFinish: FsmBool = True
+      itweenEvents: <iTweenFSMEvents>
+      itweenType: scale
+      itweenID: 360
+      name: 
+      enabled: True
+      isOpen: True
+      active: True
+      finished: False
+      autoName: False
+      owner: Roar Wave Emitter(Clone) (GameObject)
+      fsmState: FsmState = Emit Start
+      fsmComponent: Roar Wave Emitter(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - iTweenScaleBy
+      gameObject: <FsmOwnerDefault>
+      id: FsmString = 
+      vector: FsmVector3 = <Vector3>
+      time: FsmFloat = 0.15
+      delay: FsmFloat = 0
+      speed: FsmFloat = 0
+      easeType: linear
+      loopType: none
+      startEvent: null
+      finishEvent: null
+      realTime: FsmBool = False
+      stopOnExit: FsmBool = True
+      loopDontFinish: FsmBool = True
+      itweenEvents: <iTweenFSMEvents>
+      itweenType: scale
+      itweenID: 361
+      name: 
+      enabled: True
+      isOpen: True
+      active: True
+      finished: False
+      autoName: False
+      owner: Roar Wave Emitter(Clone) (GameObject)
+      fsmState: FsmState = Emit Start
+      fsmComponent: Roar Wave Emitter(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - Wait
+      time: FsmFloat = 0.15
+      finishEvent: FsmEvent = FINISHED
+      realTime: False
+      startTime: 1462.933
+      timer: 0.1529864
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: Roar Wave Emitter(Clone) (GameObject)
+      fsmState: FsmState = Emit Start
+      fsmComponent: Roar Wave Emitter(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+  State: Finish Lines
+    - SetMaterialColor
+      gameObject: <FsmOwnerDefault>
+      materialIndex: FsmInt = 0
+      material: FsmMaterial = 
+      namedColor: FsmString = _Color
+      color: FsmColor = <Color>
+      everyFrame: False
+      namedColorId: 15
+      cachedGameObject: wave 2 (GameObject)
+      component: wave 2 (SpriteRenderer)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: Roar Wave Emitter(Clone) (GameObject)
+      fsmState: FsmState = Finish Lines
+      fsmComponent: Roar Wave Emitter(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - SetScale
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector3 = <Vector3>
+      x: FsmFloat = 1
+      y: FsmFloat = 1
+      z: FsmFloat = 0
+      everyFrame: False
+      lateUpdate: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: Roar Wave Emitter(Clone) (GameObject)
+      fsmState: FsmState = Finish Lines
+      fsmComponent: Roar Wave Emitter(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - iTweenScaleBy
+      gameObject: <FsmOwnerDefault>
+      id: FsmString = 
+      vector: FsmVector3 = <Vector3>
+      time: FsmFloat = 0.15
+      delay: FsmFloat = 0
+      speed: FsmFloat = 0
+      easeType: linear
+      loopType: none
+      startEvent: null
+      finishEvent: null
+      realTime: FsmBool = False
+      stopOnExit: FsmBool = True
+      loopDontFinish: FsmBool = True
+      itweenEvents: <iTweenFSMEvents>
+      itweenType: scale
+      itweenID: 369
+      name: 
+      enabled: True
+      isOpen: True
+      active: True
+      finished: False
+      autoName: False
+      owner: Roar Wave Emitter(Clone) (GameObject)
+      fsmState: FsmState = Finish Lines
+      fsmComponent: Roar Wave Emitter(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - iTweenScaleBy
+      gameObject: <FsmOwnerDefault>
+      id: FsmString = 
+      vector: FsmVector3 = <Vector3>
+      time: FsmFloat = 0.15
+      delay: FsmFloat = 0
+      speed: FsmFloat = 0
+      easeType: linear
+      loopType: none
+      startEvent: null
+      finishEvent: null
+      realTime: FsmBool = False
+      stopOnExit: FsmBool = True
+      loopDontFinish: FsmBool = True
+      itweenEvents: <iTweenFSMEvents>
+      itweenType: scale
+      itweenID: 370
+      name: 
+      enabled: True
+      isOpen: True
+      active: True
+      finished: False
+      autoName: False
+      owner: Roar Wave Emitter(Clone) (GameObject)
+      fsmState: FsmState = Finish Lines
+      fsmComponent: Roar Wave Emitter(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - iTweenScaleBy
+      gameObject: <FsmOwnerDefault>
+      id: FsmString = 
+      vector: FsmVector3 = <Vector3>
+      time: FsmFloat = 0.15
+      delay: FsmFloat = 0
+      speed: FsmFloat = 0
+      easeType: linear
+      loopType: none
+      startEvent: null
+      finishEvent: null
+      realTime: FsmBool = False
+      stopOnExit: FsmBool = True
+      loopDontFinish: FsmBool = True
+      itweenEvents: <iTweenFSMEvents>
+      itweenType: scale
+      itweenID: 371
+      name: 
+      enabled: True
+      isOpen: True
+      active: True
+      finished: False
+      autoName: False
+      owner: Roar Wave Emitter(Clone) (GameObject)
+      fsmState: FsmState = Finish Lines
+      fsmComponent: Roar Wave Emitter(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - Wait
+      time: FsmFloat = 0.15
+      finishEvent: FsmEvent = FINISHED
+      realTime: False
+      startTime: 1463.086
+      timer: 0.1529858
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: Roar Wave Emitter(Clone) (GameObject)
+      fsmState: FsmState = Finish Lines
+      fsmComponent: Roar Wave Emitter(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+  State: End
+    - SetParticleEmission
+      gameObject: <FsmOwnerDefault>
+      emission: FsmBool = False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Roar Wave Emitter(Clone) (GameObject)
+      fsmState: FsmState = End
+      fsmComponent: Roar Wave Emitter(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - DestroyObject
+      gameObject: FsmGameObject = wave 1 (GameObject)
+      delay: FsmFloat = 0
+      detachChildren: FsmBool = False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Roar Wave Emitter(Clone) (GameObject)
+      fsmState: FsmState = End
+      fsmComponent: Roar Wave Emitter(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - DestroyObject
+      gameObject: FsmGameObject = wave 2 (GameObject)
+      delay: FsmFloat = 0
+      detachChildren: FsmBool = False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Roar Wave Emitter(Clone) (GameObject)
+      fsmState: FsmState = End
+      fsmComponent: Roar Wave Emitter(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Wait
+      time: FsmFloat = 3
+      finishEvent: FsmEvent = FINISHED
+      realTime: False
+      startTime: 0
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Roar Wave Emitter(Clone) (GameObject)
+      fsmState: FsmState = End
+      fsmComponent: Roar Wave Emitter(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetFsmBool
+      gameObject: <FsmOwnerDefault>
+      fsmName: FsmString = CameraShake
+      variableName: FsmString = RumblingMed
+      setValue: FsmBool = False
+      everyFrame: False
+      goLastFrame: null
+      fsmNameLastFrame: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Roar Wave Emitter(Clone) (GameObject)
+      fsmState: FsmState = End
+      fsmComponent: Roar Wave Emitter(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Destroy
+    - SetFsmBool
+      gameObject: <FsmOwnerDefault>
+      fsmName: FsmString = CameraShake
+      variableName: FsmString = RumblingMed
+      setValue: FsmBool = False
+      everyFrame: False
+      goLastFrame: null
+      fsmNameLastFrame: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Roar Wave Emitter(Clone) (GameObject)
+      fsmState: FsmState = Destroy
+      fsmComponent: Roar Wave Emitter(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendEventByName
+      eventTarget: <FsmEventTarget>
+      sendEvent: FsmString = StopRumble
+      delay: FsmFloat = 0
+      everyFrame: False
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Roar Wave Emitter(Clone) (GameObject)
+      fsmState: FsmState = Destroy
+      fsmComponent: Roar Wave Emitter(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - ActivateGameObject
+      gameObject: <FsmOwnerDefault>
+      activate: FsmBool = False
+      recursive: FsmBool = False
+      resetOnExit: False
+      everyFrame: False
+      activatedGameObject: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Roar Wave Emitter(Clone) (GameObject)
+      fsmState: FsmState = Destroy
+      fsmComponent: Roar Wave Emitter(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Pause
+    - NextFrameEvent
+      sendEvent: FsmEvent = FINISHED
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: Roar Wave Emitter(Clone) (GameObject)
+      fsmState: FsmState = Pause
+      fsmComponent: Roar Wave Emitter(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+
