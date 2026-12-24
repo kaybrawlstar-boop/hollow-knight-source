@@ -63,6 +63,7 @@ namespace EnemyFighting
         private readonly List<string> damageBridgeDiagnostics = new List<string>();
         private RuntimeHitboxScanner runtimeHitboxScanner;
         private string lastCombatEventLog = "";
+        private float nextCombatLogSnapshot;
         private HornetLifestealTracker hornetLifestealTracker;
         private float nextSpawnedAttackScan;
         private readonly HashSet<int> inspectedSpawnedAttackColliders = new HashSet<int>();
@@ -87,6 +88,16 @@ namespace EnemyFighting
         private void Update()
         {
             HandleArenaWallPlacement();
+
+            // The scanner lives on the attacking fighter and can be destroyed
+            // with that fighter. Snapshot its log while both objects still exist.
+            if (fightTestActive && runtimeHitboxScanner != null
+                && Time.unscaledTime >= nextCombatLogSnapshot)
+            {
+                CacheCombatEventLog();
+                nextCombatLogSnapshot = Time.unscaledTime + 0.15f;
+            }
+
             if (Time.unscaledTime >= nextRefresh)
             {
                 RefreshEnemies();
@@ -95,7 +106,11 @@ namespace EnemyFighting
 
             if (selectedTarget == null || !IsValidEnemy(selectedTarget))
             {
+                bool wasFightActive = fightTestActive;
+                CacheCombatEventLog();
                 StopFightTest();
+                if (wasFightActive)
+                    fightStatus = "Fight ended: selected fighter was defeated. Combat log saved.";
                 selectedTarget = null;
                 selectedFsmIndex = 0;
                 selectedStateIndex = 0;
@@ -103,11 +118,16 @@ namespace EnemyFighting
 
             if (fightTestActive)
             {
-                if (fightOpponent == null || !IsValidEnemy(fightOpponent)
-                    || selectedTarget == null || fightOpponent == selectedTarget)
+                if (fightOpponent == null || !IsValidEnemy(fightOpponent))
+                {
+                    CacheCombatEventLog();
+                    StopFightTest();
+                    fightStatus = "Fight ended: opponent was defeated. Combat log saved.";
+                }
+                else if (fightOpponent == selectedTarget)
                 {
                     StopFightTest();
-                    fightStatus = "Test stopped: source or target is no longer valid.";
+                    fightStatus = "Test stopped: both fighter slots refer to the same enemy.";
                 }
                 else if (!ApplyFightTarget())
                 {
@@ -723,6 +743,8 @@ namespace EnemyFighting
             foreach (DamageBridgeRecord record in damageBridgeRecords)
                 if (record != null && record.probe != null)
                     record.probe.SetScanner(runtimeHitboxScanner);
+            CacheCombatEventLog();
+            nextCombatLogSnapshot = Time.unscaledTime + 0.15f;
             fightStatus = "Active: " + selectedTarget.gameObject.name + " targets "
                 + fightOpponent.gameObject.name + " and vice versa. Enemy damage bridges: " + bridges;
             if (bridges == 0)
@@ -1493,8 +1515,25 @@ namespace EnemyFighting
             falseKnightHeadApproachOwner = null;
         }
 
+        private void CacheCombatEventLog()
+        {
+            if (runtimeHitboxScanner == null)
+                return;
+
+            try
+            {
+                lastCombatEventLog = runtimeHitboxScanner.GetEventLog();
+            }
+            catch (Exception ex)
+            {
+                // Keep the last successful snapshot if a fighter is being destroyed.
+                Modding.Logger.Log("[EnemyFighting] Could not snapshot combat log: " + ex.GetType().Name);
+            }
+        }
+
         private void StopFightTest()
         {
+            CacheCombatEventLog();
             ClearFalseKnightHeadApproachTarget();
             if (fightTestActive)
             {
@@ -1507,9 +1546,6 @@ namespace EnemyFighting
                     SetEnemyTarget(fightOpponent, originalOpponentFightTarget,
                         ref opponentTargetVariable, out ignored, out ignoredFsm);
             }
-
-            if (runtimeHitboxScanner != null)
-                lastCombatEventLog = runtimeHitboxScanner.GetEventLog();
 
             fightTestActive = false;
             RemoveHornetLifesteal();
