@@ -62,7 +62,6 @@ namespace EnemyFighting
         private RuntimeHitboxScanner runtimeHitboxScanner;
         private string lastCombatEventLog = "";
         private float nextCombatLogSnapshot;
-        private HornetLifestealTracker hornetLifestealTracker;
         private float nextSpawnedAttackScan;
         private readonly HashSet<int> inspectedSpawnedAttackColliders = new HashSet<int>();
         private readonly HashSet<int> bridgedSpawnedAttackColliders = new HashSet<int>();
@@ -908,7 +907,6 @@ namespace EnemyFighting
                 configuredTargets.Count == 1 ? nearest : null);
             foreach (FightOpponentTargetRecord record in configuredTargets)
                 bridges += InstallDamageBridges(record.enemy.gameObject, selectedTarget);
-            InstallHornetLifesteal();
             EnableFightLayerCollisions();
             InstallRuntimeHitboxScanner(selectedTarget, nearest, damageBridgeDiagnostics);
             if (runtimeHitboxScanner != null)
@@ -927,41 +925,6 @@ namespace EnemyFighting
                 + " (" + attackerBindings.bindings.Count + " target refs). Damage bridges: " + bridges;
             if (bridges == 0) fightStatus += " (no compatible DamageHero/collider pairs found)";
             return true;
-        }
-
-                private void InstallHornetLifesteal()
-        {
-            RemoveHornetLifesteal();
-            HealthManager hornet = IsHornet(selectedTarget) ? selectedTarget : null;
-            HealthManager target = null;
-            if (hornet != null)
-            {
-                foreach (FightOpponentTargetRecord record in fightOpponentRecords)
-                    if (record != null && IsValidEnemy(record.enemy) && IsFalseKnight(record.enemy))
-                    { target = record.enemy; break; }
-            }
-            else
-            {
-                foreach (FightOpponentTargetRecord record in fightOpponentRecords)
-                    if (record != null && IsValidEnemy(record.enemy) && IsHornet(record.enemy))
-                    { hornet = record.enemy; target = selectedTarget; break; }
-            }
-            if (hornet == null || target == null) return;
-            hornetLifestealTracker = hornet.GetComponent<HornetLifestealTracker>();
-            if (hornetLifestealTracker == null)
-                hornetLifestealTracker = hornet.gameObject.AddComponent<HornetLifestealTracker>();
-            hornetLifestealTracker.Configure(hornet, target);
-            damageBridgeDiagnostics.Add("HORNET LIFESTEAL: 30% of confirmed damage restored as HP.");
-        }
-
-        private void RemoveHornetLifesteal()
-        {
-            if (hornetLifestealTracker == null)
-                return;
-
-            hornetLifestealTracker.enabled = false;
-            UnityEngine.Object.Destroy(hornetLifestealTracker);
-            hornetLifestealTracker = null;
         }
 
         private int InstallDamageBridges(GameObject enemyRoot, HealthManager damageTarget)
@@ -1667,7 +1630,6 @@ namespace EnemyFighting
                     if (r != null) RestoreTargetBindings(r.targetBindings);
             }
             fightTestActive = false;
-            RemoveHornetLifesteal();
             RemoveDamageBridges();
             RemoveRuntimeHitboxScanner();
             inspectedSpawnedAttackColliders.Clear();
@@ -2634,87 +2596,6 @@ namespace EnemyFighting
                 damage = 0;
 
             damageBridge.damageDealt = damage;
-        }
-    }
-
-    internal sealed class HornetLifestealTracker : MonoBehaviour
-    {
-        private HealthManager attacker;
-        private HealthManager targetRoot;
-        private HealthManager targetHead;
-        private int previousBodyHp;
-        private int previousHeadHp;
-        private int maximumAttackerHp;
-        private float fractionalHealing;
-
-        public void Configure(HealthManager hornet, HealthManager target)
-        {
-            attacker = hornet;
-            targetRoot = target;
-            maximumAttackerHp = hornet != null ? Mathf.Max(1, hornet.hp) : 1;
-            targetHead = FindHeadHealthManager();
-            previousBodyHp = targetRoot != null ? targetRoot.hp : 0;
-            previousHeadHp = targetHead != null ? targetHead.hp : 0;
-            fractionalHealing = 0f;
-            enabled = true;
-        }
-
-        private HealthManager FindHeadHealthManager()
-        {
-            if (targetRoot == null || !EnemyDebugOverlay.IsFalseKnight(targetRoot))
-                return null;
-
-            HealthManager[] children = targetRoot.GetComponentsInChildren<HealthManager>(true);
-            foreach (HealthManager child in children)
-                if (child != null && child != targetRoot
-                    && string.Equals(child.gameObject.name, "Head", StringComparison.OrdinalIgnoreCase))
-                    return child;
-
-            return null;
-        }
-
-        private void Update()
-        {
-            if (attacker == null || targetRoot == null || attacker.isDead)
-                return;
-
-            int bodyDamage = previousBodyHp - targetRoot.hp;
-            previousBodyHp = targetRoot.hp;
-
-            HealthManager currentHead = FindHeadHealthManager();
-            if (currentHead != targetHead)
-            {
-                targetHead = currentHead;
-                previousHeadHp = targetHead != null ? targetHead.hp : 0;
-            }
-
-            int headDamage = 0;
-            if (targetHead != null)
-            {
-                headDamage = previousHeadHp - targetHead.hp;
-                previousHeadHp = targetHead.hp;
-            }
-
-            int damageActuallyTaken = Mathf.Max(0, bodyDamage) + Mathf.Max(0, headDamage);
-            if (damageActuallyTaken <= 0)
-                return;
-
-            if (attacker.hp >= maximumAttackerHp)
-            {
-                fractionalHealing = 0f;
-                return;
-            }
-
-            fractionalHealing += damageActuallyTaken * 0.30f;
-            int healingAvailable = Mathf.FloorToInt(fractionalHealing);
-            if (healingAvailable <= 0)
-                return;
-
-            fractionalHealing -= healingAvailable;
-            int healingApplied = Mathf.Min(healingAvailable, maximumAttackerHp - attacker.hp);
-            attacker.hp = Mathf.Min(maximumAttackerHp, attacker.hp + healingApplied);
-            if (healingApplied < healingAvailable)
-                fractionalHealing = 0f;
         }
     }
 
