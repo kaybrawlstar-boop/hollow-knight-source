@@ -40,6 +40,7 @@ namespace EnemyFighting
         }
     }
 
+    [DefaultExecutionOrder(10000)]
     internal class EnemyDebugOverlay : MonoBehaviour
     {
         private const float RefreshInterval = 0.5f;
@@ -62,7 +63,6 @@ namespace EnemyFighting
         private RuntimeHitboxScanner runtimeHitboxScanner;
         private string lastCombatEventLog = "";
         private float nextCombatLogSnapshot;
-        private HornetLifestealTracker hornetLifestealTracker;
         private float nextSpawnedAttackScan;
         private readonly HashSet<int> inspectedSpawnedAttackColliders = new HashSet<int>();
         private readonly HashSet<int> bridgedSpawnedAttackColliders = new HashSet<int>();
@@ -74,18 +74,19 @@ namespace EnemyFighting
         private int selectedStateIndex;
         private string searchText = "";
         private bool visible = true;
+        private bool spectateActive;
+        private HealthManager spectateTarget;
+        private Camera spectateCamera;
+        private Vector3 spectateOriginalPosition;
+        private float spectateOriginalZoom;
+        private float spectateZoom;
+        private Vector3 spectateVelocity;
         private bool showFsmExportPicker;
         private bool[] fsmExportSelection;
         private HealthManager exportSelectionTarget;
-        private readonly List<GameObject> arenaWalls = new List<GameObject>();
-        private bool wallPlacementMode;
-        private bool wallDragging;
-        private Vector2 wallDragStart;
-        private GameObject wallPreview;
 
                 private void Update()
         {
-            HandleArenaWallPlacement();
             if (fightTestActive && runtimeHitboxScanner != null
                 && Time.unscaledTime >= nextCombatLogSnapshot)
             {
@@ -140,103 +141,126 @@ namespace EnemyFighting
             ScanSpawnedAttackObjects();
         }
 
-        private void HandleArenaWallPlacement()
-        {
-            if (!wallPlacementMode || Camera.main == null)
-                return;
-
-            Vector3 mouseGui = new Vector3(Input.mousePosition.x, Screen.height - Input.mousePosition.y, 0f);
-            if (Input.GetMouseButtonDown(0))
-            {
-                // Keep clicks on the diagnostics panel from placing a wall.
-                if (mouseGui.x <= 472f && mouseGui.y <= 712f)
-                    return;
-
-                wallDragStart = ScreenToWorld(Input.mousePosition);
-                wallDragging = true;
-                CreateWallPreview();
-            }
-
-            if (wallDragging && wallPreview != null)
-                UpdateWallVisual(wallPreview, wallDragStart, ScreenToWorld(Input.mousePosition));
-
-            if (wallDragging && Input.GetMouseButtonUp(0))
-            {
-                UpdateWallVisual(wallPreview, wallDragStart, ScreenToWorld(Input.mousePosition));
-                BoxCollider2D collider = wallPreview != null ? wallPreview.GetComponent<BoxCollider2D>() : null;
-                if (collider != null && collider.size.x * wallPreview.transform.localScale.x >= 0.5f
-                    && collider.size.y * wallPreview.transform.localScale.y >= 0.5f)
-                {
-                    wallPreview.name = "EnemyFighting_ArenaWall";
-                    arenaWalls.Add(wallPreview);
-                    wallPreview = null;
-                }
-                else if (wallPreview != null)
-                {
-                    UnityEngine.Object.Destroy(wallPreview);
-                    wallPreview = null;
-                }
-
-                wallDragging = false;
-            }
-        }
-
-        private Vector2 ScreenToWorld(Vector3 screenPosition)
-        {
-            Camera camera = Camera.main;
-            screenPosition.z = -camera.transform.position.z;
-            Vector3 world = camera.ScreenToWorldPoint(screenPosition);
-            return new Vector2(world.x, world.y);
-        }
-
-        private void CreateWallPreview()
-        {
-            if (wallPreview != null)
-                UnityEngine.Object.Destroy(wallPreview);
-
-            wallPreview = new GameObject("EnemyFighting_ArenaWall_Preview");
-            wallPreview.layer = 8;
-            SpriteRenderer renderer = wallPreview.AddComponent<SpriteRenderer>();
-            renderer.sprite = Sprite.Create(Texture2D.whiteTexture,
-                new Rect(0f, 0f, 1f, 1f), new Vector2(0.5f, 0.5f), 1f);
-            renderer.color = new Color(0.2f, 0.8f, 1f, 0.35f);
-            renderer.sortingOrder = 500;
-            wallPreview.AddComponent<BoxCollider2D>();
-        }
-
-        private void UpdateWallVisual(GameObject wall, Vector2 start, Vector2 end)
-        {
-            if (wall == null)
-                return;
-
-            Vector2 size = new Vector2(Mathf.Max(Mathf.Abs(end.x - start.x), 0.1f),
-                Mathf.Max(Mathf.Abs(end.y - start.y), 0.1f));
-            wall.transform.position = new Vector3((start.x + end.x) * 0.5f,
-                (start.y + end.y) * 0.5f, 0f);
-            wall.transform.localScale = new Vector3(size.x, size.y, 1f);
-            BoxCollider2D collider = wall.GetComponent<BoxCollider2D>();
-            if (collider != null)
-                collider.size = Vector2.one;
-        }
-
-        private void ClearArenaWalls()
-        {
-            if (wallPreview != null)
-                UnityEngine.Object.Destroy(wallPreview);
-            wallPreview = null;
-            wallDragging = false;
-
-            foreach (GameObject wall in arenaWalls)
-                if (wall != null)
-                    UnityEngine.Object.Destroy(wall);
-            arenaWalls.Clear();
-        }
-
         private void OnDestroy()
         {
-            // Restore test-only physics settings and remove temporary arena objects when the mod unloads.
+            // Restore fight and camera state when the mod unloads.
             StopFightTest();
-            ClearArenaWalls();
+            StopSpectating();
+        }
+
+        private void StartSpectating(HealthManager target)
+        {
+            if (!IsValidEnemy(target) || Camera.main == null)
+                return;
+
+            if (!spectateActive)
+            {
+                spectateCamera = Camera.main;
+                spectateOriginalPosition = spectateCamera.transform.position;
+                spectateOriginalZoom = spectateCamera.orthographicSize;
+                spectateZoom = spectateOriginalZoom;
+            }
+            else if (Camera.main != spectateCamera)
+            {
+                spectateCamera = Camera.main;
+                spectateOriginalPosition = spectateCamera.transform.position;
+                spectateOriginalZoom = spectateCamera.orthographicSize;
+                spectateZoom = spectateOriginalZoom;
+            }
+
+            spectateTarget = target;
+            spectateActive = true;
+            spectateVelocity = Vector3.zero;
+        }
+
+        private void StartFreeCamera()
+        {
+            if (Camera.main == null)
+                return;
+
+            if (!spectateActive || spectateCamera == null || Camera.main != spectateCamera)
+            {
+                spectateCamera = Camera.main;
+                spectateOriginalPosition = spectateCamera.transform.position;
+                spectateOriginalZoom = spectateCamera.orthographicSize;
+                spectateZoom = spectateOriginalZoom;
+            }
+
+            spectateTarget = null;
+            spectateActive = true;
+            spectateVelocity = Vector3.zero;
+        }
+
+        private void StopSpectating()
+        {
+            if (spectateCamera != null)
+            {
+                spectateCamera.transform.position = spectateOriginalPosition;
+                if (spectateCamera.orthographic)
+                    spectateCamera.orthographicSize = spectateOriginalZoom;
+            }
+
+            spectateActive = false;
+            spectateTarget = null;
+            spectateCamera = null;
+            spectateVelocity = Vector3.zero;
+        }
+
+        private void LateUpdate()
+        {
+            if (!spectateActive)
+                return;
+
+            if (spectateTarget != null && !IsValidEnemy(spectateTarget))
+            {
+                StopSpectating();
+                return;
+            }
+
+            if (spectateCamera == null)
+                spectateCamera = Camera.main;
+            if (spectateCamera == null)
+            {
+                StopSpectating();
+                return;
+            }
+
+            Vector3 current = spectateCamera.transform.position;
+            if (spectateTarget != null)
+            {
+                Vector3 destination = new Vector3(spectateTarget.transform.position.x,
+                    spectateTarget.transform.position.y, current.z);
+                spectateCamera.transform.position = Vector3.SmoothDamp(current, destination,
+                    ref spectateVelocity, 0.12f, Mathf.Infinity, Time.unscaledDeltaTime);
+            }
+            else
+            {
+                float horizontal = 0f;
+                float vertical = 0f;
+                if (Input.GetKey(KeyCode.A) || Input.GetKey(KeyCode.LeftArrow)) horizontal -= 1f;
+                if (Input.GetKey(KeyCode.D) || Input.GetKey(KeyCode.RightArrow)) horizontal += 1f;
+                if (Input.GetKey(KeyCode.S) || Input.GetKey(KeyCode.DownArrow)) vertical -= 1f;
+                if (Input.GetKey(KeyCode.W) || Input.GetKey(KeyCode.UpArrow)) vertical += 1f;
+
+                Vector2 movement = new Vector2(horizontal, vertical);
+                if (movement.sqrMagnitude > 1f)
+                    movement.Normalize();
+
+                float moveSpeed = Input.GetKey(KeyCode.LeftShift)
+                    || Input.GetKey(KeyCode.RightShift) ? 18f : 8f;
+                current += new Vector3(movement.x, movement.y, 0f)
+                    * moveSpeed * Time.unscaledDeltaTime;
+                spectateCamera.transform.position = current;
+
+                float scroll = Input.GetAxis("Mouse ScrollWheel");
+                if (Mathf.Abs(scroll) > 0.001f)
+                    spectateZoom = Mathf.Clamp(spectateZoom - scroll * 4f, 2f, 16f);
+            }
+
+            if (spectateCamera.orthographic)
+                spectateCamera.orthographicSize = Mathf.MoveTowards(
+                    spectateCamera.orthographicSize, spectateZoom,
+                    Time.unscaledDeltaTime * 5f);
         }
 
         private void RefreshEnemies()
@@ -908,7 +932,6 @@ namespace EnemyFighting
                 configuredTargets.Count == 1 ? nearest : null);
             foreach (FightOpponentTargetRecord record in configuredTargets)
                 bridges += InstallDamageBridges(record.enemy.gameObject, selectedTarget);
-            InstallHornetLifesteal();
             EnableFightLayerCollisions();
             InstallRuntimeHitboxScanner(selectedTarget, nearest, damageBridgeDiagnostics);
             if (runtimeHitboxScanner != null)
@@ -927,41 +950,6 @@ namespace EnemyFighting
                 + " (" + attackerBindings.bindings.Count + " target refs). Damage bridges: " + bridges;
             if (bridges == 0) fightStatus += " (no compatible DamageHero/collider pairs found)";
             return true;
-        }
-
-                private void InstallHornetLifesteal()
-        {
-            RemoveHornetLifesteal();
-            HealthManager hornet = IsHornet(selectedTarget) ? selectedTarget : null;
-            HealthManager target = null;
-            if (hornet != null)
-            {
-                foreach (FightOpponentTargetRecord record in fightOpponentRecords)
-                    if (record != null && IsValidEnemy(record.enemy) && IsFalseKnight(record.enemy))
-                    { target = record.enemy; break; }
-            }
-            else
-            {
-                foreach (FightOpponentTargetRecord record in fightOpponentRecords)
-                    if (record != null && IsValidEnemy(record.enemy) && IsHornet(record.enemy))
-                    { hornet = record.enemy; target = selectedTarget; break; }
-            }
-            if (hornet == null || target == null) return;
-            hornetLifestealTracker = hornet.GetComponent<HornetLifestealTracker>();
-            if (hornetLifestealTracker == null)
-                hornetLifestealTracker = hornet.gameObject.AddComponent<HornetLifestealTracker>();
-            hornetLifestealTracker.Configure(hornet, target);
-            damageBridgeDiagnostics.Add("HORNET LIFESTEAL: 30% of confirmed damage restored as HP.");
-        }
-
-        private void RemoveHornetLifesteal()
-        {
-            if (hornetLifestealTracker == null)
-                return;
-
-            hornetLifestealTracker.enabled = false;
-            UnityEngine.Object.Destroy(hornetLifestealTracker);
-            hornetLifestealTracker = null;
         }
 
         private int InstallDamageBridges(GameObject enemyRoot, HealthManager damageTarget)
@@ -1438,7 +1426,7 @@ namespace EnemyFighting
                 return;
 
             runtimeHitboxScanner = attacker.gameObject.AddComponent<RuntimeHitboxScanner>();
-            runtimeHitboxScanner.Configure(attacker, target, bridgeDiagnostics);
+            runtimeHitboxScanner.Configure(attacker, target, selectedOpponents, bridgeDiagnostics);
         }
 
         private void RemoveRuntimeHitboxScanner()
@@ -1667,7 +1655,6 @@ namespace EnemyFighting
                     if (r != null) RestoreTargetBindings(r.targetBindings);
             }
             fightTestActive = false;
-            RemoveHornetLifesteal();
             RemoveDamageBridges();
             RemoveRuntimeHitboxScanner();
             inspectedSpawnedAttackColliders.Clear();
@@ -1912,6 +1899,7 @@ namespace EnemyFighting
                 if (enemy == selectedTarget)
                     label = "> " + label;
 
+                GUILayout.BeginHorizontal();
                 if (!fightTestActive && GUILayout.Button(label))
                 {
                     if (selectedTarget != enemy)
@@ -1923,10 +1911,15 @@ namespace EnemyFighting
                         searchText = "";
                     }
                 }
-                else if (fightTestActive)
+                else
                 {
                     GUILayout.Label(label);
                 }
+
+                if (GUILayout.Button(spectateTarget == enemy ? "Watching" : "Watch",
+                    GUILayout.Width(72f)))
+                    StartSpectating(enemy);
+                GUILayout.EndHorizontal();
             }
             GUILayout.EndScrollView();
 
@@ -1957,25 +1950,24 @@ namespace EnemyFighting
 
             DrawFightTestControls();
 
+            GUILayout.Label("Camera spectating:");
+            GUILayout.Label(!spectateActive ? "Camera mode: Off"
+                : spectateTarget != null ? "Following: " + spectateTarget.gameObject.name
+                : "Free camera: WASD / arrow keys to move, Shift to move faster");
             GUILayout.BeginHorizontal();
-            if (GUILayout.Button(wallPlacementMode ? "Stop Placing Walls" : "Place Arena Wall"))
-            {
-                wallPlacementMode = !wallPlacementMode;
-                wallDragging = false;
-                if (!wallPlacementMode && wallPreview != null)
-                {
-                    UnityEngine.Object.Destroy(wallPreview);
-                    wallPreview = null;
-                }
-            }
-            if (GUILayout.Button("Clear Walls (" + arenaWalls.Count + ")"))
-                ClearArenaWalls();
+            if (GUILayout.Button(spectateActive && spectateTarget == null
+                ? "Free Cam ON" : "Free Cam", GUILayout.Width(85f)))
+                StartFreeCamera();
+            if (GUILayout.Button("Zoom -", GUILayout.Width(65f)))
+                spectateZoom = Mathf.Clamp(spectateZoom + 1f, 2f, 16f);
+            if (GUILayout.Button("Zoom +", GUILayout.Width(65f)))
+                spectateZoom = Mathf.Clamp(spectateZoom - 1f, 2f, 16f);
+            if (GUILayout.Button("Reset Zoom", GUILayout.Width(85f)) && spectateActive
+                && spectateCamera != null)
+                spectateZoom = spectateOriginalZoom;
+            if (GUILayout.Button("Exit Camera", GUILayout.Width(90f)))
+                StopSpectating();
             GUILayout.EndHorizontal();
-            if (wallPlacementMode)
-                GUILayout.Label("Wall placement ON: click and drag in the game view to draw a solid wall. Repeat to build an arena.");
-            else
-                GUILayout.Label("Temporary arena walls: " + arenaWalls.Count);
-
             GUILayout.Label("FSM inspector:");
             DrawInspector();
 
@@ -1996,6 +1988,9 @@ namespace EnemyFighting
     {
         private HealthManager attacker;
         private HealthManager target;
+        private readonly List<HealthManager> trackedTargets = new List<HealthManager>();
+        private readonly Dictionary<HealthManager, int> previousTrackedTargetHp = new Dictionary<HealthManager, int>();
+        private readonly Dictionary<HealthManager, int> trackedTargetHpAtStart = new Dictionary<HealthManager, int>();
         private int scans, activeColliderCount, totalColliderCount, activeDamageHeroCount;
         private int activeAttackColliderCount, overlappingPairs, overlapFrames, previousTargetHp;
         private int previousAttackerHp, targetHpAtStart, attackerHpAtStart;
@@ -2010,10 +2005,29 @@ namespace EnemyFighting
         private const int MaxEvents = 200;
 
         public void Configure(HealthManager source, HealthManager intendedTarget,
-            List<string> installationDiagnostics)
+            List<HealthManager> allTargets, List<string> installationDiagnostics)
         {
             attacker = source;
             target = intendedTarget;
+            trackedTargets.Clear();
+            previousTrackedTargetHp.Clear();
+            trackedTargetHpAtStart.Clear();
+            if (allTargets != null)
+            {
+                foreach (HealthManager tracked in allTargets)
+                {
+                    if (tracked == null || tracked == attacker || trackedTargets.Contains(tracked)) continue;
+                    trackedTargets.Add(tracked);
+                    previousTrackedTargetHp[tracked] = tracked.hp;
+                    trackedTargetHpAtStart[tracked] = tracked.hp;
+                }
+            }
+            if (target != null && !trackedTargets.Contains(target))
+            {
+                trackedTargets.Add(target);
+                previousTrackedTargetHp[target] = target.hp;
+                trackedTargetHpAtStart[target] = target.hp;
+            }
             scans = activeColliderCount = totalColliderCount = activeDamageHeroCount = 0;
             activeAttackColliderCount = overlappingPairs = overlapFrames = 0;
             lastOverlap = "none";
@@ -2035,8 +2049,10 @@ namespace EnemyFighting
             InstallEventProbes();
             BuildComponentInventory();
             RecordEvent("TEST STARTED. Attacker=" + NameOf(attacker)
-                + " HP=" + attackerHpAtStart + ", target=" + NameOf(target)
-                + " HP=" + targetHpAtStart);
+                + " HP=" + attackerHpAtStart + ", tracked opponents=" + trackedTargets.Count);
+            foreach (HealthManager tracked in trackedTargets)
+                RecordEvent("OPPONENT TRACKING STARTED: " + NameOf(tracked)
+                    + " HP=" + trackedTargetHpAtStart[tracked]);
             RecordEvent("PHYSICS LAYER MATRIX: " + DescribeLayerPair(22, 11)
                 + " | " + DescribeLayerPair(22, 22));
             enabled = true;
@@ -2412,9 +2428,24 @@ namespace EnemyFighting
             activeColliderSummary = activeNames.Count > 0
                 ? string.Join(", ", activeNames.ToArray()) : "none";
 
-            if (target.hp != previousTargetHp)
+            foreach (HealthManager tracked in trackedTargets)
             {
-                RecordEvent("TARGET HP CHANGED: " + previousTargetHp + " -> " + target.hp);
+                if (tracked == null) continue;
+                int previousHp;
+                if (!previousTrackedTargetHp.TryGetValue(tracked, out previousHp))
+                    previousHp = tracked.hp;
+                if (tracked.hp != previousHp)
+                {
+                    RecordEvent("OPPONENT HP CHANGED: " + NameOf(tracked)
+                        + " | " + previousHp + " -> " + tracked.hp);
+                    previousTrackedTargetHp[tracked] = tracked.hp;
+                }
+            }
+
+            if (target != null && target.hp != previousTargetHp)
+            {
+                RecordEvent("NEAREST TARGET HP CHANGED: " + NameOf(target)
+                    + " | " + previousTargetHp + " -> " + target.hp);
                 previousTargetHp = target.hp;
             }
 
@@ -2450,7 +2481,15 @@ namespace EnemyFighting
             output.AppendLine("Attacker: " + NameOf(attacker) + " | Target: " + NameOf(target));
             output.AppendLine("Scans: " + scans
                 + " | Attacker HP: " + attackerHpAtStart + " -> " + (attacker != null ? attacker.hp.ToString() : "missing")
-                + " | Target HP: " + targetHpAtStart + " -> " + (target != null ? target.hp.ToString() : "missing"));
+                + " | Initial nearest target HP: " + targetHpAtStart + " -> " + (target != null ? target.hp.ToString() : "missing"));
+            output.AppendLine("PER-OPPONENT HP SUMMARY:");
+            foreach (HealthManager tracked in trackedTargets)
+            {
+                int startHp;
+                trackedTargetHpAtStart.TryGetValue(tracked, out startHp);
+                output.AppendLine("  " + NameOf(tracked) + ": " + startHp + " -> "
+                    + (tracked != null ? tracked.hp.ToString() : "defeated/destroyed"));
+            }
             output.AppendLine("FINAL ATTACK COLLIDER SUMMARY: " + GetStatus());
             output.AppendLine("PHYSICS LAYER MATRIX:");
             output.AppendLine("  " + DescribeLayerPair(22, 11));
@@ -2587,87 +2626,6 @@ namespace EnemyFighting
                 damage = 0;
 
             damageBridge.damageDealt = damage;
-        }
-    }
-
-    internal sealed class HornetLifestealTracker : MonoBehaviour
-    {
-        private HealthManager attacker;
-        private HealthManager targetRoot;
-        private HealthManager targetHead;
-        private int previousBodyHp;
-        private int previousHeadHp;
-        private int maximumAttackerHp;
-        private float fractionalHealing;
-
-        public void Configure(HealthManager hornet, HealthManager target)
-        {
-            attacker = hornet;
-            targetRoot = target;
-            maximumAttackerHp = hornet != null ? Mathf.Max(1, hornet.hp) : 1;
-            targetHead = FindHeadHealthManager();
-            previousBodyHp = targetRoot != null ? targetRoot.hp : 0;
-            previousHeadHp = targetHead != null ? targetHead.hp : 0;
-            fractionalHealing = 0f;
-            enabled = true;
-        }
-
-        private HealthManager FindHeadHealthManager()
-        {
-            if (targetRoot == null || !EnemyDebugOverlay.IsFalseKnight(targetRoot))
-                return null;
-
-            HealthManager[] children = targetRoot.GetComponentsInChildren<HealthManager>(true);
-            foreach (HealthManager child in children)
-                if (child != null && child != targetRoot
-                    && string.Equals(child.gameObject.name, "Head", StringComparison.OrdinalIgnoreCase))
-                    return child;
-
-            return null;
-        }
-
-        private void Update()
-        {
-            if (attacker == null || targetRoot == null || attacker.isDead)
-                return;
-
-            int bodyDamage = previousBodyHp - targetRoot.hp;
-            previousBodyHp = targetRoot.hp;
-
-            HealthManager currentHead = FindHeadHealthManager();
-            if (currentHead != targetHead)
-            {
-                targetHead = currentHead;
-                previousHeadHp = targetHead != null ? targetHead.hp : 0;
-            }
-
-            int headDamage = 0;
-            if (targetHead != null)
-            {
-                headDamage = previousHeadHp - targetHead.hp;
-                previousHeadHp = targetHead.hp;
-            }
-
-            int damageActuallyTaken = Mathf.Max(0, bodyDamage) + Mathf.Max(0, headDamage);
-            if (damageActuallyTaken <= 0)
-                return;
-
-            if (attacker.hp >= maximumAttackerHp)
-            {
-                fractionalHealing = 0f;
-                return;
-            }
-
-            fractionalHealing += damageActuallyTaken * 0.30f;
-            int healingAvailable = Mathf.FloorToInt(fractionalHealing);
-            if (healingAvailable <= 0)
-                return;
-
-            fractionalHealing -= healingAvailable;
-            int healingApplied = Mathf.Min(healingAvailable, maximumAttackerHp - attacker.hp);
-            attacker.hp = Mathf.Min(maximumAttackerHp, attacker.hp + healingApplied);
-            if (healingApplied < healingAvailable)
-                fractionalHealing = 0f;
         }
     }
 
