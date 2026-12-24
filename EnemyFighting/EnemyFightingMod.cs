@@ -48,7 +48,7 @@ namespace EnemyFighting
         private readonly List<HealthManager> enemies = new List<HealthManager>();
         private HealthManager selectedTarget;
         private HealthManager fightOpponent;
-        private HealthManager activeFalseKnightAttackTarget;
+        private GameObject activeFalseKnightAttackTarget;
         private HealthManager activeFalseKnightStaggerOwner;
         private FighterTargetBindingSet selectedFighterBindings;
         private readonly List<HealthManager> selectedOpponents = new List<HealthManager>();
@@ -71,6 +71,8 @@ namespace EnemyFighting
             new List<OwnerCollisionIgnoreRecord>();
         private readonly List<ColliderEnabledRecord> disabledRunAwaySensorColliders =
             new List<ColliderEnabledRecord>();
+        private readonly List<FsmEnabledRecord> disabledRunAwaySensorFsms =
+            new List<FsmEnabledRecord>();
         private readonly List<FsmBoolOverrideRecord> fsmBoolOverrides =
             new List<FsmBoolOverrideRecord>();
         private string fightStatus = "Test mode stopped.";
@@ -930,10 +932,9 @@ namespace EnemyFighting
         {
             if (selectedTarget == null) return null;
 
-            // Hold False Knight as the chosen opponent through the complete exposed
-            // window. The FSM's Opened state moves the boss ROOT down into reach and
-            // waits five seconds; its separate child named Head remains parked far
-            // above the arena and is not a valid movement target.
+            // Keep False Knight selected through the exposed window. During the
+            // actual Opened pose its separate Head child is moved down into the
+            // arena; in other stagger states the root remains the safe target.
             if (activeFalseKnightStaggerOwner != null)
             {
                 bool ownerStillSelected = false;
@@ -944,10 +945,20 @@ namespace EnemyFighting
                         break;
                     }
 
-                if (ownerStillSelected && IsValidEnemy(activeFalseKnightStaggerOwner)
-                    && IsFalseKnightStaggered(activeFalseKnightStaggerOwner))
+                GameObject refreshedAttackTarget = ownerStillSelected
+                    && IsValidEnemy(activeFalseKnightStaggerOwner)
+                    ? FindExposedFalseKnightAttackTargetObject(activeFalseKnightStaggerOwner)
+                    : null;
+
+                if (refreshedAttackTarget != null)
                 {
-                    activeFalseKnightAttackTarget = activeFalseKnightStaggerOwner;
+                    if (activeFalseKnightAttackTarget != refreshedAttackTarget)
+                        damageBridgeDiagnostics.Add("FALSE KNIGHT TARGET SWITCHED: "
+                            + GetHierarchyPath(refreshedAttackTarget.transform)
+                            + " | state=" + GetFalseKnightControlState(activeFalseKnightStaggerOwner)
+                            + " | position=" + refreshedAttackTarget.transform.position);
+
+                    activeFalseKnightAttackTarget = refreshedAttackTarget;
                     return activeFalseKnightStaggerOwner;
                 }
 
@@ -961,17 +972,18 @@ namespace EnemyFighting
                 if (record == null || !IsValidEnemy(record.enemy))
                     continue;
 
-                HealthManager exposedTarget = FindExposedFalseKnightTarget(record.enemy);
-                if (exposedTarget == null)
+                GameObject exposedAttackTarget =
+                    FindExposedFalseKnightAttackTargetObject(record.enemy);
+                if (exposedAttackTarget == null)
                     continue;
 
                 activeFalseKnightStaggerOwner = record.enemy;
-                activeFalseKnightAttackTarget = exposedTarget;
+                activeFalseKnightAttackTarget = exposedAttackTarget;
                 damageBridgeDiagnostics.Add("FALSE KNIGHT EXPOSED TARGET LOCKED: "
                     + record.enemy.gameObject.name
-                    + " | target=root"
+                    + " | target=" + GetHierarchyPath(exposedAttackTarget.transform)
                     + " | state=" + GetFalseKnightControlState(record.enemy)
-                    + " | root position=" + record.enemy.transform.position);
+                    + " | target position=" + exposedAttackTarget.transform.position);
                 return record.enemy;
             }
 
@@ -999,6 +1011,8 @@ namespace EnemyFighting
             if (activeFalseKnightStaggerOwner != null)
                 damageBridgeDiagnostics.Add("FALSE KNIGHT EXPOSED TARGET RELEASED: "
                     + activeFalseKnightStaggerOwner.gameObject.name
+                    + " | last target=" + (activeFalseKnightAttackTarget != null
+                        ? GetHierarchyPath(activeFalseKnightAttackTarget.transform) : "none")
                     + " | boss left its exposed/knockdown states and began recovery.");
 
             activeFalseKnightStaggerOwner = null;
@@ -1752,6 +1766,7 @@ namespace EnemyFighting
                     || child.name.IndexOf("Run Away Check", StringComparison.OrdinalIgnoreCase) < 0)
                     continue;
 
+                // Disable the trigger collider so it cannot generate a new ENTER event.
                 Collider2D[] colliders = child.GetComponentsInChildren<Collider2D>(true);
                 foreach (Collider2D collider in colliders)
                 {
@@ -1778,10 +1793,40 @@ namespace EnemyFighting
                     if (collider.enabled)
                         collider.enabled = false;
                 }
+
+                // Disabling only the collider is insufficient if the child FSM has
+                // already received ENTER or retained a pending state. Pause that FSM
+                // too while Hornet is explicitly attacking the exposed head.
+                PlayMakerFSM[] runAwayFsms = child.GetComponentsInChildren<PlayMakerFSM>(true);
+                foreach (PlayMakerFSM runAwayFsm in runAwayFsms)
+                {
+                    if (runAwayFsm == null)
+                        continue;
+
+                    bool alreadyTracked = false;
+                    foreach (FsmEnabledRecord record in disabledRunAwaySensorFsms)
+                        if (record != null && record.fsm == runAwayFsm)
+                        {
+                            alreadyTracked = true;
+                            break;
+                        }
+
+                    if (!alreadyTracked)
+                    {
+                        disabledRunAwaySensorFsms.Add(new FsmEnabledRecord
+                        {
+                            fsm = runAwayFsm,
+                            originalEnabled = runAwayFsm.enabled
+                        });
+                    }
+
+                    if (runAwayFsm.enabled)
+                        runAwayFsm.enabled = false;
+                }
             }
 
-            // Clear a stale true value in case the trigger had already fired before
-            // the fight began. The original value is restored when the fight stops.
+            // Clear a stale true value every frame while the head target is active.
+            // Restore the original value when Hornet stops targeting the head.
             PlayMakerFSM[] fsms = fighter.GetComponentsInChildren<PlayMakerFSM>(true);
             foreach (PlayMakerFSM fsm in fsms)
             {
@@ -1830,14 +1875,17 @@ namespace EnemyFighting
 
         private void UpdateHeadTargetRunAwaySuppression()
         {
-            bool shouldSuppress = fightTestActive
+            bool targetingExposedHead = fightTestActive
                 && selectedTarget != null
                 && activeFalseKnightStaggerOwner != null
                 && activeFalseKnightAttackTarget != null
                 && IsValidEnemy(activeFalseKnightStaggerOwner)
-                && IsFalseKnightStaggered(activeFalseKnightStaggerOwner);
+                && activeFalseKnightAttackTarget.name.Equals("Head",
+                    StringComparison.OrdinalIgnoreCase)
+                && activeFalseKnightAttackTarget.transform.IsChildOf(
+                    activeFalseKnightStaggerOwner.transform);
 
-            if (shouldSuppress)
+            if (targetingExposedHead)
                 SuppressSentinelRunAway(selectedTarget);
             else
                 RestoreSentinelRunAwayOverrides();
@@ -1849,6 +1897,11 @@ namespace EnemyFighting
                 if (record != null && record.collider != null)
                     record.collider.enabled = record.originalEnabled;
             disabledRunAwaySensorColliders.Clear();
+
+            foreach (FsmEnabledRecord record in disabledRunAwaySensorFsms)
+                if (record != null && record.fsm != null)
+                    record.fsm.enabled = record.originalEnabled;
+            disabledRunAwaySensorFsms.Clear();
 
             foreach (FsmBoolOverrideRecord record in fsmBoolOverrides)
                 if (record != null && record.variable != null)
@@ -1957,10 +2010,48 @@ namespace EnemyFighting
 
         internal static HealthManager FindExposedFalseKnightTarget(HealthManager fighter)
         {
-            // False Knight's "Opened" FSM state moves the entire boss ROOT down by
-            // 3.27 units and waits five seconds. The separate child named Head is
-            // parked at Y=210 in the observed runtime, so targeting it sends AI away.
             return IsFalseKnightStaggered(fighter) ? fighter : null;
+        }
+
+        internal static GameObject FindExposedFalseKnightAttackTargetObject(HealthManager fighter)
+        {
+            if (!IsFalseKnightStaggered(fighter))
+                return null;
+
+            string state = GetFalseKnightControlState(fighter);
+            if (string.Equals(state, "Opened", StringComparison.OrdinalIgnoreCase)
+                || string.Equals(state, "Opened 2", StringComparison.OrdinalIgnoreCase))
+            {
+                Transform head = null;
+                Transform[] descendants = fighter.GetComponentsInChildren<Transform>(true);
+                foreach (Transform child in descendants)
+                {
+                    if (child != null && child != fighter.transform
+                        && string.Equals(child.name, "Head", StringComparison.OrdinalIgnoreCase))
+                    {
+                        head = child;
+                        break;
+                    }
+                }
+
+                if (head != null && head.gameObject.activeInHierarchy)
+                {
+                    Collider2D headCollider = head.GetComponent<Collider2D>();
+                    if (headCollider == null)
+                        headCollider = head.GetComponentInChildren<Collider2D>(true);
+
+                    float horizontalOffset = Mathf.Abs(head.position.x - fighter.transform.position.x);
+                    float verticalOffset = Mathf.Abs(head.position.y - fighter.transform.position.y);
+                    if (headCollider != null && headCollider.enabled
+                        && headCollider.gameObject.activeInHierarchy
+                        && horizontalOffset <= 12f && verticalOffset <= 20f)
+                        return head.gameObject;
+                }
+            }
+
+            // Before the Head child is lowered into the arena, keep the root as the
+            // navigation target. Never chase its parked off-screen transform.
+            return fighter.gameObject;
         }
 
         private string GetAttackName(DamageHero source, GameObject attackObject)
@@ -2134,6 +2225,12 @@ namespace EnemyFighting
             public bool originalEnabled;
         }
 
+        private sealed class FsmEnabledRecord
+        {
+            public PlayMakerFSM fsm;
+            public bool originalEnabled;
+        }
+
         private sealed class FsmBoolOverrideRecord
         {
             public object variable;
@@ -2171,9 +2268,9 @@ namespace EnemyFighting
             if (activeFalseKnightStaggerOwner == nearest
                 && activeFalseKnightAttackTarget != null)
             {
-                // Keep the target on the boss root for every exposed state. The
-                // False Knight FSM itself moves this root into the attackable pose.
-                targetObject = activeFalseKnightAttackTarget.gameObject;
+                // During Opened, this is the separate Head child at its lowered,
+                // attackable position. In earlier stagger states it remains the root.
+                targetObject = activeFalseKnightAttackTarget;
             }
 
             bool allSet = SetTargetBindingSet(selectedFighterBindings, targetObject);
