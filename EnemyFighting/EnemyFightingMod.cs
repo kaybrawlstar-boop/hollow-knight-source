@@ -48,8 +48,7 @@ namespace EnemyFighting
         private readonly List<HealthManager> enemies = new List<HealthManager>();
         private HealthManager selectedTarget;
         private HealthManager fightOpponent;
-        private GameObject falseKnightHeadApproachTarget;
-        private HealthManager falseKnightHeadApproachOwner;
+        private HealthManager activeFalseKnightHeadTarget;
         private FighterTargetBindingSet selectedFighterBindings;
         private readonly List<HealthManager> selectedOpponents = new List<HealthManager>();
         private readonly List<FightOpponentTargetRecord> fightOpponentRecords = new List<FightOpponentTargetRecord>();
@@ -905,14 +904,48 @@ namespace EnemyFighting
         private HealthManager GetNearestFightOpponent()
         {
             if (selectedTarget == null) return null;
+
+            // An exposed False Knight head takes priority over every other selected
+            // opponent. Measure distance to the actual head, not the armor's root.
+            HealthManager nearestExposedFalseKnight = null;
+            float nearestExposedHeadDistance = float.MaxValue;
+            foreach (FightOpponentTargetRecord record in fightOpponentRecords)
+            {
+                if (record == null || !IsValidEnemy(record.enemy))
+                    continue;
+
+                HealthManager exposedHead = FindExposedFalseKnightHead(record.enemy);
+                if (exposedHead == null)
+                    continue;
+
+                float headDistance = Vector2.Distance(selectedTarget.transform.position,
+                    exposedHead.transform.position);
+                if (headDistance < nearestExposedHeadDistance)
+                {
+                    nearestExposedHeadDistance = headDistance;
+                    nearestExposedFalseKnight = record.enemy;
+                }
+            }
+
+            if (nearestExposedFalseKnight != null)
+                return nearestExposedFalseKnight;
+
             HealthManager nearest = null;
             float nearestDistance = float.MaxValue;
             foreach (FightOpponentTargetRecord record in fightOpponentRecords)
             {
-                if (record == null || !IsValidEnemy(record.enemy)) continue;
-                float distance = Vector2.Distance(selectedTarget.transform.position, record.enemy.transform.position);
-                if (distance < nearestDistance) { nearestDistance = distance; nearest = record.enemy; }
+                if (record == null || !IsValidEnemy(record.enemy))
+                    continue;
+
+                float distance = Vector2.Distance(selectedTarget.transform.position,
+                    record.enemy.transform.position);
+                if (distance < nearestDistance)
+                {
+                    nearestDistance = distance;
+                    nearest = record.enemy;
+                }
             }
+
             return nearest;
         }
 
@@ -1717,82 +1750,51 @@ namespace EnemyFighting
 
                 private bool ApplyFightTarget()
         {
-            if (!fightTestActive || selectedTarget == null || selectedFighterBindings == null) return false;
+            if (!fightTestActive || selectedTarget == null || selectedFighterBindings == null)
+                return false;
+
             HealthManager nearest = GetNearestFightOpponent();
-            if (nearest == null) return false;
+            if (nearest == null)
+                return false;
+
             fightOpponent = nearest;
             GameObject targetObject = nearest.gameObject;
             HealthManager exposedHead = FindExposedFalseKnightHead(nearest);
+
             if (exposedHead != null)
-                targetObject = GetFalseKnightHeadApproachTarget(selectedTarget, nearest, exposedHead);
+            {
+                // Use the real, independently-health-managed Head object. Its
+                // transform moves from the armor to the floor during the stagger.
+                // Reapplying this target each frame keeps the attacker locked onto
+                // it until the head dies or the boss stands back up.
+                targetObject = exposedHead.gameObject;
+
+                if (activeFalseKnightHeadTarget != exposedHead)
+                {
+                    damageBridgeDiagnostics.Add("FALSE KNIGHT HEAD TARGET LOCKED: "
+                        + nearest.gameObject.name + " -> " + exposedHead.gameObject.name
+                        + " | head HP=" + exposedHead.hp
+                        + " | world position=" + exposedHead.transform.position);
+                    activeFalseKnightHeadTarget = exposedHead;
+                }
+            }
+            else if (activeFalseKnightHeadTarget != null)
+            {
+                damageBridgeDiagnostics.Add("FALSE KNIGHT HEAD TARGET RELEASED: "
+                    + activeFalseKnightHeadTarget.gameObject.name
+                    + " | head defeated or False Knight stood back up.");
+                activeFalseKnightHeadTarget = null;
+            }
+
             bool allSet = SetTargetBindingSet(selectedFighterBindings, targetObject);
             foreach (FightOpponentTargetRecord record in fightOpponentRecords)
+            {
                 if (record != null && IsValidEnemy(record.enemy)
                     && !SetTargetBindingSet(record.targetBindings, selectedTarget.gameObject))
                     allSet = false;
+            }
+
             return allSet;
-        }
-
-        private GameObject GetFalseKnightHeadApproachTarget(
-            HealthManager attacker, HealthManager falseKnight, HealthManager head)
-        {
-            if (attacker == null || falseKnight == null || head == null)
-                return head != null ? head.gameObject : falseKnight.gameObject;
-
-            if (falseKnightHeadApproachTarget == null
-                || falseKnightHeadApproachOwner != falseKnight)
-            {
-                ClearFalseKnightHeadApproachTarget();
-                falseKnightHeadApproachTarget =
-                    new GameObject("EnemyFighting_FalseKnightHeadApproachTarget");
-                falseKnightHeadApproachTarget.transform.SetParent(falseKnight.transform, true);
-                falseKnightHeadApproachOwner = falseKnight;
-            }
-
-            Collider2D[] colliders = falseKnight.GetComponentsInChildren<Collider2D>(true);
-            Bounds bodyBounds = new Bounds(falseKnight.transform.position, new Vector3(2f, 1f, 0.1f));
-            bool foundBodyCollider = false;
-            foreach (Collider2D collider in colliders)
-            {
-                if (collider == null || !collider.enabled || !collider.gameObject.activeInHierarchy)
-                    continue;
-
-                HealthManager colliderOwner = collider.GetComponent<HealthManager>();
-                if (colliderOwner == null)
-                    colliderOwner = collider.GetComponentInParent<HealthManager>();
-                if (colliderOwner != falseKnight)
-                    continue;
-
-                if (!foundBodyCollider)
-                {
-                    bodyBounds = collider.bounds;
-                    foundBodyCollider = true;
-                }
-                else
-                {
-                    bodyBounds.Encapsulate(collider.bounds);
-                }
-            }
-
-            float side = attacker.transform.position.x >= bodyBounds.center.x ? 1f : -1f;
-            float sideOffset = Mathf.Max(0.3f, bodyBounds.size.x * 0.08f);
-            float approachX = side > 0f
-                ? bodyBounds.max.x + sideOffset
-                : bodyBounds.min.x - sideOffset;
-            Vector3 approachPosition = new Vector3(
-                approachX, head.transform.position.y, falseKnight.transform.position.z);
-            falseKnightHeadApproachTarget.transform.position = approachPosition;
-
-            return falseKnightHeadApproachTarget;
-        }
-
-        private void ClearFalseKnightHeadApproachTarget()
-        {
-            if (falseKnightHeadApproachTarget != null)
-                UnityEngine.Object.Destroy(falseKnightHeadApproachTarget);
-
-            falseKnightHeadApproachTarget = null;
-            falseKnightHeadApproachOwner = null;
         }
 
         private void CacheCombatEventLog()
@@ -1814,7 +1816,6 @@ namespace EnemyFighting
                 private void StopFightTest()
         {
             CacheCombatEventLog();
-            ClearFalseKnightHeadApproachTarget();
             if (fightTestActive)
             {
                 RestoreTargetBindings(selectedFighterBindings);
@@ -1822,6 +1823,7 @@ namespace EnemyFighting
                     if (r != null) RestoreTargetBindings(r.targetBindings);
             }
             fightTestActive = false;
+            activeFalseKnightHeadTarget = null;
             RemoveDamageBridges();
             RemoveRuntimeHitboxScanner();
             inspectedSpawnedAttackColliders.Clear();
