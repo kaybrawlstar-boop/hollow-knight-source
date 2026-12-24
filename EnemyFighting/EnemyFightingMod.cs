@@ -2133,7 +2133,7 @@ namespace EnemyFighting
             string name = GetAttackName(source, attackObject);
             bool falseKnight = IsFalseKnight(damageOwner);
             int damage;
-            if (falseKnight && name.Contains("shockwave")) damage = UnityEngine.Random.Range(1, 3);
+            if (falseKnight && name.Contains("shockwave")) damage = UnityEngine.Random.Range(3, 5);
             else if (falseKnight && name.Contains("spike")) damage = 4;
             else if (falseKnight && (name.Contains("armour smash") || name.Contains("armor smash") || name.Contains("overhead slam"))) damage = 6;
             else if (name.Contains("shockwave") || name.Contains("spike")) damage = 4;
@@ -3366,7 +3366,7 @@ namespace EnemyFighting
 
             // Each continuous overlap is one attack sequence: full damage on the
             // first contact, then 25% of the current attack damage on repeat ticks.
-            // contactHits resets whenever this collider stops overlapping the target.
+            // hitsThisContactSequence resets whenever this collider stops overlapping.
             int baseDamage = Mathf.Max(1, damageSettings.damageDealt);
             int hitDamage = hitsThisContactSequence == 0
                 ? baseDamage
@@ -3398,7 +3398,7 @@ namespace EnemyFighting
             string sourcePath = EnemyDebugOverlay.GetHierarchyPath(transform);
             string message = "CONTACT HIT: " + sourcePath
                 + " -> " + target.gameObject.name
-                + " | damage=" + balancedDamage
+                + " | damage=" + hitDamage + (hitsThisContactSequence == 1 ? " (full)" : " (25% repeat)")
                 + " | HP=" + hpBefore + " -> " + hpAfter
                 + " | collider contact hit count=" + contactHits
                 + " | repeat interval=" + repeatHitInterval.ToString("0.00") + "s";
