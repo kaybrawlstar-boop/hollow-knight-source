@@ -896,6 +896,13 @@ namespace EnemyFighting
             bridgedSpawnedAttackColliders.Clear();
             RemoveDamageBridges();
             damageBridgeDiagnostics.Clear();
+            damageBridgeDiagnostics.Add("TARGET ADAPTER: attacker=" + selectedTarget.gameObject.name
+                + " | profile=" + attackerBindings.adapterName
+                + " | references=" + attackerBindings.bindings.Count);
+            foreach (FightOpponentTargetRecord targetRecord in configuredTargets)
+                damageBridgeDiagnostics.Add("TARGET ADAPTER: opponent=" + targetRecord.enemy.gameObject.name
+                    + " | profile=" + targetRecord.targetBindings.adapterName
+                    + " | references=" + targetRecord.targetBindings.bindings.Count);
 
             int bridges = InstallDamageBridges(selectedTarget.gameObject,
                 configuredTargets.Count == 1 ? nearest : null);
@@ -916,7 +923,8 @@ namespace EnemyFighting
             nextCombatLogSnapshot = Time.unscaledTime + 0.15f;
             fightStatus = "Active: " + selectedTarget.gameObject.name + " versus "
                 + configuredTargets.Count + " selected opponent(s). Closest target: "
-                + nearest.gameObject.name + ". Damage bridges: " + bridges;
+                + nearest.gameObject.name + ". Adapter: " + attackerBindings.adapterName
+                + " (" + attackerBindings.bindings.Count + " target refs). Damage bridges: " + bridges;
             if (bridges == 0) fightStatus += " (no compatible DamageHero/collider pairs found)";
             return true;
         }
