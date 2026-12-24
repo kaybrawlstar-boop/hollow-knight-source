@@ -1258,8 +1258,13 @@ namespace EnemyFighting
             bool falseKnightAttacking = IsFalseKnight(damageOwner);
             int damage;
 
-            if (falseKnightAttacking
-                && (attackName.Contains("shockwave") || attackName.Contains("spike")))
+            if (falseKnightAttacking && attackName.Contains("shockwave"))
+            {
+                // Roll once when this native DamageEnemies bridge is installed.
+                // Keep the game's original collider and contact handling unchanged.
+                damage = UnityEngine.Random.Range(1, 3);
+            }
+            else if (falseKnightAttacking && attackName.Contains("spike"))
             {
                 damage = 4;
             }
