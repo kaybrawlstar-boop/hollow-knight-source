@@ -1,0 +1,5844 @@
+Enemy Fighting FSM dump
+Enemy: [Architect] Crystal Guardian (900ccffd)
+Health: 650
+
+FSM 1/7: Beam Miner | Object: [Architect] Crystal Guardian (900ccffd)
+  Current state: Roar
+  State: Init
+    - GetOwner
+      storeGameObject: FsmGameObject = [Architect] Crystal Guardian (900ccffd) (GameObject)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - FindChild
+      gameObject: <FsmOwnerDefault>
+      childName: FsmString = Impact Particle
+      storeResult: FsmGameObject = Impact Particle (GameObject)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - SetParent
+      gameObject: <FsmOwnerDefault>
+      parent: <FsmGameObject>
+      resetLocalPosition: FsmBool = False
+      resetLocalRotation: FsmBool = False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - SetParent
+      gameObject: <FsmOwnerDefault>
+      parent: <FsmGameObject>
+      resetLocalPosition: FsmBool = False
+      resetLocalRotation: FsmBool = False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - SetParent
+      gameObject: <FsmOwnerDefault>
+      parent: <FsmGameObject>
+      resetLocalPosition: FsmBool = False
+      resetLocalRotation: FsmBool = False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - SetParent
+      gameObject: <FsmOwnerDefault>
+      parent: <FsmGameObject>
+      resetLocalPosition: FsmBool = False
+      resetLocalRotation: FsmBool = False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - SetParent
+      gameObject: <FsmOwnerDefault>
+      parent: <FsmGameObject>
+      resetLocalPosition: FsmBool = False
+      resetLocalRotation: FsmBool = False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - SetScale
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector3 = <Vector3>
+      x: FsmFloat = 1
+      y: FsmFloat = 0
+      z: FsmFloat = 0
+      everyFrame: False
+      lateUpdate: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - SetScale
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector3 = <Vector3>
+      x: FsmFloat = 1
+      y: FsmFloat = 0
+      z: FsmFloat = 0
+      everyFrame: False
+      lateUpdate: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - FindChild
+      gameObject: <FsmOwnerDefault>
+      childName: FsmString = Init Particle
+      storeResult: FsmGameObject = Init Particle (GameObject)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - FindChild
+      gameObject: <FsmOwnerDefault>
+      childName: FsmString = Beam Origin
+      storeResult: FsmGameObject = Beam Origin (GameObject)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - FindChild
+      gameObject: <FsmOwnerDefault>
+      childName: FsmString = End Particle
+      storeResult: FsmGameObject = End Particle (GameObject)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - FindChild
+      gameObject: <FsmOwnerDefault>
+      childName: FsmString = Beam Glow
+      storeResult: FsmGameObject = Beam Glow (GameObject)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - FindChild
+      gameObject: <FsmOwnerDefault>
+      childName: FsmString = Arm Hit
+      storeResult: FsmGameObject = Arm Hit (GameObject)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+  State: Idle
+    - Tk2dPlayAnimation
+      gameObject: <FsmOwnerDefault>
+      animLibName: FsmString = 
+      clipName: FsmString = Idle
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Idle
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - WaitRandom
+      timeMin: FsmFloat = 0
+      timeMax: FsmFloat = 0.75
+      finishEvent: FsmEvent = FINISHED
+      realTime: False
+      time: 0
+      startTime: 0
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Idle
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Aim
+    - GetPosition
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector3 = <Vector3>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      z: FsmFloat = 0
+      space: World
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Aim
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - GetPosition
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector3 = <Vector3>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      z: FsmFloat = 0
+      space: World
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Aim
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetPosition
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector3 = <Vector3>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      z: FsmFloat = 0
+      space: World
+      everyFrame: False
+      lateUpdate: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Aim
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetPosition
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector3 = <Vector3>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      z: FsmFloat = 0
+      space: World
+      everyFrame: False
+      lateUpdate: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Aim
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatSubtract
+      floatVariable: FsmFloat = 0
+      subtract: FsmFloat = 0
+      everyFrame: False
+      perSecond: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Aim
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatSubtract
+      floatVariable: FsmFloat = 0
+      subtract: FsmFloat = 0
+      everyFrame: False
+      perSecond: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Aim
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetVector2XY
+      vector2Variable: FsmVector2 = <Vector2>
+      vector2Value: FsmVector2 = <Vector2>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Aim
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - GetAngleToTarget2D
+      gameObject: <FsmOwnerDefault>
+      target: FsmGameObject = Knight (GameObject)
+      offsetX: FsmFloat = 0
+      offsetY: FsmFloat = 0
+      storeAngle: FsmFloat = 0
+      self: null
+      x: null
+      y: null
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Aim
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - RayCast2d
+      fromGameObject: <FsmOwnerDefault>
+      fromPosition: FsmVector2 = <Vector2>
+      direction: FsmVector2 = <Vector2>
+      space: World
+      distance: FsmFloat = 100
+      minDepth: FsmInt = 0
+      maxDepth: FsmInt = 0
+      hitEvent: null
+      storeDidHit: FsmBool = False
+      storeHitObject: <FsmGameObject>
+      storeHitPoint: FsmVector2 = <Vector2>
+      storeHitNormal: FsmVector2 = <Vector2>
+      storeHitDistance: FsmFloat = 0
+      storeHitFraction: FsmFloat = 0
+      repeatInterval: FsmInt = 1
+      layerMask: <FsmInt[]>
+      invertMask: FsmBool = False
+      debugColor: FsmColor = <Color>
+      debug: FsmBool = False
+      _transform: null
+      repeat: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Aim
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      ... (additional fields omitted)
+    - Tk2dPlayAnimationWithEvents
+      gameObject: <FsmOwnerDefault>
+      clipName: FsmString = Shoot Antic
+      animationTriggerEvent: null
+      animationCompleteEvent: FsmEvent = FINISHED
+      _sprite: null
+      name: 
+      enabled: False
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Aim
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendEventByName
+      eventTarget: <FsmEventTarget>
+      sendEvent: FsmString = FINISHED
+      delay: FsmFloat = 0
+      everyFrame: False
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Aim
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Beam Antic
+    - AudioPlaySimple
+      gameObject: <FsmOwnerDefault>
+      volume: FsmFloat = 1
+      oneShotClip: FsmObject = mines_pink_laser_prepare (AudioClip)
+      audio: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Beam Antic
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetMeshRenderer
+      gameObject: <FsmOwnerDefault>
+      active: FsmBool = True
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Beam Antic
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - GetVector2XY
+      vector2Variable: FsmVector2 = <Vector2>
+      storeX: FsmFloat = 0
+      storeY: FsmFloat = 0
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Beam Antic
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetVector3XYZ
+      vector3Variable: FsmVector3 = <Vector3>
+      vector3Value: FsmVector3 = <Vector3>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      z: FsmFloat = -0.004
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Beam Antic
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetPosition
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector3 = <Vector3>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      z: FsmFloat = 0
+      space: World
+      everyFrame: False
+      lateUpdate: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Beam Antic
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Tk2dPlayAnimation
+      gameObject: <FsmOwnerDefault>
+      animLibName: FsmString = 
+      clipName: FsmString = Ball Antic
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Beam Antic
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Tk2dPlayAnimation
+      gameObject: <FsmOwnerDefault>
+      animLibName: FsmString = 
+      clipName: FsmString = Shoot Loop
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Beam Antic
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetRotation
+      gameObject: <FsmOwnerDefault>
+      quaternion: FsmQuaternion = <Quaternion>
+      vector: FsmVector3 = <Vector3>
+      xAngle: FsmFloat = 0
+      yAngle: FsmFloat = 0
+      zAngle: FsmFloat = 0
+      space: World
+      everyFrame: False
+      lateUpdate: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Beam Antic
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetMeshRenderer
+      gameObject: <FsmOwnerDefault>
+      active: FsmBool = True
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Beam Antic
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - ActivateGameObject
+      gameObject: <FsmOwnerDefault>
+      activate: FsmBool = True
+      recursive: FsmBool = False
+      resetOnExit: False
+      everyFrame: False
+      activatedGameObject: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Beam Antic
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Tk2dPlayAnimation
+      gameObject: <FsmOwnerDefault>
+      animLibName: FsmString = 
+      clipName: FsmString = Beam Antic
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Beam Antic
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatDivide
+      floatVariable: FsmFloat = 0
+      divideBy: FsmFloat = 1.75
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Beam Antic
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetScale
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector3 = <Vector3>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      z: FsmFloat = 0
+      everyFrame: False
+      lateUpdate: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Beam Antic
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - PlayParticleEmitter
+      gameObject: <FsmOwnerDefault>
+      emit: FsmInt = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Beam Antic
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Wait
+      time: FsmFloat = 0.7
+      finishEvent: FsmEvent = FINISHED
+      realTime: False
+      startTime: 0
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Beam Antic
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Beam
+    - SendEventByName
+      eventTarget: <FsmEventTarget>
+      sendEvent: FsmString = UP
+      delay: FsmFloat = 0
+      everyFrame: False
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Beam
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - ActivateGameObject
+      gameObject: <FsmOwnerDefault>
+      activate: FsmBool = True
+      recursive: FsmBool = False
+      resetOnExit: False
+      everyFrame: False
+      activatedGameObject: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Beam
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AudioPlayerOneShotSingle
+      audioPlayer: FsmGameObject = Audio Player Actor (GameObject)
+      spawnPoint: FsmGameObject = [Architect] Crystal Guardian (900ccffd) (GameObject)
+      audioClip: FsmObject = mega_laser_burst (AudioClip)
+      pitchMin: FsmFloat = 1
+      pitchMax: FsmFloat = 1
+      volume: FsmFloat = 1
+      delay: FsmFloat = 0
+      storePlayer: <FsmGameObject>
+      audio: null
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Beam
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Tk2dPlayAnimation
+      gameObject: <FsmOwnerDefault>
+      animLibName: FsmString = 
+      clipName: FsmString = Beam Shoot
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Beam
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Tk2dPlayAnimation
+      gameObject: <FsmOwnerDefault>
+      animLibName: FsmString = 
+      clipName: FsmString = Ball Shoot
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Beam
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Wait
+      time: FsmFloat = 0.5
+      finishEvent: FsmEvent = FINISHED
+      realTime: False
+      startTime: 0
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Beam
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetMeshRenderer
+      gameObject: <FsmOwnerDefault>
+      active: FsmBool = True
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Beam
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - PlayParticleEmitter
+      gameObject: <FsmOwnerDefault>
+      emit: FsmInt = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Beam
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - StopParticleEmitter
+      gameObject: <FsmOwnerDefault>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Beam
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Beam End
+    - FadeAudio
+      gameObject: <FsmOwnerDefault>
+      startVolume: FsmFloat = 1
+      endVolume: FsmFloat = 0
+      time: FsmFloat = 0.2
+      timeElapsed: 0
+      timePercentage: 0
+      fadingDown: False
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Beam End
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Tk2dPlayAnimationWithEvents
+      gameObject: <FsmOwnerDefault>
+      clipName: FsmString = Beam End
+      animationTriggerEvent: null
+      animationCompleteEvent: FsmEvent = FINISHED
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Beam End
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendEventByName
+      eventTarget: <FsmEventTarget>
+      sendEvent: FsmString = DOWN
+      delay: FsmFloat = 0
+      everyFrame: False
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Beam End
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Tk2dPlayAnimation
+      gameObject: <FsmOwnerDefault>
+      animLibName: FsmString = 
+      clipName: FsmString = Ball End
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Beam End
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetMeshRenderer
+      gameObject: <FsmOwnerDefault>
+      active: FsmBool = False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Beam End
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - StopParticleEmitter
+      gameObject: <FsmOwnerDefault>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Beam End
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - PlayParticleEmitter
+      gameObject: <FsmOwnerDefault>
+      emit: FsmInt = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Beam End
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Beam Recover
+    - AudioStop
+      gameObject: <FsmOwnerDefault>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Beam Recover
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetMeshRenderer
+      gameObject: <FsmOwnerDefault>
+      active: FsmBool = False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Beam Recover
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetMeshRenderer
+      gameObject: <FsmOwnerDefault>
+      active: FsmBool = False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Beam Recover
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Tk2dPlayAnimationWithEvents
+      gameObject: <FsmOwnerDefault>
+      clipName: FsmString = Shoot End
+      animationTriggerEvent: null
+      animationCompleteEvent: FsmEvent = FINISHED
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Beam Recover
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - ActivateGameObject
+      gameObject: <FsmOwnerDefault>
+      activate: FsmBool = False
+      recursive: FsmBool = False
+      resetOnExit: False
+      everyFrame: False
+      activatedGameObject: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Beam Recover
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: CD
+    - Tk2dPlayAnimation
+      gameObject: <FsmOwnerDefault>
+      animLibName: FsmString = 
+      clipName: FsmString = Idle
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = CD
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Wait
+      time: FsmFloat = 0
+      finishEvent: FsmEvent = FINISHED
+      realTime: False
+      startTime: 0
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = CD
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Facing R?
+    - SetRotation
+      gameObject: <FsmOwnerDefault>
+      quaternion: FsmQuaternion = <Quaternion>
+      vector: FsmVector3 = <Vector3>
+      xAngle: FsmFloat = 0
+      yAngle: FsmFloat = 0
+      zAngle: FsmFloat = 0
+      space: World
+      everyFrame: False
+      lateUpdate: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Facing R?
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetRotation
+      gameObject: <FsmOwnerDefault>
+      quaternion: FsmQuaternion = <Quaternion>
+      vector: FsmVector3 = <Vector3>
+      xAngle: FsmFloat = 0
+      yAngle: FsmFloat = 0
+      zAngle: FsmFloat = 0
+      space: World
+      everyFrame: False
+      lateUpdate: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Facing R?
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Shoot Antic
+    - Tk2dPlayAnimationWithEvents
+      gameObject: <FsmOwnerDefault>
+      clipName: FsmString = Shoot Antic
+      animationTriggerEvent: null
+      animationCompleteEvent: FsmEvent = FINISHED
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Shoot Antic
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Cancel
+    - SetMeshRenderer
+      gameObject: <FsmOwnerDefault>
+      active: FsmBool = False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Cancel
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - StopParticleEmitter
+      gameObject: <FsmOwnerDefault>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Cancel
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetMeshRenderer
+      gameObject: <FsmOwnerDefault>
+      active: FsmBool = False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Cancel
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetMeshRenderer
+      gameObject: <FsmOwnerDefault>
+      active: FsmBool = False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Cancel
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Tk2dPlayAnimationWithEvents
+      gameObject: <FsmOwnerDefault>
+      clipName: FsmString = Beam End
+      animationTriggerEvent: null
+      animationCompleteEvent: FsmEvent = FINISHED
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Cancel
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendEventByName
+      eventTarget: <FsmEventTarget>
+      sendEvent: FsmString = MOVESTART
+      delay: FsmFloat = 0
+      everyFrame: False
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Cancel
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Wait
+      time: FsmFloat = 0.75
+      finishEvent: FsmEvent = FINISHED
+      realTime: False
+      startTime: 0
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Cancel
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendEventByName
+      eventTarget: <FsmEventTarget>
+      sendEvent: FsmString = DOWN
+      delay: FsmFloat = 0
+      everyFrame: False
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Cancel
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Pause Frame
+    - NextFrameEvent
+      sendEvent: FsmEvent = FINISHED
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Pause Frame
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+  State: Check Facing
+    - SetFsmBool
+      gameObject: <FsmOwnerDefault>
+      fsmName: FsmString = walk_left_and_right
+      variableName: FsmString = Facing Right
+      setValue: FsmBool = False
+      everyFrame: False
+      goLastFrame: null
+      fsmNameLastFrame: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Check Facing
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - GetScale
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector3 = <Vector3>
+      xScale: FsmFloat = 0
+      yScale: FsmFloat = 0
+      zScale: FsmFloat = 0
+      space: World
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Check Facing
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatSignTest
+      floatValue: FsmFloat = 0
+      isPositive: FsmEvent = FINISHED
+      isNegative: null
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Check Facing
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetFsmBool
+      gameObject: <FsmOwnerDefault>
+      fsmName: FsmString = walk_left_and_right
+      variableName: FsmString = Facing Right
+      setValue: FsmBool = True
+      everyFrame: False
+      goLastFrame: null
+      fsmNameLastFrame: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Check Facing
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Sleep
+    - CustomFsmAction
+      method: <Action>
+      name: null
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Sleep
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - GGCheckIfBossScene
+      bossSceneEvent: FsmEvent = GG BOSS
+      regularSceneEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Sleep
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Tk2dPlayAnimation
+      gameObject: <FsmOwnerDefault>
+      animLibName: FsmString = 
+      clipName: FsmString = Sleep
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Sleep
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Wake
+    - Tk2dPlayAnimationWithEvents
+      gameObject: <FsmOwnerDefault>
+      clipName: FsmString = Wake
+      animationTriggerEvent: null
+      animationCompleteEvent: FsmEvent = FINISHED
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Wake
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendEventByName
+      eventTarget: <FsmEventTarget>
+      sendEvent: FsmString = BG CLOSE
+      delay: FsmFloat = 0
+      everyFrame: False
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Wake
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - ActivateGameObject
+      gameObject: <FsmOwnerDefault>
+      activate: FsmBool = True
+      recursive: FsmBool = False
+      resetOnExit: False
+      everyFrame: False
+      activatedGameObject: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Wake
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetParent
+      gameObject: <FsmOwnerDefault>
+      parent: <FsmGameObject>
+      resetLocalPosition: FsmBool = False
+      resetLocalRotation: FsmBool = False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Wake
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AudioPlayerOneShotSingle
+      audioPlayer: FsmGameObject = Audio Player Actor (GameObject)
+      spawnPoint: FsmGameObject = [Architect] Crystal Guardian (900ccffd) (GameObject)
+      audioClip: FsmObject = white_seal_1 (AudioClip)
+      pitchMin: FsmFloat = 1
+      pitchMax: FsmFloat = 1
+      volume: FsmFloat = 1
+      delay: FsmFloat = 0
+      storePlayer: <FsmGameObject>
+      audio: null
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Wake
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Roar Start
+    - CustomFsmAction
+      method: <Action>
+      name: null
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Roar Start
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - Tk2dPlayAnimation
+      gameObject: <FsmOwnerDefault>
+      animLibName: FsmString = 
+      clipName: FsmString = Roar Start
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Roar Start
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - GGCheckIfBossScene
+      bossSceneEvent: FsmEvent = GG BOSS
+      regularSceneEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Roar Start
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - TransitionToAudioSnapshot
+      snapshot: FsmObject = Action (AudioMixerSnapshot)
+      transitionTime: FsmFloat = 1
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Roar Start
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Roar
+    - SetBoolValue
+      boolVariable: FsmBool = True
+      boolValue: FsmBool = True
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Roar
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - SendEventByName
+      eventTarget: <FsmEventTarget>
+      sendEvent: FsmString = BigShake
+      delay: FsmFloat = 0
+      everyFrame: False
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Roar
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - AudioPlayerOneShotSingle
+      audioPlayer: FsmGameObject = Audio Player Actor (GameObject)
+      spawnPoint: FsmGameObject = [Architect] Crystal Guardian (900ccffd) (GameObject)
+      audioClip: FsmObject = radiance_laser_burst (AudioClip)
+      pitchMin: FsmFloat = 1
+      pitchMax: FsmFloat = 1
+      volume: FsmFloat = 1
+      delay: FsmFloat = 0
+      storePlayer: FsmGameObject = Audio Player Actor(Clone) (GameObject)
+      audio: Audio Player Actor(Clone) (AudioSource)
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Roar
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - AudioPlayerOneShotSingle
+      audioPlayer: FsmGameObject = Audio Player Actor (GameObject)
+      spawnPoint: FsmGameObject = [Architect] Crystal Guardian (900ccffd) (GameObject)
+      audioClip: FsmObject = radiance_misc_scream (AudioClip)
+      pitchMin: FsmFloat = 1
+      pitchMax: FsmFloat = 1
+      volume: FsmFloat = 0.5
+      delay: FsmFloat = 0
+      storePlayer: FsmGameObject = Audio Player Actor(Clone) (GameObject)
+      audio: Audio Player Actor(Clone) (AudioSource)
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Roar
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - CreateObject
+      gameObject: FsmGameObject = Roar Wave Emitter (GameObject)
+      spawnPoint: FsmGameObject = [Architect] Crystal Guardian (900ccffd) (GameObject)
+      position: FsmVector3 = <Vector3>
+      rotation: FsmVector3 = <Vector3>
+      storeObject: FsmGameObject = Roar Wave Emitter(Clone) (GameObject)
+      networkInstantiate: FsmBool = False
+      networkGroup: FsmInt = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Roar
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - SetParent
+      gameObject: <FsmOwnerDefault>
+      parent: FsmGameObject = [Architect] Crystal Guardian (900ccffd) (GameObject)
+      resetLocalPosition: FsmBool = False
+      resetLocalRotation: FsmBool = False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Roar
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - Tk2dPlayAnimation
+      gameObject: <FsmOwnerDefault>
+      animLibName: FsmString = 
+      clipName: FsmString = Roar Loop
+      _sprite: [Architect] Crystal Guardian (900ccffd) (tk2dSpriteAnimator)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Roar
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - PlayParticleEmitter
+      gameObject: <FsmOwnerDefault>
+      emit: FsmInt = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Roar
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - Wait
+      time: FsmFloat = 1
+      finishEvent: FsmEvent = FINISHED
+      realTime: False
+      startTime: 1462.827
+      timer: 0.7910123
+      name: 
+      enabled: True
+      isOpen: True
+      active: True
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Roar
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+  State: Battle Init
+    - SetInvincible
+      target: <FsmOwnerDefault>
+      Invincible: FsmBool = False
+      InvincibleFromDirection: FsmInt = 4
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Battle Init
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - SendEventByName
+      eventTarget: <FsmEventTarget>
+      sendEvent: FsmString = DOWN
+      delay: FsmFloat = 0
+      everyFrame: False
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Battle Init
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - SetGameObject
+      variable: FsmGameObject = Area Title (GameObject)
+      gameObject: FsmGameObject = Area Title (GameObject)
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Battle Init
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - ActivateGameObject
+      gameObject: <FsmOwnerDefault>
+      activate: FsmBool = True
+      recursive: FsmBool = False
+      resetOnExit: False
+      everyFrame: False
+      activatedGameObject: Area Title (GameObject)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Battle Init
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - SetFsmBool
+      gameObject: <FsmOwnerDefault>
+      fsmName: FsmString = 
+      variableName: FsmString = Visited
+      setValue: FsmBool = True
+      everyFrame: False
+      goLastFrame: Area Title (GameObject)
+      fsmNameLastFrame: 
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Battle Init
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - SetFsmBool
+      gameObject: <FsmOwnerDefault>
+      fsmName: FsmString = 
+      variableName: FsmString = Display Right
+      setValue: FsmBool = True
+      everyFrame: False
+      goLastFrame: Area Title (GameObject)
+      fsmNameLastFrame: 
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Battle Init
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - SetFsmString
+      gameObject: <FsmOwnerDefault>
+      fsmName: FsmString = 
+      variableName: FsmString = Area Event
+      setValue: FsmString = CRYSTAL_GUARDIAN
+      everyFrame: False
+      goLastFrame: Area Title (GameObject)
+      fsmNameLastFrame: 
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Battle Init
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+  State: Roar End
+    - Tk2dPlayAnimationWithEvents
+      gameObject: <FsmOwnerDefault>
+      clipName: FsmString = Roar End
+      animationTriggerEvent: null
+      animationCompleteEvent: FsmEvent = FINISHED
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Roar End
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendEventByName
+      eventTarget: <FsmEventTarget>
+      sendEvent: FsmString = END
+      delay: FsmFloat = 0
+      everyFrame: False
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Roar End
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetDamageHeroAmount
+      target: <FsmOwnerDefault>
+      damageDealt: FsmInt = 1
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Roar End
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Jump Antic
+    - Tk2dPlayAnimationWithEvents
+      gameObject: <FsmOwnerDefault>
+      clipName: FsmString = Jump Antic
+      animationTriggerEvent: null
+      animationCompleteEvent: FsmEvent = FINISHED
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Jump Antic
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FaceObject
+      objectA: FsmGameObject = [Architect] Crystal Guardian (900ccffd) (GameObject)
+      objectB: FsmGameObject = Knight (GameObject)
+      spriteFacesRight: FsmBool = False
+      playNewAnimation: False
+      newAnimationClip: FsmString = 
+      resetFrame: False
+      everyFrame: False
+      xScale: 0
+      vector: null
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Jump Antic
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Launch
+    - Tk2dPlayAnimation
+      gameObject: <FsmOwnerDefault>
+      animLibName: FsmString = 
+      clipName: FsmString = Jump Air
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Launch
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetVelocity2d
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector2 = <Vector2>
+      x: FsmFloat = 16.49
+      y: FsmFloat = 100
+      everyFrame: False
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Launch
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - NextFrameEvent
+      sendEvent: FsmEvent = FINISHED
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Launch
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FaceObject
+      objectA: FsmGameObject = [Architect] Crystal Guardian (900ccffd) (GameObject)
+      objectB: FsmGameObject = Knight (GameObject)
+      spriteFacesRight: FsmBool = False
+      playNewAnimation: False
+      newAnimationClip: FsmString = 
+      resetFrame: False
+      everyFrame: False
+      xScale: 0
+      vector: null
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Launch
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AudioPlayerOneShotSingle
+      audioPlayer: FsmGameObject = Audio Player Actor (GameObject)
+      spawnPoint: FsmGameObject = [Architect] Crystal Guardian (900ccffd) (GameObject)
+      audioClip: FsmObject = brkn_wand_jump (AudioClip)
+      pitchMin: FsmFloat = 1
+      pitchMax: FsmFloat = 1
+      volume: FsmFloat = 1
+      delay: FsmFloat = 0
+      storePlayer: <FsmGameObject>
+      audio: null
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Launch
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Aim Jump
+    - CustomFsmAction
+      method: <Action>
+      name: null
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Aim Jump
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - GetPosition
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector3 = <Vector3>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      z: FsmFloat = 0
+      space: World
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Aim Jump
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - RandomFloat
+      min: FsmFloat = 40.01
+      max: FsmFloat = 16.72
+      storeResult: FsmFloat = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Aim Jump
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatOperator
+      float1: FsmFloat = 0
+      float2: FsmFloat = 0
+      operation: Subtract
+      storeResult: FsmFloat = 16.49
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Aim Jump
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatMultiply
+      floatVariable: FsmFloat = 16.49
+      multiplyBy: FsmFloat = 1.5
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Aim Jump
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Rising
+    - GetVelocity2d
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector2 = <Vector2>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      space: World
+      everyFrame: True
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Rising
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatMultiplyV2
+      floatVariable: FsmFloat = 0
+      multiplyBy: FsmFloat = 0.85
+      everyFrame: True
+      fixedUpdate: True
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Rising
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetVelocity2d
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector2 = <Vector2>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      everyFrame: True
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Rising
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatCompare
+      float1: FsmFloat = 0
+      float2: FsmFloat = 0
+      tolerance: FsmFloat = 0
+      equal: FsmEvent = FINISHED
+      lessThan: FsmEvent = FINISHED
+      greaterThan: null
+      everyFrame: True
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Rising
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Falling
+    - GetVelocity2d
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector2 = <Vector2>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      space: World
+      everyFrame: True
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Falling
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatDivideV2
+      floatVariable: FsmFloat = 0
+      divideBy: FsmFloat = 0.85
+      everyFrame: True
+      fixedUpdate: True
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Falling
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetVelocity2d
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector2 = <Vector2>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      everyFrame: True
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Falling
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - CheckCollisionSideEnter
+      topHit: FsmBool = False
+      rightHit: FsmBool = False
+      bottomHit: FsmBool = False
+      leftHit: FsmBool = False
+      topHitEvent: null
+      rightHitEvent: null
+      bottomHitEvent: FsmEvent = LAND
+      leftHitEvent: null
+      otherLayer: False
+      otherLayerNumber: 0
+      ignoreTriggers: FsmBool = False
+      _proxy: null
+      col2d: null
+      topRays: null
+      rightRays: null
+      bottomRays: null
+      leftRays: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Falling
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - CheckCollisionSide
+      topHit: FsmBool = False
+      rightHit: FsmBool = False
+      bottomHit: FsmBool = False
+      leftHit: FsmBool = False
+      topHitEvent: null
+      rightHitEvent: null
+      bottomHitEvent: FsmEvent = LAND
+      leftHitEvent: null
+      otherLayer: False
+      otherLayerNumber: 0
+      ignoreTriggers: FsmBool = False
+      _proxy: null
+      col2d: null
+      topRays: null
+      rightRays: null
+      bottomRays: null
+      leftRays: null
+      checkUp: False
+      checkDown: False
+      checkLeft: False
+      checkRight: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Falling
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      ... (additional fields omitted)
+  State: Land
+    - SetVelocity2d
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector2 = <Vector2>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      everyFrame: False
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Land
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Tk2dPlayAnimationWithEvents
+      gameObject: <FsmOwnerDefault>
+      clipName: FsmString = Jump Land
+      animationTriggerEvent: null
+      animationCompleteEvent: FsmEvent = FINISHED
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Land
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendEventByName
+      eventTarget: <FsmEventTarget>
+      sendEvent: FsmString = AverageShake
+      delay: FsmFloat = 0
+      everyFrame: False
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Land
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - ActivateGameObject
+      gameObject: <FsmOwnerDefault>
+      activate: FsmBool = True
+      recursive: FsmBool = False
+      resetOnExit: False
+      everyFrame: False
+      activatedGameObject: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Land
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - PlayParticleEmitter
+      gameObject: <FsmOwnerDefault>
+      emit: FsmInt = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Land
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AudioPlayerOneShotSingle
+      audioPlayer: FsmGameObject = Audio Player Actor (GameObject)
+      spawnPoint: FsmGameObject = [Architect] Crystal Guardian (900ccffd) (GameObject)
+      audioClip: FsmObject = brkn_wand_land (AudioClip)
+      pitchMin: FsmFloat = 1
+      pitchMax: FsmFloat = 1
+      volume: FsmFloat = 1
+      delay: FsmFloat = 0
+      storePlayer: <FsmGameObject>
+      audio: null
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Land
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Choice
+    - SendRandomEventV3
+      events: <FsmEvent[]>
+      weights: <FsmFloat[]>
+      trackingInts: <FsmInt[]>
+      eventMax: <FsmInt[]>
+      trackingIntsMissed: <FsmInt[]>
+      missedMax: <FsmInt[]>
+      loops: 0
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Choice
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Hero Range?
+    - BoolTest
+      boolVariable: FsmBool = False
+      isTrue: FsmEvent = FINISHED
+      isFalse: FsmEvent = CANCEL
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Hero Range?
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Range Check
+    - BoolAnyTrue
+      boolVariables: <FsmBool[]>
+      sendEvent: FsmEvent = FINISHED
+      storeResult: FsmBool = False
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Range Check
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendEventByName
+      eventTarget: <FsmEventTarget>
+      sendEvent: FsmString = CANCEL
+      delay: FsmFloat = 0
+      everyFrame: False
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Range Check
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Face Hero
+    - FaceObject
+      objectA: FsmGameObject = [Architect] Crystal Guardian (900ccffd) (GameObject)
+      objectB: FsmGameObject = Knight (GameObject)
+      spriteFacesRight: FsmBool = False
+      playNewAnimation: False
+      newAnimationClip: FsmString = 
+      resetFrame: False
+      everyFrame: False
+      xScale: 0
+      vector: null
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Face Hero
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - GetScale
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector3 = <Vector3>
+      xScale: FsmFloat = 0
+      yScale: FsmFloat = 0
+      zScale: FsmFloat = 0
+      space: World
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Face Hero
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatCompare
+      float1: FsmFloat = 0
+      float2: FsmFloat = 0
+      tolerance: FsmFloat = 0
+      equal: FsmEvent = LEFT
+      lessThan: FsmEvent = RIGHT
+      greaterThan: FsmEvent = LEFT
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Face Hero
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Aim Left
+    - SetVelocity2d
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector2 = <Vector2>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      everyFrame: False
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Aim Left
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - GetPosition
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector3 = <Vector3>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      z: FsmFloat = 0
+      space: World
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Aim Left
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - GetPosition
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector3 = <Vector3>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      z: FsmFloat = 0
+      space: World
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Aim Left
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetPosition
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector3 = <Vector3>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      z: FsmFloat = 0
+      space: World
+      everyFrame: False
+      lateUpdate: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Aim Left
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetPosition
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector3 = <Vector3>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      z: FsmFloat = 0
+      space: World
+      everyFrame: False
+      lateUpdate: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Aim Left
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatSubtract
+      floatVariable: FsmFloat = 0
+      subtract: FsmFloat = 0
+      everyFrame: False
+      perSecond: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Aim Left
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatSubtract
+      floatVariable: FsmFloat = 0
+      subtract: FsmFloat = 0
+      everyFrame: False
+      perSecond: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Aim Left
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetVector2XY
+      vector2Variable: FsmVector2 = <Vector2>
+      vector2Value: FsmVector2 = <Vector2>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Aim Left
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - GetAngleToTarget2D
+      gameObject: <FsmOwnerDefault>
+      target: FsmGameObject = Beam Point L (GameObject)
+      offsetX: FsmFloat = 0
+      offsetY: FsmFloat = 0
+      storeAngle: FsmFloat = 0
+      self: null
+      x: null
+      y: null
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Aim Left
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - RayCast2d
+      fromGameObject: <FsmOwnerDefault>
+      fromPosition: FsmVector2 = <Vector2>
+      direction: FsmVector2 = <Vector2>
+      space: World
+      distance: FsmFloat = 100
+      minDepth: FsmInt = 0
+      maxDepth: FsmInt = 0
+      hitEvent: null
+      storeDidHit: FsmBool = False
+      storeHitObject: <FsmGameObject>
+      storeHitPoint: FsmVector2 = <Vector2>
+      storeHitNormal: FsmVector2 = <Vector2>
+      storeHitDistance: FsmFloat = 0
+      storeHitFraction: FsmFloat = 0
+      repeatInterval: FsmInt = 1
+      layerMask: <FsmInt[]>
+      invertMask: FsmBool = False
+      debugColor: FsmColor = <Color>
+      debug: FsmBool = False
+      _transform: null
+      repeat: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Aim Left
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      ... (additional fields omitted)
+    - SendEventByName
+      eventTarget: <FsmEventTarget>
+      sendEvent: FsmString = FINISHED
+      delay: FsmFloat = 0
+      everyFrame: False
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Aim Left
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Aim Right
+    - SetVelocity2d
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector2 = <Vector2>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      everyFrame: False
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Aim Right
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - GetPosition
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector3 = <Vector3>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      z: FsmFloat = 0
+      space: World
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Aim Right
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - GetPosition
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector3 = <Vector3>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      z: FsmFloat = 0
+      space: World
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Aim Right
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetPosition
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector3 = <Vector3>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      z: FsmFloat = 0
+      space: World
+      everyFrame: False
+      lateUpdate: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Aim Right
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetPosition
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector3 = <Vector3>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      z: FsmFloat = 0
+      space: World
+      everyFrame: False
+      lateUpdate: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Aim Right
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetPosition
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector3 = <Vector3>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      z: FsmFloat = 0
+      space: World
+      everyFrame: False
+      lateUpdate: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Aim Right
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatSubtract
+      floatVariable: FsmFloat = 0
+      subtract: FsmFloat = 0
+      everyFrame: False
+      perSecond: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Aim Right
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatSubtract
+      floatVariable: FsmFloat = 0
+      subtract: FsmFloat = 0
+      everyFrame: False
+      perSecond: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Aim Right
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetVector2XY
+      vector2Variable: FsmVector2 = <Vector2>
+      vector2Value: FsmVector2 = <Vector2>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Aim Right
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - GetAngleToTarget2D
+      gameObject: <FsmOwnerDefault>
+      target: FsmGameObject = Beam Point R (GameObject)
+      offsetX: FsmFloat = 0
+      offsetY: FsmFloat = 0
+      storeAngle: FsmFloat = 0
+      self: null
+      x: null
+      y: null
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Aim Right
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - RayCast2d
+      fromGameObject: <FsmOwnerDefault>
+      fromPosition: FsmVector2 = <Vector2>
+      direction: FsmVector2 = <Vector2>
+      space: World
+      distance: FsmFloat = 100
+      minDepth: FsmInt = 0
+      maxDepth: FsmInt = 0
+      hitEvent: null
+      storeDidHit: FsmBool = False
+      storeHitObject: <FsmGameObject>
+      storeHitPoint: FsmVector2 = <Vector2>
+      storeHitNormal: FsmVector2 = <Vector2>
+      storeHitDistance: FsmFloat = 0
+      storeHitFraction: FsmFloat = 0
+      repeatInterval: FsmInt = 1
+      layerMask: <FsmInt[]>
+      invertMask: FsmBool = False
+      debugColor: FsmColor = <Color>
+      debug: FsmBool = False
+      _transform: null
+      repeat: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Aim Right
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      ... (additional fields omitted)
+    - SendEventByName
+      eventTarget: <FsmEventTarget>
+      sendEvent: FsmString = FINISHED
+      delay: FsmFloat = 0
+      everyFrame: False
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Aim Right
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: First Idle
+    - BoolTest
+      boolVariable: FsmBool = False
+      isTrue: FsmEvent = IDLE
+      isFalse: null
+      everyFrame: True
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = First Idle
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetBoolValue
+      boolVariable: FsmBool = False
+      boolValue: FsmBool = True
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = First Idle
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Wait
+      time: FsmFloat = 0.75
+      finishEvent: FsmEvent = FINISHED
+      realTime: False
+      startTime: 0
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = First Idle
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Tk2dPlayAnimation
+      gameObject: <FsmOwnerDefault>
+      animLibName: FsmString = 
+      clipName: FsmString = Idle
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = First Idle
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Deparents
+    - SetParent
+      gameObject: <FsmOwnerDefault>
+      parent: <FsmGameObject>
+      resetLocalPosition: FsmBool = False
+      resetLocalRotation: FsmBool = False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Deparents
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - SetParent
+      gameObject: <FsmOwnerDefault>
+      parent: <FsmGameObject>
+      resetLocalPosition: FsmBool = False
+      resetLocalRotation: FsmBool = False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Deparents
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - SetParent
+      gameObject: <FsmOwnerDefault>
+      parent: <FsmGameObject>
+      resetLocalPosition: FsmBool = False
+      resetLocalRotation: FsmBool = False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Deparents
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - SetScale
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector3 = <Vector3>
+      x: FsmFloat = 1
+      y: FsmFloat = 0
+      z: FsmFloat = 0
+      everyFrame: False
+      lateUpdate: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Deparents
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - SetScale
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector3 = <Vector3>
+      x: FsmFloat = 1
+      y: FsmFloat = 0
+      z: FsmFloat = 0
+      everyFrame: False
+      lateUpdate: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Deparents
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+  State: Face Knight
+    - SetVelocity2d
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector2 = <Vector2>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      everyFrame: False
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Face Knight
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FaceObject
+      objectA: FsmGameObject = [Architect] Crystal Guardian (900ccffd) (GameObject)
+      objectB: FsmGameObject = Knight (GameObject)
+      spriteFacesRight: FsmBool = False
+      playNewAnimation: False
+      newAnimationClip: FsmString = 
+      resetFrame: False
+      everyFrame: False
+      xScale: 0
+      vector: null
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Face Knight
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - NextFrameEvent
+      sendEvent: FsmEvent = FINISHED
+      name: 
+      enabled: False
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Face Knight
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Clamps
+    - SetFloatValue
+      floatVariable: FsmFloat = 0
+      floatValue: FsmFloat = 135
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Clamps
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetFloatValue
+      floatVariable: FsmFloat = 0
+      floatValue: FsmFloat = 200
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Clamps
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendEventByScale
+      gameObject: <FsmOwnerDefault>
+      eventTarget: <FsmEventTarget>
+      xScale: True
+      positiveEvent: FsmEvent = FINISHED
+      negativeEvent: null
+      space: World
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Clamps
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetFloatValue
+      floatVariable: FsmFloat = 0
+      floatValue: FsmFloat = -20
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Clamps
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetFloatValue
+      floatVariable: FsmFloat = 0
+      floatValue: FsmFloat = 200
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Clamps
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Lasers
+    - CustomFsmAction
+      method: <Action>
+      name: null
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Lasers
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - SendEventByName
+      eventTarget: <FsmEventTarget>
+      sendEvent: FsmString = LASER SHOOT
+      delay: FsmFloat = 0
+      everyFrame: False
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Lasers
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+  State: Shoot Lasers?
+    - BoolTest
+      boolVariable: FsmBool = True
+      isTrue: null
+      isFalse: FsmEvent = CANCEL
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = Shoot Lasers?
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: First GG Move
+    - GGCheckIfBossScene
+      bossSceneEvent: FsmEvent = GG BOSS
+      regularSceneEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmState: FsmState = First GG Move
+      fsmComponent: [Architect] Crystal Guardian (900ccffd) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+
+FSM 2/7: hero_detect | Object: Beam Range L
+  Current state: Inactive
+  State: Initialise
+    - GetOwner
+      storeGameObject: FsmGameObject = Beam Range L (GameObject)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: Beam Range L (GameObject)
+      fsmState: FsmState = Initialise
+      fsmComponent: Beam Range L (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - GetHero
+      storeResult: FsmGameObject = Knight (GameObject)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: Beam Range L (GameObject)
+      fsmState: FsmState = Initialise
+      fsmComponent: Beam Range L (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - GetParent
+      gameObject: <FsmOwnerDefault>
+      storeResult: FsmGameObject = [Architect] Crystal Guardian (900ccffd) (GameObject)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: Beam Range L (GameObject)
+      fsmState: FsmState = Initialise
+      fsmComponent: Beam Range L (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+  State: Raycast
+    - GetPosition
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector3 = <Vector3>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      z: FsmFloat = 0
+      space: World
+      everyFrame: True
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Beam Range L (GameObject)
+      fsmState: FsmState = Raycast
+      fsmComponent: Beam Range L (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - GetPosition
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector3 = <Vector3>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      z: FsmFloat = 0
+      space: World
+      everyFrame: True
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Beam Range L (GameObject)
+      fsmState: FsmState = Raycast
+      fsmComponent: Beam Range L (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetFloatValue
+      floatVariable: FsmFloat = 0
+      floatValue: FsmFloat = 0
+      everyFrame: True
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Beam Range L (GameObject)
+      fsmState: FsmState = Raycast
+      fsmComponent: Beam Range L (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetFloatValue
+      floatVariable: FsmFloat = 0
+      floatValue: FsmFloat = 0
+      everyFrame: True
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Beam Range L (GameObject)
+      fsmState: FsmState = Raycast
+      fsmComponent: Beam Range L (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatSubtract
+      floatVariable: FsmFloat = 0
+      subtract: FsmFloat = 0
+      everyFrame: True
+      perSecond: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Beam Range L (GameObject)
+      fsmState: FsmState = Raycast
+      fsmComponent: Beam Range L (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatSubtract
+      floatVariable: FsmFloat = 0
+      subtract: FsmFloat = 0
+      everyFrame: True
+      perSecond: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Beam Range L (GameObject)
+      fsmState: FsmState = Raycast
+      fsmComponent: Beam Range L (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetVector2XY
+      vector2Variable: FsmVector2 = <Vector2>
+      vector2Value: FsmVector2 = <Vector2>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      everyFrame: True
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Beam Range L (GameObject)
+      fsmState: FsmState = Raycast
+      fsmComponent: Beam Range L (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetVector2XY
+      vector2Variable: FsmVector2 = <Vector2>
+      vector2Value: FsmVector2 = <Vector2>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      everyFrame: True
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Beam Range L (GameObject)
+      fsmState: FsmState = Raycast
+      fsmComponent: Beam Range L (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetVector2XY
+      vector2Variable: FsmVector2 = <Vector2>
+      vector2Value: FsmVector2 = <Vector2>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      everyFrame: True
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Beam Range L (GameObject)
+      fsmState: FsmState = Raycast
+      fsmComponent: Beam Range L (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - DistanceBetweenPoints2D
+      distanceResult: FsmFloat = 0
+      point1: FsmVector2 = <Vector2>
+      point2: FsmVector2 = <Vector2>
+      everyFrame: True
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Beam Range L (GameObject)
+      fsmState: FsmState = Raycast
+      fsmComponent: Beam Range L (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - RayCast2d
+      fromGameObject: <FsmOwnerDefault>
+      fromPosition: FsmVector2 = <Vector2>
+      direction: FsmVector2 = <Vector2>
+      space: World
+      distance: FsmFloat = 0
+      minDepth: FsmInt = 0
+      maxDepth: FsmInt = 0
+      hitEvent: null
+      storeDidHit: FsmBool = False
+      storeHitObject: <FsmGameObject>
+      storeHitPoint: FsmVector2 = <Vector2>
+      storeHitNormal: FsmVector2 = <Vector2>
+      storeHitDistance: FsmFloat = 0
+      storeHitFraction: FsmFloat = 0
+      repeatInterval: FsmInt = 1
+      layerMask: <FsmInt[]>
+      invertMask: FsmBool = False
+      debugColor: FsmColor = <Color>
+      debug: FsmBool = True
+      _transform: null
+      repeat: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Beam Range L (GameObject)
+      fsmState: FsmState = Raycast
+      fsmComponent: Beam Range L (PlayMakerFSM)
+      ... (additional fields omitted)
+    - SetBoolValue
+      boolVariable: FsmBool = False
+      boolValue: FsmBool = False
+      everyFrame: True
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Beam Range L (GameObject)
+      fsmState: FsmState = Raycast
+      fsmComponent: Beam Range L (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - BoolFlipEveryFrame
+      boolVariable: FsmBool = False
+      everyFrame: True
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Beam Range L (GameObject)
+      fsmState: FsmState = Raycast
+      fsmComponent: Beam Range L (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetFsmBool
+      gameObject: <FsmOwnerDefault>
+      fsmName: FsmString = Beam Miner
+      variableName: FsmString = Beam Range L
+      setValue: FsmBool = False
+      everyFrame: True
+      goLastFrame: null
+      fsmNameLastFrame: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Beam Range L (GameObject)
+      fsmState: FsmState = Raycast
+      fsmComponent: Beam Range L (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Trigger2dEvent
+      trigger: OnTriggerExit2D
+      collideTag: FsmString = 
+      collideLayer: FsmString = 
+      sendEvent: FsmEvent = RAYCAST STOP
+      storeCollider: <FsmGameObject>
+      _proxy: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Beam Range L (GameObject)
+      fsmState: FsmState = Raycast
+      fsmComponent: Beam Range L (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Wait
+      time: FsmFloat = 1
+      finishEvent: FsmEvent = RAYCAST STOP
+      realTime: False
+      startTime: 0
+      timer: 0
+      name: 
+      enabled: False
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Beam Range L (GameObject)
+      fsmState: FsmState = Raycast
+      fsmComponent: Beam Range L (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Inactive
+    - Trigger2dEvent
+      trigger: OnTriggerStay2D
+      collideTag: FsmString = 
+      collideLayer: FsmString = 
+      sendEvent: FsmEvent = RAYCAST START
+      storeCollider: <FsmGameObject>
+      _proxy: Beam Range L (PlayMakerUnity2DProxy)
+      name: 
+      enabled: True
+      isOpen: True
+      active: True
+      finished: False
+      autoName: False
+      owner: Beam Range L (GameObject)
+      fsmState: FsmState = Inactive
+      fsmComponent: Beam Range L (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - Trigger2dEvent
+      trigger: OnTriggerEnter2D
+      collideTag: FsmString = 
+      collideLayer: FsmString = 
+      sendEvent: FsmEvent = RAYCAST START
+      storeCollider: <FsmGameObject>
+      _proxy: Beam Range L (PlayMakerUnity2DProxy)
+      name: 
+      enabled: True
+      isOpen: True
+      active: True
+      finished: False
+      autoName: False
+      owner: Beam Range L (GameObject)
+      fsmState: FsmState = Inactive
+      fsmComponent: Beam Range L (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - SetFsmBool
+      gameObject: <FsmOwnerDefault>
+      fsmName: FsmString = Beam Miner
+      variableName: FsmString = Beam Range L
+      setValue: FsmBool = False
+      everyFrame: False
+      goLastFrame: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmNameLastFrame: Beam Miner
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: Beam Range L (GameObject)
+      fsmState: FsmState = Inactive
+      fsmComponent: Beam Range L (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+
+FSM 3/7: FSM | Object: Hero Range
+  Current state: Detect
+  State: Init
+    - GetOwner
+      storeGameObject: FsmGameObject = Hero Range (GameObject)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: Hero Range (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: Hero Range (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - GetParent
+      gameObject: <FsmOwnerDefault>
+      storeResult: FsmGameObject = [Architect] Crystal Guardian (900ccffd) (GameObject)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: Hero Range (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: Hero Range (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+  State: Detect
+    - Trigger2dEvent
+      trigger: OnTriggerEnter2D
+      collideTag: FsmString = 
+      collideLayer: FsmString = 
+      sendEvent: FsmEvent = ENTER
+      storeCollider: <FsmGameObject>
+      _proxy: Hero Range (PlayMakerUnity2DProxy)
+      name: 
+      enabled: True
+      isOpen: True
+      active: True
+      finished: False
+      autoName: False
+      owner: Hero Range (GameObject)
+      fsmState: FsmState = Detect
+      fsmComponent: Hero Range (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - Trigger2dEvent
+      trigger: OnTriggerExit2D
+      collideTag: FsmString = 
+      collideLayer: FsmString = 
+      sendEvent: FsmEvent = EXIT
+      storeCollider: <FsmGameObject>
+      _proxy: Hero Range (PlayMakerUnity2DProxy)
+      name: 
+      enabled: True
+      isOpen: True
+      active: True
+      finished: False
+      autoName: False
+      owner: Hero Range (GameObject)
+      fsmState: FsmState = Detect
+      fsmComponent: Hero Range (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+  State: Enter
+    - SetFsmBool
+      gameObject: <FsmOwnerDefault>
+      fsmName: FsmString = Beam Miner
+      variableName: FsmString = Hero Range
+      setValue: FsmBool = True
+      everyFrame: False
+      goLastFrame: null
+      fsmNameLastFrame: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Hero Range (GameObject)
+      fsmState: FsmState = Enter
+      fsmComponent: Hero Range (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Exit
+    - SetFsmBool
+      gameObject: <FsmOwnerDefault>
+      fsmName: FsmString = Beam Miner
+      variableName: FsmString = Hero Range
+      setValue: FsmBool = False
+      everyFrame: False
+      goLastFrame: null
+      fsmNameLastFrame: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Hero Range (GameObject)
+      fsmState: FsmState = Exit
+      fsmComponent: Hero Range (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+
+FSM 4/7: hero_detect | Object: Beam Range R
+  Current state: Inactive
+  State: Initialise
+    - GetOwner
+      storeGameObject: FsmGameObject = Beam Range R (GameObject)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: Beam Range R (GameObject)
+      fsmState: FsmState = Initialise
+      fsmComponent: Beam Range R (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - GetHero
+      storeResult: FsmGameObject = Knight (GameObject)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: Beam Range R (GameObject)
+      fsmState: FsmState = Initialise
+      fsmComponent: Beam Range R (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - GetParent
+      gameObject: <FsmOwnerDefault>
+      storeResult: FsmGameObject = [Architect] Crystal Guardian (900ccffd) (GameObject)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: Beam Range R (GameObject)
+      fsmState: FsmState = Initialise
+      fsmComponent: Beam Range R (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+  State: Raycast
+    - GetPosition
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector3 = <Vector3>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      z: FsmFloat = 0
+      space: World
+      everyFrame: True
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Beam Range R (GameObject)
+      fsmState: FsmState = Raycast
+      fsmComponent: Beam Range R (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - GetPosition
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector3 = <Vector3>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      z: FsmFloat = 0
+      space: World
+      everyFrame: True
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Beam Range R (GameObject)
+      fsmState: FsmState = Raycast
+      fsmComponent: Beam Range R (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetFloatValue
+      floatVariable: FsmFloat = 0
+      floatValue: FsmFloat = 0
+      everyFrame: True
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Beam Range R (GameObject)
+      fsmState: FsmState = Raycast
+      fsmComponent: Beam Range R (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetFloatValue
+      floatVariable: FsmFloat = 0
+      floatValue: FsmFloat = 0
+      everyFrame: True
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Beam Range R (GameObject)
+      fsmState: FsmState = Raycast
+      fsmComponent: Beam Range R (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatSubtract
+      floatVariable: FsmFloat = 0
+      subtract: FsmFloat = 0
+      everyFrame: True
+      perSecond: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Beam Range R (GameObject)
+      fsmState: FsmState = Raycast
+      fsmComponent: Beam Range R (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatSubtract
+      floatVariable: FsmFloat = 0
+      subtract: FsmFloat = 0
+      everyFrame: True
+      perSecond: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Beam Range R (GameObject)
+      fsmState: FsmState = Raycast
+      fsmComponent: Beam Range R (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetVector2XY
+      vector2Variable: FsmVector2 = <Vector2>
+      vector2Value: FsmVector2 = <Vector2>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      everyFrame: True
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Beam Range R (GameObject)
+      fsmState: FsmState = Raycast
+      fsmComponent: Beam Range R (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetVector2XY
+      vector2Variable: FsmVector2 = <Vector2>
+      vector2Value: FsmVector2 = <Vector2>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      everyFrame: True
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Beam Range R (GameObject)
+      fsmState: FsmState = Raycast
+      fsmComponent: Beam Range R (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetVector2XY
+      vector2Variable: FsmVector2 = <Vector2>
+      vector2Value: FsmVector2 = <Vector2>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      everyFrame: True
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Beam Range R (GameObject)
+      fsmState: FsmState = Raycast
+      fsmComponent: Beam Range R (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - DistanceBetweenPoints2D
+      distanceResult: FsmFloat = 0
+      point1: FsmVector2 = <Vector2>
+      point2: FsmVector2 = <Vector2>
+      everyFrame: True
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Beam Range R (GameObject)
+      fsmState: FsmState = Raycast
+      fsmComponent: Beam Range R (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - RayCast2d
+      fromGameObject: <FsmOwnerDefault>
+      fromPosition: FsmVector2 = <Vector2>
+      direction: FsmVector2 = <Vector2>
+      space: World
+      distance: FsmFloat = 0
+      minDepth: FsmInt = 0
+      maxDepth: FsmInt = 0
+      hitEvent: null
+      storeDidHit: FsmBool = False
+      storeHitObject: <FsmGameObject>
+      storeHitPoint: FsmVector2 = <Vector2>
+      storeHitNormal: FsmVector2 = <Vector2>
+      storeHitDistance: FsmFloat = 0
+      storeHitFraction: FsmFloat = 0
+      repeatInterval: FsmInt = 1
+      layerMask: <FsmInt[]>
+      invertMask: FsmBool = False
+      debugColor: FsmColor = <Color>
+      debug: FsmBool = True
+      _transform: null
+      repeat: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Beam Range R (GameObject)
+      fsmState: FsmState = Raycast
+      fsmComponent: Beam Range R (PlayMakerFSM)
+      ... (additional fields omitted)
+    - SetBoolValue
+      boolVariable: FsmBool = False
+      boolValue: FsmBool = False
+      everyFrame: True
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Beam Range R (GameObject)
+      fsmState: FsmState = Raycast
+      fsmComponent: Beam Range R (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - BoolFlipEveryFrame
+      boolVariable: FsmBool = False
+      everyFrame: True
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Beam Range R (GameObject)
+      fsmState: FsmState = Raycast
+      fsmComponent: Beam Range R (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetFsmBool
+      gameObject: <FsmOwnerDefault>
+      fsmName: FsmString = Beam Miner
+      variableName: FsmString = Beam Range R
+      setValue: FsmBool = False
+      everyFrame: True
+      goLastFrame: null
+      fsmNameLastFrame: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Beam Range R (GameObject)
+      fsmState: FsmState = Raycast
+      fsmComponent: Beam Range R (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Trigger2dEvent
+      trigger: OnTriggerExit2D
+      collideTag: FsmString = 
+      collideLayer: FsmString = 
+      sendEvent: FsmEvent = RAYCAST STOP
+      storeCollider: <FsmGameObject>
+      _proxy: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Beam Range R (GameObject)
+      fsmState: FsmState = Raycast
+      fsmComponent: Beam Range R (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Wait
+      time: FsmFloat = 1
+      finishEvent: FsmEvent = RAYCAST STOP
+      realTime: False
+      startTime: 0
+      timer: 0
+      name: 
+      enabled: False
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Beam Range R (GameObject)
+      fsmState: FsmState = Raycast
+      fsmComponent: Beam Range R (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Inactive
+    - Trigger2dEvent
+      trigger: OnTriggerStay2D
+      collideTag: FsmString = 
+      collideLayer: FsmString = 
+      sendEvent: FsmEvent = RAYCAST START
+      storeCollider: <FsmGameObject>
+      _proxy: Beam Range R (PlayMakerUnity2DProxy)
+      name: 
+      enabled: True
+      isOpen: True
+      active: True
+      finished: False
+      autoName: False
+      owner: Beam Range R (GameObject)
+      fsmState: FsmState = Inactive
+      fsmComponent: Beam Range R (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - Trigger2dEvent
+      trigger: OnTriggerEnter2D
+      collideTag: FsmString = 
+      collideLayer: FsmString = 
+      sendEvent: FsmEvent = RAYCAST START
+      storeCollider: <FsmGameObject>
+      _proxy: Beam Range R (PlayMakerUnity2DProxy)
+      name: 
+      enabled: True
+      isOpen: True
+      active: True
+      finished: False
+      autoName: False
+      owner: Beam Range R (GameObject)
+      fsmState: FsmState = Inactive
+      fsmComponent: Beam Range R (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - SetFsmBool
+      gameObject: <FsmOwnerDefault>
+      fsmName: FsmString = Beam Miner
+      variableName: FsmString = Beam Range R
+      setValue: FsmBool = False
+      everyFrame: False
+      goLastFrame: [Architect] Crystal Guardian (900ccffd) (GameObject)
+      fsmNameLastFrame: Beam Miner
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: Beam Range R (GameObject)
+      fsmState: FsmState = Inactive
+      fsmComponent: Beam Range R (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+
+FSM 5/7: FSM | Object: TooClose
+  Current state: Detect
+  State: Init
+    - GetOwner
+      storeGameObject: FsmGameObject = TooClose (GameObject)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: TooClose (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: TooClose (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - GetParent
+      gameObject: <FsmOwnerDefault>
+      storeResult: FsmGameObject = [Architect] Crystal Guardian (900ccffd) (GameObject)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: TooClose (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: TooClose (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+  State: Detect
+    - Trigger2dEvent
+      trigger: OnTriggerEnter2D
+      collideTag: FsmString = 
+      collideLayer: FsmString = 
+      sendEvent: FsmEvent = ENTER
+      storeCollider: <FsmGameObject>
+      _proxy: TooClose (PlayMakerUnity2DProxy)
+      name: 
+      enabled: True
+      isOpen: True
+      active: True
+      finished: False
+      autoName: False
+      owner: TooClose (GameObject)
+      fsmState: FsmState = Detect
+      fsmComponent: TooClose (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - Trigger2dEvent
+      trigger: OnTriggerExit2D
+      collideTag: FsmString = 
+      collideLayer: FsmString = 
+      sendEvent: FsmEvent = EXIT
+      storeCollider: <FsmGameObject>
+      _proxy: TooClose (PlayMakerUnity2DProxy)
+      name: 
+      enabled: True
+      isOpen: True
+      active: True
+      finished: False
+      autoName: False
+      owner: TooClose (GameObject)
+      fsmState: FsmState = Detect
+      fsmComponent: TooClose (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+  State: Enter
+    - SetFsmBool
+      gameObject: <FsmOwnerDefault>
+      fsmName: FsmString = Beam Miner
+      variableName: FsmString = Too Close
+      setValue: FsmBool = True
+      everyFrame: False
+      goLastFrame: null
+      fsmNameLastFrame: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: TooClose (GameObject)
+      fsmState: FsmState = Enter
+      fsmComponent: TooClose (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Exit
+    - SetFsmBool
+      gameObject: <FsmOwnerDefault>
+      fsmName: FsmString = Beam Miner
+      variableName: FsmString = Too Close
+      setValue: FsmBool = False
+      everyFrame: False
+      goLastFrame: null
+      fsmNameLastFrame: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: TooClose (GameObject)
+      fsmState: FsmState = Exit
+      fsmComponent: TooClose (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+
+FSM 6/7: Control | Object: Corpse Mega Zombie Beam Miner Esc(Clone)
+  Current state: 
+  State: PlayerData
+    - SetPlayerDataBool
+      boolName: FsmString = defeatedMegaBeamMiner
+      value: FsmBool = True
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Corpse Mega Zombie Beam Miner Esc(Clone) (GameObject)
+      fsmState: FsmState = PlayerData
+      fsmComponent: Corpse Mega Zombie Beam Miner Esc(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendMessage
+      gameObject: <FsmOwnerDefault>
+      delivery: SendMessage
+      options: DontRequireReceiver
+      functionCall: <FunctionCall>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Corpse Mega Zombie Beam Miner Esc(Clone) (GameObject)
+      fsmState: FsmState = PlayerData
+      fsmComponent: Corpse Mega Zombie Beam Miner Esc(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetFsmBool
+      gameObject: <FsmOwnerDefault>
+      fsmName: FsmString = CameraShake
+      variableName: FsmString = RumblingMed
+      setValue: FsmBool = False
+      everyFrame: False
+      goLastFrame: null
+      fsmNameLastFrame: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Corpse Mega Zombie Beam Miner Esc(Clone) (GameObject)
+      fsmState: FsmState = PlayerData
+      fsmComponent: Corpse Mega Zombie Beam Miner Esc(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendEventByName
+      eventTarget: <FsmEventTarget>
+      sendEvent: FsmString = StopRumble
+      delay: FsmFloat = 0
+      everyFrame: False
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Corpse Mega Zombie Beam Miner Esc(Clone) (GameObject)
+      fsmState: FsmState = PlayerData
+      fsmComponent: Corpse Mega Zombie Beam Miner Esc(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FindChild
+      gameObject: <FsmOwnerDefault>
+      childName: FsmString = Pt Jump
+      storeResult: <FsmGameObject>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Corpse Mega Zombie Beam Miner Esc(Clone) (GameObject)
+      fsmState: FsmState = PlayerData
+      fsmComponent: Corpse Mega Zombie Beam Miner Esc(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FindChild
+      gameObject: <FsmOwnerDefault>
+      childName: FsmString = Pt Trail
+      storeResult: <FsmGameObject>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Corpse Mega Zombie Beam Miner Esc(Clone) (GameObject)
+      fsmState: FsmState = PlayerData
+      fsmComponent: Corpse Mega Zombie Beam Miner Esc(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FindChild
+      gameObject: <FsmOwnerDefault>
+      childName: FsmString = Pt Trail Escape
+      storeResult: <FsmGameObject>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Corpse Mega Zombie Beam Miner Esc(Clone) (GameObject)
+      fsmState: FsmState = PlayerData
+      fsmComponent: Corpse Mega Zombie Beam Miner Esc(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - GetOwner
+      storeGameObject: <FsmGameObject>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Corpse Mega Zombie Beam Miner Esc(Clone) (GameObject)
+      fsmState: FsmState = PlayerData
+      fsmComponent: Corpse Mega Zombie Beam Miner Esc(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Pause
+    - NextFrameEvent
+      sendEvent: FsmEvent = FINISHED
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Corpse Mega Zombie Beam Miner Esc(Clone) (GameObject)
+      fsmState: FsmState = Pause
+      fsmComponent: Corpse Mega Zombie Beam Miner Esc(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AudioPlayerOneShotSingle
+      audioPlayer: FsmGameObject = Audio Player Actor (GameObject)
+      spawnPoint: <FsmGameObject>
+      audioClip: FsmObject = crystal_break_2 (AudioClip)
+      pitchMin: FsmFloat = 1
+      pitchMax: FsmFloat = 1
+      volume: FsmFloat = 1
+      delay: FsmFloat = 0
+      storePlayer: <FsmGameObject>
+      audio: null
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Corpse Mega Zombie Beam Miner Esc(Clone) (GameObject)
+      fsmState: FsmState = Pause
+      fsmComponent: Corpse Mega Zombie Beam Miner Esc(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: In Air
+    - Tk2dPlayAnimation
+      gameObject: <FsmOwnerDefault>
+      animLibName: FsmString = 
+      clipName: FsmString = Death Air
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Corpse Mega Zombie Beam Miner Esc(Clone) (GameObject)
+      fsmState: FsmState = In Air
+      fsmComponent: Corpse Mega Zombie Beam Miner Esc(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - CheckCollisionSideEnter
+      topHit: FsmBool = False
+      rightHit: FsmBool = False
+      bottomHit: FsmBool = False
+      leftHit: FsmBool = False
+      topHitEvent: null
+      rightHitEvent: null
+      bottomHitEvent: FsmEvent = LAND
+      leftHitEvent: null
+      otherLayer: False
+      otherLayerNumber: 0
+      ignoreTriggers: FsmBool = False
+      _proxy: null
+      col2d: null
+      topRays: null
+      rightRays: null
+      bottomRays: null
+      leftRays: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Corpse Mega Zombie Beam Miner Esc(Clone) (GameObject)
+      fsmState: FsmState = In Air
+      fsmComponent: Corpse Mega Zombie Beam Miner Esc(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - CheckCollisionSide
+      topHit: FsmBool = False
+      rightHit: FsmBool = False
+      bottomHit: FsmBool = False
+      leftHit: FsmBool = False
+      topHitEvent: null
+      rightHitEvent: null
+      bottomHitEvent: FsmEvent = LAND
+      leftHitEvent: null
+      otherLayer: False
+      otherLayerNumber: 0
+      ignoreTriggers: FsmBool = False
+      _proxy: null
+      col2d: null
+      topRays: null
+      rightRays: null
+      bottomRays: null
+      leftRays: null
+      checkUp: False
+      checkDown: False
+      checkLeft: False
+      checkRight: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Corpse Mega Zombie Beam Miner Esc(Clone) (GameObject)
+      fsmState: FsmState = In Air
+      fsmComponent: Corpse Mega Zombie Beam Miner Esc(Clone) (PlayMakerFSM)
+      ... (additional fields omitted)
+  State: Death Land
+    - Wait
+      time: FsmFloat = 1.5
+      finishEvent: FsmEvent = FINISHED
+      realTime: False
+      startTime: 0
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Corpse Mega Zombie Beam Miner Esc(Clone) (GameObject)
+      fsmState: FsmState = Death Land
+      fsmComponent: Corpse Mega Zombie Beam Miner Esc(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Tk2dPlayAnimation
+      gameObject: <FsmOwnerDefault>
+      animLibName: FsmString = 
+      clipName: FsmString = Death Land
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Corpse Mega Zombie Beam Miner Esc(Clone) (GameObject)
+      fsmState: FsmState = Death Land
+      fsmComponent: Corpse Mega Zombie Beam Miner Esc(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AudioPlayerOneShotSingle
+      audioPlayer: FsmGameObject = Audio Player Actor (GameObject)
+      spawnPoint: <FsmGameObject>
+      audioClip: FsmObject = brkn_wand_land (AudioClip)
+      pitchMin: FsmFloat = 1
+      pitchMax: FsmFloat = 1
+      volume: FsmFloat = 1
+      delay: FsmFloat = 0
+      storePlayer: <FsmGameObject>
+      audio: null
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Corpse Mega Zombie Beam Miner Esc(Clone) (GameObject)
+      fsmState: FsmState = Death Land
+      fsmComponent: Corpse Mega Zombie Beam Miner Esc(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AudioPlayerOneShotSingle
+      audioPlayer: FsmGameObject = Audio Player Actor (GameObject)
+      spawnPoint: <FsmGameObject>
+      audioClip: FsmObject = Col_miner_death_02 (AudioClip)
+      pitchMin: FsmFloat = 1
+      pitchMax: FsmFloat = 1
+      volume: FsmFloat = 1
+      delay: FsmFloat = 0
+      storePlayer: <FsmGameObject>
+      audio: null
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Corpse Mega Zombie Beam Miner Esc(Clone) (GameObject)
+      fsmState: FsmState = Death Land
+      fsmComponent: Corpse Mega Zombie Beam Miner Esc(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Escape Antic
+    - Tk2dPlayAnimationWithEvents
+      gameObject: <FsmOwnerDefault>
+      clipName: FsmString = Escape Antic
+      animationTriggerEvent: null
+      animationCompleteEvent: FsmEvent = FINISHED
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Corpse Mega Zombie Beam Miner Esc(Clone) (GameObject)
+      fsmState: FsmState = Escape Antic
+      fsmComponent: Corpse Mega Zombie Beam Miner Esc(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AudioPlayerOneShotSingle
+      audioPlayer: FsmGameObject = Audio Player Actor (GameObject)
+      spawnPoint: <FsmGameObject>
+      audioClip: FsmObject = hornet_ground_land (AudioClip)
+      pitchMin: FsmFloat = 1
+      pitchMax: FsmFloat = 1
+      volume: FsmFloat = 1
+      delay: FsmFloat = 0.41
+      storePlayer: <FsmGameObject>
+      audio: null
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Corpse Mega Zombie Beam Miner Esc(Clone) (GameObject)
+      fsmState: FsmState = Escape Antic
+      fsmComponent: Corpse Mega Zombie Beam Miner Esc(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AudioPlayerOneShotSingle
+      audioPlayer: FsmGameObject = Audio Player Actor (GameObject)
+      spawnPoint: <FsmGameObject>
+      audioClip: FsmObject = col_miner_throw_01 (AudioClip)
+      pitchMin: FsmFloat = 1
+      pitchMax: FsmFloat = 1
+      volume: FsmFloat = 1
+      delay: FsmFloat = 0
+      storePlayer: <FsmGameObject>
+      audio: null
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Corpse Mega Zombie Beam Miner Esc(Clone) (GameObject)
+      fsmState: FsmState = Escape Antic
+      fsmComponent: Corpse Mega Zombie Beam Miner Esc(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Escape
+    - SetParent
+      gameObject: <FsmOwnerDefault>
+      parent: <FsmGameObject>
+      resetLocalPosition: FsmBool = False
+      resetLocalRotation: FsmBool = False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Corpse Mega Zombie Beam Miner Esc(Clone) (GameObject)
+      fsmState: FsmState = Escape
+      fsmComponent: Corpse Mega Zombie Beam Miner Esc(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AudioPlayerOneShotSingle
+      audioPlayer: FsmGameObject = Audio Player Actor (GameObject)
+      spawnPoint: <FsmGameObject>
+      audioClip: FsmObject = brkn_wand_jump (AudioClip)
+      pitchMin: FsmFloat = 1
+      pitchMax: FsmFloat = 1
+      volume: FsmFloat = 1
+      delay: FsmFloat = 0
+      storePlayer: <FsmGameObject>
+      audio: null
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Corpse Mega Zombie Beam Miner Esc(Clone) (GameObject)
+      fsmState: FsmState = Escape
+      fsmComponent: Corpse Mega Zombie Beam Miner Esc(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AudioPlayerOneShotSingle
+      audioPlayer: FsmGameObject = Audio Player Actor (GameObject)
+      spawnPoint: <FsmGameObject>
+      audioClip: FsmObject = col_miner_throw_02 (AudioClip)
+      pitchMin: FsmFloat = 1
+      pitchMax: FsmFloat = 1
+      volume: FsmFloat = 1
+      delay: FsmFloat = 0
+      storePlayer: <FsmGameObject>
+      audio: null
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Corpse Mega Zombie Beam Miner Esc(Clone) (GameObject)
+      fsmState: FsmState = Escape
+      fsmComponent: Corpse Mega Zombie Beam Miner Esc(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetParent
+      gameObject: <FsmOwnerDefault>
+      parent: <FsmGameObject>
+      resetLocalPosition: FsmBool = False
+      resetLocalRotation: FsmBool = False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Corpse Mega Zombie Beam Miner Esc(Clone) (GameObject)
+      fsmState: FsmState = Escape
+      fsmComponent: Corpse Mega Zombie Beam Miner Esc(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - PlayParticleEmitter
+      gameObject: <FsmOwnerDefault>
+      emit: FsmInt = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Corpse Mega Zombie Beam Miner Esc(Clone) (GameObject)
+      fsmState: FsmState = Escape
+      fsmComponent: Corpse Mega Zombie Beam Miner Esc(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - PlayParticleEmitter
+      gameObject: <FsmOwnerDefault>
+      emit: FsmInt = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Corpse Mega Zombie Beam Miner Esc(Clone) (GameObject)
+      fsmState: FsmState = Escape
+      fsmComponent: Corpse Mega Zombie Beam Miner Esc(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetGravity2dScale
+      gameObject: <FsmOwnerDefault>
+      gravityScale: FsmFloat = 0
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Corpse Mega Zombie Beam Miner Esc(Clone) (GameObject)
+      fsmState: FsmState = Escape
+      fsmComponent: Corpse Mega Zombie Beam Miner Esc(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - GetScale
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector3 = <Vector3>
+      xScale: FsmFloat = 0
+      yScale: FsmFloat = 0
+      zScale: FsmFloat = 0
+      space: World
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Corpse Mega Zombie Beam Miner Esc(Clone) (GameObject)
+      fsmState: FsmState = Escape
+      fsmComponent: Corpse Mega Zombie Beam Miner Esc(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatMultiply
+      floatVariable: FsmFloat = -4
+      multiplyBy: FsmFloat = 0
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Corpse Mega Zombie Beam Miner Esc(Clone) (GameObject)
+      fsmState: FsmState = Escape
+      fsmComponent: Corpse Mega Zombie Beam Miner Esc(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetVelocity2d
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector2 = <Vector2>
+      x: FsmFloat = -4
+      y: FsmFloat = 40
+      everyFrame: False
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Corpse Mega Zombie Beam Miner Esc(Clone) (GameObject)
+      fsmState: FsmState = Escape
+      fsmComponent: Corpse Mega Zombie Beam Miner Esc(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Tk2dPlayAnimation
+      gameObject: <FsmOwnerDefault>
+      animLibName: FsmString = 
+      clipName: FsmString = Escape
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Corpse Mega Zombie Beam Miner Esc(Clone) (GameObject)
+      fsmState: FsmState = Escape
+      fsmComponent: Corpse Mega Zombie Beam Miner Esc(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - GetPosition
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector3 = <Vector3>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      z: FsmFloat = 0
+      space: World
+      everyFrame: True
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Corpse Mega Zombie Beam Miner Esc(Clone) (GameObject)
+      fsmState: FsmState = Escape
+      fsmComponent: Corpse Mega Zombie Beam Miner Esc(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatCompare
+      float1: FsmFloat = 0
+      float2: FsmFloat = 26.4
+      tolerance: FsmFloat = 0
+      equal: null
+      lessThan: null
+      greaterThan: FsmEvent = LAND
+      everyFrame: True
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Corpse Mega Zombie Beam Miner Esc(Clone) (GameObject)
+      fsmState: FsmState = Escape
+      fsmComponent: Corpse Mega Zombie Beam Miner Esc(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetCollider
+      gameObject: <FsmOwnerDefault>
+      active: FsmBool = False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Corpse Mega Zombie Beam Miner Esc(Clone) (GameObject)
+      fsmState: FsmState = Escape
+      fsmComponent: Corpse Mega Zombie Beam Miner Esc(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Escaped
+    - SetVelocity2d
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector2 = <Vector2>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      everyFrame: False
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Corpse Mega Zombie Beam Miner Esc(Clone) (GameObject)
+      fsmState: FsmState = Escaped
+      fsmComponent: Corpse Mega Zombie Beam Miner Esc(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetMeshRenderer
+      gameObject: <FsmOwnerDefault>
+      active: FsmBool = False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Corpse Mega Zombie Beam Miner Esc(Clone) (GameObject)
+      fsmState: FsmState = Escaped
+      fsmComponent: Corpse Mega Zombie Beam Miner Esc(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendEventByName
+      eventTarget: <FsmEventTarget>
+      sendEvent: FsmString = AverageShake
+      delay: FsmFloat = 0
+      everyFrame: False
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Corpse Mega Zombie Beam Miner Esc(Clone) (GameObject)
+      fsmState: FsmState = Escaped
+      fsmComponent: Corpse Mega Zombie Beam Miner Esc(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendEventByName
+      eventTarget: <FsmEventTarget>
+      sendEvent: FsmString = BATTLE END
+      delay: FsmFloat = 0
+      everyFrame: False
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Corpse Mega Zombie Beam Miner Esc(Clone) (GameObject)
+      fsmState: FsmState = Escaped
+      fsmComponent: Corpse Mega Zombie Beam Miner Esc(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - PlayParticleEmitter
+      gameObject: <FsmOwnerDefault>
+      emit: FsmInt = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Corpse Mega Zombie Beam Miner Esc(Clone) (GameObject)
+      fsmState: FsmState = Escaped
+      fsmComponent: Corpse Mega Zombie Beam Miner Esc(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AudioPlayerOneShotSingle
+      audioPlayer: FsmGameObject = Audio Player Actor (GameObject)
+      spawnPoint: <FsmGameObject>
+      audioClip: FsmObject = false_knight_strike_ground (AudioClip)
+      pitchMin: FsmFloat = 1
+      pitchMax: FsmFloat = 1
+      volume: FsmFloat = 1
+      delay: FsmFloat = 0
+      storePlayer: <FsmGameObject>
+      audio: null
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Corpse Mega Zombie Beam Miner Esc(Clone) (GameObject)
+      fsmState: FsmState = Escaped
+      fsmComponent: Corpse Mega Zombie Beam Miner Esc(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Rotate Trail?
+    - SendEventByScale
+      gameObject: <FsmOwnerDefault>
+      eventTarget: <FsmEventTarget>
+      xScale: True
+      positiveEvent: FsmEvent = FINISHED
+      negativeEvent: null
+      space: World
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Corpse Mega Zombie Beam Miner Esc(Clone) (GameObject)
+      fsmState: FsmState = Rotate Trail?
+      fsmComponent: Corpse Mega Zombie Beam Miner Esc(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetRotation
+      gameObject: <FsmOwnerDefault>
+      quaternion: FsmQuaternion = <Quaternion>
+      vector: FsmVector3 = <Vector3>
+      xAngle: FsmFloat = 0
+      yAngle: FsmFloat = 0
+      zAngle: FsmFloat = -12.5
+      space: World
+      everyFrame: False
+      lateUpdate: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Corpse Mega Zombie Beam Miner Esc(Clone) (GameObject)
+      fsmState: FsmState = Rotate Trail?
+      fsmComponent: Corpse Mega Zombie Beam Miner Esc(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+
+FSM 7/7: emitter | Object: Roar Wave Emitter(Clone)
+  Current state: Emit
+  State: Emit
+    - DestroyObject
+      gameObject: FsmGameObject = <GameObject>
+      delay: FsmFloat = 0
+      detachChildren: FsmBool = False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: Roar Wave Emitter(Clone) (GameObject)
+      fsmState: FsmState = Emit
+      fsmComponent: Roar Wave Emitter(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - SetScale
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector3 = <Vector3>
+      x: FsmFloat = 1
+      y: FsmFloat = 1
+      z: FsmFloat = 0
+      everyFrame: False
+      lateUpdate: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: Roar Wave Emitter(Clone) (GameObject)
+      fsmState: FsmState = Emit
+      fsmComponent: Roar Wave Emitter(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - SetScale
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector3 = <Vector3>
+      x: FsmFloat = 5.5
+      y: FsmFloat = 5.5
+      z: FsmFloat = 0
+      everyFrame: False
+      lateUpdate: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: Roar Wave Emitter(Clone) (GameObject)
+      fsmState: FsmState = Emit
+      fsmComponent: Roar Wave Emitter(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - iTweenScaleBy
+      gameObject: <FsmOwnerDefault>
+      id: FsmString = 
+      vector: FsmVector3 = <Vector3>
+      time: FsmFloat = 0.15
+      delay: FsmFloat = 0
+      speed: FsmFloat = 0
+      easeType: linear
+      loopType: loop
+      startEvent: null
+      finishEvent: null
+      realTime: FsmBool = False
+      stopOnExit: FsmBool = True
+      loopDontFinish: FsmBool = True
+      itweenEvents: wave 1 (iTweenFSMEvents)
+      itweenType: scale
+      itweenID: 364
+      name: 
+      enabled: True
+      isOpen: True
+      active: True
+      finished: False
+      autoName: False
+      owner: Roar Wave Emitter(Clone) (GameObject)
+      fsmState: FsmState = Emit
+      fsmComponent: Roar Wave Emitter(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - iTweenScaleBy
+      gameObject: <FsmOwnerDefault>
+      id: FsmString = 
+      vector: FsmVector3 = <Vector3>
+      time: FsmFloat = 0.15
+      delay: FsmFloat = 0
+      speed: FsmFloat = 0
+      easeType: linear
+      loopType: loop
+      startEvent: null
+      finishEvent: null
+      realTime: FsmBool = False
+      stopOnExit: FsmBool = True
+      loopDontFinish: FsmBool = True
+      itweenEvents: wave 2 (iTweenFSMEvents)
+      itweenType: scale
+      itweenID: 365
+      name: 
+      enabled: True
+      isOpen: True
+      active: True
+      finished: False
+      autoName: False
+      owner: Roar Wave Emitter(Clone) (GameObject)
+      fsmState: FsmState = Emit
+      fsmComponent: Roar Wave Emitter(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+  State: Init
+    - SendEventByName
+      eventTarget: <FsmEventTarget>
+      sendEvent: FsmString = CLOSE INVENTORY
+      delay: FsmFloat = 0
+      everyFrame: False
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: Roar Wave Emitter(Clone) (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: Roar Wave Emitter(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - FindChild
+      gameObject: <FsmOwnerDefault>
+      childName: FsmString = Rubble Fall
+      storeResult: FsmGameObject = Rubble Fall (GameObject)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: Roar Wave Emitter(Clone) (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: Roar Wave Emitter(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - FindChild
+      gameObject: <FsmOwnerDefault>
+      childName: FsmString = wave 1
+      storeResult: FsmGameObject = wave 1 (GameObject)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: Roar Wave Emitter(Clone) (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: Roar Wave Emitter(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - FindChild
+      gameObject: <FsmOwnerDefault>
+      childName: FsmString = wave 2
+      storeResult: FsmGameObject = wave 2 (GameObject)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: Roar Wave Emitter(Clone) (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: Roar Wave Emitter(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - FindChild
+      gameObject: <FsmOwnerDefault>
+      childName: FsmString = lines
+      storeResult: FsmGameObject = <GameObject>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: Roar Wave Emitter(Clone) (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: Roar Wave Emitter(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - SetMaterialColor
+      gameObject: <FsmOwnerDefault>
+      materialIndex: FsmInt = 0
+      material: FsmMaterial = 
+      namedColor: FsmString = _Color
+      color: FsmColor = <Color>
+      everyFrame: False
+      namedColorId: 15
+      cachedGameObject: <GameObject>
+      component: <SpriteRenderer>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: Roar Wave Emitter(Clone) (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: Roar Wave Emitter(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - SetMaterialColor
+      gameObject: <FsmOwnerDefault>
+      materialIndex: FsmInt = 0
+      material: FsmMaterial = 
+      namedColor: FsmString = _Color
+      color: FsmColor = <Color>
+      everyFrame: False
+      namedColorId: 15
+      cachedGameObject: wave 1 (GameObject)
+      component: wave 1 (SpriteRenderer)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: Roar Wave Emitter(Clone) (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: Roar Wave Emitter(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - SetMaterialColor
+      gameObject: <FsmOwnerDefault>
+      materialIndex: FsmInt = 0
+      material: FsmMaterial = 
+      namedColor: FsmString = _Color
+      color: FsmColor = <Color>
+      everyFrame: False
+      namedColorId: 15
+      cachedGameObject: wave 2 (GameObject)
+      component: wave 2 (SpriteRenderer)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: Roar Wave Emitter(Clone) (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: Roar Wave Emitter(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - SetParticleEmission
+      gameObject: <FsmOwnerDefault>
+      emission: FsmBool = False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: Roar Wave Emitter(Clone) (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: Roar Wave Emitter(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+  State: Emit Start
+    - SendEventByName
+      eventTarget: <FsmEventTarget>
+      sendEvent: FsmString = ROAR WAVE START
+      delay: FsmFloat = 0
+      everyFrame: False
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: Roar Wave Emitter(Clone) (GameObject)
+      fsmState: FsmState = Emit Start
+      fsmComponent: Roar Wave Emitter(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - SetFsmBool
+      gameObject: <FsmOwnerDefault>
+      fsmName: FsmString = CameraShake
+      variableName: FsmString = RumblingMed
+      setValue: FsmBool = True
+      everyFrame: False
+      goLastFrame: CameraParent (GameObject)
+      fsmNameLastFrame: CameraShake
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: Roar Wave Emitter(Clone) (GameObject)
+      fsmState: FsmState = Emit Start
+      fsmComponent: Roar Wave Emitter(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - SendEventByName
+      eventTarget: <FsmEventTarget>
+      sendEvent: FsmString = MedRumble
+      delay: FsmFloat = 0
+      everyFrame: False
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: Roar Wave Emitter(Clone) (GameObject)
+      fsmState: FsmState = Emit Start
+      fsmComponent: Roar Wave Emitter(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - SetParticleEmission
+      gameObject: <FsmOwnerDefault>
+      emission: FsmBool = True
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: Roar Wave Emitter(Clone) (GameObject)
+      fsmState: FsmState = Emit Start
+      fsmComponent: Roar Wave Emitter(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - SetMaterialColor
+      gameObject: <FsmOwnerDefault>
+      materialIndex: FsmInt = 0
+      material: FsmMaterial = 
+      namedColor: FsmString = _Color
+      color: FsmColor = <Color>
+      everyFrame: False
+      namedColorId: 15
+      cachedGameObject: <GameObject>
+      component: <SpriteRenderer>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: Roar Wave Emitter(Clone) (GameObject)
+      fsmState: FsmState = Emit Start
+      fsmComponent: Roar Wave Emitter(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - SetMaterialColor
+      gameObject: <FsmOwnerDefault>
+      materialIndex: FsmInt = 0
+      material: FsmMaterial = 
+      namedColor: FsmString = _Color
+      color: FsmColor = <Color>
+      everyFrame: False
+      namedColorId: 15
+      cachedGameObject: wave 1 (GameObject)
+      component: wave 1 (SpriteRenderer)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: Roar Wave Emitter(Clone) (GameObject)
+      fsmState: FsmState = Emit Start
+      fsmComponent: Roar Wave Emitter(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - iTweenScaleBy
+      gameObject: <FsmOwnerDefault>
+      id: FsmString = 
+      vector: FsmVector3 = <Vector3>
+      time: FsmFloat = 0.15
+      delay: FsmFloat = 0
+      speed: FsmFloat = 0
+      easeType: linear
+      loopType: none
+      startEvent: null
+      finishEvent: null
+      realTime: FsmBool = False
+      stopOnExit: FsmBool = True
+      loopDontFinish: FsmBool = True
+      itweenEvents: <iTweenFSMEvents>
+      itweenType: scale
+      itweenID: 353
+      name: 
+      enabled: True
+      isOpen: True
+      active: True
+      finished: False
+      autoName: False
+      owner: Roar Wave Emitter(Clone) (GameObject)
+      fsmState: FsmState = Emit Start
+      fsmComponent: Roar Wave Emitter(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - iTweenScaleBy
+      gameObject: <FsmOwnerDefault>
+      id: FsmString = 
+      vector: FsmVector3 = <Vector3>
+      time: FsmFloat = 0.15
+      delay: FsmFloat = 0
+      speed: FsmFloat = 0
+      easeType: linear
+      loopType: none
+      startEvent: null
+      finishEvent: null
+      realTime: FsmBool = False
+      stopOnExit: FsmBool = True
+      loopDontFinish: FsmBool = True
+      itweenEvents: <iTweenFSMEvents>
+      itweenType: scale
+      itweenID: 354
+      name: 
+      enabled: True
+      isOpen: True
+      active: True
+      finished: False
+      autoName: False
+      owner: Roar Wave Emitter(Clone) (GameObject)
+      fsmState: FsmState = Emit Start
+      fsmComponent: Roar Wave Emitter(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - Wait
+      time: FsmFloat = 0.15
+      finishEvent: FsmEvent = FINISHED
+      realTime: False
+      startTime: 1462.856
+      timer: 0.3650863
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: Roar Wave Emitter(Clone) (GameObject)
+      fsmState: FsmState = Emit Start
+      fsmComponent: Roar Wave Emitter(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+  State: Finish Lines
+    - SetMaterialColor
+      gameObject: <FsmOwnerDefault>
+      materialIndex: FsmInt = 0
+      material: FsmMaterial = 
+      namedColor: FsmString = _Color
+      color: FsmColor = <Color>
+      everyFrame: False
+      namedColorId: 15
+      cachedGameObject: wave 2 (GameObject)
+      component: wave 2 (SpriteRenderer)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: Roar Wave Emitter(Clone) (GameObject)
+      fsmState: FsmState = Finish Lines
+      fsmComponent: Roar Wave Emitter(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - SetScale
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector3 = <Vector3>
+      x: FsmFloat = 1
+      y: FsmFloat = 1
+      z: FsmFloat = 0
+      everyFrame: False
+      lateUpdate: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: Roar Wave Emitter(Clone) (GameObject)
+      fsmState: FsmState = Finish Lines
+      fsmComponent: Roar Wave Emitter(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - iTweenScaleBy
+      gameObject: <FsmOwnerDefault>
+      id: FsmString = 
+      vector: FsmVector3 = <Vector3>
+      time: FsmFloat = 0.15
+      delay: FsmFloat = 0
+      speed: FsmFloat = 0
+      easeType: linear
+      loopType: none
+      startEvent: null
+      finishEvent: null
+      realTime: FsmBool = False
+      stopOnExit: FsmBool = True
+      loopDontFinish: FsmBool = True
+      itweenEvents: <iTweenFSMEvents>
+      itweenType: scale
+      itweenID: 355
+      name: 
+      enabled: True
+      isOpen: True
+      active: True
+      finished: False
+      autoName: False
+      owner: Roar Wave Emitter(Clone) (GameObject)
+      fsmState: FsmState = Finish Lines
+      fsmComponent: Roar Wave Emitter(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - iTweenScaleBy
+      gameObject: <FsmOwnerDefault>
+      id: FsmString = 
+      vector: FsmVector3 = <Vector3>
+      time: FsmFloat = 0.15
+      delay: FsmFloat = 0
+      speed: FsmFloat = 0
+      easeType: linear
+      loopType: none
+      startEvent: null
+      finishEvent: null
+      realTime: FsmBool = False
+      stopOnExit: FsmBool = True
+      loopDontFinish: FsmBool = True
+      itweenEvents: <iTweenFSMEvents>
+      itweenType: scale
+      itweenID: 356
+      name: 
+      enabled: True
+      isOpen: True
+      active: True
+      finished: False
+      autoName: False
+      owner: Roar Wave Emitter(Clone) (GameObject)
+      fsmState: FsmState = Finish Lines
+      fsmComponent: Roar Wave Emitter(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - iTweenScaleBy
+      gameObject: <FsmOwnerDefault>
+      id: FsmString = 
+      vector: FsmVector3 = <Vector3>
+      time: FsmFloat = 0.15
+      delay: FsmFloat = 0
+      speed: FsmFloat = 0
+      easeType: linear
+      loopType: none
+      startEvent: null
+      finishEvent: null
+      realTime: FsmBool = False
+      stopOnExit: FsmBool = True
+      loopDontFinish: FsmBool = True
+      itweenEvents: <iTweenFSMEvents>
+      itweenType: scale
+      itweenID: 357
+      name: 
+      enabled: True
+      isOpen: True
+      active: True
+      finished: False
+      autoName: False
+      owner: Roar Wave Emitter(Clone) (GameObject)
+      fsmState: FsmState = Finish Lines
+      fsmComponent: Roar Wave Emitter(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - Wait
+      time: FsmFloat = 0.15
+      finishEvent: FsmEvent = FINISHED
+      realTime: False
+      startTime: 1462.91
+      timer: 0.1529825
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: Roar Wave Emitter(Clone) (GameObject)
+      fsmState: FsmState = Finish Lines
+      fsmComponent: Roar Wave Emitter(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+  State: End
+    - SetParticleEmission
+      gameObject: <FsmOwnerDefault>
+      emission: FsmBool = False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Roar Wave Emitter(Clone) (GameObject)
+      fsmState: FsmState = End
+      fsmComponent: Roar Wave Emitter(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - DestroyObject
+      gameObject: FsmGameObject = wave 1 (GameObject)
+      delay: FsmFloat = 0
+      detachChildren: FsmBool = False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Roar Wave Emitter(Clone) (GameObject)
+      fsmState: FsmState = End
+      fsmComponent: Roar Wave Emitter(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - DestroyObject
+      gameObject: FsmGameObject = wave 2 (GameObject)
+      delay: FsmFloat = 0
+      detachChildren: FsmBool = False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Roar Wave Emitter(Clone) (GameObject)
+      fsmState: FsmState = End
+      fsmComponent: Roar Wave Emitter(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Wait
+      time: FsmFloat = 3
+      finishEvent: FsmEvent = FINISHED
+      realTime: False
+      startTime: 0
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Roar Wave Emitter(Clone) (GameObject)
+      fsmState: FsmState = End
+      fsmComponent: Roar Wave Emitter(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetFsmBool
+      gameObject: <FsmOwnerDefault>
+      fsmName: FsmString = CameraShake
+      variableName: FsmString = RumblingMed
+      setValue: FsmBool = False
+      everyFrame: False
+      goLastFrame: null
+      fsmNameLastFrame: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Roar Wave Emitter(Clone) (GameObject)
+      fsmState: FsmState = End
+      fsmComponent: Roar Wave Emitter(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Destroy
+    - SetFsmBool
+      gameObject: <FsmOwnerDefault>
+      fsmName: FsmString = CameraShake
+      variableName: FsmString = RumblingMed
+      setValue: FsmBool = False
+      everyFrame: False
+      goLastFrame: null
+      fsmNameLastFrame: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Roar Wave Emitter(Clone) (GameObject)
+      fsmState: FsmState = Destroy
+      fsmComponent: Roar Wave Emitter(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendEventByName
+      eventTarget: <FsmEventTarget>
+      sendEvent: FsmString = StopRumble
+      delay: FsmFloat = 0
+      everyFrame: False
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Roar Wave Emitter(Clone) (GameObject)
+      fsmState: FsmState = Destroy
+      fsmComponent: Roar Wave Emitter(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - ActivateGameObject
+      gameObject: <FsmOwnerDefault>
+      activate: FsmBool = False
+      recursive: FsmBool = False
+      resetOnExit: False
+      everyFrame: False
+      activatedGameObject: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Roar Wave Emitter(Clone) (GameObject)
+      fsmState: FsmState = Destroy
+      fsmComponent: Roar Wave Emitter(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Pause
+    - NextFrameEvent
+      sendEvent: FsmEvent = FINISHED
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: Roar Wave Emitter(Clone) (GameObject)
+      fsmState: FsmState = Pause
+      fsmComponent: Roar Wave Emitter(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+
