@@ -80,7 +80,19 @@ namespace EnemyFighting
         private Vector3 spectateOriginalPosition;
         private float spectateOriginalZoom;
         private float spectateZoom;
-        private Vector3 spectateVelocity;
+        private HeroController spectateHero;
+        private Vector3 spectateOriginalHeroPosition;
+        private Rigidbody2D spectateHeroBody;
+        private Vector2 spectateOriginalHeroVelocity;
+        private float spectateOriginalHeroAngularVelocity;
+        private readonly Dictionary<Renderer, bool> spectateHeroRendererStates =
+            new Dictionary<Renderer, bool>();
+        private FieldInfo spectateHeroDamageModeField;
+        private object spectateOriginalHeroDamageMode;
+        private MethodInfo spectateHeroSetDamageModeMethod;
+        private bool spectateHeroDamageModeCaptured;
+        private bool spectateHeroInputWasEnabled = true;
+        private bool spectateHeroInputStateCaptured;
         private bool showFsmExportPicker;
         private bool[] fsmExportSelection;
         private HealthManager exportSelectionTarget;
@@ -148,47 +160,214 @@ namespace EnemyFighting
             StopSpectating();
         }
 
+        private void CaptureHeroForSpectating()
+        {
+            HeroController hero = HeroController.instance;
+            if (hero == null)
+                return;
+
+            spectateHero = hero;
+            spectateOriginalHeroPosition = hero.transform.position;
+            spectateHeroBody = hero.GetComponent<Rigidbody2D>();
+            if (spectateHeroBody != null)
+            {
+                spectateOriginalHeroVelocity = spectateHeroBody.velocity;
+                spectateOriginalHeroAngularVelocity = spectateHeroBody.angularVelocity;
+            }
+
+            spectateHeroRendererStates.Clear();
+            Renderer[] renderers = hero.GetComponentsInChildren<Renderer>(true);
+            foreach (Renderer renderer in renderers)
+            {
+                if (renderer == null)
+                    continue;
+
+                spectateHeroRendererStates[renderer] = renderer.enabled;
+                renderer.enabled = false;
+            }
+
+            const BindingFlags flags = BindingFlags.Instance | BindingFlags.Public
+                | BindingFlags.NonPublic;
+            Type heroType = hero.GetType();
+
+            spectateHeroDamageModeField = heroType.GetField("damageMode", flags);
+            spectateOriginalHeroDamageMode = spectateHeroDamageModeField != null
+                ? spectateHeroDamageModeField.GetValue(hero) : null;
+            spectateHeroDamageModeCaptured = false;
+            spectateHeroSetDamageModeMethod = null;
+
+            // SetDamageMode(NO_DAMAGE) also updates the game's invincibility flag.
+            if (spectateHeroDamageModeField != null
+                && spectateHeroDamageModeField.FieldType.IsEnum)
+            {
+                Type damageModeType = spectateHeroDamageModeField.FieldType;
+                object noDamageMode = Enum.Parse(damageModeType, "NO_DAMAGE", true);
+                foreach (MethodInfo method in heroType.GetMethods(flags))
+                {
+                    ParameterInfo[] parameters = method.GetParameters();
+                    if (method.Name == "SetDamageMode" && parameters.Length == 1
+                        && parameters[0].ParameterType == damageModeType)
+                    {
+                        spectateHeroSetDamageModeMethod = method;
+                        break;
+                    }
+                }
+
+                if (spectateHeroSetDamageModeMethod != null)
+                    spectateHeroSetDamageModeMethod.Invoke(hero, new object[] { noDamageMode });
+                else
+                    spectateHeroDamageModeField.SetValue(hero, noDamageMode);
+
+                spectateHeroDamageModeCaptured = true;
+            }
+
+            FieldInfo acceptingInputField = heroType.GetField("acceptingInput", flags);
+            if (acceptingInputField != null && acceptingInputField.FieldType == typeof(bool))
+            {
+                spectateHeroInputWasEnabled = (bool)acceptingInputField.GetValue(hero);
+                spectateHeroInputStateCaptured = true;
+            }
+            else
+            {
+                spectateHeroInputWasEnabled = true;
+                spectateHeroInputStateCaptured = false;
+            }
+
+            hero.IgnoreInput();
+        }
+
+        private void RestoreHeroAfterSpectating()
+        {
+            if (spectateHero != null)
+            {
+                foreach (KeyValuePair<Renderer, bool> entry in spectateHeroRendererStates)
+                    if (entry.Key != null)
+                        entry.Key.enabled = entry.Value;
+
+                if (spectateHeroDamageModeCaptured
+                    && spectateOriginalHeroDamageMode != null)
+                {
+                    try
+                    {
+                        if (spectateHeroSetDamageModeMethod != null)
+                            spectateHeroSetDamageModeMethod.Invoke(spectateHero,
+                                new object[] { spectateOriginalHeroDamageMode });
+                        else if (spectateHeroDamageModeField != null)
+                            spectateHeroDamageModeField.SetValue(spectateHero,
+                                spectateOriginalHeroDamageMode);
+                    }
+                    catch (Exception exception)
+                    {
+                        Modding.Logger.Log("[EnemyFighting] Could not restore the Knight's damage mode: " + exception.Message);
+                    }
+                }
+
+                if (spectateHeroInputStateCaptured)
+                {
+                    if (spectateHeroInputWasEnabled)
+                        spectateHero.AcceptInput();
+                    else
+                        spectateHero.IgnoreInput();
+                }
+                else
+                {
+                    spectateHero.AcceptInput();
+                }
+
+                spectateHero.transform.position = spectateOriginalHeroPosition;
+                if (spectateHeroBody != null)
+                {
+                    spectateHeroBody.position = new Vector2(
+                        spectateOriginalHeroPosition.x, spectateOriginalHeroPosition.y);
+                    spectateHeroBody.velocity = spectateOriginalHeroVelocity;
+                    spectateHeroBody.angularVelocity = spectateOriginalHeroAngularVelocity;
+                }
+            }
+
+            spectateHeroRendererStates.Clear();
+            spectateHero = null;
+            spectateHeroBody = null;
+            spectateHeroDamageModeField = null;
+            spectateOriginalHeroDamageMode = null;
+            spectateHeroSetDamageModeMethod = null;
+            spectateHeroDamageModeCaptured = false;
+            spectateHeroInputStateCaptured = false;
+        }
+
         private void StartSpectating(HealthManager target)
         {
-            if (!IsValidEnemy(target) || Camera.main == null)
+            if (!IsValidEnemy(target) || Camera.main == null || HeroController.instance == null)
                 return;
 
             if (!spectateActive)
             {
                 spectateCamera = Camera.main;
                 spectateOriginalPosition = spectateCamera.transform.position;
-                spectateOriginalZoom = spectateCamera.orthographicSize;
-                spectateZoom = spectateOriginalZoom;
+                spectateOriginalZoom = spectateCamera.orthographic
+                    ? spectateCamera.orthographicSize : 0f;
+                spectateZoom = spectateCamera.orthographic
+                    ? Mathf.Clamp(Mathf.Max(spectateOriginalZoom, 10f), 4f, 24f) : 0f;
+                CaptureHeroForSpectating();
+                spectateActive = true;
             }
             else if (Camera.main != spectateCamera)
             {
                 spectateCamera = Camera.main;
                 spectateOriginalPosition = spectateCamera.transform.position;
-                spectateOriginalZoom = spectateCamera.orthographicSize;
-                spectateZoom = spectateOriginalZoom;
+                spectateOriginalZoom = spectateCamera.orthographic
+                    ? spectateCamera.orthographicSize : 0f;
+                spectateZoom = spectateCamera.orthographic
+                    ? Mathf.Clamp(Mathf.Max(spectateOriginalZoom, 10f), 4f, 24f) : 0f;
             }
 
             spectateTarget = target;
-            spectateActive = true;
-            spectateVelocity = Vector3.zero;
         }
 
-        private void StartFreeCamera()
+        private void CycleSpectate(int direction)
         {
-            if (Camera.main == null)
-                return;
+            RefreshEnemies();
 
-            if (!spectateActive || spectateCamera == null || Camera.main != spectateCamera)
+            List<HealthManager> candidates = new List<HealthManager>();
+            foreach (HealthManager enemy in enemies)
+                if (IsValidEnemy(enemy))
+                    candidates.Add(enemy);
+
+            candidates.Sort((a, b) =>
             {
-                spectateCamera = Camera.main;
-                spectateOriginalPosition = spectateCamera.transform.position;
-                spectateOriginalZoom = spectateCamera.orthographicSize;
-                spectateZoom = spectateOriginalZoom;
+                int nameOrder = string.Compare(a.gameObject.name, b.gameObject.name,
+                    StringComparison.OrdinalIgnoreCase);
+                return nameOrder != 0
+                    ? nameOrder : a.GetInstanceID().CompareTo(b.GetInstanceID());
+            });
+
+            if (candidates.Count == 0)
+            {
+                StopSpectating();
+                return;
             }
 
-            spectateTarget = null;
-            spectateActive = true;
-            spectateVelocity = Vector3.zero;
+            int currentIndex = candidates.IndexOf(spectateTarget);
+            int nextIndex = currentIndex < 0
+                ? (direction >= 0 ? 0 : candidates.Count - 1)
+                : (currentIndex + direction + candidates.Count) % candidates.Count;
+            StartSpectating(candidates[nextIndex]);
+        }
+
+        private void MoveHeroToSpectatedEnemy(Vector3 targetPosition)
+        {
+            if (spectateHero == null)
+                return;
+
+            Vector3 heroPosition = new Vector3(targetPosition.x, targetPosition.y,
+                spectateOriginalHeroPosition.z);
+            spectateHero.transform.position = heroPosition;
+
+            if (spectateHeroBody != null)
+            {
+                spectateHeroBody.position = new Vector2(heroPosition.x, heroPosition.y);
+                spectateHeroBody.velocity = Vector2.zero;
+                spectateHeroBody.angularVelocity = 0f;
+            }
         }
 
         private void StopSpectating()
@@ -196,14 +375,14 @@ namespace EnemyFighting
             if (spectateCamera != null)
             {
                 spectateCamera.transform.position = spectateOriginalPosition;
-                if (spectateCamera.orthographic)
+                if (spectateCamera.orthographic && spectateOriginalZoom > 0f)
                     spectateCamera.orthographicSize = spectateOriginalZoom;
             }
 
+            RestoreHeroAfterSpectating();
             spectateActive = false;
             spectateTarget = null;
             spectateCamera = null;
-            spectateVelocity = Vector3.zero;
         }
 
         private void LateUpdate()
@@ -211,10 +390,17 @@ namespace EnemyFighting
             if (!spectateActive)
                 return;
 
-            if (spectateTarget != null && !IsValidEnemy(spectateTarget))
+            if (Input.GetKeyDown(KeyCode.Backspace))
             {
                 StopSpectating();
                 return;
+            }
+
+            if (!IsValidEnemy(spectateTarget))
+            {
+                CycleSpectate(1);
+                if (!spectateActive || !IsValidEnemy(spectateTarget))
+                    return;
             }
 
             if (spectateCamera == null)
@@ -225,42 +411,23 @@ namespace EnemyFighting
                 return;
             }
 
-            Vector3 current = spectateCamera.transform.position;
-            if (spectateTarget != null)
-            {
-                Vector3 destination = new Vector3(spectateTarget.transform.position.x,
-                    spectateTarget.transform.position.y, current.z);
-                spectateCamera.transform.position = Vector3.SmoothDamp(current, destination,
-                    ref spectateVelocity, 0.12f, Mathf.Infinity, Time.unscaledDeltaTime);
-            }
-            else
-            {
-                float horizontal = 0f;
-                float vertical = 0f;
-                if (Input.GetKey(KeyCode.A) || Input.GetKey(KeyCode.LeftArrow)) horizontal -= 1f;
-                if (Input.GetKey(KeyCode.D) || Input.GetKey(KeyCode.RightArrow)) horizontal += 1f;
-                if (Input.GetKey(KeyCode.S) || Input.GetKey(KeyCode.DownArrow)) vertical -= 1f;
-                if (Input.GetKey(KeyCode.W) || Input.GetKey(KeyCode.UpArrow)) vertical += 1f;
+            Vector3 targetPosition = spectateTarget.transform.position;
+            MoveHeroToSpectatedEnemy(targetPosition);
 
-                Vector2 movement = new Vector2(horizontal, vertical);
-                if (movement.sqrMagnitude > 1f)
-                    movement.Normalize();
-
-                float moveSpeed = Input.GetKey(KeyCode.LeftShift)
-                    || Input.GetKey(KeyCode.RightShift) ? 18f : 8f;
-                current += new Vector3(movement.x, movement.y, 0f)
-                    * moveSpeed * Time.unscaledDeltaTime;
-                spectateCamera.transform.position = current;
-
-                float scroll = Input.GetAxis("Mouse ScrollWheel");
-                if (Mathf.Abs(scroll) > 0.001f)
-                    spectateZoom = Mathf.Clamp(spectateZoom - scroll * 4f, 2f, 16f);
-            }
+            Vector3 cameraPosition = spectateCamera.transform.position;
+            spectateCamera.transform.position = new Vector3(
+                targetPosition.x, targetPosition.y, cameraPosition.z);
 
             if (spectateCamera.orthographic)
+            {
+                float scroll = Input.GetAxis("Mouse ScrollWheel");
+                if (Mathf.Abs(scroll) > 0.001f)
+                    spectateZoom = Mathf.Clamp(spectateZoom - scroll * 6f, 4f, 24f);
+
                 spectateCamera.orthographicSize = Mathf.MoveTowards(
                     spectateCamera.orthographicSize, spectateZoom,
-                    Time.unscaledDeltaTime * 5f);
+                    Time.unscaledDeltaTime * 12f);
+            }
         }
 
         private void RefreshEnemies()
@@ -1899,7 +2066,6 @@ namespace EnemyFighting
                 if (enemy == selectedTarget)
                     label = "> " + label;
 
-                GUILayout.BeginHorizontal();
                 if (!fightTestActive && GUILayout.Button(label))
                 {
                     if (selectedTarget != enemy)
@@ -1915,11 +2081,6 @@ namespace EnemyFighting
                 {
                     GUILayout.Label(label);
                 }
-
-                if (GUILayout.Button(spectateTarget == enemy ? "Watching" : "Watch",
-                    GUILayout.Width(72f)))
-                    StartSpectating(enemy);
-                GUILayout.EndHorizontal();
             }
             GUILayout.EndScrollView();
 
@@ -1950,23 +2111,14 @@ namespace EnemyFighting
 
             DrawFightTestControls();
 
-            GUILayout.Label("Camera spectating:");
-            GUILayout.Label(!spectateActive ? "Camera mode: Off"
-                : spectateTarget != null ? "Following: " + spectateTarget.gameObject.name
-                : "Free camera: WASD / arrow keys to move, Shift to move faster");
             GUILayout.BeginHorizontal();
-            if (GUILayout.Button(spectateActive && spectateTarget == null
-                ? "Free Cam ON" : "Free Cam", GUILayout.Width(85f)))
-                StartFreeCamera();
-            if (GUILayout.Button("Zoom -", GUILayout.Width(65f)))
-                spectateZoom = Mathf.Clamp(spectateZoom + 1f, 2f, 16f);
-            if (GUILayout.Button("Zoom +", GUILayout.Width(65f)))
-                spectateZoom = Mathf.Clamp(spectateZoom - 1f, 2f, 16f);
-            if (GUILayout.Button("Reset Zoom", GUILayout.Width(85f)) && spectateActive
-                && spectateCamera != null)
-                spectateZoom = spectateOriginalZoom;
-            if (GUILayout.Button("Exit Camera", GUILayout.Width(90f)))
-                StopSpectating();
+            if (GUILayout.Button("←", GUILayout.Width(38f)))
+                CycleSpectate(-1);
+            GUILayout.Label(spectateActive && IsValidEnemy(spectateTarget)
+                ? spectateTarget.gameObject.name : "Choose enemy to watch",
+                GUILayout.ExpandWidth(true));
+            if (GUILayout.Button("→", GUILayout.Width(38f)))
+                CycleSpectate(1);
             GUILayout.EndHorizontal();
             GUILayout.Label("FSM inspector:");
             DrawInspector();
