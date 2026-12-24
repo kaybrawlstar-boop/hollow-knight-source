@@ -1849,8 +1849,6 @@ namespace EnemyFighting
         private void DrawFightTestControls()
         {
             GUILayout.Label("Fight");
-            GUILayout.Label("Attacker: " + (selectedTarget != null && IsValidEnemy(selectedTarget)
-                ? selectedTarget.gameObject.name : "(none)"));
             GUILayout.Label("Opponents selected: " + selectedOpponents.Count);
 
             GUILayout.BeginHorizontal();
