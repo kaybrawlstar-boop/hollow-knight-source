@@ -3206,6 +3206,7 @@ namespace EnemyFighting
         private float lastGroundFootGap;
         private bool wasOverlappingTarget;
         private int balancedDamage = 1;
+        private int hitsThisContactSequence;
 
         public int targetTriggerContacts { get; private set; }
         public int targetCollisionContacts { get; private set; }
@@ -3235,6 +3236,7 @@ namespace EnemyFighting
             targetCollisionContacts = 0;
             boundsOverlapFrames = 0;
             contactHits = 0;
+            hitsThisContactSequence = 0;
             lastContact = null;
             lastLayer = -1;
             nextTargetRefresh = 0f;
@@ -3339,6 +3341,9 @@ namespace EnemyFighting
 
                 // Persistent hitboxes tick while contact is maintained. A gap fully
                 // resets the timer, so re-entering the attack always hits immediately.
+                if (!wasOverlappingTarget)
+                    hitsThisContactSequence = 0;
+
                 if (!wasOverlappingTarget || Time.unscaledTime >= nextContactHitTime)
                 {
                     ApplyContactHit();
@@ -3348,6 +3353,7 @@ namespace EnemyFighting
             else
             {
                 nextContactHitTime = 0f;
+                hitsThisContactSequence = 0;
             }
 
             wasOverlappingTarget = overlappingTarget;
@@ -3362,7 +3368,7 @@ namespace EnemyFighting
             // first contact, then 25% of the current attack damage on repeat ticks.
             // contactHits resets whenever this collider stops overlapping the target.
             int baseDamage = Mathf.Max(1, damageSettings.damageDealt);
-            int hitDamage = contactHits == 0
+            int hitDamage = hitsThisContactSequence == 0
                 ? baseDamage
                 : Mathf.Max(1, Mathf.RoundToInt(baseDamage * 0.25f));
 
@@ -3387,6 +3393,7 @@ namespace EnemyFighting
             }, 3);
 
             contactHits++;
+            hitsThisContactSequence++;
             int hpAfter = target.hp;
             string sourcePath = EnemyDebugOverlay.GetHierarchyPath(transform);
             string message = "CONTACT HIT: " + sourcePath
