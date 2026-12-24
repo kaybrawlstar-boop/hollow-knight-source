@@ -1237,6 +1237,7 @@ namespace EnemyFighting
                     continue;
                 }
 
+                string sourcePath = GetHierarchyPath(source.transform);
                 Collider2D sameObjectCollider = source.GetComponent<Collider2D>();
                 if (IsCombatSensorCollider(sameObjectCollider))
                 {
@@ -1247,7 +1248,6 @@ namespace EnemyFighting
                 Collider2D parentCollider = source.GetComponentInParent<Collider2D>();
                 Collider2D[] childColliders = source.GetComponentsInChildren<Collider2D>(true);
                 DamageEnemies existingDamage = source.GetComponent<DamageEnemies>();
-                string sourcePath = GetHierarchyPath(source.transform);
                 string colliderInfo = sameObjectCollider != null
                     ? sameObjectCollider.GetType().Name + " '" + sameObjectCollider.name
                         + "' layer=" + sameObjectCollider.gameObject.layer
