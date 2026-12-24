@@ -1298,14 +1298,18 @@ namespace EnemyFighting
                 IgnoreOwnerCollisionPairs(sameObjectCollider, damageOwner);
                 int balancedDamage = GetBalancedAttackDamage(
                     source, source.gameObject, damageOwner, damageTarget);
+                float hitInterval = GetContactDamageInterval(source, source.gameObject);
                 damage.attackType = AttackTypes.Generic;
                 damage.damageDealt = balancedDamage;
-                damage.ignoreInvuln = false;
+                damage.ignoreInvuln = true;
                 damage.magnitudeMult = 1f;
-                // Keep all attacks on the native DamageEnemies path. Do not install
-                // a custom repeating shockwave hitbox: its bounds are not trustworthy.
-                damage.enabled = true;
-                probe.enabled = false;
+                // Use one per-collider contact controller so each attack can deal
+                // one full hit followed by controlled 25% repeat hits while contact
+                // continues. A gap or disabled hitbox resets the attack sequence.
+                damage.enabled = false;
+                probe.Configure(damageTarget, source, damage, balancedDamage,
+                    damageBridgeDiagnostics, hitInterval);
+                probe.enabled = damageTarget != null;
                 DamageHeroEnemyMirror mirror = source.GetComponent<DamageHeroEnemyMirror>();
                 bool createdMirror = mirror == null;
                 if (createdMirror)
@@ -1640,15 +1644,14 @@ namespace EnemyFighting
             float hitInterval = GetContactDamageInterval(source, sourceCollider.gameObject);
             damage.attackType = AttackTypes.Generic;
             damage.damageDealt = balancedDamage;
-            // Keep HealthManager's normal post-hit cooldown for every attack.
-            // DamageEnemies otherwise re-hits every overlapping collider every
-            // physics tick when IgnoreInvulnerable is true.
-            damage.ignoreInvuln = false;
+            // The contact probe owns repeat timing and damage falloff for this
+            // specific spawned attack collider; bypass the shared global cooldown.
+            damage.ignoreInvuln = true;
             damage.magnitudeMult = 1f;
-            // Spawned attacks also stay on the native bridge. No custom shockwave
-            // repeat collider is allowed to apply damage outside the game's hitbox.
-            damage.enabled = true;
-            probe.enabled = false;
+            damage.enabled = false;
+            probe.Configure(damageTarget, source, damage, balancedDamage,
+                damageBridgeDiagnostics, hitInterval);
+            probe.enabled = true;
             DamageHeroEnemyMirror mirror = bridgeObject.GetComponent<DamageHeroEnemyMirror>();
             bool createdMirror = mirror == null;
             if (createdMirror)
@@ -3355,6 +3358,14 @@ namespace EnemyFighting
             if (target == null || damageSettings == null || damageSettings.damageDealt <= 0)
                 return;
 
+            // Each continuous overlap is one attack sequence: full damage on the
+            // first contact, then 25% of the current attack damage on repeat ticks.
+            // contactHits resets whenever this collider stops overlapping the target.
+            int baseDamage = Mathf.Max(1, damageSettings.damageDealt);
+            int hitDamage = contactHits == 0
+                ? baseDamage
+                : Mathf.Max(1, Mathf.RoundToInt(baseDamage * 0.25f));
+
             int hpBefore = target.hp;
             FSMUtility.SendEventToGameObject(target.gameObject, "TAKE DAMAGE");
             HitTaker.Hit(target.gameObject, new HitInstance
@@ -3362,7 +3373,7 @@ namespace EnemyFighting
                 Source = gameObject,
                 AttackType = damageSettings.attackType,
                 CircleDirection = damageSettings.circleDirection,
-                DamageDealt = Mathf.Max(1, balancedDamage),
+                DamageDealt = hitDamage,
                 Direction = damageSettings.direction,
                 // The probe controls repeat timing independently per attack collider.
                 // Do not let HealthManager's shared evasion timer suppress other attacks.
@@ -3393,7 +3404,7 @@ namespace EnemyFighting
             }
 
             if (scanner != null)
-                scanner.RecordDamageBridgeHit(sourcePath, target, balancedDamage,
+                scanner.RecordDamageBridgeHit(sourcePath, target, hitDamage,
                     hpBefore, hpAfter, contactHits);
         }
 
