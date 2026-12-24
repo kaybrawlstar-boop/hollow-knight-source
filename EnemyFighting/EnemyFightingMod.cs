@@ -66,6 +66,7 @@ namespace EnemyFighting
         private readonly HashSet<int> inspectedSpawnedAttackColliders = new HashSet<int>();
         private readonly HashSet<int> bridgedSpawnedAttackColliders = new HashSet<int>();
         private string fightStatus = "Test mode stopped.";
+        private Vector2 mainScrollPosition;
         private Vector2 enemyScrollPosition;
         private Vector2 resultScrollPosition;
         private Vector2 actionScrollPosition;
@@ -79,6 +80,8 @@ namespace EnemyFighting
         private Vector3 spectateOriginalPosition;
         private float spectateOriginalZoom;
         private float spectateZoom;
+        private int spectateOriginalCullingMask;
+        private bool spectateCullingMaskCaptured;
         private HeroController spectateHero;
         private Vector3 spectateOriginalHeroPosition;
         private Rigidbody2D spectateHeroBody;
@@ -293,6 +296,34 @@ namespace EnemyFighting
             spectateHeroInputStateCaptured = false;
         }
 
+        private void ApplySpectateCameraCullingMask()
+        {
+            if (spectateCamera == null || spectateCullingMaskCaptured)
+                return;
+
+            spectateOriginalCullingMask = spectateCamera.cullingMask;
+            spectateCullingMaskCaptured = true;
+
+            int spectatorMask = spectateOriginalCullingMask;
+            for (int layer = 0; layer < 32; layer++)
+            {
+                string layerName = LayerMask.LayerToName(layer);
+                if (!string.IsNullOrEmpty(layerName)
+                    && layerName.IndexOf("foreground", StringComparison.OrdinalIgnoreCase) >= 0)
+                    spectatorMask &= ~(1 << layer);
+            }
+
+            spectateCamera.cullingMask = spectatorMask;
+        }
+
+        private void RestoreSpectateCameraCullingMask()
+        {
+            if (spectateCamera != null && spectateCullingMaskCaptured)
+                spectateCamera.cullingMask = spectateOriginalCullingMask;
+
+            spectateCullingMaskCaptured = false;
+        }
+
         private void StartSpectating(HealthManager target)
         {
             if (!IsValidEnemy(target) || Camera.main == null || HeroController.instance == null)
@@ -306,17 +337,20 @@ namespace EnemyFighting
                     ? spectateCamera.orthographicSize : 0f;
                 spectateZoom = spectateCamera.orthographic
                     ? Mathf.Clamp(Mathf.Max(spectateOriginalZoom, 10f), 4f, 24f) : 0f;
+                ApplySpectateCameraCullingMask();
                 CaptureHeroForSpectating();
                 spectateActive = true;
             }
             else if (Camera.main != spectateCamera)
             {
+                RestoreSpectateCameraCullingMask();
                 spectateCamera = Camera.main;
                 spectateOriginalPosition = spectateCamera.transform.position;
                 spectateOriginalZoom = spectateCamera.orthographic
                     ? spectateCamera.orthographicSize : 0f;
                 spectateZoom = spectateCamera.orthographic
                     ? Mathf.Clamp(Mathf.Max(spectateOriginalZoom, 10f), 4f, 24f) : 0f;
+                ApplySpectateCameraCullingMask();
             }
 
             spectateTarget = target;
@@ -371,6 +405,7 @@ namespace EnemyFighting
 
         private void StopSpectating()
         {
+            RestoreSpectateCameraCullingMask();
             if (spectateCamera != null)
             {
                 spectateCamera.transform.position = spectateOriginalPosition;
@@ -1907,26 +1942,15 @@ namespace EnemyFighting
             GUILayout.Label(fightStatus);
             if (fightTestActive)
             {
-                GUILayout.Label(GetDamageContactStatus());
-                GUILayout.Label(runtimeHitboxScanner != null ? runtimeHitboxScanner.GetStatus() : "Runtime hitbox scanner unavailable.");
             }
             if (runtimeHitboxScanner != null || !string.IsNullOrEmpty(lastCombatEventLog))
             {
-                GUILayout.BeginHorizontal();
                 if (GUILayout.Button("Copy Combat Event Log"))
                 {
-                    GUIUtility.systemCopyBuffer = runtimeHitboxScanner != null ? runtimeHitboxScanner.GetEventLog() : lastCombatEventLog;
+                    GUIUtility.systemCopyBuffer = runtimeHitboxScanner != null
+                        ? runtimeHitboxScanner.GetEventLog() : lastCombatEventLog;
                     fightStatus = "Copied combat event log to clipboard.";
                 }
-                if (GUILayout.Button("Clear Event Log"))
-                {
-                    if (runtimeHitboxScanner != null) runtimeHitboxScanner.ClearEventLog();
-                    lastCombatEventLog = "";
-                    fightStatus = "Combat event log cleared.";
-                }
-                GUILayout.EndHorizontal();
-                GUILayout.Label(runtimeHitboxScanner != null ? runtimeHitboxScanner.GetRecentEvent()
-                    : "Previous fight log is saved and ready to copy.");
             }
             GUILayout.Label("The attacker targets the nearest checked opponent. Every checked opponent targets the attacker.");
         }
@@ -2047,12 +2071,17 @@ namespace EnemyFighting
                 return;
             }
 
-            GUILayout.BeginArea(new Rect(12f, 12f, 460f, 700f), GUI.skin.box);
+            float panelWidth = Mathf.Min(460f, Mathf.Max(280f, Screen.width - 24f));
+            float panelHeight = Mathf.Min(700f, Mathf.Max(180f, Screen.height - 24f));
+            GUILayout.BeginArea(new Rect(12f, 12f, panelWidth, panelHeight), GUI.skin.box);
             GUILayout.BeginHorizontal();
             GUILayout.Label("Enemy Fighting - AI diagnostics");
             if (GUILayout.Button("Hide", GUILayout.Width(55f)))
                 visible = false;
             GUILayout.EndHorizontal();
+
+            mainScrollPosition = GUILayout.BeginScrollView(mainScrollPosition,
+                GUILayout.Width(panelWidth - 12f), GUILayout.Height(panelHeight - 42f));
 
             GUILayout.Label("Detected live enemies: " + enemies.Count);
             GUILayout.Label("Selected: " +
@@ -2133,6 +2162,7 @@ namespace EnemyFighting
                 searchText = "";
             }
 
+            GUILayout.EndScrollView();
             GUILayout.EndArea();
         }
     }
