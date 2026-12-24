@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("EnemyFighting")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("0.1.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+f5ea1df82d5508a69812ab2396bdd37b1d45b971")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+c49fca538595d5649d9bd66999a73ee69de9ac25")]
 [assembly: System.Reflection.AssemblyProductAttribute("EnemyFighting")]
 [assembly: System.Reflection.AssemblyTitleAttribute("EnemyFighting")]
 [assembly: System.Reflection.AssemblyVersionAttribute("0.1.0.0")]
