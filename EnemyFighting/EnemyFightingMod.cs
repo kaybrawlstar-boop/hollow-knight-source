@@ -1340,10 +1340,24 @@ namespace EnemyFighting
                 return false;
 
             string attackName = GetHierarchyPath(attackCollider.transform).ToLowerInvariant();
-            return attackName.Contains("shockwave wave")
+            bool bossAttackTagged = false;
+            try
+            {
+                bossAttackTagged = attackCollider.gameObject.CompareTag("Boss Attack");
+            }
+            catch
+            {
+                // The custom tag may not exist in every scene.
+            }
+
+            return bossAttackTagged
+                || attackName.Contains("shockwave wave")
                 || attackName.Contains("thread")
                 || attackName.Contains("silk")
-                || attackName.Contains("spike");
+                || attackName.Contains("spike")
+                || attackName.Contains("barb")
+                || attackName.Contains("needle")
+                || attackName.Contains("trap");
         }
 
         private bool FighterHasFsmState(HealthManager fighter, string fsmName, string stateName)
