@@ -52,7 +52,6 @@ namespace EnemyFighting
         private FighterTargetBindingSet selectedFighterBindings;
         private readonly List<HealthManager> selectedOpponents = new List<HealthManager>();
         private readonly List<FightOpponentTargetRecord> fightOpponentRecords = new List<FightOpponentTargetRecord>();
-        private Vector2 targetSelectionScrollPosition;
         private bool fightTestActive;
         private bool fightLayerCollisionOverridesActive;
         private bool originalLayer22To11Ignored;
@@ -67,12 +66,6 @@ namespace EnemyFighting
         private readonly HashSet<int> bridgedSpawnedAttackColliders = new HashSet<int>();
         private string fightStatus = "Test mode stopped.";
         private Vector2 mainScrollPosition;
-        private Vector2 enemyScrollPosition;
-        private Vector2 resultScrollPosition;
-        private Vector2 actionScrollPosition;
-        private int selectedFsmIndex;
-        private int selectedStateIndex;
-        private string searchText = "";
         private bool visible = true;
         private bool spectateActive;
         private HealthManager spectateTarget;
@@ -97,9 +90,6 @@ namespace EnemyFighting
         private bool spectateHeroDamageModeCaptured;
         private bool spectateHeroInputWasEnabled = true;
         private bool spectateHeroInputStateCaptured;
-        private bool showFsmExportPicker;
-        private bool[] fsmExportSelection;
-        private HealthManager exportSelectionTarget;
 
                 private void Update()
         {
@@ -122,8 +112,6 @@ namespace EnemyFighting
                 if (wasFightActive)
                     fightStatus = "Fight ended: selected fighter was defeated. Combat log saved.";
                 selectedTarget = null;
-                selectedFsmIndex = 0;
-                selectedStateIndex = 0;
                 return;
             }
             if (!fightTestActive) return;
@@ -695,7 +683,7 @@ namespace EnemyFighting
         {
             if (selectedTarget == null || !IsValidEnemy(selectedTarget))
             {
-                GUILayout.Label("Select an enemy first.");
+                fightStatus = "Select an attacker before copying FSMs.";
                 return;
             }
 
@@ -740,7 +728,7 @@ namespace EnemyFighting
 
             if (copiedCount == 0)
             {
-                GUILayout.Label("Select at least one FSM.");
+                fightStatus = "No FSMs were available to copy.";
                 return;
             }
 
@@ -748,53 +736,7 @@ namespace EnemyFighting
             // characters, which would silently remove every later selected FSM.
             string dump = output.ToString();
             GUIUtility.systemCopyBuffer = dump;
-            GUILayout.Label("Copied " + copiedCount + " FSM(s) to clipboard (" + dump.Length + " characters).");
-            showFsmExportPicker = false;
-        }
-
-        private void DrawExportPicker()
-        {
-            if (!showFsmExportPicker)
-                return;
-
-            if (selectedTarget == null || !IsValidEnemy(selectedTarget))
-            {
-                showFsmExportPicker = false;
-                return;
-            }
-
-            PlayMakerFSM[] fsms = selectedTarget.GetComponentsInChildren<PlayMakerFSM>(true);
-            if (exportSelectionTarget != selectedTarget || fsmExportSelection == null
-                || fsmExportSelection.Length != fsms.Length)
-            {
-                exportSelectionTarget = selectedTarget;
-                fsmExportSelection = new bool[fsms.Length];
-            }
-
-            GUILayout.BeginVertical(GUI.skin.box);
-            GUILayout.Label("Choose which FSMs to copy:");
-            GUILayout.BeginHorizontal();
-            if (GUILayout.Button("Select all"))
-                for (int i = 0; i < fsmExportSelection.Length; i++) fsmExportSelection[i] = true;
-            if (GUILayout.Button("Select none"))
-                for (int i = 0; i < fsmExportSelection.Length; i++) fsmExportSelection[i] = false;
-            GUILayout.EndHorizontal();
-
-            for (int i = 0; i < fsms.Length; i++)
-            {
-                PlayMakerFSM fsm = fsms[i];
-                string label = "FSM " + (i + 1) + ": " + fsm.FsmName
-                    + " | " + fsm.gameObject.name;
-                fsmExportSelection[i] = GUILayout.Toggle(fsmExportSelection[i], label);
-            }
-
-            GUILayout.BeginHorizontal();
-            if (GUILayout.Button("Copy selected FSMs"))
-                CopySelectedEnemyFsmData(fsmExportSelection);
-            if (GUILayout.Button("Cancel"))
-                showFsmExportPicker = false;
-            GUILayout.EndHorizontal();
-            GUILayout.EndVertical();
+            fightStatus = "Copied " + copiedCount + " FSM(s) to clipboard.";
         }
 
         private static BossTargetAdapter GetBossTargetAdapter(HealthManager enemy)
@@ -1904,168 +1846,38 @@ namespace EnemyFighting
             fightOpponent = null;
         }
 
-                private void DrawFightTestControls()
+        private void DrawFightTestControls()
         {
-            GUILayout.Label("Experimental AI fight test (boss-specific FSM target adapters)");
+            GUILayout.Label("Fight");
             GUILayout.Label("Attacker: " + (selectedTarget != null && IsValidEnemy(selectedTarget)
-                ? selectedTarget.gameObject.name : "(select an enemy above)"));
+                ? selectedTarget.gameObject.name : "(none)"));
+            GUILayout.Label("Opponents selected: " + selectedOpponents.Count);
+
+            GUILayout.BeginHorizontal();
             if (!fightTestActive)
             {
-                GUILayout.Label("Select one or more opponents:");
-                targetSelectionScrollPosition = GUILayout.BeginScrollView(targetSelectionScrollPosition, GUILayout.Height(145f));
-                foreach (HealthManager enemy in enemies)
-                {
-                    if (!IsValidEnemy(enemy) || enemy == selectedTarget) continue;
-                    bool was = selectedOpponents.Contains(enemy);
-                    string label = enemy.gameObject.name + " [" + DistanceFromKnight(enemy).ToString("0.0") + "]";
-                    bool now = GUILayout.Toggle(was, label);
-                    if (now && !was) selectedOpponents.Add(enemy);
-                    else if (!now && was) selectedOpponents.Remove(enemy);
-                }
-                GUILayout.EndScrollView();
-                if (selectedTarget != null) selectedOpponents.Remove(selectedTarget);
-                GUILayout.Label("Selected opponents: " + selectedOpponents.Count);
-                GUILayout.BeginHorizontal();
-                if (GUILayout.Button("Clear targets")) selectedOpponents.Clear();
-                if (GUILayout.Button("Start Fight")) StartFightTest();
-                GUILayout.EndHorizontal();
+                if (GUILayout.Button("Start Fight"))
+                    StartFightTest();
+                if (GUILayout.Button("Clear Opponents"))
+                    selectedOpponents.Clear();
             }
             else
             {
-                GUILayout.Label("Fight active. Target selection is locked.");
-                GUILayout.Label("Closest opponent: " + (fightOpponent != null ? fightOpponent.gameObject.name : "(none)"));
-                GUILayout.Label("Living selected opponents: " + fightOpponentRecords.Count);
-                if (GUILayout.Button("Stop Test"))
+                if (GUILayout.Button("Stop Fight"))
                 {
                     StopFightTest();
-                    fightStatus = "Test stopped; all original targets restored.";
+                    fightStatus = "Test stopped; original targets restored.";
                 }
             }
+            GUILayout.EndHorizontal();
             GUILayout.Label(fightStatus);
-            if (runtimeHitboxScanner != null || !string.IsNullOrEmpty(lastCombatEventLog))
-            {
-                if (GUILayout.Button("Copy Combat Event Log"))
-                {
-                    GUIUtility.systemCopyBuffer = runtimeHitboxScanner != null
-                        ? runtimeHitboxScanner.GetEventLog() : lastCombatEventLog;
-                    fightStatus = "Copied combat event log to clipboard.";
-                }
-            }
-            GUILayout.Label("The attacker targets the nearest checked opponent. Every checked opponent targets the attacker.");
-        }
-
-        private void DrawInspector()
-        {
-            if (selectedTarget == null || !IsValidEnemy(selectedTarget))
-            {
-                GUILayout.Label("Select an enemy above to inspect its FSMs.");
-                return;
-            }
-
-            PlayMakerFSM[] fsms = selectedTarget.GetComponentsInChildren<PlayMakerFSM>(true);
-            if (fsms.Length == 0)
-            {
-                GUILayout.Label("(No PlayMaker FSMs attached)");
-                return;
-            }
-
-            selectedFsmIndex = Mathf.Clamp(selectedFsmIndex, 0, fsms.Length - 1);
-            PlayMakerFSM selectedFsm = fsms[selectedFsmIndex];
-
-            GUILayout.BeginHorizontal();
-            if (GUILayout.Button("< FSM", GUILayout.Width(75f)))
-            {
-                selectedFsmIndex = (selectedFsmIndex - 1 + fsms.Length) % fsms.Length;
-                selectedStateIndex = 0;
-            }
-            GUILayout.Label((selectedFsmIndex + 1) + "/" + fsms.Length + ": " + selectedFsm.FsmName);
-            if (GUILayout.Button("FSM >", GUILayout.Width(75f)))
-            {
-                selectedFsmIndex = (selectedFsmIndex + 1) % fsms.Length;
-                selectedStateIndex = 0;
-            }
-            GUILayout.EndHorizontal();
-
-            object fsmData = ReadMember(selectedFsm, "Fsm", "fsm");
-            if (fsmData == null)
-            {
-                GUILayout.Label("Could not read FSM data.");
-                return;
-            }
-
-            string currentState = GetCurrentState(fsmData);
-            GUILayout.Label("Current state: " + currentState);
-
-            List<object> states = ToObjectList(ReadMember(fsmData, "States", "FsmStates", "states"));
-            if (states.Count == 0)
-            {
-                GUILayout.Label("No states could be read.");
-                return;
-            }
-
-            GUILayout.Label("Search state names and action types:");
-            searchText = GUILayout.TextField(searchText ?? "", GUILayout.Height(25f));
-
-            List<int> matchingStateIndexes = new List<int>();
-            List<string> matchDescriptions = new List<string>();
-            for (int i = 0; i < states.Count; i++)
-            {
-                string matchingActions;
-                if (StateMatches(states[i], searchText.Trim(), out matchingActions))
-                {
-                    matchingStateIndexes.Add(i);
-                    matchDescriptions.Add(ReadName(states[i]) + matchingActions);
-                }
-            }
-
-            if (!string.IsNullOrEmpty(searchText.Trim()))
-            {
-                GUILayout.Label("Matches: " + matchingStateIndexes.Count);
-                resultScrollPosition = GUILayout.BeginScrollView(resultScrollPosition, GUILayout.Height(125f));
-                for (int i = 0; i < matchingStateIndexes.Count; i++)
-                {
-                    int stateIndex = matchingStateIndexes[i];
-                    string label = matchDescriptions[i];
-                    if (stateIndex == selectedStateIndex)
-                        label = "> " + label;
-
-                    if (GUILayout.Button(label))
-                        selectedStateIndex = stateIndex;
-                }
-                GUILayout.EndScrollView();
-            }
-
-            selectedStateIndex = Mathf.Clamp(selectedStateIndex, 0, states.Count - 1);
-            object selectedState = states[selectedStateIndex];
-            string selectedStateName = ReadName(selectedState);
-
-            GUILayout.BeginHorizontal();
-            if (GUILayout.Button("< State", GUILayout.Width(75f)))
-                selectedStateIndex = (selectedStateIndex - 1 + states.Count) % states.Count;
-            GUILayout.Label((selectedStateIndex + 1) + "/" + states.Count + ": " + selectedStateName);
-            if (GUILayout.Button("State >", GUILayout.Width(75f)))
-                selectedStateIndex = (selectedStateIndex + 1) % states.Count;
-            GUILayout.EndHorizontal();
-
-            if (selectedStateName == currentState)
-                GUILayout.Label("This is the CURRENT state.");
-
-            GUILayout.Label("Actions in " + selectedStateName + ":");
-            List<object> actions = ToObjectList(ReadMember(selectedState, "Actions", "actions"));
-            actionScrollPosition = GUILayout.BeginScrollView(actionScrollPosition, GUILayout.Height(145f));
-            if (actions.Count == 0)
-                GUILayout.Label("(No actions found)");
-            else
-                foreach (object action in actions)
-                    GUILayout.Label("- " + action.GetType().Name);
-            GUILayout.EndScrollView();
         }
 
         private void OnGUI()
         {
             if (!visible)
             {
-                if (GUI.Button(new Rect(12f, 12f, 120f, 28f), "Enemy Debug"))
+                if (GUI.Button(new Rect(12f, 12f, 120f, 28f), "Enemy Fighting"))
                     visible = true;
                 return;
             }
@@ -2073,93 +1885,103 @@ namespace EnemyFighting
             float panelWidth = Mathf.Min(460f, Mathf.Max(280f, Screen.width - 24f));
             float panelHeight = Mathf.Min(700f, Mathf.Max(180f, Screen.height - 24f));
             GUILayout.BeginArea(new Rect(12f, 12f, panelWidth, panelHeight), GUI.skin.box);
+
             GUILayout.BeginHorizontal();
-            GUILayout.Label("Enemy Fighting - AI diagnostics");
+            GUILayout.Label("Enemy Fighting");
             if (GUILayout.Button("Hide", GUILayout.Width(55f)))
                 visible = false;
             GUILayout.EndHorizontal();
 
-            mainScrollPosition = GUILayout.BeginScrollView(mainScrollPosition,
+            mainScrollPosition = GUILayout.BeginScrollView(mainScrollPosition, false, true,
                 GUILayout.Width(panelWidth - 12f), GUILayout.Height(panelHeight - 42f));
 
-            GUILayout.Label("Detected live enemies: " + enemies.Count);
-            GUILayout.Label("Selected: " +
-                (selectedTarget != null ? selectedTarget.gameObject.name : "(none)"));
+            GUILayout.Label("Enemies — choose one attacker and tick opponents.");
 
-            enemyScrollPosition = GUILayout.BeginScrollView(enemyScrollPosition, GUILayout.Height(125f));
             foreach (HealthManager enemy in enemies)
             {
                 if (!IsValidEnemy(enemy))
                     continue;
 
-                string label = enemy.gameObject.name + " [" + DistanceFromKnight(enemy).ToString("0.0") + "]";
-                if (enemy == selectedTarget)
-                    label = "> " + label;
+                GUILayout.BeginHorizontal();
 
-                if (!fightTestActive && GUILayout.Button(label))
+                bool isAttacker = enemy == selectedTarget;
+                if (!fightTestActive)
                 {
-                    if (selectedTarget != enemy)
+                    if (GUILayout.Button(isAttacker ? "Attacker" : "Set attacker",
+                        GUILayout.Width(92f)) && !isAttacker)
                     {
                         selectedTarget = enemy;
                         selectedOpponents.Remove(enemy);
-                        selectedFsmIndex = 0;
-                        selectedStateIndex = 0;
-                        searchText = "";
+                    }
+
+                    GUILayout.Label(" " + enemy.gameObject.name,
+                        GUILayout.ExpandWidth(true));
+
+                    if (!isAttacker)
+                    {
+                        bool wasOpponent = selectedOpponents.Contains(enemy);
+                        bool isOpponent = GUILayout.Toggle(wasOpponent, "Opponent",
+                            GUILayout.Width(82f));
+                        if (isOpponent && !wasOpponent)
+                            selectedOpponents.Add(enemy);
+                        else if (!isOpponent && wasOpponent)
+                            selectedOpponents.Remove(enemy);
                     }
                 }
                 else
                 {
-                    GUILayout.Label(label);
+                    GUILayout.Label(isAttacker ? "Attacker" :
+                        (selectedOpponents.Contains(enemy) ? "Opponent" : ""),
+                        GUILayout.Width(92f));
+                    GUILayout.Label(" " + enemy.gameObject.name,
+                        GUILayout.ExpandWidth(true));
                 }
+
+                GUILayout.EndHorizontal();
             }
-            GUILayout.EndScrollView();
 
-            GUILayout.BeginHorizontal();
-            if (GUILayout.Button("Copy ALL FSMs"))
-            {
-                if (selectedTarget != null && IsValidEnemy(selectedTarget))
-                {
-                    PlayMakerFSM[] exportFsms = selectedTarget.GetComponentsInChildren<PlayMakerFSM>(true);
-                    bool[] exportAll = new bool[exportFsms.Length];
-                    for (int i = 0; i < exportAll.Length; i++)
-                        exportAll[i] = true;
-                    CopySelectedEnemyFsmData(exportAll);
-                }
-            }
-            if (GUILayout.Button("Choose FSMs to Copy"))
-            {
-                showFsmExportPicker = true;
-                exportSelectionTarget = selectedTarget;
-                PlayMakerFSM[] exportFsms = selectedTarget != null
-                    ? selectedTarget.GetComponentsInChildren<PlayMakerFSM>(true)
-                    : new PlayMakerFSM[0];
-                fsmExportSelection = new bool[exportFsms.Length];
-            }
-            GUILayout.EndHorizontal();
-
-            DrawExportPicker();
-
-            DrawFightTestControls();
-
+            GUILayout.Space(6f);
+            GUILayout.Label("Watch enemy");
             GUILayout.BeginHorizontal();
             if (GUILayout.Button("←", GUILayout.Width(38f)))
                 CycleSpectate(-1);
             GUILayout.Label(spectateActive && IsValidEnemy(spectateTarget)
-                ? spectateTarget.gameObject.name : "Choose enemy to watch",
+                ? spectateTarget.gameObject.name : "Not watching",
                 GUILayout.ExpandWidth(true));
             if (GUILayout.Button("→", GUILayout.Width(38f)))
                 CycleSpectate(1);
             GUILayout.EndHorizontal();
-            GUILayout.Label("FSM inspector:");
-            DrawInspector();
 
-            if (GUILayout.Button("Clear selected target"))
+            DrawFightTestControls();
+
+            GUILayout.Label("Copy");
+            GUILayout.BeginHorizontal();
+            if (GUILayout.Button("Copy FSMs"))
             {
-                selectedTarget = null;
-                selectedFsmIndex = 0;
-                selectedStateIndex = 0;
-                searchText = "";
+                if (selectedTarget != null && IsValidEnemy(selectedTarget))
+                {
+                    PlayMakerFSM[] fsms = selectedTarget.GetComponentsInChildren<PlayMakerFSM>(true);
+                    bool[] selection = new bool[fsms.Length];
+                    for (int i = 0; i < selection.Length; i++)
+                        selection[i] = true;
+                    CopySelectedEnemyFsmData(selection);
+                }
+                else
+                {
+                    fightStatus = "Select an attacker before copying FSMs.";
+                }
             }
+
+            if (GUILayout.Button("Copy Combat Log"))
+            {
+                string combatLog = runtimeHitboxScanner != null
+                    ? runtimeHitboxScanner.GetEventLog() : lastCombatEventLog;
+                GUIUtility.systemCopyBuffer = combatLog ?? "";
+                fightStatus = string.IsNullOrEmpty(combatLog)
+                    ? "No combat log is available yet."
+                    : "Copied combat log to clipboard.";
+            }
+            GUILayout.EndHorizontal();
 
             GUILayout.EndScrollView();
             GUILayout.EndArea();
