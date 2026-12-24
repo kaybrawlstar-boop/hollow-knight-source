@@ -546,8 +546,12 @@ namespace EnemyFighting
                 return new BossTargetAdapter("Broken Vessel", new string[] { "IK Control" },
                     new TargetActionRule[] { new TargetActionRule("FaceObject", "objectB") });
             if (name.Contains("crystal guardian"))
-                return new BossTargetAdapter("Crystal Guardian", new string[] { "Beam Miner" },
-                    new TargetActionRule[] { new TargetActionRule("GetAngleToTarget2D", "target"), new TargetActionRule("FaceObject", "objectB") });
+                return new BossTargetAdapter("Crystal Guardian", new string[] { "Beam Miner", "hero_detect" },
+                    new TargetActionRule[] {
+                        new TargetActionRule("GetAngleToTarget2D", "target"),
+                        new TargetActionRule("FaceObject", "objectB"),
+                        new TargetActionRule("GetHero", "storeResult")
+                    });
             if (name.Contains("false knight") || name.Contains("falsey"))
                 return new BossTargetAdapter("False Knight", new string[] { "FalseyControl" },
                     new TargetActionRule[] { new TargetActionRule("GetHero", "storeResult"), new TargetActionRule("CheckTargetDirection", "target"), new TargetActionRule("GetDistance", "target") });
