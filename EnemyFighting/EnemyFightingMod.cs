@@ -60,6 +60,7 @@ namespace EnemyFighting
         private readonly List<DamageBridgeRecord> damageBridgeRecords = new List<DamageBridgeRecord>();
         private readonly List<string> damageBridgeDiagnostics = new List<string>();
         private RuntimeHitboxScanner runtimeHitboxScanner;
+        private string lastCombatEventLog = "";
         private HornetLifestealTracker hornetLifestealTracker;
         private float nextSpawnedAttackScan;
         private readonly HashSet<int> inspectedSpawnedAttackColliders = new HashSet<int>();
@@ -705,6 +706,7 @@ namespace EnemyFighting
                 return false;
             }
 
+            lastCombatEventLog = "";
             fightTestActive = true;
             nextSpawnedAttackScan = 0f;
             inspectedSpawnedAttackColliders.Clear();
@@ -1428,6 +1430,9 @@ namespace EnemyFighting
                         ref opponentTargetVariable, out ignored, out ignoredFsm);
             }
 
+            if (runtimeHitboxScanner != null)
+                lastCombatEventLog = runtimeHitboxScanner.GetEventLog();
+
             fightTestActive = false;
             RemoveHornetLifesteal();
             RemoveDamageBridges();
@@ -1536,16 +1541,28 @@ namespace EnemyFighting
             {
                 GUILayout.Label(GetDamageContactStatus());
                 GUILayout.Label(runtimeHitboxScanner != null ? runtimeHitboxScanner.GetStatus() : "Runtime hitbox scanner unavailable.");
+            }
+
+            if (runtimeHitboxScanner != null || !string.IsNullOrEmpty(lastCombatEventLog))
+            {
                 GUILayout.BeginHorizontal();
-                if (GUILayout.Button("Copy Combat Event Log") && runtimeHitboxScanner != null)
+                if (GUILayout.Button("Copy Combat Event Log"))
                 {
-                    GUIUtility.systemCopyBuffer = runtimeHitboxScanner.GetEventLog();
+                    GUIUtility.systemCopyBuffer = runtimeHitboxScanner != null
+                        ? runtimeHitboxScanner.GetEventLog() : lastCombatEventLog;
                     fightStatus = "Copied combat event log to clipboard.";
                 }
-                if (GUILayout.Button("Clear Event Log") && runtimeHitboxScanner != null)
-                    runtimeHitboxScanner.ClearEventLog();
+                if (GUILayout.Button("Clear Event Log"))
+                {
+                    if (runtimeHitboxScanner != null)
+                        runtimeHitboxScanner.ClearEventLog();
+                    lastCombatEventLog = "";
+                    fightStatus = "Combat event log cleared.";
+                }
                 GUILayout.EndHorizontal();
-                GUILayout.Label(runtimeHitboxScanner != null ? runtimeHitboxScanner.GetRecentEvent() : "");
+                GUILayout.Label(runtimeHitboxScanner != null
+                    ? runtimeHitboxScanner.GetRecentEvent()
+                    : "Previous fight log is saved and ready to copy.");
             }
             GUILayout.Label("Select an enemy first, then choose a different enemy as opponent. Some enemies use unsupported targeting systems.");
         }
