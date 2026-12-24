@@ -60,6 +60,7 @@ namespace EnemyFighting
         private readonly List<DamageBridgeRecord> damageBridgeRecords = new List<DamageBridgeRecord>();
         private readonly List<string> damageBridgeDiagnostics = new List<string>();
         private RuntimeHitboxScanner runtimeHitboxScanner;
+        private HornetLifestealTracker hornetLifestealTracker;
         private float nextSpawnedAttackScan;
         private readonly HashSet<int> inspectedSpawnedAttackColliders = new HashSet<int>();
         private readonly HashSet<int> bridgedSpawnedAttackColliders = new HashSet<int>();
@@ -712,6 +713,7 @@ namespace EnemyFighting
             damageBridgeDiagnostics.Clear();
             int bridges = InstallDamageBridges(selectedTarget.gameObject, fightOpponent);
             bridges += InstallDamageBridges(fightOpponent.gameObject, selectedTarget);
+            InstallHornetLifesteal();
             EnableFightLayerCollisions();
             InstallRuntimeHitboxScanner(selectedTarget, fightOpponent, damageBridgeDiagnostics);
             foreach (DamageBridgeRecord record in damageBridgeRecords)
@@ -722,6 +724,33 @@ namespace EnemyFighting
             if (bridges == 0)
                 fightStatus += " (no compatible DamageHero/collider pairs found)";
             return true;
+        }
+
+        private void InstallHornetLifesteal()
+        {
+            RemoveHornetLifesteal();
+
+            HealthManager hornet = IsHornet(selectedTarget) ? selectedTarget
+                : (IsHornet(fightOpponent) ? fightOpponent : null);
+            HealthManager target = hornet == selectedTarget ? fightOpponent : selectedTarget;
+            if (hornet == null || !IsFalseKnight(target))
+                return;
+
+            hornetLifestealTracker = hornet.GetComponent<HornetLifestealTracker>();
+            if (hornetLifestealTracker == null)
+                hornetLifestealTracker = hornet.gameObject.AddComponent<HornetLifestealTracker>();
+            hornetLifestealTracker.Configure(hornet, target);
+            damageBridgeDiagnostics.Add("HORNET LIFESTEAL: 30% of confirmed damage restored as HP.");
+        }
+
+        private void RemoveHornetLifesteal()
+        {
+            if (hornetLifestealTracker == null)
+                return;
+
+            hornetLifestealTracker.enabled = false;
+            UnityEngine.Object.Destroy(hornetLifestealTracker);
+            hornetLifestealTracker = null;
         }
 
         private int InstallDamageBridges(GameObject enemyRoot, HealthManager damageTarget)
@@ -800,9 +829,10 @@ namespace EnemyFighting
                 damage.enabled = true;
                 probe.enabled = false;
                 DamageHeroEnemyMirror mirror = source.GetComponent<DamageHeroEnemyMirror>();
-                if (mirror == null)
+                bool createdMirror = mirror == null;
+                if (createdMirror)
                     mirror = source.gameObject.AddComponent<DamageHeroEnemyMirror>();
-                mirror.Configure(source, damage, balancedDamage, damageTarget);
+                mirror.Configure(damage, balancedDamage, damageTarget, damageOwner);
 
                 damageBridgeDiagnostics.Add("BRIDGE INSTALLED: " + sourcePath
                     + " | DamageEnemies=" + (created ? "created" : "reused")
@@ -820,6 +850,8 @@ namespace EnemyFighting
                     damageHero = source,
                     damageEnemies = damage,
                     probe = probe,
+                    mirror = mirror,
+                    createdMirror = createdMirror,
                     createdDamageEnemies = created,
                     createdProbe = createdProbe,
                     originalDamageEnabled = originalEnabled,
@@ -1090,13 +1122,11 @@ namespace EnemyFighting
             // repeat collider is allowed to apply damage outside the game's hitbox.
             damage.enabled = true;
             probe.enabled = false;
-            if (source != null)
-            {
-                DamageHeroEnemyMirror mirror = bridgeObject.GetComponent<DamageHeroEnemyMirror>();
-                if (mirror == null)
-                    mirror = bridgeObject.AddComponent<DamageHeroEnemyMirror>();
-                mirror.Configure(source, damage, balancedDamage, damageTarget);
-            }
+            DamageHeroEnemyMirror mirror = bridgeObject.GetComponent<DamageHeroEnemyMirror>();
+            bool createdMirror = mirror == null;
+            if (createdMirror)
+                mirror = bridgeObject.AddComponent<DamageHeroEnemyMirror>();
+            mirror.Configure(damage, balancedDamage, damageTarget, damageOwner);
 
             string path = GetHierarchyPath(bridgeObject.transform);
             string message = "SPAWNED BRIDGE INSTALLED: " + path
@@ -1120,6 +1150,8 @@ namespace EnemyFighting
                 damageHero = source,
                 damageEnemies = damage,
                 probe = probe,
+                mirror = mirror,
+                createdMirror = createdMirror,
                 createdDamageEnemies = createdDamage,
                 createdProbe = createdProbe,
                 originalDamageEnabled = originalEnabled,
@@ -1131,13 +1163,45 @@ namespace EnemyFighting
             });
         }
 
-        private bool IsFalseKnight(HealthManager fighter)
+        internal static bool IsFalseKnight(HealthManager fighter)
         {
             if (fighter == null)
                 return false;
 
             string fighterName = GetHierarchyPath(fighter.transform).ToLowerInvariant();
             return fighterName.Contains("false knight") || fighterName.Contains("falsey");
+        }
+
+        internal static bool IsHornet(HealthManager fighter)
+        {
+            return fighter != null
+                && GetHierarchyPath(fighter.transform).IndexOf("hornet",
+                    StringComparison.OrdinalIgnoreCase) >= 0;
+        }
+
+        internal static bool IsTargetAirborne(HealthManager fighter)
+        {
+            if (fighter == null)
+                return false;
+
+            PlayMakerFSM[] fsms = fighter.GetComponentsInChildren<PlayMakerFSM>(true);
+            foreach (PlayMakerFSM fsm in fsms)
+            {
+                if (fsm == null || !string.Equals(fsm.FsmName, "Control",
+                    StringComparison.OrdinalIgnoreCase))
+                    continue;
+
+                string state = GetCurrentState(ReadMember(fsm, "Fsm", "fsm"));
+                if (state.IndexOf("air", StringComparison.OrdinalIgnoreCase) >= 0
+                    || state.IndexOf("jump", StringComparison.OrdinalIgnoreCase) >= 0
+                    || state.IndexOf("fall", StringComparison.OrdinalIgnoreCase) >= 0)
+                    return true;
+            }
+
+            Rigidbody2D body = fighter.GetComponent<Rigidbody2D>();
+            if (body == null)
+                body = fighter.GetComponentInChildren<Rigidbody2D>();
+            return body != null && Mathf.Abs(body.velocity.y) > 0.35f;
         }
 
         internal static HealthManager FindExposedFalseKnightHead(HealthManager fighter)
@@ -1288,6 +1352,13 @@ namespace EnemyFighting
                     }
                 }
 
+                if (record.mirror != null)
+                {
+                    record.mirror.enabled = false;
+                    if (record.createdMirror)
+                        UnityEngine.Object.Destroy(record.mirror);
+                }
+
                 if (record.damageEnemies != null)
                 {
                     if (record.createdDamageEnemies)
@@ -1313,6 +1384,8 @@ namespace EnemyFighting
             public DamageHero damageHero;
             public DamageEnemies damageEnemies;
             public DamageBridgeContactProbe probe;
+            public DamageHeroEnemyMirror mirror;
+            public bool createdMirror;
             public bool createdDamageEnemies;
             public bool createdProbe;
             public bool originalProbeEnabled;
@@ -1356,6 +1429,7 @@ namespace EnemyFighting
             }
 
             fightTestActive = false;
+            RemoveHornetLifesteal();
             RemoveDamageBridges();
             RemoveRuntimeHitboxScanner();
             inspectedSpawnedAttackColliders.Clear();
@@ -2210,20 +2284,27 @@ namespace EnemyFighting
         }
     }
 
+    [DefaultExecutionOrder(-1000)]
     internal sealed class DamageHeroEnemyMirror : MonoBehaviour
     {
-        private DamageHero source;
         private DamageEnemies damageBridge;
         private HealthManager damageTarget;
         private int balancedDamage = 1;
+        private bool groundShockwaveOnly;
 
-        public void Configure(DamageHero damageSource, DamageEnemies bridge, int damageAmount,
-            HealthManager intendedTarget)
+        public void Configure(DamageEnemies bridge, int damageAmount,
+            HealthManager intendedTarget, HealthManager damageOwner)
         {
-            source = damageSource;
             damageBridge = bridge;
             damageTarget = intendedTarget;
             balancedDamage = Mathf.Max(1, damageAmount);
+
+            string attackPath = EnemyDebugOverlay.GetHierarchyPath(transform).ToLowerInvariant();
+            groundShockwaveOnly = EnemyDebugOverlay.IsFalseKnight(damageOwner)
+                && EnemyDebugOverlay.IsHornet(intendedTarget)
+                && attackPath.Contains("shockwave wave");
+
+            enabled = true;
             SyncDamage();
         }
 
@@ -2232,18 +2313,108 @@ namespace EnemyFighting
             SyncDamage();
         }
 
+        private void FixedUpdate()
+        {
+            SyncDamage();
+        }
+
         private void SyncDamage()
         {
-            if (source == null || damageBridge == null)
+            if (damageBridge == null)
                 return;
 
-            // While False Knight's separate Head health manager is exposed, use the
-            // strongest configured hit value. Return to the normal attack value as
-            // soon as the head closes or the boss stands up.
+            // False Knight's separate Head health manager is vulnerable while the
+            // boss is down. Keep the boosted damage only for that window.
             bool headExposed = EnemyDebugOverlay.FindExposedFalseKnightHead(damageTarget) != null;
-            damageBridge.damageDealt = headExposed
-                ? Mathf.Max(balancedDamage, 24)
-                : balancedDamage;
+            int damage = headExposed ? Mathf.Max(balancedDamage, 24) : balancedDamage;
+
+            // The shockwave's existing collider remains untouched. Its damage is
+            // suppressed while Hornet is airborne, then restored on landing.
+            if (groundShockwaveOnly && EnemyDebugOverlay.IsTargetAirborne(damageTarget))
+                damage = 0;
+
+            damageBridge.damageDealt = damage;
+        }
+    }
+
+    internal sealed class HornetLifestealTracker : MonoBehaviour
+    {
+        private HealthManager attacker;
+        private HealthManager targetRoot;
+        private HealthManager targetHead;
+        private int previousBodyHp;
+        private int previousHeadHp;
+        private int maximumAttackerHp;
+        private float fractionalHealing;
+
+        public void Configure(HealthManager hornet, HealthManager target)
+        {
+            attacker = hornet;
+            targetRoot = target;
+            maximumAttackerHp = hornet != null ? Mathf.Max(1, hornet.hp) : 1;
+            targetHead = FindHeadHealthManager();
+            previousBodyHp = targetRoot != null ? targetRoot.hp : 0;
+            previousHeadHp = targetHead != null ? targetHead.hp : 0;
+            fractionalHealing = 0f;
+            enabled = true;
+        }
+
+        private HealthManager FindHeadHealthManager()
+        {
+            if (targetRoot == null || !EnemyDebugOverlay.IsFalseKnight(targetRoot))
+                return null;
+
+            HealthManager[] children = targetRoot.GetComponentsInChildren<HealthManager>(true);
+            foreach (HealthManager child in children)
+                if (child != null && child != targetRoot
+                    && string.Equals(child.gameObject.name, "Head", StringComparison.OrdinalIgnoreCase))
+                    return child;
+
+            return null;
+        }
+
+        private void Update()
+        {
+            if (attacker == null || targetRoot == null || attacker.isDead)
+                return;
+
+            int bodyDamage = previousBodyHp - targetRoot.hp;
+            previousBodyHp = targetRoot.hp;
+
+            HealthManager currentHead = FindHeadHealthManager();
+            if (currentHead != targetHead)
+            {
+                targetHead = currentHead;
+                previousHeadHp = targetHead != null ? targetHead.hp : 0;
+            }
+
+            int headDamage = 0;
+            if (targetHead != null)
+            {
+                headDamage = previousHeadHp - targetHead.hp;
+                previousHeadHp = targetHead.hp;
+            }
+
+            int damageActuallyTaken = Mathf.Max(0, bodyDamage) + Mathf.Max(0, headDamage);
+            if (damageActuallyTaken <= 0)
+                return;
+
+            if (attacker.hp >= maximumAttackerHp)
+            {
+                fractionalHealing = 0f;
+                return;
+            }
+
+            fractionalHealing += damageActuallyTaken * 0.30f;
+            int healingAvailable = Mathf.FloorToInt(fractionalHealing);
+            if (healingAvailable <= 0)
+                return;
+
+            fractionalHealing -= healingAvailable;
+            int healingApplied = Mathf.Min(healingAvailable, maximumAttackerHp - attacker.hp);
+            attacker.hp = Mathf.Min(maximumAttackerHp, attacker.hp + healingApplied);
+            if (healingApplied < healingAvailable)
+                fractionalHealing = 0f;
         }
     }
 
