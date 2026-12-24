@@ -1438,7 +1438,7 @@ namespace EnemyFighting
                 return;
 
             runtimeHitboxScanner = attacker.gameObject.AddComponent<RuntimeHitboxScanner>();
-            runtimeHitboxScanner.Configure(attacker, target, bridgeDiagnostics);
+            runtimeHitboxScanner.Configure(attacker, target, selectedOpponents, bridgeDiagnostics);
         }
 
         private void RemoveRuntimeHitboxScanner()
@@ -1996,6 +1996,9 @@ namespace EnemyFighting
     {
         private HealthManager attacker;
         private HealthManager target;
+        private readonly List<HealthManager> trackedTargets = new List<HealthManager>();
+        private readonly Dictionary<HealthManager, int> previousTrackedTargetHp = new Dictionary<HealthManager, int>();
+        private readonly Dictionary<HealthManager, int> trackedTargetHpAtStart = new Dictionary<HealthManager, int>();
         private int scans, activeColliderCount, totalColliderCount, activeDamageHeroCount;
         private int activeAttackColliderCount, overlappingPairs, overlapFrames, previousTargetHp;
         private int previousAttackerHp, targetHpAtStart, attackerHpAtStart;
@@ -2010,10 +2013,29 @@ namespace EnemyFighting
         private const int MaxEvents = 200;
 
         public void Configure(HealthManager source, HealthManager intendedTarget,
-            List<string> installationDiagnostics)
+            List<HealthManager> allTargets, List<string> installationDiagnostics)
         {
             attacker = source;
             target = intendedTarget;
+            trackedTargets.Clear();
+            previousTrackedTargetHp.Clear();
+            trackedTargetHpAtStart.Clear();
+            if (allTargets != null)
+            {
+                foreach (HealthManager tracked in allTargets)
+                {
+                    if (tracked == null || tracked == attacker || trackedTargets.Contains(tracked)) continue;
+                    trackedTargets.Add(tracked);
+                    previousTrackedTargetHp[tracked] = tracked.hp;
+                    trackedTargetHpAtStart[tracked] = tracked.hp;
+                }
+            }
+            if (target != null && !trackedTargets.Contains(target))
+            {
+                trackedTargets.Add(target);
+                previousTrackedTargetHp[target] = target.hp;
+                trackedTargetHpAtStart[target] = target.hp;
+            }
             scans = activeColliderCount = totalColliderCount = activeDamageHeroCount = 0;
             activeAttackColliderCount = overlappingPairs = overlapFrames = 0;
             lastOverlap = "none";
@@ -2035,8 +2057,10 @@ namespace EnemyFighting
             InstallEventProbes();
             BuildComponentInventory();
             RecordEvent("TEST STARTED. Attacker=" + NameOf(attacker)
-                + " HP=" + attackerHpAtStart + ", target=" + NameOf(target)
-                + " HP=" + targetHpAtStart);
+                + " HP=" + attackerHpAtStart + ", tracked opponents=" + trackedTargets.Count);
+            foreach (HealthManager tracked in trackedTargets)
+                RecordEvent("OPPONENT TRACKING STARTED: " + NameOf(tracked)
+                    + " HP=" + trackedTargetHpAtStart[tracked]);
             RecordEvent("PHYSICS LAYER MATRIX: " + DescribeLayerPair(22, 11)
                 + " | " + DescribeLayerPair(22, 22));
             enabled = true;
@@ -2412,9 +2436,24 @@ namespace EnemyFighting
             activeColliderSummary = activeNames.Count > 0
                 ? string.Join(", ", activeNames.ToArray()) : "none";
 
-            if (target.hp != previousTargetHp)
+            foreach (HealthManager tracked in trackedTargets)
             {
-                RecordEvent("TARGET HP CHANGED: " + previousTargetHp + " -> " + target.hp);
+                if (tracked == null) continue;
+                int previousHp;
+                if (!previousTrackedTargetHp.TryGetValue(tracked, out previousHp))
+                    previousHp = tracked.hp;
+                if (tracked.hp != previousHp)
+                {
+                    RecordEvent("OPPONENT HP CHANGED: " + NameOf(tracked)
+                        + " | " + previousHp + " -> " + tracked.hp);
+                    previousTrackedTargetHp[tracked] = tracked.hp;
+                }
+            }
+
+            if (target != null && target.hp != previousTargetHp)
+            {
+                RecordEvent("NEAREST TARGET HP CHANGED: " + NameOf(target)
+                    + " | " + previousTargetHp + " -> " + target.hp);
                 previousTargetHp = target.hp;
             }
 
@@ -2450,7 +2489,15 @@ namespace EnemyFighting
             output.AppendLine("Attacker: " + NameOf(attacker) + " | Target: " + NameOf(target));
             output.AppendLine("Scans: " + scans
                 + " | Attacker HP: " + attackerHpAtStart + " -> " + (attacker != null ? attacker.hp.ToString() : "missing")
-                + " | Target HP: " + targetHpAtStart + " -> " + (target != null ? target.hp.ToString() : "missing"));
+                + " | Initial nearest target HP: " + targetHpAtStart + " -> " + (target != null ? target.hp.ToString() : "missing"));
+            output.AppendLine("PER-OPPONENT HP SUMMARY:");
+            foreach (HealthManager tracked in trackedTargets)
+            {
+                int startHp;
+                trackedTargetHpAtStart.TryGetValue(tracked, out startHp);
+                output.AppendLine("  " + NameOf(tracked) + ": " + startHp + " -> "
+                    + (tracked != null ? tracked.hp.ToString() : "defeated/destroyed"));
+            }
             output.AppendLine("FINAL ATTACK COLLIDER SUMMARY: " + GetStatus());
             output.AppendLine("PHYSICS LAYER MATRIX:");
             output.AppendLine("  " + DescribeLayerPair(22, 11));
