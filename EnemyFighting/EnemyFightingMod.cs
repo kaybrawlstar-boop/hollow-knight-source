@@ -47,18 +47,12 @@ namespace EnemyFighting
         private readonly List<HealthManager> enemies = new List<HealthManager>();
         private HealthManager selectedTarget;
         private HealthManager fightOpponent;
-        private GameObject originalFightTarget;
-        private PlayMakerFSM fightFsm;
-        private object fightTargetVariable;
-        private object opponentTargetVariable;
         private GameObject falseKnightHeadApproachTarget;
         private HealthManager falseKnightHeadApproachOwner;
-        private GameObject originalOpponentFightTarget;
-        private PlayMakerFSM opponentFightFsm;
-        private bool mantisLordGroupMode;
-        private readonly List<MantisLordTargetRecord> mantisLordGroupMembers = new List<MantisLordTargetRecord>();
-        private float nextMantisLordGroupRefresh;
-        private float noLivingMantisLordSince;
+        private FighterTargetBindingSet selectedFighterBindings;
+        private readonly List<HealthManager> selectedOpponents = new List<HealthManager>();
+        private readonly List<FightOpponentTargetRecord> fightOpponentRecords = new List<FightOpponentTargetRecord>();
+        private Vector2 targetSelectionScrollPosition;
         private bool fightTestActive;
         private bool fightLayerCollisionOverridesActive;
         private bool originalLayer22To11Ignored;
@@ -89,67 +83,61 @@ namespace EnemyFighting
         private Vector2 wallDragStart;
         private GameObject wallPreview;
 
-        private void Update()
+                private void Update()
         {
             HandleArenaWallPlacement();
-
-            // The scanner lives on the attacking fighter and can be destroyed
-            // with that fighter. Snapshot its log while both objects still exist.
             if (fightTestActive && runtimeHitboxScanner != null
                 && Time.unscaledTime >= nextCombatLogSnapshot)
             {
                 CacheCombatEventLog();
                 nextCombatLogSnapshot = Time.unscaledTime + 0.15f;
             }
-
             if (Time.unscaledTime >= nextRefresh)
             {
                 RefreshEnemies();
                 nextRefresh = Time.unscaledTime + RefreshInterval;
             }
-
-            if (mantisLordGroupMode)
+            if (selectedTarget == null || !IsValidEnemy(selectedTarget))
             {
-                UpdateMantisLordGroupTest();
+                bool wasFightActive = fightTestActive;
+                CacheCombatEventLog();
+                StopFightTest();
+                if (wasFightActive)
+                    fightStatus = "Fight ended: selected fighter was defeated. Combat log saved.";
+                selectedTarget = null;
+                selectedFsmIndex = 0;
+                selectedStateIndex = 0;
+                return;
             }
-            else
-            {
-                if (selectedTarget == null || !IsValidEnemy(selectedTarget))
-                {
-                    bool wasFightActive = fightTestActive;
-                    CacheCombatEventLog();
-                    StopFightTest();
-                    if (wasFightActive)
-                        fightStatus = "Fight ended: selected fighter was defeated. Combat log saved.";
-                    selectedTarget = null;
-                    selectedFsmIndex = 0;
-                    selectedStateIndex = 0;
-                }
+            if (!fightTestActive) return;
 
-                if (fightTestActive)
+            for (int i = fightOpponentRecords.Count - 1; i >= 0; i--)
+            {
+                FightOpponentTargetRecord record = fightOpponentRecords[i];
+                if (record == null || !IsValidEnemy(record.enemy))
                 {
-                    if (fightOpponent == null || !IsValidEnemy(fightOpponent))
-                    {
-                        CacheCombatEventLog();
-                        StopFightTest();
-                        fightStatus = "Fight ended: opponent was defeated. Combat log saved.";
-                    }
-                    else if (fightOpponent == selectedTarget)
-                    {
-                        StopFightTest();
-                        fightStatus = "Test stopped: both fighter slots refer to the same enemy.";
-                    }
-                    else if (!ApplyFightTarget())
-                    {
-                        StopFightTest();
-                        fightStatus = "Test stopped: couldn't update the Knight target variable.";
-                    }
-                    else
-                    {
-                        ScanSpawnedAttackObjects();
-                    }
+                    if (record != null)
+                        RestoreTargetBindings(record.targetBindings);
+                    if (record != null && record.enemy != null)
+                        selectedOpponents.Remove(record.enemy);
+                    fightOpponentRecords.RemoveAt(i);
                 }
             }
+            if (fightOpponentRecords.Count == 0)
+            {
+                CacheCombatEventLog();
+                StopFightTest();
+                fightStatus = "Fight ended: all selected opponents were defeated. Combat log saved.";
+                return;
+            }
+            if (!ApplyFightTarget())
+            {
+                CacheCombatEventLog();
+                StopFightTest();
+                fightStatus = "Fight stopped: a boss target adapter failed to update. Combat log saved.";
+                return;
+            }
+            ScanSpawnedAttackObjects();
         }
 
         private void HandleArenaWallPlacement()
@@ -548,6 +536,199 @@ namespace EnemyFighting
                 showFsmExportPicker = false;
             GUILayout.EndHorizontal();
             GUILayout.EndVertical();
+        }
+
+        private static BossTargetAdapter GetBossTargetAdapter(HealthManager enemy)
+        {
+            if (enemy == null) return null;
+            string name = GetHierarchyPath(enemy.transform).ToLowerInvariant();
+            if (name.Contains("broken vessel"))
+                return new BossTargetAdapter("Broken Vessel", new string[] { "IK Control" },
+                    new TargetActionRule[] { new TargetActionRule("FaceObject", "objectB") });
+            if (name.Contains("crystal guardian"))
+                return new BossTargetAdapter("Crystal Guardian", new string[] { "Beam Miner" },
+                    new TargetActionRule[] { new TargetActionRule("GetAngleToTarget2D", "target"), new TargetActionRule("FaceObject", "objectB") });
+            if (name.Contains("false knight") || name.Contains("falsey"))
+                return new BossTargetAdapter("False Knight", new string[] { "FalseyControl" },
+                    new TargetActionRule[] { new TargetActionRule("GetHero", "storeResult"), new TargetActionRule("CheckTargetDirection", "target"), new TargetActionRule("GetDistance", "target") });
+            if (name.Contains("god tamer"))
+                return new BossTargetAdapter("God Tamer", new string[] { "Control" },
+                    new TargetActionRule[] { new TargetActionRule("FaceObject", "objectB") });
+            if (name.Contains("gruz mother"))
+                return new BossTargetAdapter("Gruz Mother", new string[] { "Big Fly Control" },
+                    new TargetActionRule[] { new TargetActionRule("GetHero", "storeResult"), new TargetActionRule("FaceObject", "objectB"), new TargetActionRule("GetAngleToTarget2D", "target") });
+            if (name.Contains("hive knight"))
+                return new BossTargetAdapter("Hive Knight", new string[] { "Control" },
+                    new TargetActionRule[] { new TargetActionRule("FaceObject", "objectB"), new TargetActionRule("CheckTargetDirection", "target") });
+            if (name.Contains("hornet"))
+                return new BossTargetAdapter("Hornet", new string[] { "Control" },
+                    new TargetActionRule[] { new TargetActionRule("SetGameObject", "variable"), new TargetActionRule("FaceObject", "objectB"), new TargetActionRule("GetAngleToTarget2D", "target"), new TargetActionRule("FireAtTarget", "target"), new TargetActionRule("CheckTargetDirection", "target") });
+            if (name.Contains("mantis lord"))
+                return new BossTargetAdapter("Mantis Lord", new string[] { "Mantis Lord" },
+                    new TargetActionRule[] { new TargetActionRule("SetGameObject", "variable"), new TargetActionRule("ChaseObjectGround", "target"), new TargetActionRule("FireAtTarget", "target") });
+            if (name.Contains("moss charger"))
+                return new BossTargetAdapter("Moss Charger", new string[] { "Mossy Control" },
+                    new TargetActionRule[] { new TargetActionRule("GetHero", "storeResult") });
+            if (name.Contains("nailmaster mato"))
+                return new BossTargetAdapter("Nailmaster Mato", new string[] { "nailmaster" },
+                    new TargetActionRule[] { new TargetActionRule("GetHero", "storeResult"), new TargetActionRule("FaceObject", "objectB"), new TargetActionRule("GetXDistance", "target"), new TargetActionRule("CheckTargetDirection", "target") });
+            if (name.Contains("nailmaster oro"))
+                return new BossTargetAdapter("Nailmaster Oro", new string[] { "nailmaster" },
+                    new TargetActionRule[] { new TargetActionRule("GetHero", "storeResult"), new TargetActionRule("FaceObject", "objectB"), new TargetActionRule("GetXDistance", "target"), new TargetActionRule("CheckTargetDirection", "target") });
+            if (name.Contains("nosk"))
+                return new BossTargetAdapter("Nosk", new string[] { "Mimic Spider" },
+                    new TargetActionRule[] { new TargetActionRule("FaceObject", "objectB"), new TargetActionRule("ChaseObjectGround", "target") });
+            if (name.Contains("paintmaster sheo"))
+                return new BossTargetAdapter("Paintmaster Sheo", new string[] { "nailmaster_sheo" },
+                    new TargetActionRule[] { new TargetActionRule("GetHero", "storeResult"), new TargetActionRule("FaceObject", "objectB"), new TargetActionRule("GetXDistance", "target"), new TargetActionRule("CheckTargetDirection", "target") });
+            if (name.Contains("soul warrior"))
+                return new BossTargetAdapter("Soul Warrior", new string[] { "Mage Knight" },
+                    new TargetActionRule[] { new TargetActionRule("SetGameObject", "variable"), new TargetActionRule("FaceObject", "objectB"), new TargetActionRule("DistanceWalk", "target"), new TargetActionRule("CheckTargetDirection", "target") });
+            if (name.Contains("hollow knight"))
+                return new BossTargetAdapter("The Hollow Knight", new string[] { "Control" },
+                    new TargetActionRule[] { new TargetActionRule("FaceObject", "objectB"), new TargetActionRule("ChaseObjectGround", "target") });
+            if (name.Contains("traitor lord"))
+                return new BossTargetAdapter("Traitor Lord", new string[] { "Mantis", "FSM" },
+                    new TargetActionRule[] { new TargetActionRule("GetHero", "storeResult"), new TargetActionRule("FaceObject", "objectB"), new TargetActionRule("ChaseObjectGround", "target"), new TargetActionRule("GetXDistance", "target"), new TargetActionRule("CheckTargetDirection", "target") });
+            if (name.Contains("uumuu"))
+                return new BossTargetAdapter("Uumuu", new string[] { "Mega Jellyfish" },
+                    new TargetActionRule[] { new TargetActionRule("ChaseObjectV2", "target") });
+            if (name.Contains("watcher knight"))
+                return new BossTargetAdapter("Watcher Knight", new string[] { "Black Knight" },
+                    new TargetActionRule[] { new TargetActionRule("CheckTargetDirection", "target"), new TargetActionRule("FaceObject", "objectB") });
+            return null;
+        }
+
+        private FighterTargetBindingSet FindBossTargetBindings(HealthManager enemy)
+        {
+            if (enemy == null) return null;
+            BossTargetAdapter adapter = GetBossTargetAdapter(enemy);
+            FighterTargetBindingSet result = new FighterTargetBindingSet();
+            result.fighter = enemy;
+            result.adapterName = adapter != null ? adapter.bossName : "legacy GetHero/Knight-variable";
+            if (adapter != null)
+            {
+                PlayMakerFSM[] fsms = enemy.GetComponentsInChildren<PlayMakerFSM>(true);
+                foreach (PlayMakerFSM fsm in fsms)
+                {
+                    if (fsm == null || GetHierarchyPath(fsm.transform).ToLowerInvariant().Contains("corpse"))
+                        continue;
+                    bool allowedFsm = false;
+                    foreach (string fsmName in adapter.fsmNames)
+                        if (string.Equals(fsm.FsmName, fsmName, StringComparison.OrdinalIgnoreCase))
+                        { allowedFsm = true; break; }
+                    if (!allowedFsm) continue;
+
+                    object fsmData = ReadMember(fsm, "Fsm", "fsm");
+                    foreach (object state in ToObjectList(ReadMember(fsmData, "States", "states")))
+                        foreach (object action in ToObjectList(ReadMember(state, "Actions", "actions")))
+                        {
+                            string actionType = action.GetType().Name;
+                            foreach (TargetActionRule rule in adapter.rules)
+                            {
+                                if (!string.Equals(actionType, rule.actionType, StringComparison.Ordinal)) continue;
+                                object variable = ReadMember(action, rule.fieldName);
+                                GameObject current = ReadMember(variable, "Value", "value") as GameObject;
+                                if (variable == null || current == null
+                                    || !string.Equals(current.name, "Knight", StringComparison.OrdinalIgnoreCase))
+                                    continue;
+                                bool duplicate = false;
+                                foreach (TargetVariableBinding existing in result.bindings)
+                                    if (ReferenceEquals(existing.variable, variable)) { duplicate = true; break; }
+                                if (!duplicate)
+                                    result.bindings.Add(new TargetVariableBinding {
+                                        variable = variable, originalTarget = current,
+                                        description = fsm.FsmName + "/" + ReadName(state) + "/" + actionType + "." + rule.fieldName
+                                    });
+                            }
+                        }
+                }
+            }
+
+            if (result.bindings.Count == 0)
+            {
+                PlayMakerFSM targetFsm;
+                object variable = FindHeroTargetVariable(enemy, out targetFsm);
+                GameObject current = ReadMember(variable, "Value", "value") as GameObject;
+                if (variable != null && current != null)
+                    result.bindings.Add(new TargetVariableBinding {
+                        variable = variable, originalTarget = current,
+                        description = (targetFsm != null ? targetFsm.FsmName : "legacy") + "/target"
+                    });
+            }
+            return result.bindings.Count > 0 ? result : null;
+        }
+
+        private static bool TryWriteTargetBinding(object variable, GameObject newValue)
+        {
+            if (variable == null) return false;
+            Type type = variable.GetType();
+            const BindingFlags flags = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
+            try
+            {
+                PropertyInfo property = type.GetProperty("Value", flags);
+                if (property != null && property.CanWrite)
+                {
+                    property.SetValue(variable, newValue, null);
+                    return ReferenceEquals(ReadMember(variable, "Value", "value"), newValue);
+                }
+                for (Type current = type; current != null && current != typeof(object); current = current.BaseType)
+                {
+                    FieldInfo field = current.GetField("value", flags | BindingFlags.DeclaredOnly)
+                        ?? current.GetField("Value", flags | BindingFlags.DeclaredOnly);
+                    if (field != null)
+                    {
+                        field.SetValue(variable, newValue);
+                        return ReferenceEquals(ReadMember(variable, "Value", "value"), newValue);
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Modding.Logger.Log("[EnemyFighting] Could not write target binding: " + ex.GetType().Name);
+            }
+            return false;
+        }
+
+        private static bool SetTargetBindingSet(FighterTargetBindingSet bindings, GameObject newTarget)
+        {
+            if (bindings == null || newTarget == null || bindings.bindings.Count == 0) return false;
+            bool allSet = true;
+            foreach (TargetVariableBinding binding in bindings.bindings)
+                if (binding == null || !TryWriteTargetBinding(binding.variable, newTarget)) allSet = false;
+            return allSet;
+        }
+
+        private static void RestoreTargetBindings(FighterTargetBindingSet bindings)
+        {
+            if (bindings == null) return;
+            foreach (TargetVariableBinding binding in bindings.bindings)
+                if (binding != null && binding.originalTarget != null)
+                    TryWriteTargetBinding(binding.variable, binding.originalTarget);
+        }
+
+        private HealthManager GetNearestFightOpponent()
+        {
+            if (selectedTarget == null) return null;
+            HealthManager nearest = null;
+            float nearestDistance = float.MaxValue;
+            foreach (FightOpponentTargetRecord record in fightOpponentRecords)
+            {
+                if (record == null || !IsValidEnemy(record.enemy)) continue;
+                float distance = Vector2.Distance(selectedTarget.transform.position, record.enemy.transform.position);
+                if (distance < nearestDistance) { nearestDistance = distance; nearest = record.enemy; }
+            }
+            return nearest;
+        }
+
+        private HealthManager FindOpponentForTransform(Transform candidate)
+        {
+            if (candidate == null) return null;
+            foreach (FightOpponentTargetRecord record in fightOpponentRecords)
+                if (record != null && IsValidEnemy(record.enemy)
+                    && (candidate == record.enemy.transform || candidate.IsChildOf(record.enemy.transform)))
+                    return record.enemy;
+            return null;
         }
 
         private static object FindHeroTargetVariable(HealthManager enemy, out PlayMakerFSM targetFsm)
@@ -1068,44 +1249,57 @@ namespace EnemyFighting
             return true;
         }
 
-        private bool StartFightTest()
+                private bool StartFightTest()
         {
-            if (!IsValidEnemy(selectedTarget) || !IsValidEnemy(fightOpponent)
-                || selectedTarget == fightOpponent)
+            if (!IsValidEnemy(selectedTarget)) { fightStatus = "Select a live attacker first."; return false; }
+            List<HealthManager> targets = new List<HealthManager>();
+            foreach (HealthManager candidate in selectedOpponents)
+                if (IsValidEnemy(candidate) && candidate != selectedTarget && !targets.Contains(candidate))
+                    targets.Add(candidate);
+            if (targets.Count == 0) { fightStatus = "Select at least one live opponent with a checkbox."; return false; }
+
+            FighterTargetBindingSet attackerBindings = FindBossTargetBindings(selectedTarget);
+            if (attackerBindings == null)
+            { fightStatus = "No target adapter found for attacker: " + selectedTarget.gameObject.name; return false; }
+
+            List<FightOpponentTargetRecord> configuredTargets = new List<FightOpponentTargetRecord>();
+            foreach (HealthManager target in targets)
             {
-                fightStatus = "Select two different live enemies first.";
-                return false;
+                FighterTargetBindingSet targetBindings = FindBossTargetBindings(target);
+                if (targetBindings == null)
+                { fightStatus = "No target adapter found for selected opponent: " + target.gameObject.name; return false; }
+                configuredTargets.Add(new FightOpponentTargetRecord { enemy = target, targetBindings = targetBindings });
             }
 
-            mantisLordGroupMode = false;
-            mantisLordGroupMembers.Clear();
-            fightTargetVariable = null;
-            opponentTargetVariable = null;
-            if (!SetEnemyTarget(selectedTarget, fightOpponent.gameObject,
-                ref fightTargetVariable, out originalFightTarget, out fightFsm))
+            HealthManager nearest = null;
+            float nearestDistance = float.MaxValue;
+            foreach (HealthManager target in targets)
             {
-                fightStatus = "Could not find " + selectedTarget.gameObject.name
-                    + "'s live Knight target variable.";
-                fightFsm = null;
+                float distance = Vector2.Distance(selectedTarget.transform.position, target.transform.position);
+                if (distance < nearestDistance) { nearestDistance = distance; nearest = target; }
+            }
+            if (nearest == null || !SetTargetBindingSet(attackerBindings, nearest.gameObject))
+            {
+                RestoreTargetBindings(attackerBindings);
+                fightStatus = "Could not redirect " + selectedTarget.gameObject.name
+                    + " using its " + attackerBindings.adapterName + " FSM adapter.";
                 return false;
             }
+            foreach (FightOpponentTargetRecord record in configuredTargets)
+                if (!SetTargetBindingSet(record.targetBindings, selectedTarget.gameObject))
+                {
+                    RestoreTargetBindings(attackerBindings);
+                    foreach (FightOpponentTargetRecord configured in configuredTargets)
+                        RestoreTargetBindings(configured.targetBindings);
+                    fightStatus = "Could not redirect " + record.enemy.gameObject.name
+                        + " using its " + record.targetBindings.adapterName + " FSM adapter.";
+                    return false;
+                }
 
-            if (!SetEnemyTarget(fightOpponent, selectedTarget.gameObject,
-                ref opponentTargetVariable, out originalOpponentFightTarget, out opponentFightFsm))
-            {
-                GameObject ignored;
-                PlayMakerFSM ignoredFsm;
-                SetEnemyTarget(selectedTarget, originalFightTarget,
-                    ref fightTargetVariable, out ignored, out ignoredFsm);
-                fightStatus = "Redirected " + selectedTarget.gameObject.name
-                    + ", but could not find " + fightOpponent.gameObject.name
-                    + "'s live Knight target variable.";
-                fightFsm = null;
-                fightTargetVariable = null;
-                originalFightTarget = null;
-                return false;
-            }
-
+            selectedFighterBindings = attackerBindings;
+            fightOpponentRecords.Clear();
+            fightOpponentRecords.AddRange(configuredTargets);
+            fightOpponent = nearest;
             lastCombatEventLog = "";
             fightTestActive = true;
             nextSpawnedAttackScan = 0f;
@@ -1113,33 +1307,49 @@ namespace EnemyFighting
             bridgedSpawnedAttackColliders.Clear();
             RemoveDamageBridges();
             damageBridgeDiagnostics.Clear();
-            int bridges = InstallDamageBridges(selectedTarget.gameObject, fightOpponent);
-            bridges += InstallDamageBridges(fightOpponent.gameObject, selectedTarget);
+
+            int bridges = InstallDamageBridges(selectedTarget.gameObject,
+                configuredTargets.Count == 1 ? nearest : null);
+            foreach (FightOpponentTargetRecord record in configuredTargets)
+                bridges += InstallDamageBridges(record.enemy.gameObject, selectedTarget);
             InstallHornetLifesteal();
             EnableFightLayerCollisions();
-            InstallRuntimeHitboxScanner(selectedTarget, fightOpponent, damageBridgeDiagnostics);
+            InstallRuntimeHitboxScanner(selectedTarget, nearest, damageBridgeDiagnostics);
+            if (runtimeHitboxScanner != null)
+                foreach (FightOpponentTargetRecord record in fightOpponentRecords)
+                    if (record != null && IsValidEnemy(record.enemy))
+                        runtimeHitboxScanner.WatchFighter(record.enemy);
             foreach (DamageBridgeRecord record in damageBridgeRecords)
                 if (record != null && record.probe != null)
                     record.probe.SetScanner(runtimeHitboxScanner);
+
             CacheCombatEventLog();
             nextCombatLogSnapshot = Time.unscaledTime + 0.15f;
-            fightStatus = "Active: " + selectedTarget.gameObject.name + " targets "
-                + fightOpponent.gameObject.name + " and vice versa. Enemy damage bridges: " + bridges;
-            if (bridges == 0)
-                fightStatus += " (no compatible DamageHero/collider pairs found)";
+            fightStatus = "Active: " + selectedTarget.gameObject.name + " versus "
+                + configuredTargets.Count + " selected opponent(s). Closest target: "
+                + nearest.gameObject.name + ". Damage bridges: " + bridges;
+            if (bridges == 0) fightStatus += " (no compatible DamageHero/collider pairs found)";
             return true;
         }
 
-        private void InstallHornetLifesteal()
+                private void InstallHornetLifesteal()
         {
             RemoveHornetLifesteal();
-
-            HealthManager hornet = IsHornet(selectedTarget) ? selectedTarget
-                : (IsHornet(fightOpponent) ? fightOpponent : null);
-            HealthManager target = hornet == selectedTarget ? fightOpponent : selectedTarget;
-            if (hornet == null || !IsFalseKnight(target))
-                return;
-
+            HealthManager hornet = IsHornet(selectedTarget) ? selectedTarget : null;
+            HealthManager target = null;
+            if (hornet != null)
+            {
+                foreach (FightOpponentTargetRecord record in fightOpponentRecords)
+                    if (record != null && IsValidEnemy(record.enemy) && IsFalseKnight(record.enemy))
+                    { target = record.enemy; break; }
+            }
+            else
+            {
+                foreach (FightOpponentTargetRecord record in fightOpponentRecords)
+                    if (record != null && IsValidEnemy(record.enemy) && IsHornet(record.enemy))
+                    { hornet = record.enemy; target = selectedTarget; break; }
+            }
+            if (hornet == null || target == null) return;
             hornetLifestealTracker = hornet.GetComponent<HornetLifestealTracker>();
             if (hornetLifestealTracker == null)
                 hornetLifestealTracker = hornet.gameObject.AddComponent<HornetLifestealTracker>();
@@ -1860,12 +2070,48 @@ namespace EnemyFighting
             damageBridgeRecords.Clear();
         }
 
-        private sealed class MantisLordTargetRecord
+        private sealed class TargetActionRule
+        {
+            public readonly string actionType;
+            public readonly string fieldName;
+            public TargetActionRule(string actionType, string fieldName)
+            {
+                this.actionType = actionType;
+                this.fieldName = fieldName;
+            }
+        }
+
+        private sealed class BossTargetAdapter
+        {
+            public readonly string bossName;
+            public readonly string[] fsmNames;
+            public readonly TargetActionRule[] rules;
+            public BossTargetAdapter(string bossName, string[] fsmNames, TargetActionRule[] rules)
+            {
+                this.bossName = bossName;
+                this.fsmNames = fsmNames;
+                this.rules = rules;
+            }
+        }
+
+        private sealed class TargetVariableBinding
+        {
+            public object variable;
+            public GameObject originalTarget;
+            public string description;
+        }
+
+        private sealed class FighterTargetBindingSet
+        {
+            public HealthManager fighter;
+            public string adapterName;
+            public readonly List<TargetVariableBinding> bindings = new List<TargetVariableBinding>();
+        }
+
+        private sealed class FightOpponentTargetRecord
         {
             public HealthManager enemy;
-            public object targetVariable;
-            public GameObject originalTarget;
-            public PlayMakerFSM targetFsm;
+            public FighterTargetBindingSet targetBindings;
         }
 
         private sealed class DamageBridgeRecord
@@ -1885,30 +2131,22 @@ namespace EnemyFighting
             public float originalMagnitudeMultiplier;
         }
 
-        private bool ApplyFightTarget()
+                private bool ApplyFightTarget()
         {
-            if (fightFsm == null || opponentFightFsm == null
-                || fightOpponent == null || selectedTarget == null)
-                return false;
-
-            GameObject ignored;
-            PlayMakerFSM ignoredFsm;
-            HealthManager exposedHead = FindExposedFalseKnightHead(fightOpponent);
-            GameObject selectedTargetObject = fightOpponent.gameObject;
+            if (!fightTestActive || selectedTarget == null || selectedFighterBindings == null) return false;
+            HealthManager nearest = GetNearestFightOpponent();
+            if (nearest == null) return false;
+            fightOpponent = nearest;
+            GameObject targetObject = nearest.gameObject;
+            HealthManager exposedHead = FindExposedFalseKnightHead(nearest);
             if (exposedHead != null)
-            {
-                // Hornet can overshoot False Knight and end up on the opposite
-                // side from the exposed head. Give her a navigation point just
-                // outside the armor on her current side, at the head's height,
-                // so the AI does not path its dash through the body to reach it.
-                selectedTargetObject = GetFalseKnightHeadApproachTarget(
-                    selectedTarget, fightOpponent, exposedHead);
-            }
-            bool first = SetEnemyTarget(selectedTarget, selectedTargetObject,
-                ref fightTargetVariable, out ignored, out ignoredFsm);
-            bool second = SetEnemyTarget(fightOpponent, selectedTarget.gameObject,
-                ref opponentTargetVariable, out ignored, out ignoredFsm);
-            return first && second;
+                targetObject = GetFalseKnightHeadApproachTarget(selectedTarget, nearest, exposedHead);
+            bool allSet = SetTargetBindingSet(selectedFighterBindings, targetObject);
+            foreach (FightOpponentTargetRecord record in fightOpponentRecords)
+                if (record != null && IsValidEnemy(record.enemy)
+                    && !SetTargetBindingSet(record.targetBindings, selectedTarget.gameObject))
+                    allSet = false;
+            return allSet;
         }
 
         private GameObject GetFalseKnightHeadApproachTarget(
