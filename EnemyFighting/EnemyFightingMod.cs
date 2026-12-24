@@ -173,6 +173,24 @@ namespace EnemyFighting
             spectateVelocity = Vector3.zero;
         }
 
+        private void StartFreeCamera()
+        {
+            if (Camera.main == null)
+                return;
+
+            if (!spectateActive || spectateCamera == null || Camera.main != spectateCamera)
+            {
+                spectateCamera = Camera.main;
+                spectateOriginalPosition = spectateCamera.transform.position;
+                spectateOriginalZoom = spectateCamera.orthographicSize;
+                spectateZoom = spectateOriginalZoom;
+            }
+
+            spectateTarget = null;
+            spectateActive = true;
+            spectateVelocity = Vector3.zero;
+        }
+
         private void StopSpectating()
         {
             if (spectateCamera != null)
@@ -193,7 +211,7 @@ namespace EnemyFighting
             if (!spectateActive)
                 return;
 
-            if (!IsValidEnemy(spectateTarget))
+            if (spectateTarget != null && !IsValidEnemy(spectateTarget))
             {
                 StopSpectating();
                 return;
@@ -208,10 +226,36 @@ namespace EnemyFighting
             }
 
             Vector3 current = spectateCamera.transform.position;
-            Vector3 destination = new Vector3(spectateTarget.transform.position.x,
-                spectateTarget.transform.position.y, current.z);
-            spectateCamera.transform.position = Vector3.SmoothDamp(current, destination,
-                ref spectateVelocity, 0.12f, Mathf.Infinity, Time.unscaledDeltaTime);
+            if (spectateTarget != null)
+            {
+                Vector3 destination = new Vector3(spectateTarget.transform.position.x,
+                    spectateTarget.transform.position.y, current.z);
+                spectateCamera.transform.position = Vector3.SmoothDamp(current, destination,
+                    ref spectateVelocity, 0.12f, Mathf.Infinity, Time.unscaledDeltaTime);
+            }
+            else
+            {
+                float horizontal = 0f;
+                float vertical = 0f;
+                if (Input.GetKey(KeyCode.A) || Input.GetKey(KeyCode.LeftArrow)) horizontal -= 1f;
+                if (Input.GetKey(KeyCode.D) || Input.GetKey(KeyCode.RightArrow)) horizontal += 1f;
+                if (Input.GetKey(KeyCode.S) || Input.GetKey(KeyCode.DownArrow)) vertical -= 1f;
+                if (Input.GetKey(KeyCode.W) || Input.GetKey(KeyCode.UpArrow)) vertical += 1f;
+
+                Vector2 movement = new Vector2(horizontal, vertical);
+                if (movement.sqrMagnitude > 1f)
+                    movement.Normalize();
+
+                float moveSpeed = Input.GetKey(KeyCode.LeftShift)
+                    || Input.GetKey(KeyCode.RightShift) ? 18f : 8f;
+                current += new Vector3(movement.x, movement.y, 0f)
+                    * moveSpeed * Time.unscaledDeltaTime;
+                spectateCamera.transform.position = current;
+
+                float scroll = Input.GetAxis("Mouse ScrollWheel");
+                if (Mathf.Abs(scroll) > 0.001f)
+                    spectateZoom = Mathf.Clamp(spectateZoom - scroll * 4f, 2f, 16f);
+            }
 
             if (spectateCamera.orthographic)
                 spectateCamera.orthographicSize = Mathf.MoveTowards(
@@ -1907,18 +1951,21 @@ namespace EnemyFighting
             DrawFightTestControls();
 
             GUILayout.Label("Camera spectating:");
-            GUILayout.Label(spectateActive && spectateTarget != null
-                ? "Following: " + spectateTarget.gameObject.name
-                : "Not spectating");
+            GUILayout.Label(!spectateActive ? "Camera mode: Off"
+                : spectateTarget != null ? "Following: " + spectateTarget.gameObject.name
+                : "Free camera: WASD / arrow keys to move, Shift to move faster");
             GUILayout.BeginHorizontal();
-            if (GUILayout.Button("Zoom -", GUILayout.Width(75f)))
+            if (GUILayout.Button(spectateActive && spectateTarget == null
+                ? "Free Cam ON" : "Free Cam", GUILayout.Width(85f)))
+                StartFreeCamera();
+            if (GUILayout.Button("Zoom -", GUILayout.Width(65f)))
                 spectateZoom = Mathf.Clamp(spectateZoom + 1f, 2f, 16f);
-            if (GUILayout.Button("Zoom +", GUILayout.Width(75f)))
+            if (GUILayout.Button("Zoom +", GUILayout.Width(65f)))
                 spectateZoom = Mathf.Clamp(spectateZoom - 1f, 2f, 16f);
-            if (GUILayout.Button("Reset Zoom", GUILayout.Width(90f)) && spectateActive
+            if (GUILayout.Button("Reset Zoom", GUILayout.Width(85f)) && spectateActive
                 && spectateCamera != null)
                 spectateZoom = spectateOriginalZoom;
-            if (GUILayout.Button("Stop Watching", GUILayout.Width(110f)))
+            if (GUILayout.Button("Exit Camera", GUILayout.Width(90f)))
                 StopSpectating();
             GUILayout.EndHorizontal();
             GUILayout.Label("FSM inspector:");
