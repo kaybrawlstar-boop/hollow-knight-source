@@ -2325,6 +2325,18 @@ namespace EnemyFighting
             }
             GUILayout.EndScrollView();
 
+            GUILayout.BeginHorizontal();
+            if (GUILayout.Button("Copy ALL FSMs"))
+            {
+                if (selectedTarget != null && IsValidEnemy(selectedTarget))
+                {
+                    PlayMakerFSM[] exportFsms = selectedTarget.GetComponentsInChildren<PlayMakerFSM>(true);
+                    bool[] exportAll = new bool[exportFsms.Length];
+                    for (int i = 0; i < exportAll.Length; i++)
+                        exportAll[i] = true;
+                    CopySelectedEnemyFsmData(exportAll);
+                }
+            }
             if (GUILayout.Button("Choose FSMs to Copy"))
             {
                 showFsmExportPicker = true;
@@ -2334,6 +2346,7 @@ namespace EnemyFighting
                     : new PlayMakerFSM[0];
                 fsmExportSelection = new bool[exportFsms.Length];
             }
+            GUILayout.EndHorizontal();
 
             DrawExportPicker();
 
