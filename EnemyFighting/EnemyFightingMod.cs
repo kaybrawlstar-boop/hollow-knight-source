@@ -2963,10 +2963,12 @@ namespace EnemyFighting
             if (damageBridge == null)
                 return;
 
-            // False Knight's separate Head health manager is vulnerable while the
-            // boss is down. Keep the boosted damage only for that window.
-            bool headExposed = EnemyDebugOverlay.FindExposedFalseKnightTarget(damageTarget) != null;
-            int damage = headExposed ? Mathf.Max(balancedDamage, 24) : balancedDamage;
+            // The False Knight root is the real attack target during Opened/Hit.
+            // Keep boosted damage active for the full exposed-window FSM sequence.
+            bool falseKnightExposed =
+                EnemyDebugOverlay.FindExposedFalseKnightTarget(damageTarget) != null;
+            int damage = falseKnightExposed
+                ? Mathf.Max(balancedDamage, 24) : balancedDamage;
 
             // The shockwave's existing collider remains untouched. Its damage is
             // suppressed while Hornet is airborne, then restored on landing.
