@@ -51,6 +51,8 @@ namespace EnemyFighting
         private PlayMakerFSM fightFsm;
         private object fightTargetVariable;
         private object opponentTargetVariable;
+        private GameObject falseKnightHeadApproachTarget;
+        private HealthManager falseKnightHeadApproachOwner;
         private GameObject originalOpponentFightTarget;
         private PlayMakerFSM opponentFightFsm;
         private bool fightTestActive;
@@ -1407,8 +1409,16 @@ namespace EnemyFighting
             GameObject ignored;
             PlayMakerFSM ignoredFsm;
             HealthManager exposedHead = FindExposedFalseKnightHead(fightOpponent);
-            GameObject selectedTargetObject = exposedHead != null
-                ? exposedHead.gameObject : fightOpponent.gameObject;
+            GameObject selectedTargetObject = fightOpponent.gameObject;
+            if (exposedHead != null)
+            {
+                // Hornet can overshoot False Knight and end up on the opposite
+                // side from the exposed head. Give her a navigation point just
+                // outside the armor on her current side, at the head's height,
+                // so the AI does not path its dash through the body to reach it.
+                selectedTargetObject = GetFalseKnightHeadApproachTarget(
+                    selectedTarget, fightOpponent, exposedHead);
+            }
             bool first = SetEnemyTarget(selectedTarget, selectedTargetObject,
                 ref fightTargetVariable, out ignored, out ignoredFsm);
             bool second = SetEnemyTarget(fightOpponent, selectedTarget.gameObject,
@@ -1416,8 +1426,71 @@ namespace EnemyFighting
             return first && second;
         }
 
+        private GameObject GetFalseKnightHeadApproachTarget(
+            HealthManager attacker, HealthManager falseKnight, HealthManager head)
+        {
+            if (attacker == null || falseKnight == null || head == null)
+                return head != null ? head.gameObject : falseKnight.gameObject;
+
+            if (falseKnightHeadApproachTarget == null
+                || falseKnightHeadApproachOwner != falseKnight)
+            {
+                ClearFalseKnightHeadApproachTarget();
+                falseKnightHeadApproachTarget =
+                    new GameObject("EnemyFighting_FalseKnightHeadApproachTarget");
+                falseKnightHeadApproachTarget.transform.SetParent(falseKnight.transform, true);
+                falseKnightHeadApproachOwner = falseKnight;
+            }
+
+            Collider2D[] colliders = falseKnight.GetComponentsInChildren<Collider2D>(true);
+            Bounds bodyBounds = new Bounds(falseKnight.transform.position, new Vector3(2f, 1f, 0.1f));
+            bool foundBodyCollider = false;
+            foreach (Collider2D collider in colliders)
+            {
+                if (collider == null || !collider.enabled || !collider.gameObject.activeInHierarchy)
+                    continue;
+
+                HealthManager colliderOwner = collider.GetComponent<HealthManager>();
+                if (colliderOwner == null)
+                    colliderOwner = collider.GetComponentInParent<HealthManager>();
+                if (colliderOwner != falseKnight)
+                    continue;
+
+                if (!foundBodyCollider)
+                {
+                    bodyBounds = collider.bounds;
+                    foundBodyCollider = true;
+                }
+                else
+                {
+                    bodyBounds.Encapsulate(collider.bounds);
+                }
+            }
+
+            float side = attacker.transform.position.x >= bodyBounds.center.x ? 1f : -1f;
+            float sideOffset = Mathf.Max(0.3f, bodyBounds.size.x * 0.08f);
+            float approachX = side > 0f
+                ? bodyBounds.max.x + sideOffset
+                : bodyBounds.min.x - sideOffset;
+            Vector3 approachPosition = new Vector3(
+                approachX, head.transform.position.y, falseKnight.transform.position.z);
+            falseKnightHeadApproachTarget.transform.position = approachPosition;
+
+            return falseKnightHeadApproachTarget;
+        }
+
+        private void ClearFalseKnightHeadApproachTarget()
+        {
+            if (falseKnightHeadApproachTarget != null)
+                UnityEngine.Object.Destroy(falseKnightHeadApproachTarget);
+
+            falseKnightHeadApproachTarget = null;
+            falseKnightHeadApproachOwner = null;
+        }
+
         private void StopFightTest()
         {
+            ClearFalseKnightHeadApproachTarget();
             if (fightTestActive)
             {
                 GameObject ignored;
