@@ -788,16 +788,23 @@ namespace EnemyFighting
                 AttackTypes originalAttackType = created ? AttackTypes.Generic : damage.attackType;
                 bool originalIgnoreInvuln = created ? true : damage.ignoreInvuln;
                 float originalMagnitudeMultiplier = created ? 1f : damage.magnitudeMult;
-                int balancedDamage = GetBalancedAttackDamage(source, source.gameObject);
+                HealthManager damageOwner = enemyRoot.GetComponent<HealthManager>();
+                int balancedDamage = GetBalancedAttackDamage(
+                    source, source.gameObject, damageOwner, damageTarget);
+                bool repeatedShockwave = IsFalseKnightShockwave(
+                    damageOwner, source, source.gameObject);
 
                 damage.attackType = AttackTypes.Generic;
                 damage.damageDealt = balancedDamage;
                 damage.ignoreInvuln = true;
                 damage.magnitudeMult = 1f;
-                // The custom probe owns contact timing. Leaving DamageEnemies active
-                // would hit every FixedUpdate and bypass the per-contact limit.
-                damage.enabled = true;
-                probe.enabled = false;
+                // False Knight's shockwave uses a tightly filtered contact probe so
+                // it can tick more than once without using its oversized native hitbox.
+                damage.enabled = !repeatedShockwave;
+                probe.enabled = repeatedShockwave;
+                if (repeatedShockwave)
+                    probe.Configure(damageTarget, source, damage, balancedDamage,
+                        damageBridgeDiagnostics, GetContactDamageInterval(source, source.gameObject));
                 DamageHeroEnemyMirror mirror = source.GetComponent<DamageHeroEnemyMirror>();
                 if (mirror == null)
                     mirror = source.gameObject.AddComponent<DamageHeroEnemyMirror>();
@@ -806,7 +813,10 @@ namespace EnemyFighting
                 damageBridgeDiagnostics.Add("BRIDGE INSTALLED: " + sourcePath
                     + " | DamageEnemies=" + (created ? "created" : "reused")
                     + " | stock DamageEnemies enabled=" + damage.enabled
-                    + " | native DamageEnemies contact handling"
+                    + (repeatedShockwave
+                        ? " | filtered repeated shockwave hits every "
+                            + GetContactDamageInterval(source, source.gameObject).ToString("0.00") + "s"
+                        : " | native DamageEnemies contact handling")
                     + " | stagger events use the normal game damage path"
                     + " | IgnoreInvulnerable=true"
                     + " | collider=" + sameObjectCollider.name
@@ -1077,15 +1087,21 @@ namespace EnemyFighting
             AttackTypes originalAttackType = createdDamage ? AttackTypes.Generic : damage.attackType;
             bool originalIgnoreInvuln = createdDamage ? true : damage.ignoreInvuln;
             float originalMagnitudeMultiplier = createdDamage ? 1f : damage.magnitudeMult;
-            int balancedDamage = GetBalancedAttackDamage(source, sourceCollider.gameObject);
+            int balancedDamage = GetBalancedAttackDamage(
+                source, sourceCollider.gameObject, damageOwner, damageTarget);
             float hitInterval = GetContactDamageInterval(source, sourceCollider.gameObject);
+            bool repeatedShockwave = IsFalseKnightShockwave(
+                damageOwner, source, sourceCollider.gameObject);
 
             damage.attackType = AttackTypes.Generic;
             damage.damageDealt = balancedDamage;
             damage.ignoreInvuln = true;
             damage.magnitudeMult = 1f;
-            damage.enabled = true;
-            probe.enabled = false;
+            damage.enabled = !repeatedShockwave;
+            probe.enabled = repeatedShockwave;
+            if (repeatedShockwave)
+                probe.Configure(damageTarget, source, damage, balancedDamage,
+                    damageBridgeDiagnostics, hitInterval);
             if (source != null)
             {
                 DamageHeroEnemyMirror mirror = bridgeObject.GetComponent<DamageHeroEnemyMirror>();
@@ -1102,9 +1118,10 @@ namespace EnemyFighting
                 + " | collider=L" + bridgeObject.layer
                 + (sourceCollider.isTrigger ? " trigger" : " solid")
                 + " | contact damage=" + balancedDamage
-                + " | native DamageEnemies contact handling"
-                + (path.ToLowerInvariant().Contains("shockwave wave")
-                    ? " | ground-level contact only (feet within 0.25 units of wave base)" : "")
+                + (repeatedShockwave
+                    ? " | filtered repeated shockwave hits every " + hitInterval.ToString("0.00")
+                        + "s | ground-level contact only"
+                    : " | native DamageEnemies contact handling")
                 + " | stock DamageEnemies enabled=" + damage.enabled
                 + " | IgnoreInvulnerable=true";
 
@@ -1128,26 +1145,76 @@ namespace EnemyFighting
             });
         }
 
-        private int GetBalancedAttackDamage(DamageHero source, GameObject attackObject)
+        private bool IsFalseKnight(HealthManager fighter)
+        {
+            if (fighter == null)
+                return false;
+
+            string fighterName = GetHierarchyPath(fighter.transform).ToLowerInvariant();
+            return fighterName.Contains("false knight") || fighterName.Contains("falsey");
+        }
+
+        private string GetAttackName(DamageHero source, GameObject attackObject)
         {
             string attackName = "";
             if (source != null)
                 attackName += GetHierarchyPath(source.transform) + " ";
             if (attackObject != null)
                 attackName += GetHierarchyPath(attackObject.transform);
-            attackName = attackName.ToLowerInvariant();
+            return attackName.ToLowerInvariant();
+        }
 
-            // Global enemy-vs-enemy damage increase: double every attack tier.
-            if (attackName.Contains("shockwave") || attackName.Contains("spike"))
-                return 8;
-            if (attackName.Contains("armour smash") || attackName.Contains("armor smash")
+        private bool IsFalseKnightShockwave(HealthManager damageOwner,
+            DamageHero source, GameObject attackObject)
+        {
+            return IsFalseKnight(damageOwner)
+                && GetAttackName(source, attackObject).Contains("shockwave");
+        }
+
+        private int GetBalancedAttackDamage(DamageHero source, GameObject attackObject,
+            HealthManager damageOwner, HealthManager damageTarget)
+        {
+            string attackName = GetAttackName(source, attackObject);
+            bool falseKnightAttacking = IsFalseKnight(damageOwner);
+            int damage;
+
+            if (falseKnightAttacking
+                && (attackName.Contains("shockwave") || attackName.Contains("spike")))
+            {
+                damage = 4;
+            }
+            else if (falseKnightAttacking
+                && (attackName.Contains("armour smash") || attackName.Contains("armor smash")
+                    || attackName.Contains("overhead slam")))
+            {
+                damage = 6;
+            }
+            else if (attackName.Contains("shockwave") || attackName.Contains("spike"))
+            {
+                damage = 8;
+            }
+            else if (attackName.Contains("armour smash") || attackName.Contains("armor smash")
                 || attackName.Contains("overhead slam"))
-                return 6;
-            if (attackName.Contains("sphere") || attackName.Contains("thread")
+            {
+                damage = 6;
+            }
+            else if (attackName.Contains("sphere") || attackName.Contains("thread")
                 || attackName.Contains("silk"))
-                return 4;
+            {
+                damage = 4;
+            }
+            else
+            {
+                damage = 2;
+            }
 
-            return 2;
+            // False Knight's armour reduces incoming damage from every opponent.
+            // Apply the multiplier to damage aimed at him, never to his own attacks.
+            if (damageTarget != null && damageTarget != damageOwner
+                && IsFalseKnight(damageTarget))
+                damage *= 3;
+
+            return damage;
         }
 
         private float GetContactDamageInterval(DamageHero source, GameObject attackObject)
@@ -2190,7 +2257,7 @@ namespace EnemyFighting
             balancedDamage = Mathf.Max(1, damageAmount);
             diagnostics = diagnosticLog;
             string attackPath = EnemyDebugOverlay.GetHierarchyPath(transform).ToLowerInvariant();
-            groundWaveOnly = attackPath.Contains("shockwave wave");
+            groundWaveOnly = attackPath.Contains("shockwave");
             lastGroundFootGap = float.MaxValue;
             targetColliders = target != null
                 ? target.GetComponentsInChildren<Collider2D>(true)
