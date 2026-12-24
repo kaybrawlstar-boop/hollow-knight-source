@@ -1239,10 +1239,10 @@ namespace EnemyFighting
 
                 string sourcePath = GetHierarchyPath(source.transform);
                 Collider2D sameObjectCollider = source.GetComponent<Collider2D>();
-                if (IsCombatSensorCollider(sameObjectCollider))
+                if (!IsDamageBridgeAttackCollider(sameObjectCollider))
                 {
                     damageBridgeDiagnostics.Add("BRIDGE SKIPPED: " + sourcePath
-                        + " | reason=movement/range sensor, not an attack hitbox");
+                        + " | reason=body/state/sensor collider; not a dedicated attack hitbox");
                     continue;
                 }
                 Collider2D parentCollider = source.GetComponentInParent<Collider2D>();
@@ -1300,7 +1300,7 @@ namespace EnemyFighting
                     source, source.gameObject, damageOwner, damageTarget);
                 damage.attackType = AttackTypes.Generic;
                 damage.damageDealt = balancedDamage;
-                damage.ignoreInvuln = true;
+                damage.ignoreInvuln = false;
                 damage.magnitudeMult = 1f;
                 // Keep all attacks on the native DamageEnemies path. Do not install
                 // a custom repeating shockwave hitbox: its bounds are not trustworthy.
@@ -1563,8 +1563,11 @@ namespace EnemyFighting
                 if ((belongsToSelected || belongsToOpponent) && c.GetComponent<DamageBridgeContactProbe>() != null) continue;
 
                 string objectName = c.gameObject.name;
-                bool looksLikeAttack = objectName.IndexOf("(Clone)", StringComparison.OrdinalIgnoreCase) >= 0
-                    || objectName.IndexOf("Shockwave", StringComparison.OrdinalIgnoreCase) >= 0 || fallback || dh != null;
+                bool looksLikeAttack = (IsDamageBridgeAttackCollider(c) || fallback)
+                    && (objectName.IndexOf("(Clone)", StringComparison.OrdinalIgnoreCase) >= 0
+                        || objectName.IndexOf("Shockwave", StringComparison.OrdinalIgnoreCase) >= 0
+                        || fallback || dh != null || c.gameObject.layer == 17
+                        || c.gameObject.layer == 22);
                 if (!looksLikeAttack) continue;
 
                 float ownerDistance;
@@ -1611,7 +1614,8 @@ namespace EnemyFighting
             HealthManager damageOwner, HealthManager damageTarget)
         {
             if (sourceCollider == null || damageOwner == null || damageTarget == null
-                || IsCombatSensorCollider(sourceCollider))
+                || (!IsDamageBridgeAttackCollider(sourceCollider)
+                    && !IsSupportedDamageFallbackAttack(sourceCollider)))
                 return;
 
             IgnoreOwnerCollisionPairs(sourceCollider, damageOwner);
@@ -1636,13 +1640,10 @@ namespace EnemyFighting
             float hitInterval = GetContactDamageInterval(source, sourceCollider.gameObject);
             damage.attackType = AttackTypes.Generic;
             damage.damageDealt = balancedDamage;
-            string attackPath = GetHierarchyPath(sourceCollider.transform).ToLowerInvariant();
-            bool singleImpactDash = attackPath.Contains("hit adash")
-                || attackPath.Contains("hit gdash");
-            // Dash hitboxes stay active across several physics frames. Bypassing
-            // enemy invulnerability made one dash apply the same hit repeatedly.
-            // Let dash strikes respect the normal hit-invulnerability window.
-            damage.ignoreInvuln = !singleImpactDash;
+            // Keep HealthManager's normal post-hit cooldown for every attack.
+            // DamageEnemies otherwise re-hits every overlapping collider every
+            // physics tick when IgnoreInvulnerable is true.
+            damage.ignoreInvuln = false;
             damage.magnitudeMult = 1f;
             // Spawned attacks also stay on the native bridge. No custom shockwave
             // repeat collider is allowed to apply damage outside the game's hitbox.
@@ -1687,6 +1688,19 @@ namespace EnemyFighting
                 originalMagnitudeMultiplier = originalMagnitudeMultiplier,
                 originalProbeEnabled = originalProbeEnabled
             });
+        }
+
+        internal static bool IsDamageBridgeAttackCollider(Collider2D collider)
+        {
+            if (collider == null || IsCombatSensorCollider(collider))
+                return false;
+
+            int layer = collider.gameObject.layer;
+            if (layer == 17 || layer == 22)
+                return true;
+
+            string path = GetHierarchyPath(collider.transform).ToLowerInvariant();
+            return collider.isTrigger && path.Contains("dstab damage");
         }
 
         internal static bool IsCombatSensorCollider(Collider2D collider)
@@ -2609,10 +2623,12 @@ namespace EnemyFighting
 
         private static bool IsAttackCollider(Collider2D collider)
         {
-            if (collider == null || EnemyDebugOverlay.IsCombatSensorCollider(collider))
+            if (collider == null)
                 return false;
-            if (collider.GetComponent<DamageHero>() != null
-                || collider.GetComponent<DamageEnemies>() != null)
+            if (EnemyDebugOverlay.IsDamageBridgeAttackCollider(collider))
+                return true;
+            if (collider.GetComponent<DamageEnemies>() != null
+                && (collider.gameObject.layer == 17 || collider.gameObject.layer == 22))
                 return true;
 
             string colliderName = collider.gameObject.name;
