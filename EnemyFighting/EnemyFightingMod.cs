@@ -50,9 +50,6 @@ namespace EnemyFighting
         private HealthManager fightOpponent;
         private HealthManager activeFalseKnightHeadTarget;
         private HealthManager activeFalseKnightHeadOwner;
-        private GameObject falseKnightHeadApproachTarget;
-        private HealthManager falseKnightHeadApproachOwner;
-        private float falseKnightHeadApproachSide = 1f;
         private FighterTargetBindingSet selectedFighterBindings;
         private readonly List<HealthManager> selectedOpponents = new List<HealthManager>();
         private readonly List<FightOpponentTargetRecord> fightOpponentRecords = new List<FightOpponentTargetRecord>();
@@ -1009,78 +1006,6 @@ namespace EnemyFighting
 
             activeFalseKnightHeadOwner = null;
             activeFalseKnightHeadTarget = null;
-            ClearFalseKnightHeadApproachTarget();
-        }
-
-        private GameObject GetFalseKnightHeadApproachTarget(
-            HealthManager attacker, HealthManager falseKnight, HealthManager head)
-        {
-            if (attacker == null || falseKnight == null || head == null)
-                return head != null ? head.gameObject :
-                    (falseKnight != null ? falseKnight.gameObject : null);
-
-            Collider2D[] colliders = falseKnight.GetComponentsInChildren<Collider2D>(true);
-            Bounds bodyBounds = new Bounds(falseKnight.transform.position,
-                new Vector3(2f, 1f, 0.1f));
-            bool foundBodyCollider = false;
-
-            foreach (Collider2D collider in colliders)
-            {
-                if (collider == null || !collider.enabled || !collider.gameObject.activeInHierarchy)
-                    continue;
-
-                HealthManager colliderOwner = collider.GetComponent<HealthManager>();
-                if (colliderOwner == null)
-                    colliderOwner = collider.GetComponentInParent<HealthManager>();
-                if (colliderOwner != falseKnight)
-                    continue;
-
-                if (!foundBodyCollider)
-                {
-                    bodyBounds = collider.bounds;
-                    foundBodyCollider = true;
-                }
-                else
-                {
-                    bodyBounds.Encapsulate(collider.bounds);
-                }
-            }
-
-            if (falseKnightHeadApproachTarget == null
-                || falseKnightHeadApproachOwner != falseKnight)
-            {
-                ClearFalseKnightHeadApproachTarget();
-                falseKnightHeadApproachTarget =
-                    new GameObject("EnemyFighting_FalseKnightHeadApproachTarget");
-                falseKnightHeadApproachTarget.transform.SetParent(falseKnight.transform, true);
-                falseKnightHeadApproachOwner = falseKnight;
-
-                // Latch the attacker's side once when the stagger starts. Recomputing
-                // this every frame lets an overshoot flip the target across the boss.
-                falseKnightHeadApproachSide =
-                    attacker.transform.position.x >= bodyBounds.center.x ? 1f : -1f;
-            }
-
-            float sideOffset = Mathf.Max(0.2f, bodyBounds.size.x * 0.06f);
-            float approachX = falseKnightHeadApproachSide > 0f
-                ? bodyBounds.max.x + sideOffset
-                : bodyBounds.min.x - sideOffset;
-
-            // The approach point follows the Head's actual floor height while
-            // staying just outside the armor, so Hornet approaches the exposed head
-            // instead of dashing through the body to its center.
-            falseKnightHeadApproachTarget.transform.position = new Vector3(
-                approachX, head.transform.position.y, falseKnight.transform.position.z);
-            return falseKnightHeadApproachTarget;
-        }
-
-        private void ClearFalseKnightHeadApproachTarget()
-        {
-            if (falseKnightHeadApproachTarget != null)
-                UnityEngine.Object.Destroy(falseKnightHeadApproachTarget);
-
-            falseKnightHeadApproachTarget = null;
-            falseKnightHeadApproachOwner = null;
         }
 
         private HealthManager FindOpponentForTransform(Transform candidate)
@@ -1460,6 +1385,42 @@ namespace EnemyFighting
             }
 
             string path = GetHierarchyPath(t).ToLowerInvariant();
+            bool bossAttackTagged = false;
+            try
+            {
+                bossAttackTagged = sourceCollider.CompareTag("Boss Attack");
+            }
+            catch
+            {
+                // A missing custom tag should not break attack-owner resolution.
+            }
+
+            bool looksLikeBarbTrap = bossAttackTagged || path.Contains("barb")
+                || path.Contains("needle") || path.Contains("trap");
+            if (looksLikeBarbTrap)
+            {
+                // Sentinel creates its barbs during this exact FSM state. Prefer
+                // that source over proximity, which can incorrectly assign a trap
+                // to the opponent when they walk near a stationary barb.
+                if (IsSentinelHornet(selectedTarget)
+                    && FighterHasFsmState(selectedTarget, "Control", "Barb Throw"))
+                {
+                    ownerDistance = Vector2.Distance(t.position, selectedTarget.transform.position);
+                    return selectedTarget;
+                }
+
+                foreach (FightOpponentTargetRecord record in fightOpponentRecords)
+                {
+                    if (record != null && IsValidEnemy(record.enemy)
+                        && IsSentinelHornet(record.enemy)
+                        && FighterHasFsmState(record.enemy, "Control", "Barb Throw"))
+                    {
+                        ownerDistance = Vector2.Distance(t.position, record.enemy.transform.position);
+                        return record.enemy;
+                    }
+                }
+            }
+
             if (path.Contains("shockwave wave"))
             {
                 if (FighterHasFsmState(selectedTarget, "FalseyControl", "S Attack Recover"))
@@ -1732,14 +1693,19 @@ namespace EnemyFighting
             return false;
         }
 
-        private void SuppressSentinelRunAway(HealthManager fighter)
+        private static bool IsSentinelHornet(HealthManager fighter)
         {
             if (fighter == null)
-                return;
+                return false;
 
             string path = GetHierarchyPath(fighter.transform);
-            if (path.IndexOf("Hornet", StringComparison.OrdinalIgnoreCase) < 0
-                || path.IndexOf("Sentinel", StringComparison.OrdinalIgnoreCase) < 0)
+            return path.IndexOf("Hornet", StringComparison.OrdinalIgnoreCase) >= 0
+                && path.IndexOf("Sentinel", StringComparison.OrdinalIgnoreCase) >= 0;
+        }
+
+        private void SuppressSentinelRunAway(HealthManager fighter)
+        {
+            if (!IsSentinelHornet(fighter))
                 return;
 
             // Sentinel has a dedicated child trigger named "Run Away Check".
@@ -2165,8 +2131,12 @@ namespace EnemyFighting
             fightOpponent = nearest;
             GameObject targetObject = nearest.gameObject;
             if (activeFalseKnightHeadOwner == nearest && activeFalseKnightHeadTarget != null)
-                targetObject = GetFalseKnightHeadApproachTarget(
-                    selectedTarget, nearest, activeFalseKnightHeadTarget);
+            {
+                // Use the live Head transform directly. It moves from the armor to
+                // the floor during knockdown, so all target-facing and aiming actions
+                // follow the real exposed location rather than a fixed body position.
+                targetObject = activeFalseKnightHeadTarget.gameObject;
+            }
 
             bool allSet = SetTargetBindingSet(selectedFighterBindings, targetObject);
             foreach (FightOpponentTargetRecord record in fightOpponentRecords)
