@@ -1159,9 +1159,13 @@ namespace EnemyFighting
                 PlayMakerFSM[] fsms = child.GetComponentsInChildren<PlayMakerFSM>(true);
                 foreach (PlayMakerFSM fsm in fsms)
                 {
-                    if (fsm != null
-                        && string.Equals(fsm.FsmName, "Health Check", StringComparison.OrdinalIgnoreCase)
-                        && string.Equals(fsm.ActiveStateName, "State 1", StringComparison.OrdinalIgnoreCase))
+                    if (fsm == null || !string.Equals(fsm.FsmName, "Health Check",
+                        StringComparison.OrdinalIgnoreCase))
+                        continue;
+
+                    object fsmData = ReadMember(fsm, "Fsm", "fsm");
+                    if (string.Equals(GetCurrentState(fsmData), "State 1",
+                        StringComparison.OrdinalIgnoreCase))
                         return child;
                 }
             }
