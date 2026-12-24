@@ -1,0 +1,3134 @@
+Enemy Fighting FSM dump
+Enemy: [Architect] Uumuu (c25ff7cc)
+Health: 350
+
+FSM 1/5: Mega Jellyfish | Object: [Architect] Uumuu (c25ff7cc)
+  Current state: Start
+  State: Init
+    - NextFrameEvent
+      sendEvent: FsmEvent = FINISHED
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - FindGameObject
+      objectName: FsmString = 
+      withTag: FsmString = Boss Attack
+      store: FsmGameObject = [Architect] Uumuu (c25ff7cc) Multizaps (GameObject)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - FindChild
+      gameObject: <FsmOwnerDefault>
+      childName: FsmString = Pattern 1
+      storeResult: FsmGameObject = Pattern 1 (GameObject)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - FindChild
+      gameObject: <FsmOwnerDefault>
+      childName: FsmString = Pattern 2
+      storeResult: FsmGameObject = Pattern 2 (GameObject)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - FindChild
+      gameObject: <FsmOwnerDefault>
+      childName: FsmString = Pt Wound
+      storeResult: FsmGameObject = Pt Wound (GameObject)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - FindChild
+      gameObject: <FsmOwnerDefault>
+      childName: FsmString = Strike Nail
+      storeResult: <FsmGameObject>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - FindChild
+      gameObject: <FsmOwnerDefault>
+      childName: FsmString = White Flash
+      storeResult: FsmGameObject = White Flash (GameObject)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - FindChild
+      gameObject: <FsmOwnerDefault>
+      childName: FsmString = Pt Spore
+      storeResult: FsmGameObject = Pt Spore (GameObject)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - FindChild
+      gameObject: <FsmOwnerDefault>
+      childName: FsmString = Pt Bub
+      storeResult: FsmGameObject = Pt Bub (GameObject)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - FindChild
+      gameObject: <FsmOwnerDefault>
+      childName: FsmString = Pt Steam
+      storeResult: FsmGameObject = Pt Steam (GameObject)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - FindChild
+      gameObject: <FsmOwnerDefault>
+      childName: FsmString = Emerge Spore
+      storeResult: FsmGameObject = Emerge Spore (GameObject)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - FindChild
+      gameObject: <FsmOwnerDefault>
+      childName: FsmString = Entry Sprite
+      storeResult: FsmGameObject = Entry Sprite (GameObject)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - GetOwner
+      storeGameObject: FsmGameObject = [Architect] Uumuu (c25ff7cc) (GameObject)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+  State: Idle
+    - ChaseObjectV2
+      gameObject: <FsmOwnerDefault>
+      target: FsmGameObject = Knight (GameObject)
+      speedMax: FsmFloat = 4
+      accelerationForce: FsmFloat = 3
+      offsetX: FsmFloat = 0
+      offsetY: FsmFloat = 0
+      self: null
+      rb2d: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Idle
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - WaitRandom
+      timeMin: FsmFloat = 1.5
+      timeMax: FsmFloat = 2
+      finishEvent: FsmEvent = ATTACK
+      realTime: False
+      time: 0
+      startTime: 0
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Idle
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Attack Antic
+    - Tk2dPlayAnimation
+      gameObject: <FsmOwnerDefault>
+      animLibName: FsmString = 
+      clipName: FsmString = Attack
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Attack Antic
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetAudioClip
+      gameObject: <FsmOwnerDefault>
+      audioClip: FsmObject = uumuu_is_zapping (AudioClip)
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Attack Antic
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AudioPlaySimple
+      gameObject: <FsmOwnerDefault>
+      volume: FsmFloat = 1
+      oneShotClip: <FsmObject>
+      audio: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Attack Antic
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - ChaseObjectV2
+      gameObject: <FsmOwnerDefault>
+      target: FsmGameObject = Knight (GameObject)
+      speedMax: FsmFloat = 3
+      accelerationForce: FsmFloat = 3
+      offsetX: FsmFloat = 0
+      offsetY: FsmFloat = 0
+      self: null
+      rb2d: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Attack Antic
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Wait
+      time: FsmFloat = 0.5
+      finishEvent: FsmEvent = FINISHED
+      realTime: False
+      startTime: 0
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Attack Antic
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - PlayParticleEmitter
+      gameObject: <FsmOwnerDefault>
+      emit: FsmInt = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Attack Antic
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Zapping
+    - Wait
+      time: FsmFloat = 0.5
+      finishEvent: FsmEvent = FINISHED
+      realTime: False
+      startTime: 0
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Zapping
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - DecelerateV2
+      gameObject: <FsmOwnerDefault>
+      deceleration: FsmFloat = 0.85
+      rb2d: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Zapping
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Gen
+    - IntAdd
+      intVariable: FsmInt = 0
+      add: FsmInt = 1
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Gen
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - IntCompare
+      integer1: FsmInt = 0
+      integer2: FsmInt = 8
+      equal: null
+      lessThan: null
+      greaterThan: FsmEvent = END
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Gen
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SpawnObjectFromGlobalPool
+      gameObject: FsmGameObject = Mega Jelly Zap (GameObject)
+      spawnPoint: FsmGameObject = Knight (GameObject)
+      position: FsmVector3 = <Vector3>
+      rotation: FsmVector3 = <Vector3>
+      storeObject: <FsmGameObject>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Gen
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Choice
+    - SetIntValue
+      intVariable: FsmInt = 0
+      intValue: FsmInt = 0
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Choice
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetBoolValue
+      boolVariable: FsmBool = False
+      boolValue: FsmBool = False
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Choice
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendRandomEventV3
+      events: <FsmEvent[]>
+      weights: <FsmFloat[]>
+      trackingInts: <FsmInt[]>
+      eventMax: <FsmInt[]>
+      trackingIntsMissed: <FsmInt[]>
+      missedMax: <FsmInt[]>
+      loops: 0
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Choice
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Attack Recover
+    - Tk2dPlayAnimation
+      gameObject: <FsmOwnerDefault>
+      animLibName: FsmString = 
+      clipName: FsmString = Recover
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Attack Recover
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetAudioClip
+      gameObject: <FsmOwnerDefault>
+      audioClip: FsmObject = uumuu_loop (AudioClip)
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Attack Recover
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AudioPlaySimple
+      gameObject: <FsmOwnerDefault>
+      volume: FsmFloat = 1
+      oneShotClip: <FsmObject>
+      audio: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Attack Recover
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - StopParticleEmitter
+      gameObject: <FsmOwnerDefault>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Attack Recover
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Wait
+      time: FsmFloat = 1
+      finishEvent: FsmEvent = FINISHED
+      realTime: False
+      startTime: 0
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Attack Recover
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: First?
+    - SetFsmFloat
+      gameObject: <FsmOwnerDefault>
+      fsmName: FsmString = Control
+      variableName: FsmString = Antic Time
+      setValue: FsmFloat = 0.65
+      everyFrame: False
+      goLastFrame: null
+      fsmNameLastFrame: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = First?
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - BoolTest
+      boolVariable: FsmBool = False
+      isTrue: FsmEvent = FINISHED
+      isFalse: null
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = First?
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetBoolValue
+      boolVariable: FsmBool = False
+      boolValue: FsmBool = True
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = First?
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetFsmFloat
+      gameObject: <FsmOwnerDefault>
+      fsmName: FsmString = Control
+      variableName: FsmString = Antic Time
+      setValue: FsmFloat = 1
+      everyFrame: False
+      goLastFrame: null
+      fsmNameLastFrame: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = First?
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Wait
+      time: FsmFloat = 0.5
+      finishEvent: FsmEvent = FINISHED
+      realTime: False
+      startTime: 0
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = First?
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Multizap
+    - AudioPlayerOneShotSingle
+      audioPlayer: FsmGameObject = Audio Player Actor (GameObject)
+      spawnPoint: FsmGameObject = Knight (GameObject)
+      audioClip: FsmObject = zap_bug (AudioClip)
+      pitchMin: FsmFloat = 1
+      pitchMax: FsmFloat = 1
+      volume: FsmFloat = 1.5
+      delay: FsmFloat = 0
+      storePlayer: <FsmGameObject>
+      audio: null
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Multizap
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - ActivateAllChildren
+      gameObject: <FsmGameObject>
+      activate: True
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Multizap
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Wait
+      time: FsmFloat = 2
+      finishEvent: FsmEvent = FINISHED
+      realTime: False
+      startTime: 0
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Multizap
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - DecelerateV2
+      gameObject: <FsmOwnerDefault>
+      deceleration: FsmFloat = 0.85
+      rb2d: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Multizap
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Pattern Choice
+    - CustomFsmAction
+      method: <Action>
+      name: null
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Pattern Choice
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - GetRandomChild
+      gameObject: <FsmOwnerDefault>
+      storeResult: <FsmGameObject>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Pattern Choice
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Explode
+    - AudioPlayerOneShotSingle
+      audioPlayer: FsmGameObject = Audio Player Actor (GameObject)
+      spawnPoint: FsmGameObject = [Architect] Uumuu (c25ff7cc) (GameObject)
+      audioClip: FsmObject = uumuu_helper_slash (AudioClip)
+      pitchMin: FsmFloat = 1
+      pitchMax: FsmFloat = 1
+      volume: FsmFloat = 1
+      delay: FsmFloat = 0
+      storePlayer: <FsmGameObject>
+      audio: null
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Explode
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetAudioClip
+      gameObject: <FsmOwnerDefault>
+      audioClip: FsmObject = uumuu_loop (AudioClip)
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Explode
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AudioPlaySimple
+      gameObject: <FsmOwnerDefault>
+      volume: FsmFloat = 1
+      oneShotClip: <FsmObject>
+      audio: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Explode
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AudioPlaySimple
+      gameObject: <FsmOwnerDefault>
+      volume: FsmFloat = 1
+      oneShotClip: FsmObject = uumuu_wounded (AudioClip)
+      audio: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Explode
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendEventByName
+      eventTarget: <FsmEventTarget>
+      sendEvent: FsmString = AverageShake
+      delay: FsmFloat = 0
+      everyFrame: False
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Explode
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Tk2dPlayAnimation
+      gameObject: <FsmOwnerDefault>
+      animLibName: FsmString = 
+      clipName: FsmString = Wound
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Explode
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - DecelerateV2
+      gameObject: <FsmOwnerDefault>
+      deceleration: FsmFloat = 0.85
+      rb2d: null
+      name: 
+      enabled: False
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Explode
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetInvincible
+      target: <FsmOwnerDefault>
+      Invincible: FsmBool = False
+      InvincibleFromDirection: FsmInt = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Explode
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - DestroyComponent
+      gameObject: <FsmOwnerDefault>
+      component: FsmString = BounceShroom
+      aComponent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Explode
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetCircleCollider
+      gameObject: <FsmOwnerDefault>
+      active: FsmBool = False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Explode
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - PlayParticleEmitter
+      gameObject: <FsmOwnerDefault>
+      emit: FsmInt = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Explode
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - ActivateGameObject
+      gameObject: <FsmOwnerDefault>
+      activate: FsmBool = True
+      recursive: FsmBool = False
+      resetOnExit: False
+      everyFrame: False
+      activatedGameObject: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Explode
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - ActivateGameObject
+      gameObject: <FsmOwnerDefault>
+      activate: FsmBool = True
+      recursive: FsmBool = False
+      resetOnExit: False
+      everyFrame: False
+      activatedGameObject: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Explode
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Wounded
+    - SetAudioPitch
+      gameObject: <FsmOwnerDefault>
+      pitch: FsmFloat = 1.5
+      everyFrame: False
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Wounded
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - ChaseObjectV2
+      gameObject: <FsmOwnerDefault>
+      target: FsmGameObject = Knight (GameObject)
+      speedMax: FsmFloat = 2
+      accelerationForce: FsmFloat = -1
+      offsetX: FsmFloat = 0
+      offsetY: FsmFloat = 0
+      self: null
+      rb2d: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Wounded
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Wait
+      time: FsmFloat = 3.5
+      finishEvent: FsmEvent = FINISHED
+      realTime: False
+      startTime: 0
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Wounded
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetRecoilSpeed
+      target: <FsmOwnerDefault>
+      newRecoilSpeed: FsmFloat = 15
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Wounded
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Recover Antic
+    - DecelerateV2
+      gameObject: <FsmOwnerDefault>
+      deceleration: FsmFloat = 0.85
+      rb2d: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Recover Antic
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Tk2dPlayAnimation
+      gameObject: <FsmOwnerDefault>
+      animLibName: FsmString = 
+      clipName: FsmString = Recover Antic
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Recover Antic
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - PlayParticleEmitter
+      gameObject: <FsmOwnerDefault>
+      emit: FsmInt = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Recover Antic
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Wait
+      time: FsmFloat = 0.75
+      finishEvent: FsmEvent = FINISHED
+      realTime: False
+      startTime: 0
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Recover Antic
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetAudioPitch
+      gameObject: <FsmOwnerDefault>
+      pitch: FsmFloat = 1
+      everyFrame: False
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Recover Antic
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AudioPlaySimple
+      gameObject: <FsmOwnerDefault>
+      volume: FsmFloat = 1
+      oneShotClip: FsmObject = uumuu_back_to_normal (AudioClip)
+      audio: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Recover Antic
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Recover
+    - Tk2dPlayAnimation
+      gameObject: <FsmOwnerDefault>
+      animLibName: FsmString = 
+      clipName: FsmString = Recover
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Recover
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetRecoilSpeed
+      target: <FsmOwnerDefault>
+      newRecoilSpeed: FsmFloat = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Recover
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetInvincible
+      target: <FsmOwnerDefault>
+      Invincible: FsmBool = True
+      InvincibleFromDirection: FsmInt = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Recover
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetCircleCollider
+      gameObject: <FsmOwnerDefault>
+      active: FsmBool = True
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Recover
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - PlayParticleEmitter
+      gameObject: <FsmOwnerDefault>
+      emit: FsmInt = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Recover
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Wait
+      time: FsmFloat = 0.5
+      finishEvent: FsmEvent = FINISHED
+      realTime: False
+      startTime: 0
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Recover
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - StopParticleEmitter
+      gameObject: <FsmOwnerDefault>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Recover
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AddComponent
+      gameObject: <FsmOwnerDefault>
+      component: FsmString = BounceShroom
+      storeComponent: <FsmObject>
+      removeOnExit: FsmBool = False
+      addedComponent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Recover
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Sleep
+    - CustomFsmAction
+      method: <Action>
+      name: null
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Sleep
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+  State: Wake Pause
+    - CustomFsmAction
+      method: <Action>
+      name: null
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Wake Pause
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - Wait
+      time: FsmFloat = 1
+      finishEvent: FsmEvent = FINISHED
+      realTime: False
+      startTime: 0
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Wake Pause
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Wake Rumble
+    - CustomFsmAction
+      method: <Action>
+      name: null
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Wake Rumble
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - AudioPlaySimple
+      gameObject: <FsmOwnerDefault>
+      volume: FsmFloat = 1
+      oneShotClip: <FsmObject>
+      audio: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Wake Rumble
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetFsmBool
+      gameObject: <FsmOwnerDefault>
+      fsmName: FsmString = CameraShake
+      variableName: FsmString = RumblingMed
+      setValue: FsmBool = True
+      everyFrame: False
+      goLastFrame: null
+      fsmNameLastFrame: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Wake Rumble
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - PlayParticleEmitter
+      gameObject: <FsmOwnerDefault>
+      emit: FsmInt = 0
+      name: 
+      enabled: False
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Wake Rumble
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - PlayParticleEmitter
+      gameObject: <FsmOwnerDefault>
+      emit: FsmInt = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Wake Rumble
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - PlayParticleEmitter
+      gameObject: <FsmOwnerDefault>
+      emit: FsmInt = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Wake Rumble
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Wait
+      time: FsmFloat = 3
+      finishEvent: FsmEvent = FINISHED
+      realTime: False
+      startTime: 0
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Wake Rumble
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Burst
+    - AudioStop
+      gameObject: <FsmOwnerDefault>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Burst
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - AudioPlaySimple
+      gameObject: <FsmOwnerDefault>
+      volume: FsmFloat = 1
+      oneShotClip: FsmObject = uumuu_appear (AudioClip)
+      audio: [Architect] Uumuu (c25ff7cc) (AudioSource)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Burst
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - iTweenMoveBy
+      gameObject: <FsmOwnerDefault>
+      id: FsmString = 
+      vector: FsmVector3 = <Vector3>
+      time: FsmFloat = 1
+      delay: FsmFloat = 0
+      speed: FsmFloat = 0
+      easeType: easeOutCubic
+      loopType: none
+      space: World
+      orientToPath: FsmBool = False
+      lookAtObject: <FsmGameObject>
+      lookAtVector: FsmVector3 = <Vector3>
+      lookTime: FsmFloat = 0
+      axis: none
+      startEvent: null
+      finishEvent: FsmEvent = FINISHED
+      realTime: FsmBool = False
+      stopOnExit: FsmBool = True
+      loopDontFinish: FsmBool = True
+      itweenEvents: <iTweenFSMEvents>
+      itweenType: move
+      itweenID: 352
+      name: 
+      enabled: True
+      isOpen: True
+      active: True
+      finished: False
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Burst
+      ... (additional fields omitted)
+    - SetCollider
+      gameObject: <FsmOwnerDefault>
+      active: FsmBool = True
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Burst
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - CustomFsmAction
+      method: <Action>
+      name: null
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Burst
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - SetCircleCollider
+      gameObject: <FsmOwnerDefault>
+      active: FsmBool = True
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Burst
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetFsmBool
+      gameObject: <FsmOwnerDefault>
+      fsmName: FsmString = CameraShake
+      variableName: FsmString = RumblingMed
+      setValue: FsmBool = False
+      everyFrame: False
+      goLastFrame: null
+      fsmNameLastFrame: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Burst
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendEventByName
+      eventTarget: <FsmEventTarget>
+      sendEvent: FsmString = BigShake
+      delay: FsmFloat = 0
+      everyFrame: False
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Burst
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - StopParticleEmitter
+      gameObject: <FsmOwnerDefault>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Burst
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - StopParticleEmitter
+      gameObject: <FsmOwnerDefault>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Burst
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - PlayParticleEmitter
+      gameObject: <FsmOwnerDefault>
+      emit: FsmInt = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Burst
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - PlayParticleEmitter
+      gameObject: <FsmOwnerDefault>
+      emit: FsmInt = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Burst
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Start
+    - SendEventByName
+      eventTarget: <FsmEventTarget>
+      sendEvent: FsmString = BATTLE STARTED
+      delay: FsmFloat = 0
+      everyFrame: False
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Start
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - SetAudioClip
+      gameObject: <FsmOwnerDefault>
+      audioClip: FsmObject = uumuu_loop (AudioClip)
+      cachedGameObject: [Architect] Uumuu (c25ff7cc) (GameObject)
+      component: [Architect] Uumuu (c25ff7cc) (AudioSource)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Start
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - AudioPlaySimple
+      gameObject: <FsmOwnerDefault>
+      volume: FsmFloat = 1
+      oneShotClip: <FsmObject>
+      audio: [Architect] Uumuu (c25ff7cc) (AudioSource)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Start
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - SetMeshRenderer
+      gameObject: <FsmOwnerDefault>
+      active: FsmBool = True
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Start
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - SetMeshRenderer
+      gameObject: <FsmOwnerDefault>
+      active: FsmBool = False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Start
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - Wait
+      time: FsmFloat = 1
+      finishEvent: FsmEvent = FINISHED
+      realTime: False
+      startTime: 1462.823
+      timer: 0.7910123
+      name: 
+      enabled: True
+      isOpen: True
+      active: True
+      finished: False
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Start
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - StopParticleEmitter
+      gameObject: <FsmOwnerDefault>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Start
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - SetGameObject
+      variable: FsmGameObject = Area Title (GameObject)
+      gameObject: FsmGameObject = Area Title (GameObject)
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Start
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - ActivateGameObject
+      gameObject: <FsmOwnerDefault>
+      activate: FsmBool = True
+      recursive: FsmBool = False
+      resetOnExit: False
+      everyFrame: False
+      activatedGameObject: Area Title (GameObject)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Start
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - SetFsmBool
+      gameObject: <FsmOwnerDefault>
+      fsmName: FsmString = 
+      variableName: FsmString = Visited
+      setValue: FsmBool = True
+      everyFrame: False
+      goLastFrame: Area Title (GameObject)
+      fsmNameLastFrame: 
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Start
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - SetFsmString
+      gameObject: <FsmOwnerDefault>
+      fsmName: FsmString = 
+      variableName: FsmString = Area Event
+      setValue: FsmString = MEGA_JELLY
+      everyFrame: False
+      goLastFrame: Area Title (GameObject)
+      fsmNameLastFrame: 
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Start
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+  State: Music
+    - GGCheckIfBossScene
+      bossSceneEvent: FsmEvent = FINISHED
+      regularSceneEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Music
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - TransitionToAudioSnapshot
+      snapshot: FsmObject = Normal (AudioMixerSnapshot)
+      transitionTime: FsmFloat = 0
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Music
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - ApplyMusicCue
+      musicCue: FsmObject = EnemyBattle (MusicCue)
+      delayTime: FsmFloat = 0
+      transitionTime: FsmFloat = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Music
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+  State: Roar
+    - Tk2dPlayAnimation
+      gameObject: <FsmOwnerDefault>
+      animLibName: FsmString = 
+      clipName: FsmString = Attack
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Roar
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Wait
+      time: FsmFloat = 1
+      finishEvent: FsmEvent = FINISHED
+      realTime: False
+      startTime: 0
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Roar
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - DecelerateV2
+      gameObject: <FsmOwnerDefault>
+      deceleration: FsmFloat = 0.85
+      rb2d: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Roar
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - CustomFsmAction
+      method: <Action>
+      name: null
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Roar
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendEventToRegister
+      eventName: FsmString = SPAWN
+      name: 
+      enabled: False
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Roar
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - CreateObject
+      gameObject: FsmGameObject = Roar Wave Emitter (GameObject)
+      spawnPoint: FsmGameObject = [Architect] Uumuu (c25ff7cc) (GameObject)
+      position: FsmVector3 = <Vector3>
+      rotation: FsmVector3 = <Vector3>
+      storeObject: <FsmGameObject>
+      networkInstantiate: FsmBool = False
+      networkGroup: FsmInt = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Roar
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetAudioClip
+      gameObject: <FsmOwnerDefault>
+      audioClip: FsmObject = uumuu_loop (AudioClip)
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Roar
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AudioPlaySimple
+      gameObject: <FsmOwnerDefault>
+      volume: FsmFloat = 1
+      oneShotClip: <FsmObject>
+      audio: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Roar
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AudioPlayerOneShotSingle
+      audioPlayer: FsmGameObject = Audio Player Actor (GameObject)
+      spawnPoint: FsmGameObject = [Architect] Uumuu (c25ff7cc) (GameObject)
+      audioClip: FsmObject = mega_laser_burst (AudioClip)
+      pitchMin: FsmFloat = 1
+      pitchMax: FsmFloat = 1
+      volume: FsmFloat = 1
+      delay: FsmFloat = 0
+      storePlayer: <FsmGameObject>
+      audio: null
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Roar
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - StopParticleEmitter
+      gameObject: <FsmOwnerDefault>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Roar
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendEventByName
+      eventTarget: <FsmEventTarget>
+      sendEvent: FsmString = AverageShake
+      delay: FsmFloat = 0
+      everyFrame: False
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Roar
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Roar End
+    - SendEventByName
+      eventTarget: <FsmEventTarget>
+      sendEvent: FsmString = END
+      delay: FsmFloat = 0
+      everyFrame: False
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Roar End
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+
+FSM 2/5: Bounds | Object: [Architect] Uumuu (c25ff7cc)
+  Current state: 
+  State: Idle
+    - GetPosition
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector3 = <Vector3>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      z: FsmFloat = 0
+      space: World
+      everyFrame: True
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Idle
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatCompare
+      float1: FsmFloat = 0
+      float2: FsmFloat = 36.46
+      tolerance: FsmFloat = 0
+      equal: null
+      lessThan: FsmEvent = UNDER X
+      greaterThan: null
+      everyFrame: True
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Idle
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatCompare
+      float1: FsmFloat = 0
+      float2: FsmFloat = 69.18
+      tolerance: FsmFloat = 0
+      equal: null
+      lessThan: null
+      greaterThan: FsmEvent = OVER X
+      everyFrame: True
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Idle
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatCompare
+      float1: FsmFloat = 0
+      float2: FsmFloat = 105.73
+      tolerance: FsmFloat = 0
+      equal: null
+      lessThan: FsmEvent = UNDER Y
+      greaterThan: null
+      everyFrame: True
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Idle
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatCompare
+      float1: FsmFloat = 0
+      float2: FsmFloat = 131.21
+      tolerance: FsmFloat = 0
+      equal: null
+      lessThan: null
+      greaterThan: FsmEvent = OVER Y
+      everyFrame: True
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Idle
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Under X
+    - SetPosition
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector3 = <Vector3>
+      x: FsmFloat = 36.46
+      y: FsmFloat = 0
+      z: FsmFloat = 0
+      space: World
+      everyFrame: False
+      lateUpdate: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Under X
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetVelocity2d
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector2 = <Vector2>
+      x: FsmFloat = 5
+      y: FsmFloat = 0
+      everyFrame: False
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Under X
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Under Y
+    - SetPosition
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector3 = <Vector3>
+      x: FsmFloat = 0
+      y: FsmFloat = 105.73
+      z: FsmFloat = 0
+      space: World
+      everyFrame: False
+      lateUpdate: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Under Y
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetVelocity2d
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector2 = <Vector2>
+      x: FsmFloat = 0
+      y: FsmFloat = 5
+      everyFrame: False
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Under Y
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Over X
+    - SetPosition
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector3 = <Vector3>
+      x: FsmFloat = 69.18
+      y: FsmFloat = 0
+      z: FsmFloat = 0
+      space: World
+      everyFrame: False
+      lateUpdate: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Over X
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetVelocity2d
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector2 = <Vector2>
+      x: FsmFloat = -5
+      y: FsmFloat = 0
+      everyFrame: False
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Over X
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Over Y
+    - SetPosition
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector3 = <Vector3>
+      x: FsmFloat = 0
+      y: FsmFloat = 131.21
+      z: FsmFloat = 0
+      space: World
+      everyFrame: False
+      lateUpdate: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Over Y
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetVelocity2d
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector2 = <Vector2>
+      x: FsmFloat = 0
+      y: FsmFloat = -5
+      everyFrame: False
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Uumuu (c25ff7cc) (GameObject)
+      fsmState: FsmState = Over Y
+      fsmComponent: [Architect] Uumuu (c25ff7cc) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Init
+    (no actions)
+
+FSM 3/5: Death | Object: Corpse Mega Jellyfish(Clone)
+  Current state: 
+  State: PlayerData
+    - SetPlayerDataBool
+      boolName: FsmString = defeatedMegaJelly
+      value: FsmBool = True
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Corpse Mega Jellyfish(Clone) (GameObject)
+      fsmState: FsmState = PlayerData
+      fsmComponent: Corpse Mega Jellyfish(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Init
+    - GetOwner
+      storeGameObject: <FsmGameObject>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Corpse Mega Jellyfish(Clone) (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: Corpse Mega Jellyfish(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AudioPlayerOneShotSingle
+      audioPlayer: FsmGameObject = Audio Player Actor (GameObject)
+      spawnPoint: <FsmGameObject>
+      audioClip: FsmObject = boss_final_hit (AudioClip)
+      pitchMin: FsmFloat = 1
+      pitchMax: FsmFloat = 1
+      volume: FsmFloat = 1
+      delay: FsmFloat = 0
+      storePlayer: <FsmGameObject>
+      audio: null
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Corpse Mega Jellyfish(Clone) (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: Corpse Mega Jellyfish(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - CreateObject
+      gameObject: FsmGameObject = Death Wave Infected (GameObject)
+      spawnPoint: <FsmGameObject>
+      position: FsmVector3 = <Vector3>
+      rotation: FsmVector3 = <Vector3>
+      storeObject: <FsmGameObject>
+      networkInstantiate: FsmBool = False
+      networkGroup: FsmInt = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Corpse Mega Jellyfish(Clone) (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: Corpse Mega Jellyfish(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetScale
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector3 = <Vector3>
+      x: FsmFloat = 3
+      y: FsmFloat = 3
+      z: FsmFloat = 0
+      everyFrame: False
+      lateUpdate: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Corpse Mega Jellyfish(Clone) (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: Corpse Mega Jellyfish(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SpawnBloodTime
+      delay: FsmFloat = 0.1
+      nextSpawnTime: 0
+      spawnPoint: <FsmGameObject>
+      position: FsmVector3 = <Vector3>
+      spawnMin: FsmInt = 1
+      spawnMax: FsmInt = 2
+      speedMin: FsmFloat = 20
+      speedMax: FsmFloat = 30
+      angleMin: FsmFloat = 75
+      angleMax: FsmFloat = 105
+      colorOverride: FsmColor = <Color>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Corpse Mega Jellyfish(Clone) (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: Corpse Mega Jellyfish(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendEventByName
+      eventTarget: <FsmEventTarget>
+      sendEvent: FsmString = AverageShake
+      delay: FsmFloat = 0
+      everyFrame: False
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Corpse Mega Jellyfish(Clone) (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: Corpse Mega Jellyfish(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Wait
+      time: FsmFloat = 1.5
+      finishEvent: FsmEvent = FINISHED
+      realTime: False
+      startTime: 0
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Corpse Mega Jellyfish(Clone) (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: Corpse Mega Jellyfish(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FindChild
+      gameObject: <FsmOwnerDefault>
+      childName: FsmString = Pt Bubble
+      storeResult: <FsmGameObject>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Corpse Mega Jellyfish(Clone) (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: Corpse Mega Jellyfish(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Steam
+    - SendEventByName
+      eventTarget: <FsmEventTarget>
+      sendEvent: FsmString = CORPSE STEAM
+      delay: FsmFloat = 0
+      everyFrame: False
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Corpse Mega Jellyfish(Clone) (GameObject)
+      fsmState: FsmState = Steam
+      fsmComponent: Corpse Mega Jellyfish(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SpawnBloodTime
+      delay: FsmFloat = 0.1
+      nextSpawnTime: 0
+      spawnPoint: <FsmGameObject>
+      position: FsmVector3 = <Vector3>
+      spawnMin: FsmInt = 12
+      spawnMax: FsmInt = 15
+      speedMin: FsmFloat = 24
+      speedMax: FsmFloat = 30
+      angleMin: FsmFloat = 0
+      angleMax: FsmFloat = 360
+      colorOverride: FsmColor = <Color>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Corpse Mega Jellyfish(Clone) (GameObject)
+      fsmState: FsmState = Steam
+      fsmComponent: Corpse Mega Jellyfish(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AudioPlayerOneShotSingle
+      audioPlayer: FsmGameObject = Audio Player Actor (GameObject)
+      spawnPoint: <FsmGameObject>
+      audioClip: FsmObject = boss_gushing (AudioClip)
+      pitchMin: FsmFloat = 1
+      pitchMax: FsmFloat = 1
+      volume: FsmFloat = 1
+      delay: FsmFloat = 0
+      storePlayer: <FsmGameObject>
+      audio: null
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Corpse Mega Jellyfish(Clone) (GameObject)
+      fsmState: FsmState = Steam
+      fsmComponent: Corpse Mega Jellyfish(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - CreateObject
+      gameObject: FsmGameObject = Death Puff Boss (GameObject)
+      spawnPoint: <FsmGameObject>
+      position: FsmVector3 = <Vector3>
+      rotation: FsmVector3 = <Vector3>
+      storeObject: <FsmGameObject>
+      networkInstantiate: FsmBool = False
+      networkGroup: FsmInt = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Corpse Mega Jellyfish(Clone) (GameObject)
+      fsmState: FsmState = Steam
+      fsmComponent: Corpse Mega Jellyfish(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendEventByName
+      eventTarget: <FsmEventTarget>
+      sendEvent: FsmString = BigShake
+      delay: FsmFloat = 0
+      everyFrame: False
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Corpse Mega Jellyfish(Clone) (GameObject)
+      fsmState: FsmState = Steam
+      fsmComponent: Corpse Mega Jellyfish(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetFsmBool
+      gameObject: <FsmOwnerDefault>
+      fsmName: FsmString = CameraShake
+      variableName: FsmString = RumblingMed
+      setValue: FsmBool = True
+      everyFrame: False
+      goLastFrame: null
+      fsmNameLastFrame: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Corpse Mega Jellyfish(Clone) (GameObject)
+      fsmState: FsmState = Steam
+      fsmComponent: Corpse Mega Jellyfish(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatAdd
+      floatVariable: FsmFloat = 50
+      add: FsmFloat = 5
+      everyFrame: True
+      perSecond: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Corpse Mega Jellyfish(Clone) (GameObject)
+      fsmState: FsmState = Steam
+      fsmComponent: Corpse Mega Jellyfish(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatAdd
+      floatVariable: FsmFloat = 5
+      add: FsmFloat = 1
+      everyFrame: True
+      perSecond: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Corpse Mega Jellyfish(Clone) (GameObject)
+      fsmState: FsmState = Steam
+      fsmComponent: Corpse Mega Jellyfish(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatClamp
+      floatVariable: FsmFloat = 5
+      minValue: FsmFloat = 0
+      maxValue: FsmFloat = 110
+      everyFrame: True
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Corpse Mega Jellyfish(Clone) (GameObject)
+      fsmState: FsmState = Steam
+      fsmComponent: Corpse Mega Jellyfish(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetParticleEmissionRate
+      gameObject: <FsmOwnerDefault>
+      emissionRate: FsmFloat = 50
+      everyFrame: True
+      emitter: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Corpse Mega Jellyfish(Clone) (GameObject)
+      fsmState: FsmState = Steam
+      fsmComponent: Corpse Mega Jellyfish(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetParticleEmissionSpeed
+      gameObject: <FsmOwnerDefault>
+      emissionSpeed: FsmFloat = 5
+      everyFrame: True
+      emitter: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Corpse Mega Jellyfish(Clone) (GameObject)
+      fsmState: FsmState = Steam
+      fsmComponent: Corpse Mega Jellyfish(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Wait
+      time: FsmFloat = 3
+      finishEvent: FsmEvent = FINISHED
+      realTime: False
+      startTime: 0
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Corpse Mega Jellyfish(Clone) (GameObject)
+      fsmState: FsmState = Steam
+      fsmComponent: Corpse Mega Jellyfish(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Blow
+    - SendEventByName
+      eventTarget: <FsmEventTarget>
+      sendEvent: FsmString = CORPSE BLOW
+      delay: FsmFloat = 0
+      everyFrame: False
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Corpse Mega Jellyfish(Clone) (GameObject)
+      fsmState: FsmState = Blow
+      fsmComponent: Corpse Mega Jellyfish(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendEventByName
+      eventTarget: <FsmEventTarget>
+      sendEvent: FsmString = BOSS DEATH
+      delay: FsmFloat = 0
+      everyFrame: False
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Corpse Mega Jellyfish(Clone) (GameObject)
+      fsmState: FsmState = Blow
+      fsmComponent: Corpse Mega Jellyfish(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetFsmBool
+      gameObject: <FsmOwnerDefault>
+      fsmName: FsmString = CameraShake
+      variableName: FsmString = RumblingMed
+      setValue: FsmBool = False
+      everyFrame: False
+      goLastFrame: null
+      fsmNameLastFrame: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Corpse Mega Jellyfish(Clone) (GameObject)
+      fsmState: FsmState = Blow
+      fsmComponent: Corpse Mega Jellyfish(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AudioPlayerOneShotSingle
+      audioPlayer: FsmGameObject = Audio Player Actor (GameObject)
+      spawnPoint: <FsmGameObject>
+      audioClip: FsmObject = boss_explode (AudioClip)
+      pitchMin: FsmFloat = 1
+      pitchMax: FsmFloat = 1
+      volume: FsmFloat = 1
+      delay: FsmFloat = 0
+      storePlayer: <FsmGameObject>
+      audio: null
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Corpse Mega Jellyfish(Clone) (GameObject)
+      fsmState: FsmState = Blow
+      fsmComponent: Corpse Mega Jellyfish(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendEventByName
+      eventTarget: <FsmEventTarget>
+      sendEvent: FsmString = StopRumble
+      delay: FsmFloat = 0
+      everyFrame: False
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Corpse Mega Jellyfish(Clone) (GameObject)
+      fsmState: FsmState = Blow
+      fsmComponent: Corpse Mega Jellyfish(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendEventByName
+      eventTarget: <FsmEventTarget>
+      sendEvent: FsmString = BigShake
+      delay: FsmFloat = 0
+      everyFrame: False
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Corpse Mega Jellyfish(Clone) (GameObject)
+      fsmState: FsmState = Blow
+      fsmComponent: Corpse Mega Jellyfish(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetParticleEmission
+      gameObject: <FsmOwnerDefault>
+      emission: FsmBool = False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Corpse Mega Jellyfish(Clone) (GameObject)
+      fsmState: FsmState = Blow
+      fsmComponent: Corpse Mega Jellyfish(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SpawnBlood
+      spawnPoint: <FsmGameObject>
+      position: FsmVector3 = <Vector3>
+      spawnMin: FsmInt = 90
+      spawnMax: FsmInt = 90
+      speedMin: FsmFloat = 15
+      speedMax: FsmFloat = 4
+      angleMin: FsmFloat = 6
+      angleMax: FsmFloat = 120
+      colorOverride: FsmColor = <Color>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Corpse Mega Jellyfish(Clone) (GameObject)
+      fsmState: FsmState = Blow
+      fsmComponent: Corpse Mega Jellyfish(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - CreateObject
+      gameObject: FsmGameObject = Death Explode Boss (GameObject)
+      spawnPoint: <FsmGameObject>
+      position: FsmVector3 = <Vector3>
+      rotation: FsmVector3 = <Vector3>
+      storeObject: <FsmGameObject>
+      networkInstantiate: FsmBool = False
+      networkGroup: FsmInt = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Corpse Mega Jellyfish(Clone) (GameObject)
+      fsmState: FsmState = Blow
+      fsmComponent: Corpse Mega Jellyfish(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetMeshRenderer
+      gameObject: <FsmOwnerDefault>
+      active: FsmBool = False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Corpse Mega Jellyfish(Clone) (GameObject)
+      fsmState: FsmState = Blow
+      fsmComponent: Corpse Mega Jellyfish(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - PlayParticleEmitter
+      gameObject: <FsmOwnerDefault>
+      emit: FsmInt = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Corpse Mega Jellyfish(Clone) (GameObject)
+      fsmState: FsmState = Blow
+      fsmComponent: Corpse Mega Jellyfish(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Ready
+    - SendEventByName
+      eventTarget: <FsmEventTarget>
+      sendEvent: FsmString = CORPSE READY
+      delay: FsmFloat = 0
+      everyFrame: False
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Corpse Mega Jellyfish(Clone) (GameObject)
+      fsmState: FsmState = Ready
+      fsmComponent: Corpse Mega Jellyfish(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetParticleEmissionRate
+      gameObject: <FsmOwnerDefault>
+      emissionRate: FsmFloat = 50
+      everyFrame: True
+      emitter: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Corpse Mega Jellyfish(Clone) (GameObject)
+      fsmState: FsmState = Ready
+      fsmComponent: Corpse Mega Jellyfish(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetParticleEmissionSpeed
+      gameObject: <FsmOwnerDefault>
+      emissionSpeed: FsmFloat = 5
+      everyFrame: True
+      emitter: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Corpse Mega Jellyfish(Clone) (GameObject)
+      fsmState: FsmState = Ready
+      fsmComponent: Corpse Mega Jellyfish(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - EaseFloat
+      fromValue: FsmFloat = 50
+      toValue: FsmFloat = 0
+      floatVariable: FsmFloat = 50
+      finishInNextStep: False
+      time: FsmFloat = 0.5
+      speed: FsmFloat = 0
+      delay: FsmFloat = 0
+      easeType: linear
+      reverse: FsmBool = False
+      finishEvent: null
+      realTime: False
+      ease: null
+      runningTime: 0
+      lastTime: 0
+      startTime: 0
+      deltaTime: 0
+      delayTime: 0
+      percentage: 0
+      fromFloats: <Single[]>
+      toFloats: <Single[]>
+      resultFloats: <Single[]>
+      finishAction: False
+      start: False
+      finished: False
+      isRunning: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      ... (additional fields omitted)
+    - EaseFloat
+      fromValue: FsmFloat = 5
+      toValue: FsmFloat = 0
+      floatVariable: FsmFloat = 5
+      finishInNextStep: False
+      time: FsmFloat = 0.5
+      speed: FsmFloat = 0
+      delay: FsmFloat = 0
+      easeType: linear
+      reverse: FsmBool = False
+      finishEvent: null
+      realTime: False
+      ease: null
+      runningTime: 0
+      lastTime: 0
+      startTime: 0
+      deltaTime: 0
+      delayTime: 0
+      percentage: 0
+      fromFloats: <Single[]>
+      toFloats: <Single[]>
+      resultFloats: <Single[]>
+      finishAction: False
+      start: False
+      finished: False
+      isRunning: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      ... (additional fields omitted)
+    - Wait
+      time: FsmFloat = 1
+      finishEvent: FsmEvent = FINISHED
+      realTime: False
+      startTime: 0
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Corpse Mega Jellyfish(Clone) (GameObject)
+      fsmState: FsmState = Ready
+      fsmComponent: Corpse Mega Jellyfish(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Music
+    - GGCheckIfBossScene
+      bossSceneEvent: FsmEvent = FINISHED
+      regularSceneEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Corpse Mega Jellyfish(Clone) (GameObject)
+      fsmState: FsmState = Music
+      fsmComponent: Corpse Mega Jellyfish(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - TransitionToAudioSnapshot
+      snapshot: FsmObject = Silent (AudioMixerSnapshot)
+      transitionTime: FsmFloat = 2
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Corpse Mega Jellyfish(Clone) (GameObject)
+      fsmState: FsmState = Music
+      fsmComponent: Corpse Mega Jellyfish(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+
+FSM 4/5: fade and destroy | Object: White Flash
+  Current state: 
+  State: Idle
+    - EaseColor
+      fromValue: FsmColor = <Color>
+      toValue: FsmColor = <Color>
+      colorVariable: FsmColor = <Color>
+      finishInNextStep: False
+      time: FsmFloat = 1
+      speed: FsmFloat = 0
+      delay: FsmFloat = 0
+      easeType: linear
+      reverse: FsmBool = False
+      finishEvent: FsmEvent = FINISHED
+      realTime: False
+      ease: null
+      runningTime: 0
+      lastTime: 0
+      startTime: 0
+      deltaTime: 0
+      delayTime: 0
+      percentage: 0
+      fromFloats: <Single[]>
+      toFloats: <Single[]>
+      resultFloats: <Single[]>
+      finishAction: False
+      start: False
+      finished: False
+      isRunning: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      ... (additional fields omitted)
+    - SetMaterialColor
+      gameObject: <FsmOwnerDefault>
+      materialIndex: FsmInt = 0
+      material: FsmMaterial = 
+      namedColor: FsmString = _Color
+      color: FsmColor = <Color>
+      everyFrame: True
+      namedColorId: 0
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Destroy
+    - DestroySelf
+      detachChildren: FsmBool = False
+      name: 
+      enabled: False
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - ActivateGameObject
+      gameObject: <FsmOwnerDefault>
+      activate: FsmBool = False
+      recursive: FsmBool = False
+      resetOnExit: False
+      everyFrame: False
+      activatedGameObject: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+
+FSM 5/5: FSM | Object: Splat Effect
+  Current state: 
+  State: Wait
+    - Tk2dWatchAnimationEvents
+      gameObject: <FsmOwnerDefault>
+      animationTriggerEvent: null
+      animationCompleteEvent: FsmEvent = FINISHED
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Destroy
+    - DestroySelf
+      detachChildren: FsmBool = True
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Pause
+    - NextFrameEvent
+      sendEvent: FsmEvent = FINISHED
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+
