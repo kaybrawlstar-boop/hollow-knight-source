@@ -1950,15 +1950,20 @@ namespace EnemyFighting
                 if (enemy == selectedTarget)
                     label = "> " + label;
 
-                if (GUILayout.Button(label))
+                if (!fightTestActive && GUILayout.Button(label))
                 {
                     if (selectedTarget != enemy)
                     {
                         selectedTarget = enemy;
+                        selectedOpponents.Remove(enemy);
                         selectedFsmIndex = 0;
                         selectedStateIndex = 0;
                         searchText = "";
                     }
+                }
+                else if (fightTestActive)
+                {
+                    GUILayout.Label(label);
                 }
             }
             GUILayout.EndScrollView();
