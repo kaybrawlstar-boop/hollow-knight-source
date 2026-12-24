@@ -1,0 +1,2020 @@
+Enemy Fighting FSM dump
+Enemy: [Architect] God Tamer (ca3bd4b2)
+Health: 600
+
+FSM 1/4: Control | Object: [Architect] God Tamer (ca3bd4b2)
+  Current state: In Air
+  State: Init
+    - FindChild
+      gameObject: <FsmOwnerDefault>
+      childName: FsmString = Slash 1
+      storeResult: FsmGameObject = Slash 1 (GameObject)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] God Tamer (ca3bd4b2) (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: [Architect] God Tamer (ca3bd4b2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - FindChild
+      gameObject: <FsmOwnerDefault>
+      childName: FsmString = Slash 2
+      storeResult: FsmGameObject = Slash 2 (GameObject)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] God Tamer (ca3bd4b2) (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: [Architect] God Tamer (ca3bd4b2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - FindChild
+      gameObject: <FsmOwnerDefault>
+      childName: FsmString = Damage Box
+      storeResult: FsmGameObject = Damage Box (GameObject)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] God Tamer (ca3bd4b2) (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: [Architect] God Tamer (ca3bd4b2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - FindChild
+      gameObject: <FsmOwnerDefault>
+      childName: FsmString = Lance
+      storeResult: FsmGameObject = Lance (GameObject)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] God Tamer (ca3bd4b2) (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: [Architect] God Tamer (ca3bd4b2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - GetOwner
+      storeGameObject: FsmGameObject = [Architect] God Tamer (ca3bd4b2) (GameObject)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] God Tamer (ca3bd4b2) (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: [Architect] God Tamer (ca3bd4b2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - GetParent
+      gameObject: <FsmOwnerDefault>
+      storeResult: <FsmGameObject>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] God Tamer (ca3bd4b2) (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: [Architect] God Tamer (ca3bd4b2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - FindChild
+      gameObject: <FsmOwnerDefault>
+      childName: FsmString = Lobster
+      storeResult: <FsmGameObject>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] God Tamer (ca3bd4b2) (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: [Architect] God Tamer (ca3bd4b2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+  State: Launch
+    - Tk2dPlayAnimation
+      gameObject: <FsmOwnerDefault>
+      animLibName: FsmString = 
+      clipName: FsmString = Lancer Jump
+      _sprite: [Architect] God Tamer (ca3bd4b2) (tk2dSpriteAnimator)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] God Tamer (ca3bd4b2) (GameObject)
+      fsmState: FsmState = Launch
+      fsmComponent: [Architect] God Tamer (ca3bd4b2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - SetVelocity2d
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector2 = <Vector2>
+      x: FsmFloat = -3
+      y: FsmFloat = 30
+      everyFrame: False
+      cachedGameObject: [Architect] God Tamer (ca3bd4b2) (GameObject)
+      component: [Architect] God Tamer (ca3bd4b2) (Rigidbody2D)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] God Tamer (ca3bd4b2) (GameObject)
+      fsmState: FsmState = Launch
+      fsmComponent: [Architect] God Tamer (ca3bd4b2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - NextFrameEvent
+      sendEvent: FsmEvent = FINISHED
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] God Tamer (ca3bd4b2) (GameObject)
+      fsmState: FsmState = Launch
+      fsmComponent: [Architect] God Tamer (ca3bd4b2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - AudioPlaySimple
+      gameObject: <FsmOwnerDefault>
+      volume: FsmFloat = 1
+      oneShotClip: FsmObject = ruin_shield_sentry_shield_move (AudioClip)
+      audio: [Architect] God Tamer (ca3bd4b2) (AudioSource)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] God Tamer (ca3bd4b2) (GameObject)
+      fsmState: FsmState = Launch
+      fsmComponent: [Architect] God Tamer (ca3bd4b2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+  State: First Aim
+    - GetPosition
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector3 = <Vector3>
+      x: FsmFloat = 55.72975
+      y: FsmFloat = 17.32707
+      z: FsmFloat = 0.004
+      space: World
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] God Tamer (ca3bd4b2) (GameObject)
+      fsmState: FsmState = First Aim
+      fsmComponent: [Architect] God Tamer (ca3bd4b2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - GetPosition
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector3 = <Vector3>
+      x: FsmFloat = 36.10756
+      y: FsmFloat = 12.49772
+      z: FsmFloat = 0.006461
+      space: World
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] God Tamer (ca3bd4b2) (GameObject)
+      fsmState: FsmState = First Aim
+      fsmComponent: [Architect] God Tamer (ca3bd4b2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - SetFloatValue
+      floatVariable: FsmFloat = -3
+      floatValue: FsmFloat = 55.72975
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] God Tamer (ca3bd4b2) (GameObject)
+      fsmState: FsmState = First Aim
+      fsmComponent: [Architect] God Tamer (ca3bd4b2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - FloatSubtract
+      floatVariable: FsmFloat = -3
+      subtract: FsmFloat = 36.10756
+      everyFrame: False
+      perSecond: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] God Tamer (ca3bd4b2) (GameObject)
+      fsmState: FsmState = First Aim
+      fsmComponent: [Architect] God Tamer (ca3bd4b2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - FloatMultiply
+      floatVariable: FsmFloat = -3
+      multiplyBy: FsmFloat = 0.5
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] God Tamer (ca3bd4b2) (GameObject)
+      fsmState: FsmState = First Aim
+      fsmComponent: [Architect] God Tamer (ca3bd4b2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - FloatClamp
+      floatVariable: FsmFloat = -3
+      minValue: FsmFloat = -15
+      maxValue: FsmFloat = -3
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] God Tamer (ca3bd4b2) (GameObject)
+      fsmState: FsmState = First Aim
+      fsmComponent: [Architect] God Tamer (ca3bd4b2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - AudioPlayerOneShot
+      audioPlayer: FsmGameObject = Audio Player Actor (GameObject)
+      spawnPoint: FsmGameObject = [Architect] God Tamer (ca3bd4b2) (GameObject)
+      audioClips: <AudioClip[]>
+      weights: <FsmFloat[]>
+      pitchMin: FsmFloat = 1
+      pitchMax: FsmFloat = 1
+      volume: FsmFloat = 1
+      delay: FsmFloat = 0
+      storePlayer: FsmGameObject = Audio Player Actor(Clone) (GameObject)
+      audio: Audio Player Actor(Clone) (AudioSource)
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] God Tamer (ca3bd4b2) (GameObject)
+      fsmState: FsmState = First Aim
+      fsmComponent: [Architect] God Tamer (ca3bd4b2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+  State: In Air
+    - CheckCollisionSideEnter
+      topHit: FsmBool = False
+      rightHit: FsmBool = False
+      bottomHit: FsmBool = False
+      leftHit: FsmBool = False
+      topHitEvent: null
+      rightHitEvent: null
+      bottomHitEvent: FsmEvent = LAND
+      leftHitEvent: null
+      otherLayer: False
+      otherLayerNumber: 0
+      ignoreTriggers: FsmBool = False
+      _proxy: [Architect] God Tamer (ca3bd4b2) (PlayMakerUnity2DProxy)
+      col2d: [Architect] God Tamer (ca3bd4b2) (BoxCollider2D)
+      topRays: null
+      rightRays: null
+      bottomRays: null
+      leftRays: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: True
+      finished: False
+      autoName: False
+      owner: [Architect] God Tamer (ca3bd4b2) (GameObject)
+      fsmState: FsmState = In Air
+      fsmComponent: [Architect] God Tamer (ca3bd4b2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - CheckCollisionSide
+      topHit: FsmBool = False
+      rightHit: FsmBool = False
+      bottomHit: FsmBool = False
+      leftHit: FsmBool = False
+      topHitEvent: null
+      rightHitEvent: null
+      bottomHitEvent: FsmEvent = LAND
+      leftHitEvent: null
+      otherLayer: False
+      otherLayerNumber: 0
+      ignoreTriggers: FsmBool = False
+      _proxy: [Architect] God Tamer (ca3bd4b2) (PlayMakerUnity2DProxy)
+      col2d: [Architect] God Tamer (ca3bd4b2) (BoxCollider2D)
+      topRays: <List`1>
+      rightRays: <List`1>
+      bottomRays: <List`1>
+      leftRays: <List`1>
+      checkUp: False
+      checkDown: True
+      checkLeft: False
+      checkRight: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: True
+      finished: False
+      autoName: False
+      owner: [Architect] God Tamer (ca3bd4b2) (GameObject)
+      fsmState: FsmState = In Air
+      fsmComponent: [Architect] God Tamer (ca3bd4b2) (PlayMakerFSM)
+      ... (additional fields omitted)
+    - EveryFrameAction
+      <method>P: <Action>
+      name: null
+      enabled: True
+      isOpen: True
+      active: True
+      finished: False
+      autoName: False
+      owner: [Architect] God Tamer (ca3bd4b2) (GameObject)
+      fsmState: FsmState = In Air
+      fsmComponent: [Architect] God Tamer (ca3bd4b2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+  State: Slash 1
+    - Tk2dPlayAnimationWithEvents
+      gameObject: <FsmOwnerDefault>
+      clipName: FsmString = Lancer Slash1
+      animationTriggerEvent: null
+      animationCompleteEvent: FsmEvent = FINISHED
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] God Tamer (ca3bd4b2) (GameObject)
+      fsmState: FsmState = Slash 1
+      fsmComponent: [Architect] God Tamer (ca3bd4b2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - ActivateGameObject
+      gameObject: <FsmOwnerDefault>
+      activate: FsmBool = True
+      recursive: FsmBool = False
+      resetOnExit: False
+      everyFrame: False
+      activatedGameObject: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] God Tamer (ca3bd4b2) (GameObject)
+      fsmState: FsmState = Slash 1
+      fsmComponent: [Architect] God Tamer (ca3bd4b2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetVelocity2d
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector2 = <Vector2>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      everyFrame: False
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] God Tamer (ca3bd4b2) (GameObject)
+      fsmState: FsmState = Slash 1
+      fsmComponent: [Architect] God Tamer (ca3bd4b2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AudioPlayRandom
+      gameObject: FsmGameObject = [Architect] God Tamer (ca3bd4b2) (GameObject)
+      audioClips: <AudioClip[]>
+      weights: <FsmFloat[]>
+      pitchMin: FsmFloat = 0.85
+      pitchMax: FsmFloat = 1.15
+      audio: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] God Tamer (ca3bd4b2) (GameObject)
+      fsmState: FsmState = Slash 1
+      fsmComponent: [Architect] God Tamer (ca3bd4b2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AudioPlayerOneShotSingle
+      audioPlayer: FsmGameObject = Audio Player Actor (GameObject)
+      spawnPoint: FsmGameObject = [Architect] God Tamer (ca3bd4b2) (GameObject)
+      audioClip: FsmObject = hornet_ground_land (AudioClip)
+      pitchMin: FsmFloat = 1
+      pitchMax: FsmFloat = 1
+      volume: FsmFloat = 1
+      delay: FsmFloat = 0
+      storePlayer: <FsmGameObject>
+      audio: null
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] God Tamer (ca3bd4b2) (GameObject)
+      fsmState: FsmState = Slash 1
+      fsmComponent: [Architect] God Tamer (ca3bd4b2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AudioPlayerOneShot
+      audioPlayer: FsmGameObject = Audio Player Actor (GameObject)
+      spawnPoint: FsmGameObject = [Architect] God Tamer (ca3bd4b2) (GameObject)
+      audioClips: <AudioClip[]>
+      weights: <FsmFloat[]>
+      pitchMin: FsmFloat = 1
+      pitchMax: FsmFloat = 1
+      volume: FsmFloat = 1
+      delay: FsmFloat = 0
+      storePlayer: FsmGameObject = Audio Player Actor(Clone) (GameObject)
+      audio: null
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] God Tamer (ca3bd4b2) (GameObject)
+      fsmState: FsmState = Slash 1
+      fsmComponent: [Architect] God Tamer (ca3bd4b2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Slash 2
+    - Tk2dPlayAnimationWithEvents
+      gameObject: <FsmOwnerDefault>
+      clipName: FsmString = Lancer Slash2
+      animationTriggerEvent: null
+      animationCompleteEvent: FsmEvent = FINISHED
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] God Tamer (ca3bd4b2) (GameObject)
+      fsmState: FsmState = Slash 2
+      fsmComponent: [Architect] God Tamer (ca3bd4b2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - ActivateGameObject
+      gameObject: <FsmOwnerDefault>
+      activate: FsmBool = True
+      recursive: FsmBool = False
+      resetOnExit: False
+      everyFrame: False
+      activatedGameObject: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] God Tamer (ca3bd4b2) (GameObject)
+      fsmState: FsmState = Slash 2
+      fsmComponent: [Architect] God Tamer (ca3bd4b2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - ActivateGameObject
+      gameObject: <FsmOwnerDefault>
+      activate: FsmBool = False
+      recursive: FsmBool = False
+      resetOnExit: False
+      everyFrame: False
+      activatedGameObject: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] God Tamer (ca3bd4b2) (GameObject)
+      fsmState: FsmState = Slash 2
+      fsmComponent: [Architect] God Tamer (ca3bd4b2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Slash Recover
+    - ActivateGameObject
+      gameObject: <FsmOwnerDefault>
+      activate: FsmBool = False
+      recursive: FsmBool = False
+      resetOnExit: False
+      everyFrame: False
+      activatedGameObject: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] God Tamer (ca3bd4b2) (GameObject)
+      fsmState: FsmState = Slash Recover
+      fsmComponent: [Architect] God Tamer (ca3bd4b2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Tk2dPlayAnimationWithEvents
+      gameObject: <FsmOwnerDefault>
+      clipName: FsmString = Lancer Slash Recover
+      animationTriggerEvent: null
+      animationCompleteEvent: FsmEvent = FINISHED
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] God Tamer (ca3bd4b2) (GameObject)
+      fsmState: FsmState = Slash Recover
+      fsmComponent: [Architect] God Tamer (ca3bd4b2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Idle
+    - Tk2dPlayAnimation
+      gameObject: <FsmOwnerDefault>
+      animLibName: FsmString = 
+      clipName: FsmString = Lancer Idle
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] God Tamer (ca3bd4b2) (GameObject)
+      fsmState: FsmState = Idle
+      fsmComponent: [Architect] God Tamer (ca3bd4b2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FaceObject
+      objectA: FsmGameObject = [Architect] God Tamer (ca3bd4b2) (GameObject)
+      objectB: FsmGameObject = Knight (GameObject)
+      spriteFacesRight: FsmBool = False
+      playNewAnimation: True
+      newAnimationClip: FsmString = Lancer TurnToIdle
+      resetFrame: True
+      everyFrame: True
+      xScale: 0
+      vector: null
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] God Tamer (ca3bd4b2) (GameObject)
+      fsmState: FsmState = Idle
+      fsmComponent: [Architect] God Tamer (ca3bd4b2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - WaitRandom
+      timeMin: FsmFloat = 2
+      timeMax: FsmFloat = 3.5
+      finishEvent: FsmEvent = FINISHED
+      realTime: False
+      time: 0
+      startTime: 0
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] God Tamer (ca3bd4b2) (GameObject)
+      fsmState: FsmState = Idle
+      fsmComponent: [Architect] God Tamer (ca3bd4b2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - BoolTest
+      boolVariable: FsmBool = False
+      isTrue: FsmEvent = DEFEAT
+      isFalse: null
+      everyFrame: True
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] God Tamer (ca3bd4b2) (GameObject)
+      fsmState: FsmState = Idle
+      fsmComponent: [Architect] God Tamer (ca3bd4b2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Aim
+    - AudioPlaySimple
+      gameObject: <FsmOwnerDefault>
+      volume: FsmFloat = 1
+      oneShotClip: FsmObject = ruin_shield_sentry_prepare (AudioClip)
+      audio: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] God Tamer (ca3bd4b2) (GameObject)
+      fsmState: FsmState = Aim
+      fsmComponent: [Architect] God Tamer (ca3bd4b2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - GetPosition
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector3 = <Vector3>
+      x: FsmFloat = 55.72975
+      y: FsmFloat = 0
+      z: FsmFloat = 0
+      space: World
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] God Tamer (ca3bd4b2) (GameObject)
+      fsmState: FsmState = Aim
+      fsmComponent: [Architect] God Tamer (ca3bd4b2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - GetPosition
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector3 = <Vector3>
+      x: FsmFloat = 36.10756
+      y: FsmFloat = 0
+      z: FsmFloat = 0
+      space: World
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] God Tamer (ca3bd4b2) (GameObject)
+      fsmState: FsmState = Aim
+      fsmComponent: [Architect] God Tamer (ca3bd4b2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetFloatValue
+      floatVariable: FsmFloat = -3
+      floatValue: FsmFloat = 55.72975
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] God Tamer (ca3bd4b2) (GameObject)
+      fsmState: FsmState = Aim
+      fsmComponent: [Architect] God Tamer (ca3bd4b2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatSubtract
+      floatVariable: FsmFloat = -3
+      subtract: FsmFloat = 36.10756
+      everyFrame: False
+      perSecond: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] God Tamer (ca3bd4b2) (GameObject)
+      fsmState: FsmState = Aim
+      fsmComponent: [Architect] God Tamer (ca3bd4b2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatMultiply
+      floatVariable: FsmFloat = -3
+      multiplyBy: FsmFloat = 0.55
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] God Tamer (ca3bd4b2) (GameObject)
+      fsmState: FsmState = Aim
+      fsmComponent: [Architect] God Tamer (ca3bd4b2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatClamp
+      floatVariable: FsmFloat = -3
+      minValue: FsmFloat = -15
+      maxValue: FsmFloat = 15
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] God Tamer (ca3bd4b2) (GameObject)
+      fsmState: FsmState = Aim
+      fsmComponent: [Architect] God Tamer (ca3bd4b2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Tk2dPlayAnimationWithEvents
+      gameObject: <FsmOwnerDefault>
+      clipName: FsmString = Lancer Antic
+      animationTriggerEvent: null
+      animationCompleteEvent: FsmEvent = FINISHED
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] God Tamer (ca3bd4b2) (GameObject)
+      fsmState: FsmState = Aim
+      fsmComponent: [Architect] God Tamer (ca3bd4b2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FaceObject
+      objectA: FsmGameObject = [Architect] God Tamer (ca3bd4b2) (GameObject)
+      objectB: FsmGameObject = Knight (GameObject)
+      spriteFacesRight: FsmBool = False
+      playNewAnimation: False
+      newAnimationClip: FsmString = 
+      resetFrame: False
+      everyFrame: False
+      xScale: 0
+      vector: null
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] God Tamer (ca3bd4b2) (GameObject)
+      fsmState: FsmState = Aim
+      fsmComponent: [Architect] God Tamer (ca3bd4b2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Defeat
+    - CustomFsmAction
+      method: <Action>
+      name: null
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] God Tamer (ca3bd4b2) (GameObject)
+      fsmState: FsmState = Defeat
+      fsmComponent: [Architect] God Tamer (ca3bd4b2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetIsKinematic2d
+      gameObject: <FsmOwnerDefault>
+      isKinematic: FsmBool = False
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] God Tamer (ca3bd4b2) (GameObject)
+      fsmState: FsmState = Defeat
+      fsmComponent: [Architect] God Tamer (ca3bd4b2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - ActivateGameObject
+      gameObject: <FsmOwnerDefault>
+      activate: FsmBool = False
+      recursive: FsmBool = False
+      resetOnExit: False
+      everyFrame: False
+      activatedGameObject: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] God Tamer (ca3bd4b2) (GameObject)
+      fsmState: FsmState = Defeat
+      fsmComponent: [Architect] God Tamer (ca3bd4b2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - ActivateGameObject
+      gameObject: <FsmOwnerDefault>
+      activate: FsmBool = False
+      recursive: FsmBool = False
+      resetOnExit: False
+      everyFrame: False
+      activatedGameObject: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] God Tamer (ca3bd4b2) (GameObject)
+      fsmState: FsmState = Defeat
+      fsmComponent: [Architect] God Tamer (ca3bd4b2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AudioPlayerOneShot
+      audioPlayer: FsmGameObject = Audio Player Actor (GameObject)
+      spawnPoint: FsmGameObject = [Architect] God Tamer (ca3bd4b2) (GameObject)
+      audioClips: <AudioClip[]>
+      weights: <FsmFloat[]>
+      pitchMin: FsmFloat = 1
+      pitchMax: FsmFloat = 1
+      volume: FsmFloat = 1
+      delay: FsmFloat = 0
+      storePlayer: FsmGameObject = Audio Player Actor(Clone) (GameObject)
+      audio: null
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] God Tamer (ca3bd4b2) (GameObject)
+      fsmState: FsmState = Defeat
+      fsmComponent: [Architect] God Tamer (ca3bd4b2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - ActivateGameObject
+      gameObject: <FsmOwnerDefault>
+      activate: FsmBool = False
+      recursive: FsmBool = False
+      resetOnExit: False
+      everyFrame: False
+      activatedGameObject: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] God Tamer (ca3bd4b2) (GameObject)
+      fsmState: FsmState = Defeat
+      fsmComponent: [Architect] God Tamer (ca3bd4b2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - ActivateGameObject
+      gameObject: <FsmOwnerDefault>
+      activate: FsmBool = True
+      recursive: FsmBool = False
+      resetOnExit: False
+      everyFrame: False
+      activatedGameObject: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] God Tamer (ca3bd4b2) (GameObject)
+      fsmState: FsmState = Defeat
+      fsmComponent: [Architect] God Tamer (ca3bd4b2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetParent
+      gameObject: <FsmOwnerDefault>
+      parent: <FsmGameObject>
+      resetLocalPosition: FsmBool = False
+      resetLocalRotation: FsmBool = False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] God Tamer (ca3bd4b2) (GameObject)
+      fsmState: FsmState = Defeat
+      fsmComponent: [Architect] God Tamer (ca3bd4b2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetVelocity2d
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector2 = <Vector2>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      everyFrame: False
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] God Tamer (ca3bd4b2) (GameObject)
+      fsmState: FsmState = Defeat
+      fsmComponent: [Architect] God Tamer (ca3bd4b2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetCollider
+      gameObject: <FsmOwnerDefault>
+      active: FsmBool = False
+      name: 
+      enabled: False
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] God Tamer (ca3bd4b2) (GameObject)
+      fsmState: FsmState = Defeat
+      fsmComponent: [Architect] God Tamer (ca3bd4b2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Tk2dPlayAnimation
+      gameObject: <FsmOwnerDefault>
+      animLibName: FsmString = 
+      clipName: FsmString = Lancer Defeat
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] God Tamer (ca3bd4b2) (GameObject)
+      fsmState: FsmState = Defeat
+      fsmComponent: [Architect] God Tamer (ca3bd4b2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - GameObjectIsNull
+      gameObject: <FsmGameObject>
+      isNull: FsmEvent = FINISHED
+      isNotNull: null
+      storeResult: FsmBool = False
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] God Tamer (ca3bd4b2) (GameObject)
+      fsmState: FsmState = Defeat
+      fsmComponent: [Architect] God Tamer (ca3bd4b2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FaceObject
+      objectA: FsmGameObject = [Architect] God Tamer (ca3bd4b2) (GameObject)
+      objectB: <FsmGameObject>
+      spriteFacesRight: FsmBool = False
+      playNewAnimation: False
+      newAnimationClip: FsmString = 
+      resetFrame: False
+      everyFrame: False
+      xScale: 0
+      vector: null
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] God Tamer (ca3bd4b2) (GameObject)
+      fsmState: FsmState = Defeat
+      fsmComponent: [Architect] God Tamer (ca3bd4b2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetPosition
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector3 = <Vector3>
+      x: FsmFloat = 0
+      y: FsmFloat = 7.61
+      z: FsmFloat = 0
+      space: World
+      everyFrame: False
+      lateUpdate: False
+      name: 
+      enabled: False
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] God Tamer (ca3bd4b2) (GameObject)
+      fsmState: FsmState = Defeat
+      fsmComponent: [Architect] God Tamer (ca3bd4b2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Done
+    - SetPosition
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector3 = <Vector3>
+      x: FsmFloat = 0
+      y: FsmFloat = 7.61
+      z: FsmFloat = 0
+      space: World
+      everyFrame: True
+      lateUpdate: False
+      name: 
+      enabled: False
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] God Tamer (ca3bd4b2) (GameObject)
+      fsmState: FsmState = Done
+      fsmComponent: [Architect] God Tamer (ca3bd4b2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Jump Sfx
+    - AudioPlayerOneShot
+      audioPlayer: FsmGameObject = Audio Player Actor (GameObject)
+      spawnPoint: FsmGameObject = [Architect] God Tamer (ca3bd4b2) (GameObject)
+      audioClips: <AudioClip[]>
+      weights: <FsmFloat[]>
+      pitchMin: FsmFloat = 1
+      pitchMax: FsmFloat = 1
+      volume: FsmFloat = 1
+      delay: FsmFloat = 0
+      storePlayer: FsmGameObject = Audio Player Actor(Clone) (GameObject)
+      audio: null
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] God Tamer (ca3bd4b2) (GameObject)
+      fsmState: FsmState = Jump Sfx
+      fsmComponent: [Architect] God Tamer (ca3bd4b2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+
+FSM 2/4: Death Detect | Object: [Architect] God Tamer (ca3bd4b2)
+  Current state: Idle
+  State: Idle
+    (no actions)
+  State: Set
+    - SetFsmBool
+      gameObject: <FsmOwnerDefault>
+      fsmName: FsmString = Control
+      variableName: FsmString = Death
+      setValue: FsmBool = True
+      everyFrame: False
+      goLastFrame: null
+      fsmNameLastFrame: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] God Tamer (ca3bd4b2) (GameObject)
+      fsmState: FsmState = Set
+      fsmComponent: [Architect] God Tamer (ca3bd4b2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetFsmInt
+      gameObject: <FsmOwnerDefault>
+      fsmName: FsmString = recoil
+      variableName: FsmString = Recoil per second
+      setValue: FsmInt = 0
+      everyFrame: False
+      goLastFrame: null
+      fsmNameLastFrame: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] God Tamer (ca3bd4b2) (GameObject)
+      fsmState: FsmState = Set
+      fsmComponent: [Architect] God Tamer (ca3bd4b2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+
+FSM 3/4: nail_clash_tink | Object: Slash 1
+  Current state: 
+  State: Detecting
+    - Trigger2dEventLayer
+      trigger: OnTriggerEnter2D
+      collideTag: FsmString = 
+      collideLayer: FsmInt = 16
+      sendEvent: FsmEvent = TAKE DAMAGE
+      storeCollider: <FsmGameObject>
+      _proxy: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Initiate
+    - GetOwner
+      storeGameObject: <FsmGameObject>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - GetParent
+      gameObject: <FsmOwnerDefault>
+      storeResult: <FsmGameObject>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Blocked Hit
+    - SendMessage
+      gameObject: <FsmOwnerDefault>
+      delivery: SendMessage
+      options: DontRequireReceiver
+      functionCall: <FunctionCall>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendMessage
+      gameObject: <FsmOwnerDefault>
+      delivery: SendMessage
+      options: DontRequireReceiver
+      functionCall: <FunctionCall>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - GetParent
+      gameObject: <FsmOwnerDefault>
+      storeResult: <FsmGameObject>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - GetFsmFloat
+      gameObject: <FsmOwnerDefault>
+      fsmName: FsmString = damages_enemy
+      variableName: FsmString = direction
+      storeValue: FsmFloat = 0
+      everyFrame: False
+      goLastFrame: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendEventByName
+      eventTarget: <FsmEventTarget>
+      sendEvent: FsmString = EnemyKillShake
+      delay: FsmFloat = 0
+      everyFrame: False
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AudioPlayerOneShot
+      audioPlayer: FsmGameObject = Audio Player Actor (GameObject)
+      spawnPoint: <FsmGameObject>
+      audioClips: <AudioClip[]>
+      weights: <FsmFloat[]>
+      pitchMin: FsmFloat = 0.85
+      pitchMax: FsmFloat = 1.15
+      volume: FsmFloat = 1
+      delay: FsmFloat = 0
+      storePlayer: <FsmGameObject>
+      audio: null
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatSwitch
+      floatVariable: FsmFloat = 0
+      lessThan: <FsmFloat[]>
+      sendEvent: <FsmEvent[]>
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: No Box Down
+    - CallMethodProper
+      gameObject: <FsmOwnerDefault>
+      behaviour: FsmString = HeroController
+      methodName: FsmString = Bounce
+      parameters: <FsmVar[]>
+      storeResult: <FsmVar>
+      cachedBehaviour: null
+      cachedType: null
+      cachedMethodInfo: null
+      cachedParameterInfo: null
+      parametersArray: null
+      errorString: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SpawnObjectFromGlobalPool
+      gameObject: FsmGameObject = Nail Clash Effect (GameObject)
+      spawnPoint: FsmGameObject = Knight (GameObject)
+      position: FsmVector3 = <Vector3>
+      rotation: FsmVector3 = <Vector3>
+      storeObject: <FsmGameObject>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: No Box Up
+    - CallMethodProper
+      gameObject: <FsmOwnerDefault>
+      behaviour: FsmString = HeroController
+      methodName: FsmString = RecoilDown
+      parameters: <FsmVar[]>
+      storeResult: <FsmVar>
+      cachedBehaviour: null
+      cachedType: null
+      cachedMethodInfo: null
+      cachedParameterInfo: null
+      parametersArray: null
+      errorString: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SpawnObjectFromGlobalPool
+      gameObject: FsmGameObject = Nail Clash Effect (GameObject)
+      spawnPoint: FsmGameObject = Knight (GameObject)
+      position: FsmVector3 = <Vector3>
+      rotation: FsmVector3 = <Vector3>
+      storeObject: <FsmGameObject>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: No Box Left
+    - CallMethodProper
+      gameObject: <FsmOwnerDefault>
+      behaviour: FsmString = HeroController
+      methodName: FsmString = RecoilRight
+      parameters: <FsmVar[]>
+      storeResult: <FsmVar>
+      cachedBehaviour: null
+      cachedType: null
+      cachedMethodInfo: null
+      cachedParameterInfo: null
+      parametersArray: null
+      errorString: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SpawnObjectFromGlobalPool
+      gameObject: FsmGameObject = Nail Clash Effect (GameObject)
+      spawnPoint: FsmGameObject = Knight (GameObject)
+      position: FsmVector3 = <Vector3>
+      rotation: FsmVector3 = <Vector3>
+      storeObject: <FsmGameObject>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: No Box Right
+    - CallMethodProper
+      gameObject: <FsmOwnerDefault>
+      behaviour: FsmString = HeroController
+      methodName: FsmString = RecoilLeft
+      parameters: <FsmVar[]>
+      storeResult: <FsmVar>
+      cachedBehaviour: null
+      cachedType: null
+      cachedMethodInfo: null
+      cachedParameterInfo: null
+      parametersArray: null
+      errorString: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SpawnObjectFromGlobalPool
+      gameObject: FsmGameObject = Nail Clash Effect (GameObject)
+      spawnPoint: FsmGameObject = Knight (GameObject)
+      position: FsmVector3 = <Vector3>
+      rotation: FsmVector3 = <Vector3>
+      storeObject: <FsmGameObject>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Pause
+    - Wait
+      time: FsmFloat = 0.15
+      finishEvent: FsmEvent = FINISHED
+      realTime: False
+      startTime: 0
+      timer: 0
+      name: 
+      enabled: False
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Pause Frame
+    - NextFrameEvent
+      sendEvent: FsmEvent = FINISHED
+      name: 
+      enabled: False
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Wait
+      time: FsmFloat = 0.1
+      finishEvent: FsmEvent = FINISHED
+      realTime: False
+      startTime: 0
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: NailParryRecover
+    - SendMessage
+      gameObject: <FsmOwnerDefault>
+      delivery: SendMessage
+      options: DontRequireReceiver
+      functionCall: <FunctionCall>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - NextFrameEvent
+      sendEvent: FsmEvent = FINISHED
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendEventByName
+      eventTarget: <FsmEventTarget>
+      sendEvent: FsmString = PARRIED
+      delay: FsmFloat = 0
+      everyFrame: False
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+
+FSM 4/4: nail_clash_tink | Object: Slash 2
+  Current state: 
+  State: Detecting
+    - Trigger2dEventLayer
+      trigger: OnTriggerEnter2D
+      collideTag: FsmString = 
+      collideLayer: FsmInt = 16
+      sendEvent: FsmEvent = TAKE DAMAGE
+      storeCollider: <FsmGameObject>
+      _proxy: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Initiate
+    - GetOwner
+      storeGameObject: <FsmGameObject>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - GetParent
+      gameObject: <FsmOwnerDefault>
+      storeResult: <FsmGameObject>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Blocked Hit
+    - SendMessage
+      gameObject: <FsmOwnerDefault>
+      delivery: SendMessage
+      options: DontRequireReceiver
+      functionCall: <FunctionCall>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendMessage
+      gameObject: <FsmOwnerDefault>
+      delivery: SendMessage
+      options: DontRequireReceiver
+      functionCall: <FunctionCall>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - GetParent
+      gameObject: <FsmOwnerDefault>
+      storeResult: <FsmGameObject>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - GetFsmFloat
+      gameObject: <FsmOwnerDefault>
+      fsmName: FsmString = damages_enemy
+      variableName: FsmString = direction
+      storeValue: FsmFloat = 0
+      everyFrame: False
+      goLastFrame: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendEventByName
+      eventTarget: <FsmEventTarget>
+      sendEvent: FsmString = EnemyKillShake
+      delay: FsmFloat = 0
+      everyFrame: False
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AudioPlayerOneShot
+      audioPlayer: FsmGameObject = Audio Player Actor (GameObject)
+      spawnPoint: <FsmGameObject>
+      audioClips: <AudioClip[]>
+      weights: <FsmFloat[]>
+      pitchMin: FsmFloat = 0.85
+      pitchMax: FsmFloat = 1.15
+      volume: FsmFloat = 1
+      delay: FsmFloat = 0
+      storePlayer: <FsmGameObject>
+      audio: null
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatSwitch
+      floatVariable: FsmFloat = 0
+      lessThan: <FsmFloat[]>
+      sendEvent: <FsmEvent[]>
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: No Box Down
+    - CallMethodProper
+      gameObject: <FsmOwnerDefault>
+      behaviour: FsmString = HeroController
+      methodName: FsmString = Bounce
+      parameters: <FsmVar[]>
+      storeResult: <FsmVar>
+      cachedBehaviour: null
+      cachedType: null
+      cachedMethodInfo: null
+      cachedParameterInfo: null
+      parametersArray: null
+      errorString: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SpawnObjectFromGlobalPool
+      gameObject: FsmGameObject = Nail Clash Effect (GameObject)
+      spawnPoint: FsmGameObject = Knight (GameObject)
+      position: FsmVector3 = <Vector3>
+      rotation: FsmVector3 = <Vector3>
+      storeObject: <FsmGameObject>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: No Box Up
+    - CallMethodProper
+      gameObject: <FsmOwnerDefault>
+      behaviour: FsmString = HeroController
+      methodName: FsmString = RecoilDown
+      parameters: <FsmVar[]>
+      storeResult: <FsmVar>
+      cachedBehaviour: null
+      cachedType: null
+      cachedMethodInfo: null
+      cachedParameterInfo: null
+      parametersArray: null
+      errorString: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SpawnObjectFromGlobalPool
+      gameObject: FsmGameObject = Nail Clash Effect (GameObject)
+      spawnPoint: FsmGameObject = Knight (GameObject)
+      position: FsmVector3 = <Vector3>
+      rotation: FsmVector3 = <Vector3>
+      storeObject: <FsmGameObject>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: No Box Left
+    - CallMethodProper
+      gameObject: <FsmOwnerDefault>
+      behaviour: FsmString = HeroController
+      methodName: FsmString = RecoilRight
+      parameters: <FsmVar[]>
+      storeResult: <FsmVar>
+      cachedBehaviour: null
+      cachedType: null
+      cachedMethodInfo: null
+      cachedParameterInfo: null
+      parametersArray: null
+      errorString: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SpawnObjectFromGlobalPool
+      gameObject: FsmGameObject = Nail Clash Effect (GameObject)
+      spawnPoint: FsmGameObject = Knight (GameObject)
+      position: FsmVector3 = <Vector3>
+      rotation: FsmVector3 = <Vector3>
+      storeObject: <FsmGameObject>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: No Box Right
+    - CallMethodProper
+      gameObject: <FsmOwnerDefault>
+      behaviour: FsmString = HeroController
+      methodName: FsmString = RecoilLeft
+      parameters: <FsmVar[]>
+      storeResult: <FsmVar>
+      cachedBehaviour: null
+      cachedType: null
+      cachedMethodInfo: null
+      cachedParameterInfo: null
+      parametersArray: null
+      errorString: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SpawnObjectFromGlobalPool
+      gameObject: FsmGameObject = Nail Clash Effect (GameObject)
+      spawnPoint: FsmGameObject = Knight (GameObject)
+      position: FsmVector3 = <Vector3>
+      rotation: FsmVector3 = <Vector3>
+      storeObject: <FsmGameObject>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Pause
+    - Wait
+      time: FsmFloat = 0.15
+      finishEvent: FsmEvent = FINISHED
+      realTime: False
+      startTime: 0
+      timer: 0
+      name: 
+      enabled: False
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Pause Frame
+    - NextFrameEvent
+      sendEvent: FsmEvent = FINISHED
+      name: 
+      enabled: False
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Wait
+      time: FsmFloat = 0.1
+      finishEvent: FsmEvent = FINISHED
+      realTime: False
+      startTime: 0
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: NailParryRecover
+    - SendMessage
+      gameObject: <FsmOwnerDefault>
+      delivery: SendMessage
+      options: DontRequireReceiver
+      functionCall: <FunctionCall>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - NextFrameEvent
+      sendEvent: FsmEvent = FINISHED
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendEventByName
+      eventTarget: <FsmEventTarget>
+      sendEvent: FsmString = PARRIED
+      delay: FsmFloat = 0
+      everyFrame: False
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+
