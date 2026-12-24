@@ -1794,7 +1794,9 @@ namespace EnemyFighting
                 object boolVariables = ReadMember(variables, "BoolVariables", "boolVariables");
                 foreach (object variable in ToObjectList(boolVariables))
                 {
-                    string variableName = ReadMember(variable, "Name", "name") as string;
+                    object variableNameValue = ReadMember(variable, "Name", "name");
+                    string variableName = variableNameValue != null
+                        ? variableNameValue.ToString() : null;
                     if (!string.Equals(variableName, "Run Away Check",
                         StringComparison.OrdinalIgnoreCase))
                         continue;
