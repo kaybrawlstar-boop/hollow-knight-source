@@ -48,8 +48,7 @@ namespace EnemyFighting
         private readonly List<HealthManager> enemies = new List<HealthManager>();
         private HealthManager selectedTarget;
         private HealthManager fightOpponent;
-        private GameObject falseKnightHeadApproachTarget;
-        private HealthManager falseKnightHeadApproachOwner;
+        private HealthManager activeFalseKnightHeadTarget;
         private FighterTargetBindingSet selectedFighterBindings;
         private readonly List<HealthManager> selectedOpponents = new List<HealthManager>();
         private readonly List<FightOpponentTargetRecord> fightOpponentRecords = new List<FightOpponentTargetRecord>();
@@ -67,6 +66,7 @@ namespace EnemyFighting
         private readonly HashSet<int> inspectedSpawnedAttackColliders = new HashSet<int>();
         private readonly HashSet<int> bridgedSpawnedAttackColliders = new HashSet<int>();
         private string fightStatus = "Test mode stopped.";
+        private Vector2 mainScrollPosition;
         private Vector2 enemyScrollPosition;
         private Vector2 resultScrollPosition;
         private Vector2 actionScrollPosition;
@@ -80,6 +80,10 @@ namespace EnemyFighting
         private Vector3 spectateOriginalPosition;
         private float spectateOriginalZoom;
         private float spectateZoom;
+        private int spectateOriginalCullingMask;
+        private bool spectateCullingMaskCaptured;
+        private readonly Dictionary<Renderer, bool> spectateForegroundRendererStates =
+            new Dictionary<Renderer, bool>();
         private HeroController spectateHero;
         private Vector3 spectateOriginalHeroPosition;
         private Rigidbody2D spectateHeroBody;
@@ -294,6 +298,64 @@ namespace EnemyFighting
             spectateHeroInputStateCaptured = false;
         }
 
+        private void ApplySpectateCameraCullingMask()
+        {
+            if (spectateCamera == null || spectateCullingMaskCaptured)
+                return;
+
+            spectateOriginalCullingMask = spectateCamera.cullingMask;
+            spectateCullingMaskCaptured = true;
+
+            int spectatorMask = spectateOriginalCullingMask;
+            for (int layer = 0; layer < 32; layer++)
+            {
+                string layerName = LayerMask.LayerToName(layer);
+                if (!string.IsNullOrEmpty(layerName)
+                    && layerName.IndexOf("foreground", StringComparison.OrdinalIgnoreCase) >= 0)
+                    spectatorMask &= ~(1 << layer);
+            }
+
+            spectateCamera.cullingMask = spectatorMask;
+        }
+
+        private void RestoreSpectateCameraCullingMask()
+        {
+            if (spectateCamera != null && spectateCullingMaskCaptured)
+                spectateCamera.cullingMask = spectateOriginalCullingMask;
+
+            spectateCullingMaskCaptured = false;
+        }
+
+        private void HideSpectateForegroundRenderers()
+        {
+            Renderer[] renderers = UnityEngine.Object.FindObjectsOfType<Renderer>();
+            foreach (Renderer renderer in renderers)
+            {
+                if (renderer == null)
+                    continue;
+
+                string sortingLayerName = renderer.sortingLayerName;
+                if (string.IsNullOrEmpty(sortingLayerName)
+                    || sortingLayerName.IndexOf("foreground",
+                        StringComparison.OrdinalIgnoreCase) < 0)
+                    continue;
+
+                if (!spectateForegroundRendererStates.ContainsKey(renderer))
+                    spectateForegroundRendererStates.Add(renderer, renderer.enabled);
+
+                renderer.enabled = false;
+            }
+        }
+
+        private void RestoreSpectateForegroundRenderers()
+        {
+            foreach (KeyValuePair<Renderer, bool> entry in spectateForegroundRendererStates)
+                if (entry.Key != null)
+                    entry.Key.enabled = entry.Value;
+
+            spectateForegroundRendererStates.Clear();
+        }
+
         private void StartSpectating(HealthManager target)
         {
             if (!IsValidEnemy(target) || Camera.main == null || HeroController.instance == null)
@@ -307,17 +369,21 @@ namespace EnemyFighting
                     ? spectateCamera.orthographicSize : 0f;
                 spectateZoom = spectateCamera.orthographic
                     ? Mathf.Clamp(Mathf.Max(spectateOriginalZoom, 10f), 4f, 24f) : 0f;
+                ApplySpectateCameraCullingMask();
+                HideSpectateForegroundRenderers();
                 CaptureHeroForSpectating();
                 spectateActive = true;
             }
             else if (Camera.main != spectateCamera)
             {
+                RestoreSpectateCameraCullingMask();
                 spectateCamera = Camera.main;
                 spectateOriginalPosition = spectateCamera.transform.position;
                 spectateOriginalZoom = spectateCamera.orthographic
                     ? spectateCamera.orthographicSize : 0f;
                 spectateZoom = spectateCamera.orthographic
                     ? Mathf.Clamp(Mathf.Max(spectateOriginalZoom, 10f), 4f, 24f) : 0f;
+                ApplySpectateCameraCullingMask();
             }
 
             spectateTarget = target;
@@ -372,6 +438,8 @@ namespace EnemyFighting
 
         private void StopSpectating()
         {
+            RestoreSpectateCameraCullingMask();
+            RestoreSpectateForegroundRenderers();
             if (spectateCamera != null)
             {
                 spectateCamera.transform.position = spectateOriginalPosition;
@@ -905,14 +973,48 @@ namespace EnemyFighting
         private HealthManager GetNearestFightOpponent()
         {
             if (selectedTarget == null) return null;
+
+            // An exposed False Knight head takes priority over every other selected
+            // opponent. Measure distance to the actual head, not the armor's root.
+            HealthManager nearestExposedFalseKnight = null;
+            float nearestExposedHeadDistance = float.MaxValue;
+            foreach (FightOpponentTargetRecord record in fightOpponentRecords)
+            {
+                if (record == null || !IsValidEnemy(record.enemy))
+                    continue;
+
+                HealthManager exposedHead = FindExposedFalseKnightHead(record.enemy);
+                if (exposedHead == null)
+                    continue;
+
+                float headDistance = Vector2.Distance(selectedTarget.transform.position,
+                    exposedHead.transform.position);
+                if (headDistance < nearestExposedHeadDistance)
+                {
+                    nearestExposedHeadDistance = headDistance;
+                    nearestExposedFalseKnight = record.enemy;
+                }
+            }
+
+            if (nearestExposedFalseKnight != null)
+                return nearestExposedFalseKnight;
+
             HealthManager nearest = null;
             float nearestDistance = float.MaxValue;
             foreach (FightOpponentTargetRecord record in fightOpponentRecords)
             {
-                if (record == null || !IsValidEnemy(record.enemy)) continue;
-                float distance = Vector2.Distance(selectedTarget.transform.position, record.enemy.transform.position);
-                if (distance < nearestDistance) { nearestDistance = distance; nearest = record.enemy; }
+                if (record == null || !IsValidEnemy(record.enemy))
+                    continue;
+
+                float distance = Vector2.Distance(selectedTarget.transform.position,
+                    record.enemy.transform.position);
+                if (distance < nearestDistance)
+                {
+                    nearestDistance = distance;
+                    nearest = record.enemy;
+                }
             }
+
             return nearest;
         }
 
@@ -1717,82 +1819,51 @@ namespace EnemyFighting
 
                 private bool ApplyFightTarget()
         {
-            if (!fightTestActive || selectedTarget == null || selectedFighterBindings == null) return false;
+            if (!fightTestActive || selectedTarget == null || selectedFighterBindings == null)
+                return false;
+
             HealthManager nearest = GetNearestFightOpponent();
-            if (nearest == null) return false;
+            if (nearest == null)
+                return false;
+
             fightOpponent = nearest;
             GameObject targetObject = nearest.gameObject;
             HealthManager exposedHead = FindExposedFalseKnightHead(nearest);
+
             if (exposedHead != null)
-                targetObject = GetFalseKnightHeadApproachTarget(selectedTarget, nearest, exposedHead);
+            {
+                // Use the real, independently-health-managed Head object. Its
+                // transform moves from the armor to the floor during the stagger.
+                // Reapplying this target each frame keeps the attacker locked onto
+                // it until the head dies or the boss stands back up.
+                targetObject = exposedHead.gameObject;
+
+                if (activeFalseKnightHeadTarget != exposedHead)
+                {
+                    damageBridgeDiagnostics.Add("FALSE KNIGHT HEAD TARGET LOCKED: "
+                        + nearest.gameObject.name + " -> " + exposedHead.gameObject.name
+                        + " | head HP=" + exposedHead.hp
+                        + " | world position=" + exposedHead.transform.position);
+                    activeFalseKnightHeadTarget = exposedHead;
+                }
+            }
+            else if (activeFalseKnightHeadTarget != null)
+            {
+                damageBridgeDiagnostics.Add("FALSE KNIGHT HEAD TARGET RELEASED: "
+                    + activeFalseKnightHeadTarget.gameObject.name
+                    + " | head defeated or False Knight stood back up.");
+                activeFalseKnightHeadTarget = null;
+            }
+
             bool allSet = SetTargetBindingSet(selectedFighterBindings, targetObject);
             foreach (FightOpponentTargetRecord record in fightOpponentRecords)
+            {
                 if (record != null && IsValidEnemy(record.enemy)
                     && !SetTargetBindingSet(record.targetBindings, selectedTarget.gameObject))
                     allSet = false;
+            }
+
             return allSet;
-        }
-
-        private GameObject GetFalseKnightHeadApproachTarget(
-            HealthManager attacker, HealthManager falseKnight, HealthManager head)
-        {
-            if (attacker == null || falseKnight == null || head == null)
-                return head != null ? head.gameObject : falseKnight.gameObject;
-
-            if (falseKnightHeadApproachTarget == null
-                || falseKnightHeadApproachOwner != falseKnight)
-            {
-                ClearFalseKnightHeadApproachTarget();
-                falseKnightHeadApproachTarget =
-                    new GameObject("EnemyFighting_FalseKnightHeadApproachTarget");
-                falseKnightHeadApproachTarget.transform.SetParent(falseKnight.transform, true);
-                falseKnightHeadApproachOwner = falseKnight;
-            }
-
-            Collider2D[] colliders = falseKnight.GetComponentsInChildren<Collider2D>(true);
-            Bounds bodyBounds = new Bounds(falseKnight.transform.position, new Vector3(2f, 1f, 0.1f));
-            bool foundBodyCollider = false;
-            foreach (Collider2D collider in colliders)
-            {
-                if (collider == null || !collider.enabled || !collider.gameObject.activeInHierarchy)
-                    continue;
-
-                HealthManager colliderOwner = collider.GetComponent<HealthManager>();
-                if (colliderOwner == null)
-                    colliderOwner = collider.GetComponentInParent<HealthManager>();
-                if (colliderOwner != falseKnight)
-                    continue;
-
-                if (!foundBodyCollider)
-                {
-                    bodyBounds = collider.bounds;
-                    foundBodyCollider = true;
-                }
-                else
-                {
-                    bodyBounds.Encapsulate(collider.bounds);
-                }
-            }
-
-            float side = attacker.transform.position.x >= bodyBounds.center.x ? 1f : -1f;
-            float sideOffset = Mathf.Max(0.3f, bodyBounds.size.x * 0.08f);
-            float approachX = side > 0f
-                ? bodyBounds.max.x + sideOffset
-                : bodyBounds.min.x - sideOffset;
-            Vector3 approachPosition = new Vector3(
-                approachX, head.transform.position.y, falseKnight.transform.position.z);
-            falseKnightHeadApproachTarget.transform.position = approachPosition;
-
-            return falseKnightHeadApproachTarget;
-        }
-
-        private void ClearFalseKnightHeadApproachTarget()
-        {
-            if (falseKnightHeadApproachTarget != null)
-                UnityEngine.Object.Destroy(falseKnightHeadApproachTarget);
-
-            falseKnightHeadApproachTarget = null;
-            falseKnightHeadApproachOwner = null;
         }
 
         private void CacheCombatEventLog()
@@ -1814,7 +1885,6 @@ namespace EnemyFighting
                 private void StopFightTest()
         {
             CacheCombatEventLog();
-            ClearFalseKnightHeadApproachTarget();
             if (fightTestActive)
             {
                 RestoreTargetBindings(selectedFighterBindings);
@@ -1822,6 +1892,7 @@ namespace EnemyFighting
                     if (r != null) RestoreTargetBindings(r.targetBindings);
             }
             fightTestActive = false;
+            activeFalseKnightHeadTarget = null;
             RemoveDamageBridges();
             RemoveRuntimeHitboxScanner();
             inspectedSpawnedAttackColliders.Clear();
@@ -1831,38 +1902,6 @@ namespace EnemyFighting
             selectedFighterBindings = null;
             fightOpponentRecords.Clear();
             fightOpponent = null;
-        }
-
-        private string GetDamageContactStatus()
-        {
-            int triggerContacts = 0;
-            int collisionContacts = 0;
-            int boundsOverlaps = 0;
-            int bridgeHits = 0;
-            string lastContact = "none";
-            int lastLayer = -1;
-
-            foreach (DamageBridgeRecord record in damageBridgeRecords)
-            {
-                if (record == null || record.probe == null)
-                    continue;
-
-                triggerContacts += record.probe.targetTriggerContacts;
-                collisionContacts += record.probe.targetCollisionContacts;
-                boundsOverlaps += record.probe.boundsOverlapFrames;
-                bridgeHits += record.probe.contactHits;
-                if (!string.IsNullOrEmpty(record.probe.lastContact))
-                {
-                    lastContact = record.probe.lastContact;
-                    lastLayer = record.probe.lastLayer;
-                }
-            }
-
-            return (fightOpponent != null ? fightOpponent.gameObject.name : "Target") + " contacts — triggers: " + triggerContacts
-                + ", collisions: " + collisionContacts
-                + ", bounds overlaps: " + boundsOverlaps
-                + ", bridge hits: " + bridgeHits
-                + " | last: " + lastContact + " (layer " + lastLayer + ")";
         }
 
                 private void DrawFightTestControls()
@@ -1903,28 +1942,14 @@ namespace EnemyFighting
                 }
             }
             GUILayout.Label(fightStatus);
-            if (fightTestActive)
-            {
-                GUILayout.Label(GetDamageContactStatus());
-                GUILayout.Label(runtimeHitboxScanner != null ? runtimeHitboxScanner.GetStatus() : "Runtime hitbox scanner unavailable.");
-            }
             if (runtimeHitboxScanner != null || !string.IsNullOrEmpty(lastCombatEventLog))
             {
-                GUILayout.BeginHorizontal();
                 if (GUILayout.Button("Copy Combat Event Log"))
                 {
-                    GUIUtility.systemCopyBuffer = runtimeHitboxScanner != null ? runtimeHitboxScanner.GetEventLog() : lastCombatEventLog;
+                    GUIUtility.systemCopyBuffer = runtimeHitboxScanner != null
+                        ? runtimeHitboxScanner.GetEventLog() : lastCombatEventLog;
                     fightStatus = "Copied combat event log to clipboard.";
                 }
-                if (GUILayout.Button("Clear Event Log"))
-                {
-                    if (runtimeHitboxScanner != null) runtimeHitboxScanner.ClearEventLog();
-                    lastCombatEventLog = "";
-                    fightStatus = "Combat event log cleared.";
-                }
-                GUILayout.EndHorizontal();
-                GUILayout.Label(runtimeHitboxScanner != null ? runtimeHitboxScanner.GetRecentEvent()
-                    : "Previous fight log is saved and ready to copy.");
             }
             GUILayout.Label("The attacker targets the nearest checked opponent. Every checked opponent targets the attacker.");
         }
@@ -2045,12 +2070,17 @@ namespace EnemyFighting
                 return;
             }
 
-            GUILayout.BeginArea(new Rect(12f, 12f, 460f, 700f), GUI.skin.box);
+            float panelWidth = Mathf.Min(460f, Mathf.Max(280f, Screen.width - 24f));
+            float panelHeight = Mathf.Min(700f, Mathf.Max(180f, Screen.height - 24f));
+            GUILayout.BeginArea(new Rect(12f, 12f, panelWidth, panelHeight), GUI.skin.box);
             GUILayout.BeginHorizontal();
             GUILayout.Label("Enemy Fighting - AI diagnostics");
             if (GUILayout.Button("Hide", GUILayout.Width(55f)))
                 visible = false;
             GUILayout.EndHorizontal();
+
+            mainScrollPosition = GUILayout.BeginScrollView(mainScrollPosition,
+                GUILayout.Width(panelWidth - 12f), GUILayout.Height(panelHeight - 42f));
 
             GUILayout.Label("Detected live enemies: " + enemies.Count);
             GUILayout.Label("Selected: " +
@@ -2131,6 +2161,7 @@ namespace EnemyFighting
                 searchText = "";
             }
 
+            GUILayout.EndScrollView();
             GUILayout.EndArea();
         }
     }
