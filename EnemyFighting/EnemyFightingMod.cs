@@ -832,7 +832,7 @@ namespace EnemyFighting
                 bool createdMirror = mirror == null;
                 if (createdMirror)
                     mirror = source.gameObject.AddComponent<DamageHeroEnemyMirror>();
-                mirror.Configure(source, damage, balancedDamage, damageTarget, damageOwner);
+                mirror.Configure(damage, balancedDamage, damageTarget, damageOwner);
 
                 damageBridgeDiagnostics.Add("BRIDGE INSTALLED: " + sourcePath
                     + " | DamageEnemies=" + (created ? "created" : "reused")
@@ -1126,7 +1126,7 @@ namespace EnemyFighting
             bool createdMirror = mirror == null;
             if (createdMirror)
                 mirror = bridgeObject.AddComponent<DamageHeroEnemyMirror>();
-            mirror.Configure(source, damage, balancedDamage, damageTarget, damageOwner);
+            mirror.Configure(damage, balancedDamage, damageTarget, damageOwner);
 
             string path = GetHierarchyPath(bridgeObject.transform);
             string message = "SPAWNED BRIDGE INSTALLED: " + path
@@ -2292,7 +2292,7 @@ namespace EnemyFighting
         private int balancedDamage = 1;
         private bool groundShockwaveOnly;
 
-        public void Configure(DamageHero source, DamageEnemies bridge, int damageAmount,
+        public void Configure(DamageEnemies bridge, int damageAmount,
             HealthManager intendedTarget, HealthManager damageOwner)
         {
             damageBridge = bridge;
@@ -2341,8 +2341,9 @@ namespace EnemyFighting
     {
         private HealthManager attacker;
         private HealthManager targetRoot;
-        private HealthManager trackedTarget;
-        private int previousTargetHp;
+        private HealthManager targetHead;
+        private int previousBodyHp;
+        private int previousHeadHp;
         private int maximumAttackerHp;
         private float fractionalHealing;
 
@@ -2351,19 +2352,25 @@ namespace EnemyFighting
             attacker = hornet;
             targetRoot = target;
             maximumAttackerHp = hornet != null ? Mathf.Max(1, hornet.hp) : 1;
-            trackedTarget = ResolveCurrentTarget();
-            previousTargetHp = trackedTarget != null ? trackedTarget.hp : 0;
+            targetHead = FindHeadHealthManager();
+            previousBodyHp = targetRoot != null ? targetRoot.hp : 0;
+            previousHeadHp = targetHead != null ? targetHead.hp : 0;
             fractionalHealing = 0f;
             enabled = true;
         }
 
-        private HealthManager ResolveCurrentTarget()
+        private HealthManager FindHeadHealthManager()
         {
-            if (targetRoot == null)
+            if (targetRoot == null || !EnemyDebugOverlay.IsFalseKnight(targetRoot))
                 return null;
 
-            HealthManager exposedHead = EnemyDebugOverlay.FindExposedFalseKnightHead(targetRoot);
-            return exposedHead != null ? exposedHead : targetRoot;
+            HealthManager[] children = targetRoot.GetComponentsInChildren<HealthManager>(true);
+            foreach (HealthManager child in children)
+                if (child != null && child != targetRoot
+                    && string.Equals(child.gameObject.name, "Head", StringComparison.OrdinalIgnoreCase))
+                    return child;
+
+            return null;
         }
 
         private void Update()
@@ -2371,19 +2378,24 @@ namespace EnemyFighting
             if (attacker == null || targetRoot == null || attacker.isDead)
                 return;
 
-            HealthManager currentTarget = ResolveCurrentTarget();
-            if (currentTarget == null)
-                return;
+            int bodyDamage = previousBodyHp - targetRoot.hp;
+            previousBodyHp = targetRoot.hp;
 
-            if (currentTarget != trackedTarget)
+            HealthManager currentHead = FindHeadHealthManager();
+            if (currentHead != targetHead)
             {
-                trackedTarget = currentTarget;
-                previousTargetHp = currentTarget.hp;
-                return;
+                targetHead = currentHead;
+                previousHeadHp = targetHead != null ? targetHead.hp : 0;
             }
 
-            int damageActuallyTaken = previousTargetHp - currentTarget.hp;
-            previousTargetHp = currentTarget.hp;
+            int headDamage = 0;
+            if (targetHead != null)
+            {
+                headDamage = previousHeadHp - targetHead.hp;
+                previousHeadHp = targetHead.hp;
+            }
+
+            int damageActuallyTaken = Mathf.Max(0, bodyDamage) + Mathf.Max(0, headDamage);
             if (damageActuallyTaken <= 0)
                 return;
 
