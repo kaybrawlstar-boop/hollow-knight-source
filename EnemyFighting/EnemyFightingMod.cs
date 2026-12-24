@@ -708,9 +708,9 @@ namespace EnemyFighting
             if (transform == null)
                 return false;
 
-            string path = GetHierarchyPath(transform).ToLowerInvariant()
+            string objectName = transform.name.ToLowerInvariant()
                 .Replace(" ", "").Replace("_", "").Replace("-", "");
-            return path.Contains("mantislord");
+            return objectName.Contains("mantislord");
         }
 
         private static HealthManager GetMantisLordRoot(HealthManager candidate)
@@ -718,7 +718,7 @@ namespace EnemyFighting
             if (candidate == null || !HasMantisLordName(candidate.transform))
                 return null;
 
-            HealthManager root = candidate;
+            HealthManager currentHealth = candidate;
             Transform parent = candidate.transform.parent;
             while (parent != null)
             {
@@ -726,11 +726,11 @@ namespace EnemyFighting
                 {
                     HealthManager parentHealth = parent.GetComponent<HealthManager>();
                     if (parentHealth != null)
-                        root = parentHealth;
+                        return parentHealth;
                 }
                 parent = parent.parent;
             }
-            return root;
+            return currentHealth;
         }
 
         private List<HealthManager> FindLiveMantisLords()
@@ -1460,11 +1460,21 @@ namespace EnemyFighting
                     continue;
 
                 Transform sourceTransform = sourceCollider.transform;
-                if ((!mantisLordGroupMode && selectedTarget != null
-                        && sourceTransform == selectedTarget.transform)
-                    || sourceTransform == fightOpponent.transform
-                    || sourceTransform.IsChildOf(fightOpponent.transform)
-                    || (mantisLordGroupMode && IsMantisLordGroupTransform(sourceTransform)))
+                bool isFighterRoot = sourceTransform == fightOpponent.transform;
+                if (!mantisLordGroupMode && selectedTarget != null
+                    && sourceTransform == selectedTarget.transform)
+                    isFighterRoot = true;
+                if (mantisLordGroupMode)
+                {
+                    foreach (MantisLordTargetRecord member in mantisLordGroupMembers)
+                        if (member != null && IsValidEnemy(member.enemy)
+                            && sourceTransform == member.enemy.transform)
+                        {
+                            isFighterRoot = true;
+                            break;
+                        }
+                }
+                if (isFighterRoot)
                     continue;
 
                 DamageHero damageHero = sourceCollider.GetComponent<DamageHero>();
