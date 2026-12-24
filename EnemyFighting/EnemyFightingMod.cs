@@ -55,6 +55,10 @@ namespace EnemyFighting
         private HealthManager falseKnightHeadApproachOwner;
         private GameObject originalOpponentFightTarget;
         private PlayMakerFSM opponentFightFsm;
+        private bool mantisLordGroupMode;
+        private readonly List<MantisLordTargetRecord> mantisLordGroupMembers = new List<MantisLordTargetRecord>();
+        private float nextMantisLordGroupRefresh;
+        private float noLivingMantisLordSince;
         private bool fightTestActive;
         private bool fightLayerCollisionOverridesActive;
         private bool originalLayer22To11Ignored;
@@ -104,39 +108,46 @@ namespace EnemyFighting
                 nextRefresh = Time.unscaledTime + RefreshInterval;
             }
 
-            if (selectedTarget == null || !IsValidEnemy(selectedTarget))
+            if (mantisLordGroupMode)
             {
-                bool wasFightActive = fightTestActive;
-                CacheCombatEventLog();
-                StopFightTest();
-                if (wasFightActive)
-                    fightStatus = "Fight ended: selected fighter was defeated. Combat log saved.";
-                selectedTarget = null;
-                selectedFsmIndex = 0;
-                selectedStateIndex = 0;
+                UpdateMantisLordGroupTest();
             }
-
-            if (fightTestActive)
+            else
             {
-                if (fightOpponent == null || !IsValidEnemy(fightOpponent))
+                if (selectedTarget == null || !IsValidEnemy(selectedTarget))
                 {
+                    bool wasFightActive = fightTestActive;
                     CacheCombatEventLog();
                     StopFightTest();
-                    fightStatus = "Fight ended: opponent was defeated. Combat log saved.";
+                    if (wasFightActive)
+                        fightStatus = "Fight ended: selected fighter was defeated. Combat log saved.";
+                    selectedTarget = null;
+                    selectedFsmIndex = 0;
+                    selectedStateIndex = 0;
                 }
-                else if (fightOpponent == selectedTarget)
+
+                if (fightTestActive)
                 {
-                    StopFightTest();
-                    fightStatus = "Test stopped: both fighter slots refer to the same enemy.";
-                }
-                else if (!ApplyFightTarget())
-                {
-                    StopFightTest();
-                    fightStatus = "Test stopped: couldn't update the Knight target variable.";
-                }
-                else
-                {
-                    ScanSpawnedAttackObjects();
+                    if (fightOpponent == null || !IsValidEnemy(fightOpponent))
+                    {
+                        CacheCombatEventLog();
+                        StopFightTest();
+                        fightStatus = "Fight ended: opponent was defeated. Combat log saved.";
+                    }
+                    else if (fightOpponent == selectedTarget)
+                    {
+                        StopFightTest();
+                        fightStatus = "Test stopped: both fighter slots refer to the same enemy.";
+                    }
+                    else if (!ApplyFightTarget())
+                    {
+                        StopFightTest();
+                        fightStatus = "Test stopped: couldn't update the Knight target variable.";
+                    }
+                    else
+                    {
+                        ScanSpawnedAttackObjects();
+                    }
                 }
             }
         }
@@ -692,6 +703,353 @@ namespace EnemyFighting
             Modding.Logger.Log("[EnemyFighting] Restored the original L22<->L11 and L22<->L22 collision settings.");
         }
 
+        private static bool HasMantisLordName(Transform transform)
+        {
+            if (transform == null)
+                return false;
+
+            string path = GetHierarchyPath(transform).ToLowerInvariant()
+                .Replace(" ", "").Replace("_", "").Replace("-", "");
+            return path.Contains("mantislord");
+        }
+
+        private static HealthManager GetMantisLordRoot(HealthManager candidate)
+        {
+            if (candidate == null || !HasMantisLordName(candidate.transform))
+                return null;
+
+            HealthManager root = candidate;
+            Transform parent = candidate.transform.parent;
+            while (parent != null)
+            {
+                if (HasMantisLordName(parent))
+                {
+                    HealthManager parentHealth = parent.GetComponent<HealthManager>();
+                    if (parentHealth != null)
+                        root = parentHealth;
+                }
+                parent = parent.parent;
+            }
+            return root;
+        }
+
+        private List<HealthManager> FindLiveMantisLords()
+        {
+            List<HealthManager> result = new List<HealthManager>();
+            HealthManager[] found = UnityEngine.Object.FindObjectsOfType<HealthManager>();
+            foreach (HealthManager health in found)
+            {
+                if (!IsValidEnemy(health))
+                    continue;
+
+                HealthManager root = GetMantisLordRoot(health);
+                if (root != null && IsValidEnemy(root) && !result.Contains(root))
+                    result.Add(root);
+            }
+            result.Sort((a, b) => a.GetInstanceID().CompareTo(b.GetInstanceID()));
+            return result;
+        }
+
+        private bool IsMantisLordGroupTransform(Transform candidate)
+        {
+            if (!mantisLordGroupMode || candidate == null)
+                return false;
+
+            foreach (MantisLordTargetRecord member in mantisLordGroupMembers)
+            {
+                if (member == null || !IsValidEnemy(member.enemy))
+                    continue;
+
+                if (candidate == member.enemy.transform
+                    || candidate.IsChildOf(member.enemy.transform))
+                    return true;
+            }
+            return false;
+        }
+
+        private HealthManager GetNearestLivingMantisLord()
+        {
+            if (!IsValidEnemy(fightOpponent))
+                return null;
+
+            HealthManager nearest = null;
+            float nearestDistance = float.MaxValue;
+            foreach (MantisLordTargetRecord member in mantisLordGroupMembers)
+            {
+                if (member == null || !IsValidEnemy(member.enemy))
+                    continue;
+
+                float distance = Vector2.Distance(fightOpponent.transform.position,
+                    member.enemy.transform.position);
+                if (distance < nearestDistance)
+                {
+                    nearestDistance = distance;
+                    nearest = member.enemy;
+                }
+            }
+            return nearest;
+        }
+
+        private int GetLivingMantisLordCount()
+        {
+            int count = 0;
+            foreach (MantisLordTargetRecord member in mantisLordGroupMembers)
+                if (member != null && IsValidEnemy(member.enemy))
+                    count++;
+            return count;
+        }
+
+        private void AddMantisLordToGroup(HealthManager enemy)
+        {
+            if (!mantisLordGroupMode || !IsValidEnemy(enemy) || !IsValidEnemy(fightOpponent))
+                return;
+
+            HealthManager root = GetMantisLordRoot(enemy);
+            if (root == null || !IsValidEnemy(root))
+                return;
+
+            foreach (MantisLordTargetRecord existing in mantisLordGroupMembers)
+                if (existing != null && existing.enemy == root)
+                    return;
+
+            MantisLordTargetRecord record = new MantisLordTargetRecord();
+            record.enemy = root;
+            if (!SetEnemyTarget(root, fightOpponent.gameObject,
+                ref record.targetVariable, out record.originalTarget, out record.targetFsm))
+            {
+                string skipped = "GROUP MEMBER SKIPPED: " + root.gameObject.name
+                    + " | reason=no supported Knight target variable";
+                damageBridgeDiagnostics.Add(skipped);
+                if (runtimeHitboxScanner != null)
+                    runtimeHitboxScanner.RecordDynamicBridge(skipped);
+                return;
+            }
+
+            mantisLordGroupMembers.Add(record);
+            int bridges = InstallDamageBridges(root.gameObject, fightOpponent);
+            foreach (DamageBridgeRecord bridge in damageBridgeRecords)
+                if (bridge != null && bridge.probe != null)
+                    bridge.probe.SetScanner(runtimeHitboxScanner);
+
+            if (runtimeHitboxScanner != null)
+                runtimeHitboxScanner.WatchFighter(root);
+
+            string added = "GROUP MEMBER ADDED: " + root.gameObject.name
+                + " | now targeting " + fightOpponent.gameObject.name
+                + " | damage bridges=" + bridges;
+            damageBridgeDiagnostics.Add(added);
+            if (runtimeHitboxScanner != null)
+                runtimeHitboxScanner.RecordDynamicBridge(added);
+        }
+
+        private void RefreshMantisLordGroup()
+        {
+            foreach (HealthManager lord in FindLiveMantisLords())
+                AddMantisLordToGroup(lord);
+        }
+
+        private void UpdateMantisLordGroupTest()
+        {
+            if (!fightTestActive || !mantisLordGroupMode)
+                return;
+
+            if (!IsValidEnemy(fightOpponent))
+            {
+                CacheCombatEventLog();
+                StopFightTest();
+                fightStatus = "Group fight ended: opponent was defeated. Combat log saved.";
+                return;
+            }
+
+            if (Time.unscaledTime >= nextMantisLordGroupRefresh)
+            {
+                RefreshMantisLordGroup();
+                nextMantisLordGroupRefresh = Time.unscaledTime + 0.5f;
+            }
+
+            int livingCount = GetLivingMantisLordCount();
+            if (livingCount == 0)
+            {
+                if (noLivingMantisLordSince <= 0f)
+                    noLivingMantisLordSince = Time.unscaledTime;
+
+                // The second and third Lords can spawn a short time after the
+                // first one dies. Keep the group controller alive during that transition.
+                if (Time.unscaledTime - noLivingMantisLordSince > 6f)
+                {
+                    CacheCombatEventLog();
+                    StopFightTest();
+                    fightStatus = "Group fight ended: no living Mantis Lords remain. Combat log saved.";
+                }
+                return;
+            }
+
+            noLivingMantisLordSince = 0f;
+            GameObject ignored;
+            PlayMakerFSM ignoredFsm;
+
+            foreach (MantisLordTargetRecord member in mantisLordGroupMembers)
+            {
+                if (member == null || !IsValidEnemy(member.enemy))
+                    continue;
+
+                if (!SetEnemyTarget(member.enemy, fightOpponent.gameObject,
+                    ref member.targetVariable, out ignored, out ignoredFsm))
+                {
+                    string message = "GROUP TARGET UPDATE FAILED: " + member.enemy.gameObject.name;
+                    if (runtimeHitboxScanner != null)
+                        runtimeHitboxScanner.RecordDynamicBridge(message);
+                }
+            }
+
+            HealthManager nearestLord = GetNearestLivingMantisLord();
+            if (nearestLord == null
+                || !SetEnemyTarget(fightOpponent, nearestLord.gameObject,
+                    ref opponentTargetVariable, out ignored, out ignoredFsm))
+            {
+                CacheCombatEventLog();
+                StopFightTest();
+                fightStatus = "Group fight stopped: opponent target could not be updated. Combat log saved.";
+                return;
+            }
+
+            ScanSpawnedAttackObjects();
+        }
+
+        private bool StartMantisLordGroupTest()
+        {
+            if (!IsValidEnemy(selectedTarget) || !IsValidEnemy(fightOpponent)
+                || selectedTarget == fightOpponent || GetMantisLordRoot(fightOpponent) != null)
+            {
+                fightStatus = "Select one Mantis Lord and one non-Mantis opponent first.";
+                return false;
+            }
+
+            HealthManager selectedLord = GetMantisLordRoot(selectedTarget);
+            if (selectedLord == null)
+            {
+                fightStatus = "Selected enemy is not a recognized Mantis Lord.";
+                return false;
+            }
+
+            StopFightTest();
+            fightTargetVariable = null;
+            opponentTargetVariable = null;
+            originalFightTarget = null;
+            originalOpponentFightTarget = null;
+            mantisLordGroupMembers.Clear();
+            damageBridgeDiagnostics.Clear();
+            lastCombatEventLog = "";
+
+            List<HealthManager> candidates = FindLiveMantisLords();
+            if (!candidates.Contains(selectedLord))
+                candidates.Add(selectedLord);
+
+            List<MantisLordTargetRecord> configured = new List<MantisLordTargetRecord>();
+            foreach (HealthManager lord in candidates)
+            {
+                if (!IsValidEnemy(lord))
+                    continue;
+
+                MantisLordTargetRecord record = new MantisLordTargetRecord();
+                record.enemy = lord;
+                if (!SetEnemyTarget(lord, fightOpponent.gameObject,
+                    ref record.targetVariable, out record.originalTarget, out record.targetFsm))
+                {
+                    damageBridgeDiagnostics.Add("GROUP MEMBER SKIPPED: " + lord.gameObject.name
+                        + " | reason=no supported Knight target variable");
+                    continue;
+                }
+
+                configured.Add(record);
+                mantisLordGroupMembers.Add(record);
+            }
+
+            if (configured.Count == 0 || !configured.Exists(record => record.enemy == selectedLord))
+            {
+                foreach (MantisLordTargetRecord record in configured)
+                {
+                    GameObject ignoredTarget;
+                    PlayMakerFSM ignoredFsm;
+                    if (IsValidEnemy(record.enemy))
+                        SetEnemyTarget(record.enemy, record.originalTarget,
+                            ref record.targetVariable, out ignoredTarget, out ignoredFsm);
+                }
+                mantisLordGroupMembers.Clear();
+                fightStatus = "Could not configure a target variable for the selected Mantis Lord.";
+                return false;
+            }
+
+            HealthManager nearest = GetNearestLivingMantisLord();
+            // Group mode is not active yet, so choose the closest from the configured list.
+            if (nearest == null)
+            {
+                float nearestDistance = float.MaxValue;
+                foreach (MantisLordTargetRecord record in configured)
+                {
+                    if (!IsValidEnemy(record.enemy))
+                        continue;
+                    float distance = Vector2.Distance(fightOpponent.transform.position,
+                        record.enemy.transform.position);
+                    if (distance < nearestDistance)
+                    {
+                        nearestDistance = distance;
+                        nearest = record.enemy;
+                    }
+                }
+            }
+
+            if (nearest == null || !SetEnemyTarget(fightOpponent, nearest.gameObject,
+                ref opponentTargetVariable, out originalOpponentFightTarget, out opponentFightFsm))
+            {
+                foreach (MantisLordTargetRecord record in configured)
+                {
+                    GameObject ignoredTarget;
+                    PlayMakerFSM ignoredFsm;
+                    if (IsValidEnemy(record.enemy))
+                        SetEnemyTarget(record.enemy, record.originalTarget,
+                            ref record.targetVariable, out ignoredTarget, out ignoredFsm);
+                }
+                mantisLordGroupMembers.Clear();
+                fightStatus = "Could not set the opponent's target to a Mantis Lord.";
+                return false;
+            }
+
+            mantisLordGroupMode = true;
+            fightTestActive = true;
+            noLivingMantisLordSince = 0f;
+            nextMantisLordGroupRefresh = Time.unscaledTime + 0.5f;
+            nextSpawnedAttackScan = 0f;
+            inspectedSpawnedAttackColliders.Clear();
+            bridgedSpawnedAttackColliders.Clear();
+            RemoveDamageBridges();
+            int bridges = 0;
+            foreach (MantisLordTargetRecord record in mantisLordGroupMembers)
+                if (record != null && IsValidEnemy(record.enemy))
+                    bridges += InstallDamageBridges(record.enemy.gameObject, fightOpponent);
+            bridges += InstallDamageBridges(fightOpponent.gameObject, nearest);
+            EnableFightLayerCollisions();
+
+            RemoveRuntimeHitboxScanner();
+            runtimeHitboxScanner = gameObject.AddComponent<RuntimeHitboxScanner>();
+            runtimeHitboxScanner.Configure(mantisLordGroupMembers[0].enemy,
+                fightOpponent, damageBridgeDiagnostics);
+            foreach (MantisLordTargetRecord record in mantisLordGroupMembers)
+                if (record != null && IsValidEnemy(record.enemy))
+                    runtimeHitboxScanner.WatchFighter(record.enemy);
+            runtimeHitboxScanner.WatchFighter(fightOpponent);
+            foreach (DamageBridgeRecord record in damageBridgeRecords)
+                if (record != null && record.probe != null)
+                    record.probe.SetScanner(runtimeHitboxScanner);
+
+            CacheCombatEventLog();
+            nextCombatLogSnapshot = Time.unscaledTime + 0.15f;
+            fightStatus = "Mantis Lords group active: " + mantisLordGroupMembers.Count
+                + " Lord(s) target " + fightOpponent.gameObject.name
+                + "; opponent targets the nearest living Lord. Damage bridges: " + bridges;
+            return true;
+        }
+
         private bool StartFightTest()
         {
             if (!IsValidEnemy(selectedTarget) || !IsValidEnemy(fightOpponent)
@@ -701,6 +1059,8 @@ namespace EnemyFighting
                 return false;
             }
 
+            mantisLordGroupMode = false;
+            mantisLordGroupMembers.Clear();
             fightTargetVariable = null;
             opponentTargetVariable = null;
             if (!SetEnemyTarget(selectedTarget, fightOpponent.gameObject,
@@ -933,10 +1293,61 @@ namespace EnemyFighting
             out float ownerDistance)
         {
             ownerDistance = float.MaxValue;
-            if (sourceCollider == null || selectedTarget == null || fightOpponent == null)
+            if (sourceCollider == null || fightOpponent == null)
                 return null;
 
             Transform sourceTransform = sourceCollider.transform;
+            if (mantisLordGroupMode)
+            {
+                if (sourceTransform == fightOpponent.transform
+                    || sourceTransform.IsChildOf(fightOpponent.transform))
+                {
+                    ownerDistance = Vector2.Distance(sourceTransform.position, fightOpponent.transform.position);
+                    return fightOpponent;
+                }
+
+                foreach (MantisLordTargetRecord member in mantisLordGroupMembers)
+                {
+                    if (member == null || !IsValidEnemy(member.enemy))
+                        continue;
+                    if (sourceTransform == member.enemy.transform
+                        || sourceTransform.IsChildOf(member.enemy.transform))
+                    {
+                        ownerDistance = Vector2.Distance(sourceTransform.position, member.enemy.transform.position);
+                        return member.enemy;
+                    }
+                }
+
+                HealthManager nearestOwner = null;
+                float nearestDistance = float.MaxValue;
+                foreach (MantisLordTargetRecord member in mantisLordGroupMembers)
+                {
+                    if (member == null || !IsValidEnemy(member.enemy))
+                        continue;
+                    float distance = Vector2.Distance(sourceTransform.position, member.enemy.transform.position);
+                    if (distance < nearestDistance)
+                    {
+                        nearestDistance = distance;
+                        nearestOwner = member.enemy;
+                    }
+                }
+                float opponentDistance = Vector2.Distance(sourceTransform.position, fightOpponent.transform.position);
+                if (opponentDistance < nearestDistance)
+                {
+                    nearestDistance = opponentDistance;
+                    nearestOwner = fightOpponent;
+                }
+                if (nearestOwner != null && nearestDistance <= 20f)
+                {
+                    ownerDistance = nearestDistance;
+                    return nearestOwner;
+                }
+                return null;
+            }
+
+            if (selectedTarget == null)
+                return null;
+
             bool belongsToSelected = sourceTransform.IsChildOf(selectedTarget.transform);
             bool belongsToOpponent = sourceTransform.IsChildOf(fightOpponent.transform);
 
@@ -1032,7 +1443,8 @@ namespace EnemyFighting
 
         private void ScanSpawnedAttackObjects()
         {
-            if (!fightTestActive || selectedTarget == null || fightOpponent == null
+            if (!fightTestActive || fightOpponent == null
+                || (!mantisLordGroupMode && selectedTarget == null)
                 || Time.unscaledTime < nextSpawnedAttackScan)
                 return;
 
@@ -1048,8 +1460,11 @@ namespace EnemyFighting
                     continue;
 
                 Transform sourceTransform = sourceCollider.transform;
-                if (sourceTransform == selectedTarget.transform
-                    || sourceTransform == fightOpponent.transform)
+                if ((!mantisLordGroupMode && selectedTarget != null
+                        && sourceTransform == selectedTarget.transform)
+                    || sourceTransform == fightOpponent.transform
+                    || sourceTransform.IsChildOf(fightOpponent.transform)
+                    || (mantisLordGroupMode && IsMantisLordGroupTransform(sourceTransform)))
                     continue;
 
                 DamageHero damageHero = sourceCollider.GetComponent<DamageHero>();
@@ -1059,12 +1474,14 @@ namespace EnemyFighting
                     damageHero = sourceCollider.GetComponentInChildren<DamageHero>(true);
 
                 bool supportedFallback = IsSupportedDamageFallbackAttack(sourceCollider);
-                bool belongsToSelected = sourceTransform.IsChildOf(selectedTarget.transform);
+                bool belongsToSelected = !mantisLordGroupMode && selectedTarget != null
+                    && sourceTransform.IsChildOf(selectedTarget.transform);
+                bool belongsToGroup = mantisLordGroupMode && IsMantisLordGroupTransform(sourceTransform);
                 bool belongsToOpponent = sourceTransform.IsChildOf(fightOpponent.transform);
 
                 // Do not reinstall bridges created by the startup scan. Do allow new
-                // thread/silk hitboxes parented under either fighter.
-                if ((belongsToSelected || belongsToOpponent)
+                // thread/silk hitboxes parented under any group member or the opponent.
+                if ((belongsToSelected || belongsToGroup || belongsToOpponent)
                     && sourceCollider.GetComponent<DamageBridgeContactProbe>() != null)
                     continue;
 
@@ -1081,8 +1498,13 @@ namespace EnemyFighting
                 if (owner == null)
                     continue;
 
-                HealthManager intendedTarget = owner == selectedTarget ? fightOpponent : selectedTarget;
-                bool ownerIsSelected = owner == selectedTarget;
+                HealthManager intendedTarget = mantisLordGroupMode
+                    ? (owner == fightOpponent ? GetNearestLivingMantisLord() : fightOpponent)
+                    : (owner == selectedTarget ? fightOpponent : selectedTarget);
+                if (intendedTarget == null)
+                    continue;
+                bool ownerIsSelected = mantisLordGroupMode
+                    ? owner != fightOpponent : owner == selectedTarget;
                 int colliderId = sourceCollider.GetInstanceID();
                 bool newlyInspected = inspectedSpawnedAttackColliders.Add(colliderId);
 
@@ -1410,6 +1832,14 @@ namespace EnemyFighting
             damageBridgeRecords.Clear();
         }
 
+        private sealed class MantisLordTargetRecord
+        {
+            public HealthManager enemy;
+            public object targetVariable;
+            public GameObject originalTarget;
+            public PlayMakerFSM targetFsm;
+        }
+
         private sealed class DamageBridgeRecord
         {
             public DamageHero damageHero;
@@ -1539,10 +1969,25 @@ namespace EnemyFighting
             {
                 GameObject ignored;
                 PlayMakerFSM ignoredFsm;
-                if (selectedTarget != null && fightTargetVariable != null)
+                if (mantisLordGroupMode)
+                {
+                    foreach (MantisLordTargetRecord member in mantisLordGroupMembers)
+                    {
+                        if (member == null || !IsValidEnemy(member.enemy)
+                            || member.targetVariable == null)
+                            continue;
+                        SetEnemyTarget(member.enemy, member.originalTarget,
+                            ref member.targetVariable, out ignored, out ignoredFsm);
+                    }
+                }
+                else if (selectedTarget != null && fightTargetVariable != null)
+                {
                     SetEnemyTarget(selectedTarget, originalFightTarget,
                         ref fightTargetVariable, out ignored, out ignoredFsm);
-                if (fightOpponent != null && opponentTargetVariable != null)
+                }
+
+                if (fightOpponent != null && IsValidEnemy(fightOpponent)
+                    && opponentTargetVariable != null)
                     SetEnemyTarget(fightOpponent, originalOpponentFightTarget,
                         ref opponentTargetVariable, out ignored, out ignoredFsm);
             }
@@ -1561,6 +2006,9 @@ namespace EnemyFighting
             opponentTargetVariable = null;
             originalFightTarget = null;
             originalOpponentFightTarget = null;
+            mantisLordGroupMode = false;
+            mantisLordGroupMembers.Clear();
+            noLivingMantisLordSince = 0f;
         }
 
         private string GetDamageContactStatus()
@@ -1601,6 +2049,9 @@ namespace EnemyFighting
             GUILayout.Label("Opponent: " +
                 (fightOpponent != null && IsValidEnemy(fightOpponent)
                     ? fightOpponent.gameObject.name : "(none)"));
+            if (mantisLordGroupMode)
+                GUILayout.Label("Group: " + GetLivingMantisLordCount()
+                    + " living Mantis Lord(s). All target the opponent; the opponent targets the nearest living Lord.");
 
             GUILayout.BeginHorizontal();
             if (GUILayout.Button("< Target", GUILayout.Width(100f)))
@@ -1642,6 +2093,13 @@ namespace EnemyFighting
             {
                 if (GUILayout.Button("Start Enemy Target Test"))
                     StartFightTest();
+
+                if (GetMantisLordRoot(selectedTarget) != null)
+                {
+                    if (GUILayout.Button("Start Mantis Lords Group Test"))
+                        StartMantisLordGroupTest();
+                    GUILayout.Label("Group mode: detected Mantis Lords will all target the opponent; the opponent targets the nearest living Lord.");
+                }
             }
             else if (GUILayout.Button("Stop Test"))
             {
@@ -2043,6 +2501,16 @@ namespace EnemyFighting
                 probe.Configure(this, collider);
                 if (!eventProbes.Contains(probe)) eventProbes.Add(probe);
             }
+        }
+
+        public void WatchFighter(HealthManager fighter)
+        {
+            if (fighter == null)
+                return;
+
+            foreach (Collider2D collider in fighter.GetComponentsInChildren<Collider2D>(true))
+                if (collider != null)
+                    WatchExternalCollider(collider);
         }
 
         public void WatchExternalCollider(Collider2D collider)
