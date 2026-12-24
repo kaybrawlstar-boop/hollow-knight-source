@@ -1433,15 +1433,36 @@ namespace EnemyFighting
                 }
             }
 
-            if (path.Contains("shockwave wave"))
+            if (path.Contains("shockwave spurt"))
             {
-                if (FighterHasFsmState(selectedTarget, "FalseyControl", "S Attack Recover"))
+                // False Knight creates detached Shockwave Spurt objects. They have
+                // no parent link, and proximity can misidentify Hornet as their
+                // owner while she is standing beside the spawned wave.
+                if (IsFalseKnight(selectedTarget))
                 {
                     ownerDistance = Vector2.Distance(t.position, selectedTarget.transform.position);
                     return selectedTarget;
                 }
                 foreach (FightOpponentTargetRecord r in fightOpponentRecords)
-                    if (r != null && IsValidEnemy(r.enemy) && FighterHasFsmState(r.enemy, "FalseyControl", "S Attack Recover"))
+                    if (r != null && IsValidEnemy(r.enemy) && IsFalseKnight(r.enemy))
+                    {
+                        ownerDistance = Vector2.Distance(t.position, r.enemy.transform.position);
+                        return r.enemy;
+                    }
+            }
+
+            if (path.Contains("shockwave wave"))
+            {
+                if (FighterHasFsmState(selectedTarget, "FalseyControl", "S Attack Recover")
+                    || IsFalseKnight(selectedTarget))
+                {
+                    ownerDistance = Vector2.Distance(t.position, selectedTarget.transform.position);
+                    return selectedTarget;
+                }
+                foreach (FightOpponentTargetRecord r in fightOpponentRecords)
+                    if (r != null && IsValidEnemy(r.enemy) && IsFalseKnight(r.enemy)
+                        && (FighterHasFsmState(r.enemy, "FalseyControl", "S Attack Recover")
+                            || IsFalseKnight(r.enemy)))
                     {
                         ownerDistance = Vector2.Distance(t.position, r.enemy.transform.position);
                         return r.enemy;
@@ -1579,7 +1600,13 @@ namespace EnemyFighting
             float hitInterval = GetContactDamageInterval(source, sourceCollider.gameObject);
             damage.attackType = AttackTypes.Generic;
             damage.damageDealt = balancedDamage;
-            damage.ignoreInvuln = true;
+            string attackPath = GetHierarchyPath(sourceCollider.transform).ToLowerInvariant();
+            bool singleImpactDash = attackPath.Contains("hit adash")
+                || attackPath.Contains("hit gdash");
+            // Dash hitboxes stay active across several physics frames. Bypassing
+            // enemy invulnerability made one dash apply the same hit repeatedly.
+            // Let dash strikes respect the normal hit-invulnerability window.
+            damage.ignoreInvuln = !singleImpactDash;
             damage.magnitudeMult = 1f;
             // Spawned attacks also stay on the native bridge. No custom shockwave
             // repeat collider is allowed to apply damage outside the game's hitbox.
@@ -1602,7 +1629,7 @@ namespace EnemyFighting
                 + " | native DamageEnemies contact handling"
                 + " | no custom repeating shockwave probe"
                 + " | stock DamageEnemies enabled=" + damage.enabled
-                + " | IgnoreInvulnerable=true";
+                + " | IgnoreInvulnerable=" + damage.ignoreInvuln;
 
             damageBridgeDiagnostics.Add(message);
             if (runtimeHitboxScanner != null)
@@ -2942,7 +2969,8 @@ namespace EnemyFighting
             string attackPath = EnemyDebugOverlay.GetHierarchyPath(transform).ToLowerInvariant();
             groundShockwaveOnly = EnemyDebugOverlay.IsFalseKnight(damageOwner)
                 && EnemyDebugOverlay.IsHornet(intendedTarget)
-                && attackPath.Contains("shockwave wave");
+                && (attackPath.Contains("shockwave wave")
+                    || attackPath.Contains("shockwave spurt"));
 
             enabled = true;
             SyncDamage();
