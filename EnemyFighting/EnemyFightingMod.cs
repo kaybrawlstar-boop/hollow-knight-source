@@ -1301,13 +1301,14 @@ namespace EnemyFighting
                 float hitInterval = GetContactDamageInterval(source, source.gameObject);
                 damage.attackType = AttackTypes.Generic;
                 damage.damageDealt = balancedDamage;
-                damage.ignoreInvuln = true;
+                damage.ignoreInvuln = false;
                 damage.magnitudeMult = 1f;
                 // The probe owns contact damage and repeat timing for this collider.
                 // Every repeat loses 15 percentage points of the original damage,
                 // with a 15% floor and a one-damage minimum. Lost contact resets it.
                 damage.enabled = false;
-                probe.Configure(damageTarget, source, damage, balancedDamage,
+                probe.Configure(damageTarget,
+                    source.GetComponentInParent<HealthManager>(), source, damage, balancedDamage,
                     damageBridgeDiagnostics, hitInterval);
                 probe.enabled = damageTarget != null;
                 DamageHeroEnemyMirror mirror = source.GetComponent<DamageHeroEnemyMirror>();
@@ -1321,7 +1322,7 @@ namespace EnemyFighting
                     + " | native DamageEnemies enabled=" + damage.enabled
                     + " | custom contact probe=" + (probe.enabled ? "enabled" : "disabled")
                     + " | repeat damage decay=15 percentage points; minimum=1" 
-                    + " | IgnoreInvulnerable=true"
+                    + " | IgnoreInvulnerable=false (normal shared cooldown)"
                     + " | collider=" + sameObjectCollider.name
                     + " [L" + sameObjectCollider.gameObject.layer
                     + (sameObjectCollider.isTrigger ? ", trigger]" : ", solid]"));
@@ -1643,12 +1644,12 @@ namespace EnemyFighting
             float hitInterval = GetContactDamageInterval(source, sourceCollider.gameObject);
             damage.attackType = AttackTypes.Generic;
             damage.damageDealt = balancedDamage;
-            // The contact probe owns repeat timing and damage falloff for this
-            // specific spawned attack collider; bypass the shared global cooldown.
-            damage.ignoreInvuln = true;
+            // The contact probe owns repeat timing and damage falloff, while the
+            // normal shared invulnerability window prevents collider stacking.
+            damage.ignoreInvuln = false;
             damage.magnitudeMult = 1f;
             damage.enabled = false;
-            probe.Configure(damageTarget, source, damage, balancedDamage,
+            probe.Configure(damageTarget, damageOwner, source, damage, balancedDamage,
                 damageBridgeDiagnostics, hitInterval);
             probe.enabled = true;
             DamageHeroEnemyMirror mirror = bridgeObject.GetComponent<DamageHeroEnemyMirror>();
@@ -1722,6 +1723,25 @@ namespace EnemyFighting
 
             string fighterName = GetHierarchyPath(fighter.transform).ToLowerInvariant();
             return fighterName.Contains("false knight") || fighterName.Contains("falsey");
+        }
+
+        internal static string GetCombatAttackState(HealthManager fighter)
+        {
+            if (fighter == null)
+                return "";
+
+            string preferredFsm = IsFalseKnight(fighter) ? "FalseyControl" : "Control";
+            PlayMakerFSM[] fsms = fighter.GetComponentsInChildren<PlayMakerFSM>(true);
+            foreach (PlayMakerFSM fsm in fsms)
+            {
+                if (fsm == null || !string.Equals(fsm.FsmName, preferredFsm,
+                    StringComparison.OrdinalIgnoreCase))
+                    continue;
+
+                return GetCurrentState(ReadMember(fsm, "Fsm", "fsm"));
+            }
+
+            return "";
         }
 
         internal static bool IsHornet(HealthManager fighter)
@@ -2132,7 +2152,8 @@ namespace EnemyFighting
             string name = GetAttackName(source, attackObject);
             bool falseKnight = IsFalseKnight(damageOwner);
             int damage;
-            if (falseKnight && name.Contains("shockwave")) damage = UnityEngine.Random.Range(4, 6);
+            if (falseKnight && name.Contains("/hitter")) damage = 7;
+            else if (falseKnight && name.Contains("shockwave")) damage = UnityEngine.Random.Range(4, 6);
             else if (falseKnight && name.Contains("spike")) damage = 5;
             else if (falseKnight && (name.Contains("armour smash") || name.Contains("armor smash") || name.Contains("overhead slam"))) damage = 7;
             else if (name.Contains("shockwave") || name.Contains("spike")) damage = 5;
@@ -3192,6 +3213,7 @@ namespace EnemyFighting
     internal sealed class DamageBridgeContactProbe : MonoBehaviour
     {
         private HealthManager target;
+        private HealthManager sourceOwner;
         private DamageHero damageSource;
         private DamageEnemies damageSettings;
         private Collider2D sourceCollider;
@@ -3206,6 +3228,8 @@ namespace EnemyFighting
         private bool wasOverlappingTarget;
         private int balancedDamage = 1;
         private int hitsThisContactSequence;
+        private bool falseKnightHitter;
+        private string lastOwnerAttackGroup;
 
         public int targetTriggerContacts { get; private set; }
         public int targetCollisionContacts { get; private set; }
@@ -3214,11 +3238,13 @@ namespace EnemyFighting
         public string lastContact { get; private set; }
         public int lastLayer { get; private set; }
 
-        public void Configure(HealthManager intendedTarget, DamageHero source,
-            DamageEnemies bridgeSettings, int damageAmount, List<string> diagnosticLog,
-            float damageRepeatInterval)
+        public void Configure(HealthManager intendedTarget, HealthManager intendedOwner,
+            DamageHero source, DamageEnemies bridgeSettings, int damageAmount,
+            List<string> diagnosticLog, float damageRepeatInterval)
         {
             target = intendedTarget;
+            sourceOwner = intendedOwner != null ? intendedOwner
+                : (source != null ? source.GetComponentInParent<HealthManager>() : null);
             damageSource = source;
             damageSettings = bridgeSettings;
             sourceCollider = GetComponent<Collider2D>();
@@ -3227,6 +3253,10 @@ namespace EnemyFighting
             diagnostics = diagnosticLog;
             string attackPath = EnemyDebugOverlay.GetHierarchyPath(transform).ToLowerInvariant();
             groundWaveOnly = attackPath.Contains("shockwave wave");
+            falseKnightHitter = EnemyDebugOverlay.IsFalseKnight(sourceOwner)
+                && sourceCollider != null
+                && string.Equals(sourceCollider.name, "Hitter", StringComparison.OrdinalIgnoreCase);
+            lastOwnerAttackGroup = null;
             lastGroundFootGap = float.MaxValue;
             targetColliders = target != null
                 ? target.GetComponentsInChildren<Collider2D>(true)
@@ -3296,13 +3326,62 @@ namespace EnemyFighting
             return horizontalOverlap && feetReachGroundBand;
         }
 
+        private string GetFalseKnightAttackGroup()
+        {
+            string state = EnemyDebugOverlay.GetCombatAttackState(sourceOwner);
+            if (string.IsNullOrEmpty(state))
+                return null;
+
+            if (state.Equals("S Attack", StringComparison.OrdinalIgnoreCase)
+                || state.Equals("S Attack Recover", StringComparison.OrdinalIgnoreCase))
+                return "S Attack";
+
+            if (state.Equals("JA Hit", StringComparison.OrdinalIgnoreCase)
+                || state.Equals("JA Hit 2", StringComparison.OrdinalIgnoreCase)
+                || state.Equals("JA Slam", StringComparison.OrdinalIgnoreCase))
+                return "Jump Attack";
+
+            if (state.Equals("Slam", StringComparison.OrdinalIgnoreCase)
+                || state.Equals("Rage Slam", StringComparison.OrdinalIgnoreCase))
+                return "Slam";
+
+            return null;
+        }
+
         private void FixedUpdate()
         {
             if (target == null || sourceCollider == null
                 || !sourceCollider.enabled || !sourceCollider.gameObject.activeInHierarchy)
             {
                 wasOverlappingTarget = false;
+                hitsThisContactSequence = 0;
+                nextContactHitTime = 0f;
+                lastOwnerAttackGroup = null;
                 return;
+            }
+
+            // False Knight's Hitter is a persistent child collider. Only allow it
+            // during recognized attack states, and reset falloff when a new move starts.
+            if (falseKnightHitter)
+            {
+                string attackGroup = GetFalseKnightAttackGroup();
+                if (string.IsNullOrEmpty(attackGroup))
+                {
+                    wasOverlappingTarget = false;
+                    hitsThisContactSequence = 0;
+                    nextContactHitTime = 0f;
+                    lastOwnerAttackGroup = null;
+                    return;
+                }
+
+                if (!string.Equals(attackGroup, lastOwnerAttackGroup,
+                    StringComparison.Ordinal))
+                {
+                    hitsThisContactSequence = 0;
+                    nextContactHitTime = 0f;
+                    wasOverlappingTarget = false;
+                    lastOwnerAttackGroup = attackGroup;
+                }
             }
 
             if (Time.unscaledTime >= nextTargetRefresh)
@@ -3367,7 +3446,7 @@ namespace EnemyFighting
             // 15 percentage points from the original damage: 100%, 85%, 70%,
             // 55%, 40%, 25%, then 15% for every later hit. Never deal zero.
             // hitsThisContactSequence resets whenever this collider stops overlapping.
-            int baseDamage = Mathf.Max(1, damageSettings.damageDealt);
+            int baseDamage = falseKnightHitter ? 7 : Mathf.Max(1, damageSettings.damageDealt);
             int damagePercent = Mathf.Max(15, 100 - (15 * hitsThisContactSequence));
             int hitDamage = Mathf.Max(1,
                 Mathf.RoundToInt(baseDamage * (damagePercent / 100f)));
@@ -3381,9 +3460,9 @@ namespace EnemyFighting
                 CircleDirection = damageSettings.circleDirection,
                 DamageDealt = hitDamage,
                 Direction = damageSettings.direction,
-                // The probe controls repeat timing independently per attack collider.
-                // Do not let HealthManager's shared evasion timer suppress other attacks.
-                IgnoreInvulnerable = true,
+                // Keep the game's shared invulnerability window. This prevents
+                // separate colliders from the same move from stacking damage.
+                IgnoreInvulnerable = false,
                 MagnitudeMultiplier = damageSettings.magnitudeMult,
                 MoveAngle = 0f,
                 MoveDirection = damageSettings.moveDirection,
@@ -3392,13 +3471,29 @@ namespace EnemyFighting
                 IsExtraDamage = false
             }, 3);
 
-            contactHits++;
-            hitsThisContactSequence++;
             int hpAfter = target.hp;
             string sourcePath = EnemyDebugOverlay.GetHierarchyPath(transform);
+            if (hpAfter >= hpBefore)
+            {
+                string blockedMessage = "CONTACT HIT IGNORED: " + sourcePath
+                    + " -> " + target.gameObject.name
+                    + " | requested damage=" + hitDamage
+                    + " | HP unchanged=" + hpBefore
+                    + " | likely blocked by normal invulnerability";
+                if (diagnostics != null)
+                {
+                    diagnostics.Add(blockedMessage);
+                    if (diagnostics.Count > 250)
+                        diagnostics.RemoveAt(0);
+                }
+                return;
+            }
+
+            contactHits++;
+            hitsThisContactSequence++;
             string message = "CONTACT HIT: " + sourcePath
                 + " -> " + target.gameObject.name
-                + " | damage=" + hitDamage + " (" + damagePercent + "% of base)" 
+                + " | damage=" + hitDamage + " (" + damagePercent + "% of base)"
                 + " | HP=" + hpBefore + " -> " + hpAfter
                 + " | collider contact hit count=" + contactHits
                 + " | repeat interval=" + repeatHitInterval.ToString("0.00") + "s";
