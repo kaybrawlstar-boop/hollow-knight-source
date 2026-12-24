@@ -740,7 +740,7 @@ namespace EnemyFighting
             if (hornetLifestealTracker == null)
                 hornetLifestealTracker = hornet.gameObject.AddComponent<HornetLifestealTracker>();
             hornetLifestealTracker.Configure(hornet, target);
-            damageBridgeDiagnostics.Add("HORNем LIFESTEAL: 30% of confirmed damage restored as HP.");
+            damageBridgeDiagnostics.Add("HORNET LIFESTEAL: 30% of confirmed damage restored as HP.");
         }
 
         private void RemoveHornetLifesteal()
