@@ -791,20 +791,14 @@ namespace EnemyFighting
                 HealthManager damageOwner = enemyRoot.GetComponent<HealthManager>();
                 int balancedDamage = GetBalancedAttackDamage(
                     source, source.gameObject, damageOwner, damageTarget);
-                bool repeatedShockwave = IsFalseKnightShockwave(
-                    damageOwner, source, source.gameObject);
-
                 damage.attackType = AttackTypes.Generic;
                 damage.damageDealt = balancedDamage;
                 damage.ignoreInvuln = true;
                 damage.magnitudeMult = 1f;
-                // False Knight's shockwave uses a tightly filtered contact probe so
-                // it can tick more than once without using its oversized native hitbox.
-                damage.enabled = !repeatedShockwave;
-                probe.enabled = repeatedShockwave;
-                if (repeatedShockwave)
-                    probe.Configure(damageTarget, source, damage, balancedDamage,
-                        damageBridgeDiagnostics, GetContactDamageInterval(source, source.gameObject));
+                // Keep all attacks on the native DamageEnemies path. Do not install
+                // a custom repeating shockwave hitbox: its bounds are not trustworthy.
+                damage.enabled = true;
+                probe.enabled = false;
                 DamageHeroEnemyMirror mirror = source.GetComponent<DamageHeroEnemyMirror>();
                 if (mirror == null)
                     mirror = source.gameObject.AddComponent<DamageHeroEnemyMirror>();
@@ -813,10 +807,8 @@ namespace EnemyFighting
                 damageBridgeDiagnostics.Add("BRIDGE INSTALLED: " + sourcePath
                     + " | DamageEnemies=" + (created ? "created" : "reused")
                     + " | stock DamageEnemies enabled=" + damage.enabled
-                    + (repeatedShockwave
-                        ? " | filtered repeated shockwave hits every "
-                            + GetContactDamageInterval(source, source.gameObject).ToString("0.00") + "s"
-                        : " | native DamageEnemies contact handling")
+                    + " | native DamageEnemies contact handling"
+                    + " | no custom repeating shockwave probe"
                     + " | stagger events use the normal game damage path"
                     + " | IgnoreInvulnerable=true"
                     + " | collider=" + sameObjectCollider.name
@@ -1090,18 +1082,14 @@ namespace EnemyFighting
             int balancedDamage = GetBalancedAttackDamage(
                 source, sourceCollider.gameObject, damageOwner, damageTarget);
             float hitInterval = GetContactDamageInterval(source, sourceCollider.gameObject);
-            bool repeatedShockwave = IsFalseKnightShockwave(
-                damageOwner, source, sourceCollider.gameObject);
-
             damage.attackType = AttackTypes.Generic;
             damage.damageDealt = balancedDamage;
             damage.ignoreInvuln = true;
             damage.magnitudeMult = 1f;
-            damage.enabled = !repeatedShockwave;
-            probe.enabled = repeatedShockwave;
-            if (repeatedShockwave)
-                probe.Configure(damageTarget, source, damage, balancedDamage,
-                    damageBridgeDiagnostics, hitInterval);
+            // Spawned attacks also stay on the native bridge. No custom shockwave
+            // repeat collider is allowed to apply damage outside the game's hitbox.
+            damage.enabled = true;
+            probe.enabled = false;
             if (source != null)
             {
                 DamageHeroEnemyMirror mirror = bridgeObject.GetComponent<DamageHeroEnemyMirror>();
@@ -1118,10 +1106,8 @@ namespace EnemyFighting
                 + " | collider=L" + bridgeObject.layer
                 + (sourceCollider.isTrigger ? " trigger" : " solid")
                 + " | contact damage=" + balancedDamage
-                + (repeatedShockwave
-                    ? " | filtered repeated shockwave hits every " + hitInterval.ToString("0.00")
-                        + "s | ground-level contact only"
-                    : " | native DamageEnemies contact handling")
+                + " | native DamageEnemies contact handling"
+                + " | no custom repeating shockwave probe"
                 + " | stock DamageEnemies enabled=" + damage.enabled
                 + " | IgnoreInvulnerable=true";
 
@@ -1162,13 +1148,6 @@ namespace EnemyFighting
             if (attackObject != null)
                 attackName += GetHierarchyPath(attackObject.transform);
             return attackName.ToLowerInvariant();
-        }
-
-        private bool IsFalseKnightShockwave(HealthManager damageOwner,
-            DamageHero source, GameObject attackObject)
-        {
-            return IsFalseKnight(damageOwner)
-                && GetAttackName(source, attackObject).Contains("shockwave");
         }
 
         private int GetBalancedAttackDamage(DamageHero source, GameObject attackObject,
@@ -2257,7 +2236,7 @@ namespace EnemyFighting
             balancedDamage = Mathf.Max(1, damageAmount);
             diagnostics = diagnosticLog;
             string attackPath = EnemyDebugOverlay.GetHierarchyPath(transform).ToLowerInvariant();
-            groundWaveOnly = attackPath.Contains("shockwave");
+            groundWaveOnly = attackPath.Contains("shockwave wave");
             lastGroundFootGap = float.MaxValue;
             targetColliders = target != null
                 ? target.GetComponentsInChildren<Collider2D>(true)
