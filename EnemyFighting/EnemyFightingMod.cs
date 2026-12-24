@@ -2063,40 +2063,47 @@ namespace EnemyFighting
                 GUILayout.Label("Group: " + GetLivingMantisLordCount()
                     + " living Mantis Lord(s). All target the opponent; the opponent targets the nearest living Lord.");
 
-            GUILayout.BeginHorizontal();
-            if (GUILayout.Button("< Target", GUILayout.Width(100f)))
+            if (mantisLordGroupMode)
             {
-                if (enemies.Count > 0)
+                GUILayout.Label("Opponent selection is locked while the group fight is active.");
+            }
+            else
+            {
+                GUILayout.BeginHorizontal();
+                if (GUILayout.Button("< Target", GUILayout.Width(100f)))
                 {
-                    int index = enemies.IndexOf(fightOpponent);
-                    for (int step = 1; step <= enemies.Count; step++)
+                    if (enemies.Count > 0)
                     {
-                        int candidate = (index - step + enemies.Count * 2) % enemies.Count;
-                        if (enemies[candidate] != selectedTarget)
+                        int index = enemies.IndexOf(fightOpponent);
+                        for (int step = 1; step <= enemies.Count; step++)
                         {
-                            fightOpponent = enemies[candidate];
-                            break;
+                            int candidate = (index - step + enemies.Count * 2) % enemies.Count;
+                            if (enemies[candidate] != selectedTarget)
+                            {
+                                fightOpponent = enemies[candidate];
+                                break;
+                            }
                         }
                     }
                 }
-            }
-            if (GUILayout.Button("Target >", GUILayout.Width(100f)))
-            {
-                if (enemies.Count > 0)
+                if (GUILayout.Button("Target >", GUILayout.Width(100f)))
                 {
-                    int index = enemies.IndexOf(fightOpponent);
-                    for (int step = 1; step <= enemies.Count; step++)
+                    if (enemies.Count > 0)
                     {
-                        int candidate = (index + step + enemies.Count) % enemies.Count;
-                        if (enemies[candidate] != selectedTarget)
+                        int index = enemies.IndexOf(fightOpponent);
+                        for (int step = 1; step <= enemies.Count; step++)
                         {
-                            fightOpponent = enemies[candidate];
-                            break;
+                            int candidate = (index + step + enemies.Count) % enemies.Count;
+                            if (enemies[candidate] != selectedTarget)
+                            {
+                                fightOpponent = enemies[candidate];
+                                break;
+                            }
                         }
                     }
                 }
+                GUILayout.EndHorizontal();
             }
-            GUILayout.EndHorizontal();
 
             GUILayout.BeginHorizontal();
             if (!fightTestActive)
