@@ -804,57 +804,7 @@ namespace EnemyFighting
             return null;
         }
 
-        private static bool SetEnemyTarget(HealthManager enemy, GameObject newValue,
-            ref object cachedVariable, out GameObject oldValue, out PlayMakerFSM targetFsm)
-        {
-            oldValue = null;
-            object variable = cachedVariable;
-            if (variable == null)
-            {
-                variable = FindHeroTargetVariable(enemy, out targetFsm);
-                cachedVariable = variable;
-            }
-            else
-            {
-                targetFsm = null;
-            }
-            if (variable == null)
-                return false;
-
-            oldValue = ReadMember(variable, "Value", "value") as GameObject;
-            Type type = variable.GetType();
-            const BindingFlags flags = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
-
-            try
-            {
-                PropertyInfo property = type.GetProperty("Value", flags);
-                if (property != null && property.CanWrite)
-                {
-                    property.SetValue(variable, newValue, null);
-                    return ReferenceEquals(ReadMember(variable, "Value", "value"), newValue);
-                }
-
-                for (Type current = type; current != null && current != typeof(object);
-                    current = current.BaseType)
-                {
-                    FieldInfo field = current.GetField("value", flags | BindingFlags.DeclaredOnly)
-                        ?? current.GetField("Value", flags | BindingFlags.DeclaredOnly);
-                    if (field != null)
-                    {
-                        field.SetValue(variable, newValue);
-                        return ReferenceEquals(ReadMember(variable, "Value", "value"), newValue);
-                    }
-                }
-            }
-            catch (Exception ex)
-            {
-                Modding.Logger.Log("[EnemyFighting] Could not set enemy target variable: " + ex);
-            }
-
-            return false;
-        }
-
-        private void EnableFightLayerCollisions()
+                private void EnableFightLayerCollisions()
         {
             if (fightLayerCollisionOverridesActive)
                 return;
