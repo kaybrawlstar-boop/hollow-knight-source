@@ -1,0 +1,5191 @@
+Enemy Fighting FSM dump
+Enemy: [Architect] Gruz Mother (73c404f2)
+Health: 90
+
+FSM 1/4: Big Fly Control | Object: [Architect] Gruz Mother (73c404f2)
+  Current state: Fly
+  State: Sleep
+    - SetInvincible
+      target: <FsmOwnerDefault>
+      Invincible: FsmBool = False
+      InvincibleFromDirection: FsmInt = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Sleep
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - CustomFsmAction
+      method: <Action>
+      name: null
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Sleep
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+  State: Init
+    - SetGameObject
+      variable: FsmGameObject = CameraParent (GameObject)
+      gameObject: FsmGameObject = CameraParent (GameObject)
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - GetHero
+      storeResult: FsmGameObject = Knight (GameObject)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - FindGameObject
+      objectName: FsmString = 
+      withTag: FsmString = Battle Scene
+      store: <FsmGameObject>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - GetOwner
+      storeGameObject: FsmGameObject = [Architect] Gruz Mother (73c404f2) (GameObject)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - FindChild
+      gameObject: <FsmOwnerDefault>
+      childName: FsmString = Snore
+      storeResult: FsmGameObject = <GameObject>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - FindChild
+      gameObject: <FsmOwnerDefault>
+      childName: FsmString = Hero Damager
+      storeResult: FsmGameObject = Hero Damager (GameObject)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - GGCheckIfBossScene
+      bossSceneEvent: FsmEvent = GG BOSS
+      regularSceneEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+  State: Wake
+    - SetGameObject
+      variable: FsmGameObject = Area Title (GameObject)
+      gameObject: FsmGameObject = Area Title (GameObject)
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Wake
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - ActivateGameObject
+      gameObject: <FsmOwnerDefault>
+      activate: FsmBool = True
+      recursive: FsmBool = False
+      resetOnExit: False
+      everyFrame: False
+      activatedGameObject: Area Title (GameObject)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Wake
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - SetFsmBool
+      gameObject: <FsmOwnerDefault>
+      fsmName: FsmString = 
+      variableName: FsmString = Visited
+      setValue: FsmBool = True
+      everyFrame: False
+      goLastFrame: Area Title (GameObject)
+      fsmNameLastFrame: 
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Wake
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - SetFsmString
+      gameObject: <FsmOwnerDefault>
+      fsmName: FsmString = 
+      variableName: FsmString = Area Event
+      setValue: FsmString = BIGFLY
+      everyFrame: False
+      goLastFrame: Area Title (GameObject)
+      fsmNameLastFrame: 
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Wake
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - DestroyObject
+      gameObject: FsmGameObject = <GameObject>
+      delay: FsmFloat = 0
+      detachChildren: FsmBool = False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Wake
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - SendEventByName
+      eventTarget: <FsmEventTarget>
+      sendEvent: FsmString = AverageShake
+      delay: FsmFloat = 0
+      everyFrame: False
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Wake
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - SendEventByName
+      eventTarget: <FsmEventTarget>
+      sendEvent: FsmString = START
+      delay: FsmFloat = 0
+      everyFrame: False
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Wake
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - Tk2dPlayAnimation
+      gameObject: <FsmOwnerDefault>
+      animLibName: FsmString = 
+      clipName: FsmString = Wake
+      _sprite: [Architect] Gruz Mother (73c404f2) (tk2dSpriteAnimator)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Wake
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - SetVelocity2d
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector2 = <Vector2>
+      x: FsmFloat = 0
+      y: FsmFloat = 2.5
+      everyFrame: False
+      cachedGameObject: [Architect] Gruz Mother (73c404f2) (GameObject)
+      component: [Architect] Gruz Mother (73c404f2) (Rigidbody2D)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Wake
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - Tk2dWatchAnimationEvents
+      gameObject: <FsmOwnerDefault>
+      animationTriggerEvent: null
+      animationCompleteEvent: FsmEvent = FINISHED
+      _sprite: [Architect] Gruz Mother (73c404f2) (tk2dSpriteAnimator)
+      name: 
+      enabled: True
+      isOpen: True
+      active: True
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Wake
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+  State: Fly
+    - AudioPlay
+      gameObject: <FsmOwnerDefault>
+      volume: FsmFloat = 1
+      oneShotClip: <FsmObject>
+      finishedEvent: null
+      audio: [Architect] Gruz Mother (73c404f2) (AudioSource)
+      name: 
+      enabled: True
+      isOpen: True
+      active: True
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Fly
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - Tk2dPlayAnimation
+      gameObject: <FsmOwnerDefault>
+      animLibName: FsmString = 
+      clipName: FsmString = Fly
+      _sprite: [Architect] Gruz Mother (73c404f2) (tk2dSpriteAnimator)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Fly
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - SetVelocity2d
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector2 = <Vector2>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      everyFrame: False
+      cachedGameObject: [Architect] Gruz Mother (73c404f2) (GameObject)
+      component: [Architect] Gruz Mother (73c404f2) (Rigidbody2D)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Fly
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - Wait
+      time: FsmFloat = 1
+      finishEvent: FsmEvent = FINISHED
+      realTime: False
+      startTime: 1462.934
+      timer: 0.3765188
+      name: 
+      enabled: True
+      isOpen: True
+      active: True
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Fly
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - ActivateGameObject
+      gameObject: <FsmOwnerDefault>
+      activate: FsmBool = True
+      recursive: FsmBool = False
+      resetOnExit: False
+      everyFrame: False
+      activatedGameObject: Hero Damager (GameObject)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Fly
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - GGCheckIfBossScene
+      bossSceneEvent: FsmEvent = GG BOSS
+      regularSceneEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Fly
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - TransitionToAudioSnapshot
+      snapshot: FsmObject = Normal (AudioMixerSnapshot)
+      transitionTime: FsmFloat = 0
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Fly
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - ApplyMusicCue
+      musicCue: FsmObject = EnemyBattle (MusicCue)
+      delayTime: FsmFloat = 0
+      transitionTime: FsmFloat = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Fly
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+  State: Buzz
+    - AudioPlay
+      gameObject: <FsmOwnerDefault>
+      volume: FsmFloat = 1
+      oneShotClip: <FsmObject>
+      finishedEvent: null
+      audio: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Buzz
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetAudioClip
+      gameObject: <FsmOwnerDefault>
+      audioClip: FsmObject = big_fly_flying (AudioClip)
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Buzz
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendEventByName
+      eventTarget: <FsmEventTarget>
+      sendEvent: FsmString = WAKE
+      delay: FsmFloat = 0
+      everyFrame: False
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Buzz
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - RandomFloat
+      min: FsmFloat = 2
+      max: FsmFloat = 2.8
+      storeResult: FsmFloat = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Buzz
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Wait
+      time: FsmFloat = 0
+      finishEvent: FsmEvent = FINISHED
+      realTime: False
+      startTime: 0
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Buzz
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Super Choose
+    - SetVelocity2d
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector2 = <Vector2>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      everyFrame: False
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Super Choose
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendEventByName
+      eventTarget: <FsmEventTarget>
+      sendEvent: FsmString = STOP
+      delay: FsmFloat = 0
+      everyFrame: False
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Super Choose
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - RandomBool
+      storeResult: FsmBool = False
+      name: 
+      enabled: False
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Super Choose
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - BoolTest
+      boolVariable: FsmBool = False
+      isTrue: FsmEvent = CHARGE
+      isFalse: FsmEvent = SLAM
+      everyFrame: False
+      name: 
+      enabled: False
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Super Choose
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendRandomEventV2
+      events: <FsmEvent[]>
+      weights: <FsmFloat[]>
+      trackingInts: <FsmInt[]>
+      eventMax: <FsmInt[]>
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Super Choose
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Charge Antic
+    - IntCompare
+      integer1: FsmInt = 0
+      integer2: FsmInt = 3
+      equal: null
+      lessThan: null
+      greaterThan: FsmEvent = CANCEL MOVE
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Charge Antic
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - IntAdd
+      intVariable: FsmInt = 0
+      add: FsmInt = 1
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Charge Antic
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetIntValue
+      intVariable: FsmInt = 0
+      intValue: FsmInt = 0
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Charge Antic
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AudioStop
+      gameObject: <FsmOwnerDefault>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Charge Antic
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Tk2dPlayAnimation
+      gameObject: <FsmOwnerDefault>
+      animLibName: FsmString = 
+      clipName: FsmString = Charge Antic
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Charge Antic
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FaceObject
+      objectA: FsmGameObject = [Architect] Gruz Mother (73c404f2) (GameObject)
+      objectB: FsmGameObject = Knight (GameObject)
+      spriteFacesRight: FsmBool = False
+      playNewAnimation: False
+      newAnimationClip: FsmString = 
+      resetFrame: False
+      everyFrame: False
+      xScale: 0
+      vector: null
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Charge Antic
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - GetAngleToTarget2D
+      gameObject: <FsmOwnerDefault>
+      target: FsmGameObject = Knight (GameObject)
+      offsetX: FsmFloat = 0
+      offsetY: FsmFloat = 0
+      storeAngle: FsmFloat = 0
+      self: null
+      x: null
+      y: null
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Charge Antic
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetFloatValue
+      floatVariable: FsmFloat = 0
+      floatValue: FsmFloat = 0
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Charge Antic
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatAdd
+      floatVariable: FsmFloat = 0
+      add: FsmFloat = 180
+      everyFrame: False
+      perSecond: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Charge Antic
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Tk2dWatchAnimationEvents
+      gameObject: <FsmOwnerDefault>
+      animationTriggerEvent: null
+      animationCompleteEvent: FsmEvent = FINISHED
+      _sprite: null
+      name: 
+      enabled: False
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Charge Antic
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetVelocityAsAngle
+      gameObject: <FsmOwnerDefault>
+      angle: FsmFloat = 0
+      speed: FsmFloat = 3
+      x: null
+      y: null
+      everyFrame: False
+      rb2d: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Charge Antic
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Wait
+      time: FsmFloat = 0.75
+      finishEvent: FsmEvent = FINISHED
+      realTime: False
+      startTime: 0
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Charge Antic
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Charge
+    - Tk2dPlayAnimation
+      gameObject: <FsmOwnerDefault>
+      animLibName: FsmString = 
+      clipName: FsmString = Charge
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Charge
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetAudioClip
+      gameObject: <FsmOwnerDefault>
+      audioClip: FsmObject = big_fly_charge_loop (AudioClip)
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Charge
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AudioPlay
+      gameObject: <FsmOwnerDefault>
+      volume: FsmFloat = 1
+      oneShotClip: <FsmObject>
+      finishedEvent: null
+      audio: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Charge
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetVelocityAsAngle
+      gameObject: <FsmOwnerDefault>
+      angle: FsmFloat = 0
+      speed: FsmFloat = 26
+      x: null
+      y: null
+      everyFrame: False
+      rb2d: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Charge
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - CheckCollisionSideEnter
+      topHit: FsmBool = False
+      rightHit: FsmBool = False
+      bottomHit: FsmBool = False
+      leftHit: FsmBool = False
+      topHitEvent: FsmEvent = UP
+      rightHitEvent: FsmEvent = RIGHT
+      bottomHitEvent: FsmEvent = DOWN
+      leftHitEvent: FsmEvent = LEFT
+      otherLayer: False
+      otherLayerNumber: 0
+      ignoreTriggers: FsmBool = False
+      _proxy: null
+      col2d: null
+      topRays: null
+      rightRays: null
+      bottomRays: null
+      leftRays: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Charge
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - CheckCollisionSide
+      topHit: FsmBool = False
+      rightHit: FsmBool = False
+      bottomHit: FsmBool = False
+      leftHit: FsmBool = False
+      topHitEvent: FsmEvent = UP
+      rightHitEvent: FsmEvent = RIGHT
+      bottomHitEvent: FsmEvent = DOWN
+      leftHitEvent: FsmEvent = LEFT
+      otherLayer: False
+      otherLayerNumber: 0
+      ignoreTriggers: FsmBool = False
+      _proxy: null
+      col2d: null
+      topRays: null
+      rightRays: null
+      bottomRays: null
+      leftRays: null
+      checkUp: False
+      checkDown: False
+      checkLeft: False
+      checkRight: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Charge
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      ... (additional fields omitted)
+    - CheckCollisionSideEnter
+      topHit: FsmBool = False
+      rightHit: FsmBool = False
+      bottomHit: FsmBool = False
+      leftHit: FsmBool = False
+      topHitEvent: FsmEvent = UP
+      rightHitEvent: FsmEvent = RIGHT
+      bottomHitEvent: FsmEvent = DOWN
+      leftHitEvent: FsmEvent = LEFT
+      otherLayer: True
+      otherLayerNumber: 25
+      ignoreTriggers: FsmBool = False
+      _proxy: null
+      col2d: null
+      topRays: null
+      rightRays: null
+      bottomRays: null
+      leftRays: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Charge
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - CheckCollisionSide
+      topHit: FsmBool = False
+      rightHit: FsmBool = False
+      bottomHit: FsmBool = False
+      leftHit: FsmBool = False
+      topHitEvent: FsmEvent = UP
+      rightHitEvent: FsmEvent = RIGHT
+      bottomHitEvent: FsmEvent = DOWN
+      leftHitEvent: FsmEvent = LEFT
+      otherLayer: True
+      otherLayerNumber: 25
+      ignoreTriggers: FsmBool = False
+      _proxy: null
+      col2d: null
+      topRays: null
+      rightRays: null
+      bottomRays: null
+      leftRays: null
+      checkUp: False
+      checkDown: False
+      checkLeft: False
+      checkRight: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Charge
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      ... (additional fields omitted)
+    - GetVelocity2d
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector2 = <Vector2>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      space: World
+      everyFrame: False
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Charge
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetFsmInt
+      gameObject: <FsmOwnerDefault>
+      fsmName: FsmString = damages_enemy
+      variableName: FsmString = damageDealt
+      setValue: FsmInt = 50
+      everyFrame: False
+      goLastFrame: null
+      fsmNameLastFrame: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Charge
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Charge Recover L
+    - AudioStop
+      gameObject: <FsmOwnerDefault>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Charge Recover L
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AudioPlayerOneShotSingle
+      audioPlayer: FsmGameObject = Audio Player Actor (GameObject)
+      spawnPoint: FsmGameObject = [Architect] Gruz Mother (73c404f2) (GameObject)
+      audioClip: FsmObject = big_fly_wall_hit (AudioClip)
+      pitchMin: FsmFloat = 1
+      pitchMax: FsmFloat = 0.85
+      volume: FsmFloat = 1.15
+      delay: FsmFloat = 0
+      storePlayer: <FsmGameObject>
+      audio: null
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Charge Recover L
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - CreateObject
+      gameObject: FsmGameObject = Slam Effect (GameObject)
+      spawnPoint: FsmGameObject = [Architect] Gruz Mother (73c404f2) (GameObject)
+      position: FsmVector3 = <Vector3>
+      rotation: FsmVector3 = <Vector3>
+      storeObject: <FsmGameObject>
+      networkInstantiate: FsmBool = False
+      networkGroup: FsmInt = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Charge Recover L
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - CreateObject
+      gameObject: FsmGameObject = Dust Impact Med (GameObject)
+      spawnPoint: FsmGameObject = [Architect] Gruz Mother (73c404f2) (GameObject)
+      position: FsmVector3 = <Vector3>
+      rotation: FsmVector3 = <Vector3>
+      storeObject: <FsmGameObject>
+      networkInstantiate: FsmBool = False
+      networkGroup: FsmInt = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Charge Recover L
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SpawnRandomObjects
+      gameObject: FsmGameObject = Particle Rock Small Transient (GameObject)
+      spawnPoint: FsmGameObject = [Architect] Gruz Mother (73c404f2) (GameObject)
+      position: FsmVector3 = <Vector3>
+      spawnMin: FsmInt = 10
+      spawnMax: FsmInt = 12
+      speedMin: FsmFloat = 10
+      speedMax: FsmFloat = 20
+      angleMin: FsmFloat = -20
+      angleMax: FsmFloat = 70
+      originVariation: FsmFloat = 0.5
+      vectorX: 0
+      vectorY: 0
+      rb2d: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Charge Recover L
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendEventByName
+      eventTarget: <FsmEventTarget>
+      sendEvent: FsmString = AverageShake
+      delay: FsmFloat = 0
+      everyFrame: False
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Charge Recover L
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Tk2dPlayAnimation
+      gameObject: <FsmOwnerDefault>
+      animLibName: FsmString = 
+      clipName: FsmString = Charge Recover
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Charge Recover L
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatDivide
+      floatVariable: FsmFloat = 0
+      divideBy: FsmFloat = 2
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Charge Recover L
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatDivide
+      floatVariable: FsmFloat = 0
+      divideBy: FsmFloat = 2
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Charge Recover L
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatMultiply
+      floatVariable: FsmFloat = 0
+      multiplyBy: FsmFloat = -1
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Charge Recover L
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetVelocity2d
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector2 = <Vector2>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      everyFrame: False
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Charge Recover L
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Wait
+      time: FsmFloat = 0.3
+      finishEvent: FsmEvent = FINISHED
+      realTime: False
+      startTime: 0
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Charge Recover L
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Super End
+    - Tk2dPlayAnimation
+      gameObject: <FsmOwnerDefault>
+      animLibName: FsmString = 
+      clipName: FsmString = Fly
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Super End
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AudioPlay
+      gameObject: <FsmOwnerDefault>
+      volume: FsmFloat = 1
+      oneShotClip: <FsmObject>
+      finishedEvent: null
+      audio: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Super End
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetAudioClip
+      gameObject: <FsmOwnerDefault>
+      audioClip: FsmObject = big_fly_flying (AudioClip)
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Super End
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Wait
+      time: FsmFloat = 0
+      finishEvent: FsmEvent = FINISHED
+      realTime: False
+      startTime: 0
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Super End
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - NextFrameEvent
+      sendEvent: FsmEvent = FINISHED
+      name: 
+      enabled: False
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Super End
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Recover End
+    - SetFsmInt
+      gameObject: <FsmOwnerDefault>
+      fsmName: FsmString = damages_enemy
+      variableName: FsmString = damageDealt
+      setValue: FsmInt = 0
+      everyFrame: False
+      goLastFrame: null
+      fsmNameLastFrame: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Recover End
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetVelocity2d
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector2 = <Vector2>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      everyFrame: False
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Recover End
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Tk2dWatchAnimationEvents
+      gameObject: <FsmOwnerDefault>
+      animationTriggerEvent: null
+      animationCompleteEvent: FsmEvent = FINISHED
+      _sprite: null
+      name: 
+      enabled: False
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Recover End
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetFloatValue
+      floatVariable: FsmFloat = 0
+      floatValue: FsmFloat = 0.5
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Recover End
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Wait
+      time: FsmFloat = 0.1
+      finishEvent: null
+      realTime: False
+      startTime: 0
+      timer: 0
+      name: 
+      enabled: False
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Recover End
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Charge Recover D
+    - AudioStop
+      gameObject: <FsmOwnerDefault>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Charge Recover D
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - CreateObject
+      gameObject: FsmGameObject = Slam Effect (GameObject)
+      spawnPoint: FsmGameObject = [Architect] Gruz Mother (73c404f2) (GameObject)
+      position: FsmVector3 = <Vector3>
+      rotation: FsmVector3 = <Vector3>
+      storeObject: <FsmGameObject>
+      networkInstantiate: FsmBool = False
+      networkGroup: FsmInt = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Charge Recover D
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AudioPlayerOneShotSingle
+      audioPlayer: FsmGameObject = Audio Player Actor (GameObject)
+      spawnPoint: FsmGameObject = [Architect] Gruz Mother (73c404f2) (GameObject)
+      audioClip: FsmObject = big_fly_wall_hit (AudioClip)
+      pitchMin: FsmFloat = 1
+      pitchMax: FsmFloat = 0.85
+      volume: FsmFloat = 1.15
+      delay: FsmFloat = 0
+      storePlayer: <FsmGameObject>
+      audio: null
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Charge Recover D
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - CreateObject
+      gameObject: FsmGameObject = Dust Impact Med (GameObject)
+      spawnPoint: FsmGameObject = [Architect] Gruz Mother (73c404f2) (GameObject)
+      position: FsmVector3 = <Vector3>
+      rotation: FsmVector3 = <Vector3>
+      storeObject: <FsmGameObject>
+      networkInstantiate: FsmBool = False
+      networkGroup: FsmInt = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Charge Recover D
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SpawnRandomObjects
+      gameObject: FsmGameObject = Particle Rock Small Transient (GameObject)
+      spawnPoint: FsmGameObject = [Architect] Gruz Mother (73c404f2) (GameObject)
+      position: FsmVector3 = <Vector3>
+      spawnMin: FsmInt = 10
+      spawnMax: FsmInt = 12
+      speedMin: FsmFloat = 10
+      speedMax: FsmFloat = 20
+      angleMin: FsmFloat = 60
+      angleMax: FsmFloat = 120
+      originVariation: FsmFloat = 0.5
+      vectorX: 0
+      vectorY: 0
+      rb2d: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Charge Recover D
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendEventByName
+      eventTarget: <FsmEventTarget>
+      sendEvent: FsmString = AverageShake
+      delay: FsmFloat = 0
+      everyFrame: False
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Charge Recover D
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Tk2dPlayAnimation
+      gameObject: <FsmOwnerDefault>
+      animLibName: FsmString = 
+      clipName: FsmString = Charge Recover
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Charge Recover D
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatDivide
+      floatVariable: FsmFloat = 0
+      divideBy: FsmFloat = 2
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Charge Recover D
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatDivide
+      floatVariable: FsmFloat = 0
+      divideBy: FsmFloat = 2
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Charge Recover D
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatMultiply
+      floatVariable: FsmFloat = 0
+      multiplyBy: FsmFloat = -1
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Charge Recover D
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetVelocity2d
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector2 = <Vector2>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      everyFrame: False
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Charge Recover D
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Wait
+      time: FsmFloat = 0.3
+      finishEvent: FsmEvent = FINISHED
+      realTime: False
+      startTime: 0
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Charge Recover D
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Charge Recover R
+    - AudioStop
+      gameObject: <FsmOwnerDefault>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Charge Recover R
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - CreateObject
+      gameObject: FsmGameObject = Slam Effect (GameObject)
+      spawnPoint: FsmGameObject = [Architect] Gruz Mother (73c404f2) (GameObject)
+      position: FsmVector3 = <Vector3>
+      rotation: FsmVector3 = <Vector3>
+      storeObject: <FsmGameObject>
+      networkInstantiate: FsmBool = False
+      networkGroup: FsmInt = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Charge Recover R
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AudioPlayerOneShotSingle
+      audioPlayer: FsmGameObject = Audio Player Actor (GameObject)
+      spawnPoint: FsmGameObject = [Architect] Gruz Mother (73c404f2) (GameObject)
+      audioClip: FsmObject = big_fly_wall_hit (AudioClip)
+      pitchMin: FsmFloat = 1
+      pitchMax: FsmFloat = 0.85
+      volume: FsmFloat = 1.15
+      delay: FsmFloat = 0
+      storePlayer: <FsmGameObject>
+      audio: null
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Charge Recover R
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - CreateObject
+      gameObject: FsmGameObject = Dust Impact Med (GameObject)
+      spawnPoint: FsmGameObject = [Architect] Gruz Mother (73c404f2) (GameObject)
+      position: FsmVector3 = <Vector3>
+      rotation: FsmVector3 = <Vector3>
+      storeObject: <FsmGameObject>
+      networkInstantiate: FsmBool = False
+      networkGroup: FsmInt = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Charge Recover R
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SpawnRandomObjects
+      gameObject: FsmGameObject = Particle Rock Small Transient (GameObject)
+      spawnPoint: FsmGameObject = [Architect] Gruz Mother (73c404f2) (GameObject)
+      position: FsmVector3 = <Vector3>
+      spawnMin: FsmInt = 10
+      spawnMax: FsmInt = 12
+      speedMin: FsmFloat = 10
+      speedMax: FsmFloat = 20
+      angleMin: FsmFloat = 110
+      angleMax: FsmFloat = 200
+      originVariation: FsmFloat = 0.5
+      vectorX: 0
+      vectorY: 0
+      rb2d: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Charge Recover R
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendEventByName
+      eventTarget: <FsmEventTarget>
+      sendEvent: FsmString = AverageShake
+      delay: FsmFloat = 0
+      everyFrame: False
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Charge Recover R
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Tk2dPlayAnimation
+      gameObject: <FsmOwnerDefault>
+      animLibName: FsmString = 
+      clipName: FsmString = Charge Recover
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Charge Recover R
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatDivide
+      floatVariable: FsmFloat = 0
+      divideBy: FsmFloat = 2
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Charge Recover R
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatDivide
+      floatVariable: FsmFloat = 0
+      divideBy: FsmFloat = 2
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Charge Recover R
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatMultiply
+      floatVariable: FsmFloat = 0
+      multiplyBy: FsmFloat = -1
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Charge Recover R
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetVelocity2d
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector2 = <Vector2>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      everyFrame: False
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Charge Recover R
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Wait
+      time: FsmFloat = 0.3
+      finishEvent: FsmEvent = FINISHED
+      realTime: False
+      startTime: 0
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Charge Recover R
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Charge Recover U
+    - AudioStop
+      gameObject: <FsmOwnerDefault>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Charge Recover U
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - CreateObject
+      gameObject: FsmGameObject = Slam Effect (GameObject)
+      spawnPoint: FsmGameObject = [Architect] Gruz Mother (73c404f2) (GameObject)
+      position: FsmVector3 = <Vector3>
+      rotation: FsmVector3 = <Vector3>
+      storeObject: <FsmGameObject>
+      networkInstantiate: FsmBool = False
+      networkGroup: FsmInt = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Charge Recover U
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AudioPlayerOneShotSingle
+      audioPlayer: FsmGameObject = Audio Player Actor (GameObject)
+      spawnPoint: FsmGameObject = [Architect] Gruz Mother (73c404f2) (GameObject)
+      audioClip: FsmObject = big_fly_wall_hit (AudioClip)
+      pitchMin: FsmFloat = 1
+      pitchMax: FsmFloat = 0.85
+      volume: FsmFloat = 1.15
+      delay: FsmFloat = 0
+      storePlayer: <FsmGameObject>
+      audio: null
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Charge Recover U
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - CreateObject
+      gameObject: FsmGameObject = Dust Impact Med (GameObject)
+      spawnPoint: FsmGameObject = [Architect] Gruz Mother (73c404f2) (GameObject)
+      position: FsmVector3 = <Vector3>
+      rotation: FsmVector3 = <Vector3>
+      storeObject: <FsmGameObject>
+      networkInstantiate: FsmBool = False
+      networkGroup: FsmInt = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Charge Recover U
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SpawnRandomObjects
+      gameObject: FsmGameObject = Particle Rock Small Transient (GameObject)
+      spawnPoint: FsmGameObject = [Architect] Gruz Mother (73c404f2) (GameObject)
+      position: FsmVector3 = <Vector3>
+      spawnMin: FsmInt = 10
+      spawnMax: FsmInt = 12
+      speedMin: FsmFloat = 10
+      speedMax: FsmFloat = 20
+      angleMin: FsmFloat = 180
+      angleMax: FsmFloat = 360
+      originVariation: FsmFloat = 0.5
+      vectorX: 0
+      vectorY: 0
+      rb2d: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Charge Recover U
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendEventByName
+      eventTarget: <FsmEventTarget>
+      sendEvent: FsmString = AverageShake
+      delay: FsmFloat = 0
+      everyFrame: False
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Charge Recover U
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Tk2dPlayAnimation
+      gameObject: <FsmOwnerDefault>
+      animLibName: FsmString = 
+      clipName: FsmString = Charge Recover
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Charge Recover U
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatDivide
+      floatVariable: FsmFloat = 0
+      divideBy: FsmFloat = 2
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Charge Recover U
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatDivide
+      floatVariable: FsmFloat = 0
+      divideBy: FsmFloat = 2
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Charge Recover U
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatMultiply
+      floatVariable: FsmFloat = 0
+      multiplyBy: FsmFloat = -1
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Charge Recover U
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetVelocity2d
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector2 = <Vector2>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      everyFrame: False
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Charge Recover U
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Wait
+      time: FsmFloat = 0.3
+      finishEvent: FsmEvent = FINISHED
+      realTime: False
+      startTime: 0
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Charge Recover U
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Slam Antic
+    - IntCompare
+      integer1: FsmInt = 0
+      integer2: FsmInt = 2
+      equal: null
+      lessThan: null
+      greaterThan: FsmEvent = CANCEL MOVE
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Slam Antic
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - IntAdd
+      intVariable: FsmInt = 0
+      add: FsmInt = 1
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Slam Antic
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetIntValue
+      intVariable: FsmInt = 0
+      intValue: FsmInt = 0
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Slam Antic
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Tk2dPlayAnimation
+      gameObject: <FsmOwnerDefault>
+      animLibName: FsmString = 
+      clipName: FsmString = Charge Antic
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Slam Antic
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FaceObject
+      objectA: FsmGameObject = [Architect] Gruz Mother (73c404f2) (GameObject)
+      objectB: FsmGameObject = Knight (GameObject)
+      spriteFacesRight: FsmBool = False
+      playNewAnimation: False
+      newAnimationClip: FsmString = 
+      resetFrame: False
+      everyFrame: False
+      xScale: 0
+      vector: null
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Slam Antic
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - GetPosition
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector3 = <Vector3>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      z: FsmFloat = 0
+      space: World
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Slam Antic
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - GetPosition
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector3 = <Vector3>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      z: FsmFloat = 0
+      space: World
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Slam Antic
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatSubtract
+      floatVariable: FsmFloat = 0
+      subtract: FsmFloat = 0
+      everyFrame: False
+      perSecond: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Slam Antic
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetFloatValue
+      floatVariable: FsmFloat = 0
+      floatValue: FsmFloat = 0
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Slam Antic
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - RandomFloat
+      min: FsmFloat = 2.5
+      max: FsmFloat = 3
+      storeResult: FsmFloat = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Slam Antic
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Tk2dWatchAnimationEvents
+      gameObject: <FsmOwnerDefault>
+      animationTriggerEvent: null
+      animationCompleteEvent: FsmEvent = FINISHED
+      _sprite: null
+      name: 
+      enabled: False
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Slam Antic
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - ObjectJitter
+      gameObject: <FsmOwnerDefault>
+      x: FsmFloat = 0.1
+      y: FsmFloat = 0.1
+      z: FsmFloat = 0
+      allowMovement: FsmBool = False
+      startX: 0
+      startY: 0
+      startZ: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Slam Antic
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Wait
+      time: FsmFloat = 0.5
+      finishEvent: FsmEvent = FINISHED
+      realTime: False
+      startTime: 0
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Slam Antic
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Check Direction
+    - SetFsmInt
+      gameObject: <FsmOwnerDefault>
+      fsmName: FsmString = damages_enemy
+      variableName: FsmString = damageDealt
+      setValue: FsmInt = 50
+      everyFrame: False
+      goLastFrame: null
+      fsmNameLastFrame: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Check Direction
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatCompare
+      float1: FsmFloat = 0
+      float2: FsmFloat = 0
+      tolerance: FsmFloat = 0
+      equal: FsmEvent = LEFT
+      lessThan: FsmEvent = LEFT
+      greaterThan: FsmEvent = RIGHT
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Check Direction
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Go Left
+    - SetFloatValue
+      floatVariable: FsmFloat = 0
+      floatValue: FsmFloat = 100
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Go Left
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetFloatValue
+      floatVariable: FsmFloat = 0
+      floatValue: FsmFloat = 260
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Go Left
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Go Right
+    - SetFloatValue
+      floatVariable: FsmFloat = 0
+      floatValue: FsmFloat = 80
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Go Right
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetFloatValue
+      floatVariable: FsmFloat = 0
+      floatValue: FsmFloat = 280
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Go Right
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Launch Up
+    - SetVelocityAsAngle
+      gameObject: <FsmOwnerDefault>
+      angle: FsmFloat = 0
+      speed: FsmFloat = 50
+      x: null
+      y: null
+      everyFrame: False
+      rb2d: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Launch Up
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetBoolValue
+      boolVariable: FsmBool = False
+      boolValue: FsmBool = True
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Launch Up
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Tk2dPlayAnimation
+      gameObject: <FsmOwnerDefault>
+      animLibName: FsmString = 
+      clipName: FsmString = Fly
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Launch Up
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetFloatValue
+      floatVariable: FsmFloat = 0
+      floatValue: FsmFloat = 0
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Launch Up
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - NextFrameEvent
+      sendEvent: FsmEvent = FINISHED
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Launch Up
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Flying
+    - FloatAdd
+      floatVariable: FsmFloat = 0
+      add: FsmFloat = 1
+      everyFrame: True
+      perSecond: True
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Flying
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetVelocityAsAngle
+      gameObject: <FsmOwnerDefault>
+      angle: FsmFloat = 0
+      speed: FsmFloat = 50
+      x: null
+      y: null
+      everyFrame: True
+      rb2d: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Flying
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatCompare
+      float1: FsmFloat = 0
+      float2: FsmFloat = 0
+      tolerance: FsmFloat = 0
+      equal: null
+      lessThan: null
+      greaterThan: FsmEvent = SLAM END
+      everyFrame: True
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Flying
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - CheckCollisionSide
+      topHit: FsmBool = False
+      rightHit: FsmBool = False
+      bottomHit: FsmBool = False
+      leftHit: FsmBool = False
+      topHitEvent: FsmEvent = UP
+      rightHitEvent: FsmEvent = RIGHT
+      bottomHitEvent: FsmEvent = DOWN
+      leftHitEvent: FsmEvent = LEFT
+      otherLayer: False
+      otherLayerNumber: 0
+      ignoreTriggers: FsmBool = False
+      _proxy: null
+      col2d: null
+      topRays: null
+      rightRays: null
+      bottomRays: null
+      leftRays: null
+      checkUp: False
+      checkDown: False
+      checkLeft: False
+      checkRight: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Flying
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      ... (additional fields omitted)
+    - CheckCollisionSideEnter
+      topHit: FsmBool = False
+      rightHit: FsmBool = False
+      bottomHit: FsmBool = False
+      leftHit: FsmBool = False
+      topHitEvent: FsmEvent = UP
+      rightHitEvent: FsmEvent = RIGHT
+      bottomHitEvent: FsmEvent = DOWN
+      leftHitEvent: FsmEvent = LEFT
+      otherLayer: False
+      otherLayerNumber: 0
+      ignoreTriggers: FsmBool = False
+      _proxy: null
+      col2d: null
+      topRays: null
+      rightRays: null
+      bottomRays: null
+      leftRays: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Flying
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - CheckCollisionSide
+      topHit: FsmBool = False
+      rightHit: FsmBool = False
+      bottomHit: FsmBool = False
+      leftHit: FsmBool = False
+      topHitEvent: FsmEvent = UP
+      rightHitEvent: FsmEvent = RIGHT
+      bottomHitEvent: FsmEvent = DOWN
+      leftHitEvent: FsmEvent = LEFT
+      otherLayer: False
+      otherLayerNumber: 25
+      ignoreTriggers: FsmBool = False
+      _proxy: null
+      col2d: null
+      topRays: null
+      rightRays: null
+      bottomRays: null
+      leftRays: null
+      checkUp: False
+      checkDown: False
+      checkLeft: False
+      checkRight: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Flying
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      ... (additional fields omitted)
+    - CheckCollisionSideEnter
+      topHit: FsmBool = False
+      rightHit: FsmBool = False
+      bottomHit: FsmBool = False
+      leftHit: FsmBool = False
+      topHitEvent: FsmEvent = UP
+      rightHitEvent: FsmEvent = RIGHT
+      bottomHitEvent: FsmEvent = DOWN
+      leftHitEvent: FsmEvent = LEFT
+      otherLayer: False
+      otherLayerNumber: 25
+      ignoreTriggers: FsmBool = False
+      _proxy: null
+      col2d: null
+      topRays: null
+      rightRays: null
+      bottomRays: null
+      leftRays: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Flying
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Turn Left
+    - SetScale
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector3 = <Vector3>
+      x: FsmFloat = 1.25
+      y: FsmFloat = 0
+      z: FsmFloat = 0
+      everyFrame: False
+      lateUpdate: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Turn Left
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetFloatValue
+      floatVariable: FsmFloat = 0
+      floatValue: FsmFloat = 100
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Turn Left
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetFloatValue
+      floatVariable: FsmFloat = 0
+      floatValue: FsmFloat = 260
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Turn Left
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - BoolTest
+      boolVariable: FsmBool = False
+      isTrue: FsmEvent = UP
+      isFalse: FsmEvent = DOWN
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Turn Left
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Launch Down
+    - SetVelocityAsAngle
+      gameObject: <FsmOwnerDefault>
+      angle: FsmFloat = 0
+      speed: FsmFloat = 50
+      x: null
+      y: null
+      everyFrame: False
+      rb2d: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Launch Down
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetBoolValue
+      boolVariable: FsmBool = False
+      boolValue: FsmBool = False
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Launch Down
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Tk2dPlayAnimation
+      gameObject: <FsmOwnerDefault>
+      animLibName: FsmString = 
+      clipName: FsmString = Fly
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Launch Down
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetFloatValue
+      floatVariable: FsmFloat = 0
+      floatValue: FsmFloat = 0
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Launch Down
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - NextFrameEvent
+      sendEvent: FsmEvent = FINISHED
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Launch Down
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Turn Right
+    - SetScale
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector3 = <Vector3>
+      x: FsmFloat = -1.25
+      y: FsmFloat = 0
+      z: FsmFloat = 0
+      everyFrame: False
+      lateUpdate: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Turn Right
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetFloatValue
+      floatVariable: FsmFloat = 0
+      floatValue: FsmFloat = 80
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Turn Right
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetFloatValue
+      floatVariable: FsmFloat = 0
+      floatValue: FsmFloat = 280
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Turn Right
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - BoolTest
+      boolVariable: FsmBool = False
+      isTrue: FsmEvent = UP
+      isFalse: FsmEvent = DOWN
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Turn Right
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Slam Down
+    - AudioPlayerOneShotSingle
+      audioPlayer: FsmGameObject = Audio Player Actor (GameObject)
+      spawnPoint: FsmGameObject = [Architect] Gruz Mother (73c404f2) (GameObject)
+      audioClip: FsmObject = big_fly_wall_hit (AudioClip)
+      pitchMin: FsmFloat = 1
+      pitchMax: FsmFloat = 0.85
+      volume: FsmFloat = 1.15
+      delay: FsmFloat = 0
+      storePlayer: <FsmGameObject>
+      audio: null
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Slam Down
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetVelocity2d
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector2 = <Vector2>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      everyFrame: False
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Slam Down
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Tk2dPlayAnimation
+      gameObject: <FsmOwnerDefault>
+      animLibName: FsmString = 
+      clipName: FsmString = Slam Down
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Slam Down
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - CreateObject
+      gameObject: FsmGameObject = Slam Effect (GameObject)
+      spawnPoint: FsmGameObject = [Architect] Gruz Mother (73c404f2) (GameObject)
+      position: FsmVector3 = <Vector3>
+      rotation: FsmVector3 = <Vector3>
+      storeObject: <FsmGameObject>
+      networkInstantiate: FsmBool = False
+      networkGroup: FsmInt = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Slam Down
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - CreateObject
+      gameObject: FsmGameObject = Dust Impact Med (GameObject)
+      spawnPoint: FsmGameObject = [Architect] Gruz Mother (73c404f2) (GameObject)
+      position: FsmVector3 = <Vector3>
+      rotation: FsmVector3 = <Vector3>
+      storeObject: <FsmGameObject>
+      networkInstantiate: FsmBool = False
+      networkGroup: FsmInt = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Slam Down
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Translate
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector3 = <Vector3>
+      x: FsmFloat = 0
+      y: FsmFloat = -0.5
+      z: FsmFloat = 0
+      space: World
+      perSecond: False
+      everyFrame: False
+      lateUpdate: False
+      fixedUpdate: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Slam Down
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SpawnRandomObjects
+      gameObject: FsmGameObject = Particle Rock Small Transient (GameObject)
+      spawnPoint: FsmGameObject = [Architect] Gruz Mother (73c404f2) (GameObject)
+      position: FsmVector3 = <Vector3>
+      spawnMin: FsmInt = 10
+      spawnMax: FsmInt = 12
+      speedMin: FsmFloat = 10
+      speedMax: FsmFloat = 20
+      angleMin: FsmFloat = 60
+      angleMax: FsmFloat = 120
+      originVariation: FsmFloat = 0.5
+      vectorX: 0
+      vectorY: 0
+      rb2d: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Slam Down
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendEventByName
+      eventTarget: <FsmEventTarget>
+      sendEvent: FsmString = AverageShake
+      delay: FsmFloat = 0
+      everyFrame: False
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Slam Down
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Tk2dWatchAnimationEvents
+      gameObject: <FsmOwnerDefault>
+      animationTriggerEvent: null
+      animationCompleteEvent: FsmEvent = FINISHED
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Slam Down
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Slam Up
+    - AudioPlayerOneShotSingle
+      audioPlayer: FsmGameObject = Audio Player Actor (GameObject)
+      spawnPoint: FsmGameObject = [Architect] Gruz Mother (73c404f2) (GameObject)
+      audioClip: FsmObject = big_fly_wall_hit (AudioClip)
+      pitchMin: FsmFloat = 1
+      pitchMax: FsmFloat = 0.85
+      volume: FsmFloat = 1.15
+      delay: FsmFloat = 0
+      storePlayer: <FsmGameObject>
+      audio: null
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Slam Up
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetVelocity2d
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector2 = <Vector2>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      everyFrame: False
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Slam Up
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Tk2dPlayAnimation
+      gameObject: <FsmOwnerDefault>
+      animLibName: FsmString = 
+      clipName: FsmString = Slam Up
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Slam Up
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - CreateObject
+      gameObject: FsmGameObject = Slam Effect (GameObject)
+      spawnPoint: FsmGameObject = [Architect] Gruz Mother (73c404f2) (GameObject)
+      position: FsmVector3 = <Vector3>
+      rotation: FsmVector3 = <Vector3>
+      storeObject: <FsmGameObject>
+      networkInstantiate: FsmBool = False
+      networkGroup: FsmInt = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Slam Up
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - CreateObject
+      gameObject: FsmGameObject = Dust Impact Med (GameObject)
+      spawnPoint: FsmGameObject = [Architect] Gruz Mother (73c404f2) (GameObject)
+      position: FsmVector3 = <Vector3>
+      rotation: FsmVector3 = <Vector3>
+      storeObject: <FsmGameObject>
+      networkInstantiate: FsmBool = False
+      networkGroup: FsmInt = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Slam Up
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SpawnRandomObjects
+      gameObject: FsmGameObject = Particle Rock Small Transient (GameObject)
+      spawnPoint: FsmGameObject = [Architect] Gruz Mother (73c404f2) (GameObject)
+      position: FsmVector3 = <Vector3>
+      spawnMin: FsmInt = 10
+      spawnMax: FsmInt = 12
+      speedMin: FsmFloat = 10
+      speedMax: FsmFloat = 20
+      angleMin: FsmFloat = 180
+      angleMax: FsmFloat = 360
+      originVariation: FsmFloat = 0.5
+      vectorX: 0
+      vectorY: 0
+      rb2d: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Slam Up
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendEventByName
+      eventTarget: <FsmEventTarget>
+      sendEvent: FsmString = AverageShake
+      delay: FsmFloat = 0
+      everyFrame: False
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Slam Up
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Tk2dWatchAnimationEvents
+      gameObject: <FsmOwnerDefault>
+      animationTriggerEvent: null
+      animationCompleteEvent: FsmEvent = FINISHED
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Slam Up
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Slam End
+    - SetFsmInt
+      gameObject: <FsmOwnerDefault>
+      fsmName: FsmString = damages_enemy
+      variableName: FsmString = damageDealt
+      setValue: FsmInt = 0
+      everyFrame: False
+      goLastFrame: null
+      fsmNameLastFrame: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Slam End
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Tk2dPlayAnimation
+      gameObject: <FsmOwnerDefault>
+      animLibName: FsmString = 
+      clipName: FsmString = Slam End
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Slam End
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetVelocity2d
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector2 = <Vector2>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      everyFrame: False
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: False
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Slam End
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Tk2dWatchAnimationEvents
+      gameObject: <FsmOwnerDefault>
+      animationTriggerEvent: null
+      animationCompleteEvent: FsmEvent = FINISHED
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Slam End
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - DecelerateV2
+      gameObject: <FsmOwnerDefault>
+      deceleration: FsmFloat = 0.85
+      rb2d: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Slam End
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Wait
+      time: FsmFloat = 0.75
+      finishEvent: FsmEvent = FINISHED
+      realTime: False
+      startTime: 0
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Slam End
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetFloatValue
+      floatVariable: FsmFloat = 0
+      floatValue: FsmFloat = 0
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Slam End
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Invincible
+    - SetInvincible
+      target: <FsmOwnerDefault>
+      Invincible: FsmBool = True
+      InvincibleFromDirection: FsmInt = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Invincible
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+  State: GG Boss Wake
+    - SetInvincible
+      target: <FsmOwnerDefault>
+      Invincible: FsmBool = False
+      InvincibleFromDirection: FsmInt = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = GG Boss Wake
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - WaitForFinishedEnteringScene
+      sendEvent: FsmEvent = FINISHED
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = GG Boss Wake
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Wake Sound
+    - AudioPlayerOneShotSingle
+      audioPlayer: FsmGameObject = Audio Player Actor (GameObject)
+      spawnPoint: FsmGameObject = [Architect] Gruz Mother (73c404f2) (GameObject)
+      audioClip: FsmObject = big_fly_snore_startle (AudioClip)
+      pitchMin: FsmFloat = 1
+      pitchMax: FsmFloat = 0.85
+      volume: FsmFloat = 1.15
+      delay: FsmFloat = 0
+      storePlayer: FsmGameObject = Audio Player Actor(Clone) (GameObject)
+      audio: Audio Player Actor(Clone) (AudioSource)
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Wake Sound
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+  State: GG Extra Pause
+    - Wait
+      time: FsmFloat = 0.75
+      finishEvent: FsmEvent = FINISHED
+      realTime: False
+      startTime: 0
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = GG Extra Pause
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+
+FSM 2/4: bouncer_control | Object: [Architect] Gruz Mother (73c404f2)
+  Current state: Stopped
+  State: Initialise
+    - GetOwner
+      storeGameObject: FsmGameObject = [Architect] Gruz Mother (73c404f2) (GameObject)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Initialise
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - FindGameObject
+      objectName: FsmString = 
+      withTag: FsmString = MainCamera
+      store: FsmGameObject = tk2dCamera (GameObject)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Initialise
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - BoolTest
+      boolVariable: FsmBool = False
+      isTrue: FsmEvent = STOP
+      isFalse: null
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Initialise
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - GetDistance
+      gameObject: <FsmOwnerDefault>
+      target: FsmGameObject = tk2dCamera (GameObject)
+      storeResult: FsmFloat = 0
+      everyFrame: True
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Initialise
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatCompare
+      float1: FsmFloat = 0
+      float2: FsmFloat = 44
+      tolerance: FsmFloat = 0
+      equal: null
+      lessThan: FsmEvent = FINISHED
+      greaterThan: null
+      everyFrame: True
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Initialise
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Left or Right?
+    - FloatSwitch
+      floatVariable: FsmFloat = 0
+      lessThan: <FsmFloat[]>
+      sendEvent: <FsmEvent[]>
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Left or Right?
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Face Left
+    - SetBoolValue
+      boolVariable: FsmBool = False
+      boolValue: FsmBool = False
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Face Left
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Face Right
+    - SetBoolValue
+      boolVariable: FsmBool = False
+      boolValue: FsmBool = True
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Face Right
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Hit Up
+    - BoolTest
+      boolVariable: FsmBool = False
+      isTrue: FsmEvent = RIGHT
+      isFalse: FsmEvent = LEFT
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Hit Up
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Up Right
+    - RandomFloat
+      min: FsmFloat = 320
+      max: FsmFloat = 350
+      storeResult: FsmFloat = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Up Right
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Up Left
+    - RandomFloat
+      min: FsmFloat = 190
+      max: FsmFloat = 220
+      storeResult: FsmFloat = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Up Left
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Hit Down
+    - BoolTest
+      boolVariable: FsmBool = False
+      isTrue: FsmEvent = RIGHT
+      isFalse: FsmEvent = LEFT
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Hit Down
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Down Right
+    - RandomFloat
+      min: FsmFloat = 10
+      max: FsmFloat = 40
+      storeResult: FsmFloat = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Down Right
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Up Left 2
+    - RandomFloat
+      min: FsmFloat = 140
+      max: FsmFloat = 170
+      storeResult: FsmFloat = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Up Left 2
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Hit Right
+    - FloatSwitch
+      floatVariable: FsmFloat = 0
+      lessThan: <FsmFloat[]>
+      sendEvent: <FsmEvent[]>
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Hit Right
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Right Down
+    - RandomFloat
+      min: FsmFloat = 190
+      max: FsmFloat = 220
+      storeResult: FsmFloat = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Right Down
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Down Right 2
+    - RandomFloat
+      min: FsmFloat = 140
+      max: FsmFloat = 170
+      storeResult: FsmFloat = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Down Right 2
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Hit Left
+    - FloatSwitch
+      floatVariable: FsmFloat = 0
+      lessThan: <FsmFloat[]>
+      sendEvent: <FsmEvent[]>
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Hit Left
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Left Down
+    - RandomFloat
+      min: FsmFloat = 320
+      max: FsmFloat = 350
+      storeResult: FsmFloat = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Left Down
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Left Up
+    - RandomFloat
+      min: FsmFloat = 10
+      max: FsmFloat = 40
+      storeResult: FsmFloat = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Left Up
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Fly 2
+    - FaceDirection
+      gameObject: <FsmOwnerDefault>
+      spriteFacesRight: FsmBool = False
+      playNewAnimation: False
+      newAnimationClip: FsmString = 
+      everyFrame: True
+      pauseBetweenTurns: False
+      pauseTime: FsmFloat = 0
+      target: null
+      _sprite: null
+      xScale: 0
+      pauseTimer: 0
+      rb2d: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Fly 2
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetVelocityAsAngle
+      gameObject: <FsmOwnerDefault>
+      angle: FsmFloat = 0
+      speed: FsmFloat = 5
+      x: null
+      y: null
+      everyFrame: True
+      rb2d: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Fly 2
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Collision2dEvent
+      collision: OnCollisionStay2D
+      collideTag: FsmString = 
+      sendEvent: FsmEvent = COLLISION STAY 2D
+      storeCollider: <FsmGameObject>
+      storeForce: FsmFloat = 0
+      name: 
+      enabled: False
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Fly 2
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - CheckCollisionSide
+      topHit: FsmBool = False
+      rightHit: FsmBool = False
+      bottomHit: FsmBool = False
+      leftHit: FsmBool = False
+      topHitEvent: FsmEvent = BONK UP
+      rightHitEvent: FsmEvent = BONK RIGHT
+      bottomHitEvent: FsmEvent = BONK DOWN
+      leftHitEvent: FsmEvent = BONK LEFT
+      otherLayer: False
+      otherLayerNumber: 0
+      ignoreTriggers: FsmBool = False
+      _proxy: null
+      col2d: null
+      topRays: null
+      rightRays: null
+      bottomRays: null
+      leftRays: null
+      checkUp: False
+      checkDown: False
+      checkLeft: False
+      checkRight: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Fly 2
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      ... (additional fields omitted)
+    - CheckCollisionSideEnter
+      topHit: FsmBool = False
+      rightHit: FsmBool = False
+      bottomHit: FsmBool = False
+      leftHit: FsmBool = False
+      topHitEvent: FsmEvent = BONK UP
+      rightHitEvent: FsmEvent = BONK RIGHT
+      bottomHitEvent: FsmEvent = BONK DOWN
+      leftHitEvent: FsmEvent = BONK LEFT
+      otherLayer: False
+      otherLayerNumber: 0
+      ignoreTriggers: FsmBool = False
+      _proxy: null
+      col2d: null
+      topRays: null
+      rightRays: null
+      bottomRays: null
+      leftRays: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Fly 2
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - CheckCollisionSide
+      topHit: FsmBool = False
+      rightHit: FsmBool = False
+      bottomHit: FsmBool = False
+      leftHit: FsmBool = False
+      topHitEvent: FsmEvent = BONK UP
+      rightHitEvent: FsmEvent = BONK RIGHT
+      bottomHitEvent: FsmEvent = BONK DOWN
+      leftHitEvent: FsmEvent = BONK LEFT
+      otherLayer: True
+      otherLayerNumber: 25
+      ignoreTriggers: FsmBool = False
+      _proxy: null
+      col2d: null
+      topRays: null
+      rightRays: null
+      bottomRays: null
+      leftRays: null
+      checkUp: False
+      checkDown: False
+      checkLeft: False
+      checkRight: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Fly 2
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      ... (additional fields omitted)
+    - CheckCollisionSideEnter
+      topHit: FsmBool = False
+      rightHit: FsmBool = False
+      bottomHit: FsmBool = False
+      leftHit: FsmBool = False
+      topHitEvent: FsmEvent = BONK UP
+      rightHitEvent: FsmEvent = BONK RIGHT
+      bottomHitEvent: FsmEvent = BONK DOWN
+      leftHitEvent: FsmEvent = BONK LEFT
+      otherLayer: True
+      otherLayerNumber: 25
+      ignoreTriggers: FsmBool = False
+      _proxy: null
+      col2d: null
+      topRays: null
+      rightRays: null
+      bottomRays: null
+      leftRays: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Fly 2
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - CheckCollisionSide
+      topHit: FsmBool = False
+      rightHit: FsmBool = False
+      bottomHit: FsmBool = False
+      leftHit: FsmBool = False
+      topHitEvent: FsmEvent = BONK UP
+      rightHitEvent: FsmEvent = BONK RIGHT
+      bottomHitEvent: FsmEvent = BONK DOWN
+      leftHitEvent: FsmEvent = BONK LEFT
+      otherLayer: True
+      otherLayerNumber: 24
+      ignoreTriggers: FsmBool = False
+      _proxy: null
+      col2d: null
+      topRays: null
+      rightRays: null
+      bottomRays: null
+      leftRays: null
+      checkUp: False
+      checkDown: False
+      checkLeft: False
+      checkRight: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Fly 2
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      ... (additional fields omitted)
+    - CheckCollisionSideEnter
+      topHit: FsmBool = False
+      rightHit: FsmBool = False
+      bottomHit: FsmBool = False
+      leftHit: FsmBool = False
+      topHitEvent: FsmEvent = BONK UP
+      rightHitEvent: FsmEvent = BONK RIGHT
+      bottomHitEvent: FsmEvent = BONK DOWN
+      leftHitEvent: FsmEvent = BONK LEFT
+      otherLayer: True
+      otherLayerNumber: 24
+      ignoreTriggers: FsmBool = False
+      _proxy: null
+      col2d: null
+      topRays: null
+      rightRays: null
+      bottomRays: null
+      leftRays: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Fly 2
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Stopped
+    - SetBoolValue
+      boolVariable: FsmBool = False
+      boolValue: FsmBool = False
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Stopped
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+  State: Aim
+    - RandomFloat
+      min: FsmFloat = 0
+      max: FsmFloat = 360
+      storeResult: FsmFloat = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Aim
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - BoolTest
+      boolVariable: FsmBool = False
+      isTrue: null
+      isFalse: FsmEvent = FINISHED
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Aim
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetFloatValue
+      floatVariable: FsmFloat = 0
+      floatValue: FsmFloat = 90
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Aim
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Go Up
+    - RandomFloat
+      min: FsmFloat = 20
+      max: FsmFloat = 160
+      storeResult: FsmFloat = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Go Up
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Go Right
+    - RandomFloat
+      min: FsmFloat = -70
+      max: FsmFloat = 70
+      storeResult: FsmFloat = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Go Right
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Go Left
+    - RandomFloat
+      min: FsmFloat = 110
+      max: FsmFloat = 250
+      storeResult: FsmFloat = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Go Left
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Go Down
+    - RandomFloat
+      min: FsmFloat = 200
+      max: FsmFloat = 340
+      storeResult: FsmFloat = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Gruz Mother (73c404f2) (GameObject)
+      fsmState: FsmState = Go Down
+      fsmComponent: [Architect] Gruz Mother (73c404f2) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+
+FSM 3/4: FSM | Object: Battle Range
+  Current state: Detect No Stay
+  State: Init
+    - GetOwner
+      storeGameObject: FsmGameObject = Battle Range (GameObject)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: Battle Range (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: Battle Range (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+  State: Send to Parent?
+    - BoolTest
+      boolVariable: FsmBool = True
+      isTrue: null
+      isFalse: FsmEvent = FINISHED
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: Battle Range (GameObject)
+      fsmState: FsmState = Send to Parent?
+      fsmComponent: Battle Range (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - GetParent
+      gameObject: <FsmOwnerDefault>
+      storeResult: FsmGameObject = [Architect] Gruz Mother (73c404f2) (GameObject)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: Battle Range (GameObject)
+      fsmState: FsmState = Send to Parent?
+      fsmComponent: Battle Range (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+  State: Detect
+    - SendTrigger2DEventByName
+      eventTarget: <FsmEventTarget>
+      trigger: OnTriggerEnter2D
+      collideTag: FsmString = 
+      collideLayer: FsmInt = 0
+      sendEvent: FsmString = HERO ENTER
+      storeCollider: <FsmGameObject>
+      _proxy: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Battle Range (GameObject)
+      fsmState: FsmState = Detect
+      fsmComponent: Battle Range (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendTrigger2DEventByName
+      eventTarget: <FsmEventTarget>
+      trigger: OnTriggerStay2D
+      collideTag: FsmString = 
+      collideLayer: FsmInt = 0
+      sendEvent: FsmString = 
+      storeCollider: <FsmGameObject>
+      _proxy: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Battle Range (GameObject)
+      fsmState: FsmState = Detect
+      fsmComponent: Battle Range (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendTrigger2DEventByName
+      eventTarget: <FsmEventTarget>
+      trigger: OnTriggerExit2D
+      collideTag: FsmString = 
+      collideLayer: FsmInt = 0
+      sendEvent: FsmString = HERO EXIT
+      storeCollider: <FsmGameObject>
+      _proxy: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Battle Range (GameObject)
+      fsmState: FsmState = Detect
+      fsmComponent: Battle Range (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: On Stay?
+    - StringCompare
+      stringVariable: FsmString = 
+      compareTo: FsmString = 
+      equalEvent: FsmEvent = NO STAY
+      notEqualEvent: FsmEvent = STAY
+      storeResult: FsmBool = True
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: Battle Range (GameObject)
+      fsmState: FsmState = On Stay?
+      fsmComponent: Battle Range (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+  State: Detect No Stay
+    - SendTrigger2DEventByName
+      eventTarget: <FsmEventTarget>
+      trigger: OnTriggerEnter2D
+      collideTag: FsmString = 
+      collideLayer: FsmInt = 0
+      sendEvent: FsmString = HERO ENTER
+      storeCollider: FsmGameObject = Knight (GameObject)
+      _proxy: Battle Range (PlayMakerUnity2DProxy)
+      name: 
+      enabled: True
+      isOpen: True
+      active: True
+      finished: False
+      autoName: False
+      owner: Battle Range (GameObject)
+      fsmState: FsmState = Detect No Stay
+      fsmComponent: Battle Range (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - SendTrigger2DEventByName
+      eventTarget: <FsmEventTarget>
+      trigger: OnTriggerExit2D
+      collideTag: FsmString = 
+      collideLayer: FsmInt = 0
+      sendEvent: FsmString = HERO EXIT
+      storeCollider: <FsmGameObject>
+      _proxy: Battle Range (PlayMakerUnity2DProxy)
+      name: 
+      enabled: True
+      isOpen: True
+      active: True
+      finished: False
+      autoName: False
+      owner: Battle Range (GameObject)
+      fsmState: FsmState = Detect No Stay
+      fsmComponent: Battle Range (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+  State: Deparent?
+    - BoolTest
+      boolVariable: FsmBool = False
+      isTrue: null
+      isFalse: FsmEvent = FINISHED
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: Battle Range (GameObject)
+      fsmState: FsmState = Deparent?
+      fsmComponent: Battle Range (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - SetParent
+      gameObject: <FsmOwnerDefault>
+      parent: <FsmGameObject>
+      resetLocalPosition: FsmBool = False
+      resetLocalRotation: FsmBool = False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Battle Range (GameObject)
+      fsmState: FsmState = Deparent?
+      fsmComponent: Battle Range (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+
+FSM 4/4: corpse | Object: Corpse Big Fly 1(Clone)
+  Current state: 
+  State: Init
+    - SetScale
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector3 = <Vector3>
+      x: FsmFloat = 1.25
+      y: FsmFloat = 0
+      z: FsmFloat = 0
+      everyFrame: True
+      lateUpdate: False
+      name: 
+      enabled: False
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - GetScale
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector3 = <Vector3>
+      xScale: FsmFloat = 0
+      yScale: FsmFloat = 0
+      zScale: FsmFloat = 0
+      space: World
+      everyFrame: False
+      name: 
+      enabled: False
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatMultiply
+      floatVariable: FsmFloat = 0
+      multiplyBy: FsmFloat = 1.25
+      everyFrame: False
+      name: 
+      enabled: False
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetScale
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector3 = <Vector3>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      z: FsmFloat = 0
+      everyFrame: False
+      lateUpdate: False
+      name: 
+      enabled: False
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - GetOwner
+      storeGameObject: <FsmGameObject>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AudioPlayerOneShotSingle
+      audioPlayer: FsmGameObject = Audio Player Actor (GameObject)
+      spawnPoint: <FsmGameObject>
+      audioClip: FsmObject = boss_final_hit (AudioClip)
+      pitchMin: FsmFloat = 1
+      pitchMax: FsmFloat = 0.85
+      volume: FsmFloat = 1.15
+      delay: FsmFloat = 0
+      storePlayer: <FsmGameObject>
+      audio: null
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FindGameObject
+      objectName: FsmString = Battle Scene
+      withTag: FsmString = Battle Scene
+      store: <FsmGameObject>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetFsmBool
+      gameObject: <FsmOwnerDefault>
+      fsmName: FsmString = 
+      variableName: FsmString = Activated
+      setValue: FsmBool = True
+      everyFrame: False
+      goLastFrame: null
+      fsmNameLastFrame: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SpawnObjectFromGlobalPool
+      gameObject: FsmGameObject = Death Wave Infected R (GameObject)
+      spawnPoint: <FsmGameObject>
+      position: FsmVector3 = <Vector3>
+      rotation: FsmVector3 = <Vector3>
+      storeObject: <FsmGameObject>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetScale
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector3 = <Vector3>
+      x: FsmFloat = 3
+      y: FsmFloat = 3
+      z: FsmFloat = 0
+      everyFrame: False
+      lateUpdate: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Wait
+      time: FsmFloat = 0.5
+      finishEvent: FsmEvent = TEST
+      realTime: False
+      startTime: 0
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Steam
+    - Tk2dPlayAnimation
+      gameObject: <FsmOwnerDefault>
+      animLibName: FsmString = 
+      clipName: FsmString = Death
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AudioPlayerOneShotSingle
+      audioPlayer: FsmGameObject = Audio Player Actor (GameObject)
+      spawnPoint: <FsmGameObject>
+      audioClip: FsmObject = boss_gushing (AudioClip)
+      pitchMin: FsmFloat = 1
+      pitchMax: FsmFloat = 0.85
+      volume: FsmFloat = 1.15
+      delay: FsmFloat = 0
+      storePlayer: <FsmGameObject>
+      audio: null
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SpawnBloodTime
+      delay: FsmFloat = 0.1
+      nextSpawnTime: 0
+      spawnPoint: <FsmGameObject>
+      position: FsmVector3 = <Vector3>
+      spawnMin: FsmInt = 12
+      spawnMax: FsmInt = 15
+      speedMin: FsmFloat = 24
+      speedMax: FsmFloat = 30
+      angleMin: FsmFloat = 0
+      angleMax: FsmFloat = 360
+      colorOverride: FsmColor = <Color>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - CreateObject
+      gameObject: FsmGameObject = Death Puff Boss (GameObject)
+      spawnPoint: <FsmGameObject>
+      position: FsmVector3 = <Vector3>
+      rotation: FsmVector3 = <Vector3>
+      storeObject: <FsmGameObject>
+      networkInstantiate: FsmBool = False
+      networkGroup: FsmInt = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FindGameObject
+      objectName: FsmString = 
+      withTag: FsmString = CameraParent
+      store: <FsmGameObject>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendEventByName
+      eventTarget: <FsmEventTarget>
+      sendEvent: FsmString = BigShake
+      delay: FsmFloat = 0
+      everyFrame: False
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetFsmBool
+      gameObject: <FsmOwnerDefault>
+      fsmName: FsmString = CameraShake
+      variableName: FsmString = RumblingMed
+      setValue: FsmBool = True
+      everyFrame: False
+      goLastFrame: null
+      fsmNameLastFrame: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatAdd
+      floatVariable: FsmFloat = 50
+      add: FsmFloat = 5
+      everyFrame: True
+      perSecond: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatAdd
+      floatVariable: FsmFloat = 5
+      add: FsmFloat = 1
+      everyFrame: True
+      perSecond: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatClamp
+      floatVariable: FsmFloat = 5
+      minValue: FsmFloat = 0
+      maxValue: FsmFloat = 110
+      everyFrame: True
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetParticleEmissionRate
+      gameObject: <FsmOwnerDefault>
+      emissionRate: FsmFloat = 50
+      everyFrame: True
+      emitter: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetParticleEmissionSpeed
+      gameObject: <FsmOwnerDefault>
+      emissionSpeed: FsmFloat = 5
+      everyFrame: True
+      emitter: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Wait
+      time: FsmFloat = 3
+      finishEvent: FsmEvent = FINISHED
+      realTime: False
+      startTime: 0
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Blow
+    - CreateObject
+      gameObject: FsmGameObject = Death Explode Boss (GameObject)
+      spawnPoint: <FsmGameObject>
+      position: FsmVector3 = <Vector3>
+      rotation: FsmVector3 = <Vector3>
+      storeObject: <FsmGameObject>
+      networkInstantiate: FsmBool = False
+      networkGroup: FsmInt = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetParticleEmission
+      gameObject: <FsmOwnerDefault>
+      emission: FsmBool = False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - CreateObject
+      gameObject: FsmGameObject = Corpse Big Fly Burster (GameObject)
+      spawnPoint: <FsmGameObject>
+      position: FsmVector3 = <Vector3>
+      rotation: FsmVector3 = <Vector3>
+      storeObject: <FsmGameObject>
+      networkInstantiate: FsmBool = False
+      networkGroup: FsmInt = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - GetScale
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector3 = <Vector3>
+      xScale: FsmFloat = 0
+      yScale: FsmFloat = 0
+      zScale: FsmFloat = 0
+      space: World
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetScale
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector3 = <Vector3>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      z: FsmFloat = 0
+      everyFrame: False
+      lateUpdate: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatMultiply
+      floatVariable: FsmFloat = 0
+      multiplyBy: FsmFloat = 10
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetVelocity2d
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector2 = <Vector2>
+      x: FsmFloat = 0
+      y: FsmFloat = 20
+      everyFrame: False
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetFsmBool
+      gameObject: <FsmOwnerDefault>
+      fsmName: FsmString = CameraShake
+      variableName: FsmString = RumblingMed
+      setValue: FsmBool = False
+      everyFrame: False
+      goLastFrame: null
+      fsmNameLastFrame: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendEventByName
+      eventTarget: <FsmEventTarget>
+      sendEvent: FsmString = StopRumble
+      delay: FsmFloat = 0
+      everyFrame: False
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - GGCheckIfBossScene
+      bossSceneEvent: FsmEvent = FINISHED
+      regularSceneEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AudioPlayerOneShotSingle
+      audioPlayer: FsmGameObject = Audio Player NoDestroy (GameObject)
+      spawnPoint: <FsmGameObject>
+      audioClip: FsmObject = Boss Defeat (AudioClip)
+      pitchMin: FsmFloat = 1
+      pitchMax: FsmFloat = 1
+      volume: FsmFloat = 1
+      delay: FsmFloat = 0
+      storePlayer: <FsmGameObject>
+      audio: null
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - CustomFsmAction
+      method: <Action>
+      name: null
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: Corpse Big Fly 1(Clone) (GameObject)
+      fsmState: FsmState = Blow
+      fsmComponent: Corpse Big Fly 1(Clone) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Ready
+    - SetParticleEmissionRate
+      gameObject: <FsmOwnerDefault>
+      emissionRate: FsmFloat = 50
+      everyFrame: True
+      emitter: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetParticleEmissionSpeed
+      gameObject: <FsmOwnerDefault>
+      emissionSpeed: FsmFloat = 5
+      everyFrame: True
+      emitter: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - EaseFloat
+      fromValue: FsmFloat = 50
+      toValue: FsmFloat = 0
+      floatVariable: FsmFloat = 50
+      finishInNextStep: False
+      time: FsmFloat = 0.5
+      speed: FsmFloat = 0
+      delay: FsmFloat = 0
+      easeType: linear
+      reverse: FsmBool = False
+      finishEvent: null
+      realTime: False
+      ease: null
+      runningTime: 0
+      lastTime: 0
+      startTime: 0
+      deltaTime: 0
+      delayTime: 0
+      percentage: 0
+      fromFloats: <Single[]>
+      toFloats: <Single[]>
+      resultFloats: <Single[]>
+      finishAction: False
+      start: False
+      finished: False
+      isRunning: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      ... (additional fields omitted)
+    - EaseFloat
+      fromValue: FsmFloat = 5
+      toValue: FsmFloat = 0
+      floatVariable: FsmFloat = 5
+      finishInNextStep: False
+      time: FsmFloat = 0.5
+      speed: FsmFloat = 0
+      delay: FsmFloat = 0
+      easeType: linear
+      reverse: FsmBool = False
+      finishEvent: null
+      realTime: False
+      ease: null
+      runningTime: 0
+      lastTime: 0
+      startTime: 0
+      deltaTime: 0
+      delayTime: 0
+      percentage: 0
+      fromFloats: <Single[]>
+      toFloats: <Single[]>
+      resultFloats: <Single[]>
+      finishAction: False
+      start: False
+      finished: False
+      isRunning: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      ... (additional fields omitted)
+    - Wait
+      time: FsmFloat = 1
+      finishEvent: FsmEvent = FINISHED
+      realTime: False
+      startTime: 0
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Scale Check
+    - GetScale
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector3 = <Vector3>
+      xScale: FsmFloat = 0
+      yScale: FsmFloat = 0
+      zScale: FsmFloat = 0
+      space: World
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatCompare
+      float1: FsmFloat = 0
+      float2: FsmFloat = 1
+      tolerance: FsmFloat = 0
+      equal: FsmEvent = SCALE 1
+      lessThan: null
+      greaterThan: null
+      everyFrame: False
+      name: 
+      enabled: False
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatCompare
+      float1: FsmFloat = 0
+      float2: FsmFloat = -1
+      tolerance: FsmFloat = 0
+      equal: FsmEvent = SCALE 1
+      lessThan: null
+      greaterThan: null
+      everyFrame: False
+      name: 
+      enabled: False
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Scale 1
+    - GetScale
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector3 = <Vector3>
+      xScale: FsmFloat = 0
+      yScale: FsmFloat = 0
+      zScale: FsmFloat = 0
+      space: World
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatMultiply
+      floatVariable: FsmFloat = 0
+      multiplyBy: FsmFloat = 1.25
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetScale
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector3 = <Vector3>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      z: FsmFloat = 0
+      everyFrame: False
+      lateUpdate: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Destroy Self
+    - DestroySelf
+      detachChildren: FsmBool = True
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Music
+    - GGCheckIfBossScene
+      bossSceneEvent: FsmEvent = FINISHED
+      regularSceneEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - TransitionToAudioSnapshot
+      snapshot: FsmObject = Silent (AudioMixerSnapshot)
+      transitionTime: FsmFloat = 2
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+
