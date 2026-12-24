@@ -48,8 +48,8 @@ namespace EnemyFighting
         private readonly List<HealthManager> enemies = new List<HealthManager>();
         private HealthManager selectedTarget;
         private HealthManager fightOpponent;
-        private HealthManager activeFalseKnightHeadTarget;
-        private HealthManager activeFalseKnightHeadOwner;
+        private HealthManager activeFalseKnightAttackTarget;
+        private HealthManager activeFalseKnightStaggerOwner;
         private FighterTargetBindingSet selectedFighterBindings;
         private readonly List<HealthManager> selectedOpponents = new List<HealthManager>();
         private readonly List<FightOpponentTargetRecord> fightOpponentRecords = new List<FightOpponentTargetRecord>();
@@ -931,50 +931,48 @@ namespace EnemyFighting
         {
             if (selectedTarget == null) return null;
 
-            // Once the False Knight enters its knockdown sequence, keep it as the
-            // selected opponent for the entire exposed-head window. Do not allow
-            // another selected enemy or a distance check to steal target priority.
-            if (activeFalseKnightHeadOwner != null)
+            // Hold False Knight as the chosen opponent through the complete exposed
+            // window. The FSM's Opened state moves the boss ROOT down into reach and
+            // waits five seconds; its separate child named Head remains parked far
+            // above the arena and is not a valid movement target.
+            if (activeFalseKnightStaggerOwner != null)
             {
                 bool ownerStillSelected = false;
                 foreach (FightOpponentTargetRecord record in fightOpponentRecords)
-                    if (record != null && record.enemy == activeFalseKnightHeadOwner)
+                    if (record != null && record.enemy == activeFalseKnightStaggerOwner)
                     {
                         ownerStillSelected = true;
                         break;
                     }
 
-                if (ownerStillSelected && IsValidEnemy(activeFalseKnightHeadOwner)
-                    && IsFalseKnightStaggered(activeFalseKnightHeadOwner))
+                if (ownerStillSelected && IsValidEnemy(activeFalseKnightStaggerOwner)
+                    && IsFalseKnightStaggered(activeFalseKnightStaggerOwner))
                 {
-                    HealthManager currentHead = FindActiveFalseKnightHead(activeFalseKnightHeadOwner);
-                    if (currentHead != null)
-                    {
-                        activeFalseKnightHeadTarget = currentHead;
-                        return activeFalseKnightHeadOwner;
-                    }
+                    activeFalseKnightAttackTarget = activeFalseKnightStaggerOwner;
+                    return activeFalseKnightStaggerOwner;
                 }
 
                 ReleaseFalseKnightHeadLock();
             }
 
-            // A staggered False Knight takes absolute priority over all other
-            // selected opponents, even if it is not the closest enemy.
+            // An exposed False Knight always outranks distance-based target selection,
+            // including when another opponent is closer.
             foreach (FightOpponentTargetRecord record in fightOpponentRecords)
             {
                 if (record == null || !IsValidEnemy(record.enemy))
                     continue;
 
-                HealthManager exposedHead = FindExposedFalseKnightHead(record.enemy);
-                if (exposedHead == null)
+                HealthManager exposedTarget = FindExposedFalseKnightTarget(record.enemy);
+                if (exposedTarget == null)
                     continue;
 
-                activeFalseKnightHeadOwner = record.enemy;
-                activeFalseKnightHeadTarget = exposedHead;
-                damageBridgeDiagnostics.Add("FALSE KNIGHT HEAD PRIORITY LOCKED: "
-                    + record.enemy.gameObject.name + " | state=knockdown"
-                    + " | head HP=" + exposedHead.hp
-                    + " | head position=" + exposedHead.transform.position);
+                activeFalseKnightStaggerOwner = record.enemy;
+                activeFalseKnightAttackTarget = exposedTarget;
+                damageBridgeDiagnostics.Add("FALSE KNIGHT EXPOSED TARGET LOCKED: "
+                    + record.enemy.gameObject.name
+                    + " | target=root"
+                    + " | state=" + GetFalseKnightControlState(record.enemy)
+                    + " | root position=" + record.enemy.transform.position);
                 return record.enemy;
             }
 
@@ -999,13 +997,13 @@ namespace EnemyFighting
 
         private void ReleaseFalseKnightHeadLock()
         {
-            if (activeFalseKnightHeadOwner != null)
-                damageBridgeDiagnostics.Add("FALSE KNIGHT HEAD PRIORITY RELEASED: "
-                    + activeFalseKnightHeadOwner.gameObject.name
-                    + " | head defeated or boss left its knockdown states.");
+            if (activeFalseKnightStaggerOwner != null)
+                damageBridgeDiagnostics.Add("FALSE KNIGHT EXPOSED TARGET RELEASED: "
+                    + activeFalseKnightStaggerOwner.gameObject.name
+                    + " | boss left its exposed/knockdown states and began recovery.");
 
-            activeFalseKnightHeadOwner = null;
-            activeFalseKnightHeadTarget = null;
+            activeFalseKnightStaggerOwner = null;
+            activeFalseKnightAttackTarget = null;
         }
 
         private HealthManager FindOpponentForTransform(Transform candidate)
@@ -1886,28 +1884,10 @@ namespace EnemyFighting
             ownerCollisionIgnoreRecords.Clear();
         }
 
-        private static HealthManager FindActiveFalseKnightHead(HealthManager fighter)
+        internal static string GetFalseKnightControlState(HealthManager fighter)
         {
             if (fighter == null || !IsFalseKnight(fighter))
-                return null;
-
-            HealthManager[] childHealth = fighter.GetComponentsInChildren<HealthManager>(true);
-            foreach (HealthManager child in childHealth)
-            {
-                if (child != null
-                    && string.Equals(child.gameObject.name, "Head", StringComparison.OrdinalIgnoreCase)
-                    && child.gameObject.activeInHierarchy
-                    && !child.isDead && child.hp > 0)
-                    return child;
-            }
-
-            return null;
-        }
-
-        internal static bool IsFalseKnightStaggered(HealthManager fighter)
-        {
-            if (fighter == null || !IsFalseKnight(fighter))
-                return false;
+                return "(not False Knight)";
 
             PlayMakerFSM[] fsms = fighter.GetComponentsInChildren<PlayMakerFSM>(true);
             foreach (PlayMakerFSM fsm in fsms)
@@ -1916,27 +1896,34 @@ namespace EnemyFighting
                     StringComparison.OrdinalIgnoreCase))
                     continue;
 
-                string state = GetCurrentState(ReadMember(fsm, "Fsm", "fsm"));
-                return string.Equals(state, "Stun Start", StringComparison.OrdinalIgnoreCase)
-                    || string.Equals(state, "Stun Turn L", StringComparison.OrdinalIgnoreCase)
-                    || string.Equals(state, "Stun Turn R", StringComparison.OrdinalIgnoreCase)
-                    || string.Equals(state, "Stun In Air", StringComparison.OrdinalIgnoreCase)
-                    || string.Equals(state, "Stun Land", StringComparison.OrdinalIgnoreCase)
-                    || string.Equals(state, "Roll End", StringComparison.OrdinalIgnoreCase)
-                    || string.Equals(state, "Open Uuup", StringComparison.OrdinalIgnoreCase);
+                return GetCurrentState(ReadMember(fsm, "Fsm", "fsm"));
             }
 
-            return false;
+            return "(FalseyControl missing)";
         }
 
-        internal static HealthManager FindExposedFalseKnightHead(HealthManager fighter)
+        internal static bool IsFalseKnightStaggered(HealthManager fighter)
         {
-            // The Head's Health Check FSM "State 1" is the post-hit/reset state:
-            // it restores the Head to 40 HP and sends STUN END. It is not the
-            // exposed window. The parent FalseyControl FSM owns the real stagger.
-            return IsFalseKnightStaggered(fighter)
-                ? FindActiveFalseKnightHead(fighter)
-                : null;
+            string state = GetFalseKnightControlState(fighter);
+            return string.Equals(state, "Stun Start", StringComparison.OrdinalIgnoreCase)
+                || string.Equals(state, "Stun Turn L", StringComparison.OrdinalIgnoreCase)
+                || string.Equals(state, "Stun Turn R", StringComparison.OrdinalIgnoreCase)
+                || string.Equals(state, "Stun In Air", StringComparison.OrdinalIgnoreCase)
+                || string.Equals(state, "Stun Land", StringComparison.OrdinalIgnoreCase)
+                || string.Equals(state, "Roll End", StringComparison.OrdinalIgnoreCase)
+                || string.Equals(state, "Open Uuup", StringComparison.OrdinalIgnoreCase)
+                || string.Equals(state, "Opened", StringComparison.OrdinalIgnoreCase)
+                || string.Equals(state, "Opened 2", StringComparison.OrdinalIgnoreCase)
+                || string.Equals(state, "Hit", StringComparison.OrdinalIgnoreCase)
+                || string.Equals(state, "Hit 2", StringComparison.OrdinalIgnoreCase);
+        }
+
+        internal static HealthManager FindExposedFalseKnightTarget(HealthManager fighter)
+        {
+            // False Knight's "Opened" FSM state moves the entire boss ROOT down by
+            // 3.27 units and waits five seconds. The separate child named Head is
+            // parked at Y=210 in the observed runtime, so targeting it sends AI away.
+            return IsFalseKnightStaggered(fighter) ? fighter : null;
         }
 
         private string GetAttackName(DamageHero source, GameObject attackObject)
@@ -2144,12 +2131,12 @@ namespace EnemyFighting
 
             fightOpponent = nearest;
             GameObject targetObject = nearest.gameObject;
-            if (activeFalseKnightHeadOwner == nearest && activeFalseKnightHeadTarget != null)
+            if (activeFalseKnightStaggerOwner == nearest
+                && activeFalseKnightAttackTarget != null)
             {
-                // Use the live Head transform directly. It moves from the armor to
-                // the floor during knockdown, so all target-facing and aiming actions
-                // follow the real exposed location rather than a fixed body position.
-                targetObject = activeFalseKnightHeadTarget.gameObject;
+                // Keep the target on the boss root for every exposed state. The
+                // False Knight FSM itself moves this root into the attackable pose.
+                targetObject = activeFalseKnightAttackTarget.gameObject;
             }
 
             bool allSet = SetTargetBindingSet(selectedFighterBindings, targetObject);
@@ -2978,7 +2965,7 @@ namespace EnemyFighting
 
             // False Knight's separate Head health manager is vulnerable while the
             // boss is down. Keep the boosted damage only for that window.
-            bool headExposed = EnemyDebugOverlay.FindExposedFalseKnightHead(damageTarget) != null;
+            bool headExposed = EnemyDebugOverlay.FindExposedFalseKnightTarget(damageTarget) != null;
             int damage = headExposed ? Mathf.Max(balancedDamage, 24) : balancedDamage;
 
             // The shockwave's existing collider remains untouched. Its damage is
