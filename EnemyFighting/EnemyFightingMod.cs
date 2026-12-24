@@ -919,17 +919,35 @@ namespace EnemyFighting
         private bool StartMantisLordGroupTest()
         {
             if (!IsValidEnemy(selectedTarget) || !IsValidEnemy(fightOpponent)
-                || selectedTarget == fightOpponent || GetMantisLordRoot(fightOpponent) != null)
+                || selectedTarget == fightOpponent)
             {
                 fightStatus = "Select one Mantis Lord and one non-Mantis opponent first.";
                 return false;
             }
 
             HealthManager selectedLord = GetMantisLordRoot(selectedTarget);
+            HealthManager opponentLord = GetMantisLordRoot(fightOpponent);
+
+            if (selectedLord == null && opponentLord == null)
+            {
+                fightStatus = "Neither selected enemy was recognized as a Mantis Lord.";
+                return false;
+            }
+
+            if (selectedLord != null && opponentLord != null)
+            {
+                fightStatus = "Select a Mantis Lord on one side and a different enemy on the other.";
+                return false;
+            }
+
+            // Accept either selection order. The group controller always stores
+            // a Mantis Lord in selectedTarget and the single opposing fighter in fightOpponent.
             if (selectedLord == null)
             {
-                fightStatus = "Selected enemy is not a recognized Mantis Lord.";
-                return false;
+                HealthManager nonMantisOpponent = selectedTarget;
+                selectedTarget = opponentLord;
+                fightOpponent = nonMantisOpponent;
+                selectedLord = opponentLord;
             }
 
             StopFightTest();
@@ -2111,11 +2129,12 @@ namespace EnemyFighting
                 if (GUILayout.Button("Start Enemy Target Test"))
                     StartFightTest();
 
-                if (GetMantisLordRoot(selectedTarget) != null)
+                if (GetMantisLordRoot(selectedTarget) != null
+                    || GetMantisLordRoot(fightOpponent) != null)
                 {
                     if (GUILayout.Button("Start Mantis Lords Group Test"))
                         StartMantisLordGroupTest();
-                    GUILayout.Label("Group mode: detected Mantis Lords will all target the opponent; the opponent targets the nearest living Lord.");
+                    GUILayout.Label("Select one Mantis Lord and one other enemy in either order. Group mode makes all detected Mantis Lords target the opponent.");
                 }
             }
             else if (GUILayout.Button("Stop Test"))
