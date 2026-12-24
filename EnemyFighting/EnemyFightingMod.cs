@@ -258,7 +258,7 @@ namespace EnemyFighting
                     }
                     catch (Exception exception)
                     {
-                        Log("Could not restore the Knight's damage mode: " + exception.Message);
+                        Modding.Logger.Log("[EnemyFighting] Could not restore the Knight's damage mode: " + exception.Message);
                     }
                 }
 
