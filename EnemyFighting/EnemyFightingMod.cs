@@ -795,15 +795,10 @@ namespace EnemyFighting
                 damage.damageDealt = balancedDamage;
                 damage.ignoreInvuln = true;
                 damage.magnitudeMult = 1f;
-                bool limitedMultiHit = IsLimitedMultiHitAttack(source, source.gameObject);
-                // Only the named persistent attacks use a bounded, target-specific
-                // probe. All other attacks remain on the native DamageEnemies path.
-                damage.enabled = !limitedMultiHit;
-                probe.enabled = limitedMultiHit;
-                if (limitedMultiHit)
-                    probe.Configure(damageTarget, source, damage, balancedDamage,
-                        damageBridgeDiagnostics, GetContactDamageInterval(source, source.gameObject),
-                        3, IsFalseKnight(damageTarget) ? 3 : 1);
+                // Keep all attacks on the native DamageEnemies path. Do not install
+                // a custom repeating shockwave hitbox: its bounds are not trustworthy.
+                damage.enabled = true;
+                probe.enabled = false;
                 DamageHeroEnemyMirror mirror = source.GetComponent<DamageHeroEnemyMirror>();
                 if (mirror == null)
                     mirror = source.gameObject.AddComponent<DamageHeroEnemyMirror>();
@@ -812,9 +807,8 @@ namespace EnemyFighting
                 damageBridgeDiagnostics.Add("BRIDGE INSTALLED: " + sourcePath
                     + " | DamageEnemies=" + (created ? "created" : "reused")
                     + " | stock DamageEnemies enabled=" + damage.enabled
-                    + (limitedMultiHit
-                        ? " | bounded multi-hit probe (max 3, random 2-4 damage)"
-                        : " | native DamageEnemies contact handling")
+                    + " | native DamageEnemies contact handling"
+                    + " | no custom repeating shockwave probe"
                     + " | stagger events use the normal game damage path"
                     + " | IgnoreInvulnerable=true"
                     + " | collider=" + sameObjectCollider.name
@@ -1092,13 +1086,10 @@ namespace EnemyFighting
             damage.damageDealt = balancedDamage;
             damage.ignoreInvuln = true;
             damage.magnitudeMult = 1f;
-            bool limitedMultiHit = IsLimitedMultiHitAttack(source, sourceCollider.gameObject);
-            damage.enabled = !limitedMultiHit;
-            probe.enabled = limitedMultiHit;
-            if (limitedMultiHit)
-                probe.Configure(damageTarget, source, damage, balancedDamage,
-                    damageBridgeDiagnostics, hitInterval, 3,
-                    IsFalseKnight(damageTarget) ? 3 : 1);
+            // Spawned attacks also stay on the native bridge. No custom shockwave
+            // repeat collider is allowed to apply damage outside the game's hitbox.
+            damage.enabled = true;
+            probe.enabled = false;
             if (source != null)
             {
                 DamageHeroEnemyMirror mirror = bridgeObject.GetComponent<DamageHeroEnemyMirror>();
@@ -1115,9 +1106,8 @@ namespace EnemyFighting
                 + " | collider=L" + bridgeObject.layer
                 + (sourceCollider.isTrigger ? " trigger" : " solid")
                 + " | contact damage=" + balancedDamage
-                + (limitedMultiHit
-                    ? " | bounded multi-hit probe (max 3, random 2-4 damage)"
-                    : " | native DamageEnemies contact handling")
+                + " | native DamageEnemies contact handling"
+                + " | no custom repeating shockwave probe"
                 + " | stock DamageEnemies enabled=" + damage.enabled
                 + " | IgnoreInvulnerable=true";
 
@@ -1158,13 +1148,6 @@ namespace EnemyFighting
             if (attackObject != null)
                 attackName += GetHierarchyPath(attackObject.transform);
             return attackName.ToLowerInvariant();
-        }
-
-        private bool IsLimitedMultiHitAttack(DamageHero source, GameObject attackObject)
-        {
-            string attackName = GetAttackName(source, attackObject);
-            return attackName.Contains("shockwave")
-                || (attackName.Contains("thread") && attackName.Contains("storm"));
         }
 
         private int GetBalancedAttackDamage(DamageHero source, GameObject attackObject,
@@ -2233,9 +2216,6 @@ namespace EnemyFighting
         private float lastGroundFootGap;
         private bool wasOverlappingTarget;
         private int balancedDamage = 1;
-        private int maxContactHits = 3;
-        private int contactHitCount;
-        private int damageMultiplier = 1;
 
         public int targetTriggerContacts { get; private set; }
         public int targetCollisionContacts { get; private set; }
@@ -2246,7 +2226,7 @@ namespace EnemyFighting
 
         public void Configure(HealthManager intendedTarget, DamageHero source,
             DamageEnemies bridgeSettings, int damageAmount, List<string> diagnosticLog,
-            float damageRepeatInterval, int maximumHits, int targetDamageMultiplier)
+            float damageRepeatInterval)
         {
             target = intendedTarget;
             damageSource = source;
@@ -2254,9 +2234,6 @@ namespace EnemyFighting
             sourceCollider = GetComponent<Collider2D>();
             repeatHitInterval = Mathf.Max(0.1f, damageRepeatInterval);
             balancedDamage = Mathf.Max(1, damageAmount);
-            maxContactHits = Mathf.Clamp(maximumHits, 1, 3);
-            contactHitCount = 0;
-            damageMultiplier = Mathf.Max(1, targetDamageMultiplier);
             diagnostics = diagnosticLog;
             string attackPath = EnemyDebugOverlay.GetHierarchyPath(transform).ToLowerInvariant();
             groundWaveOnly = attackPath.Contains("shockwave wave");
@@ -2372,8 +2349,7 @@ namespace EnemyFighting
 
                 // Persistent hitboxes tick while contact is maintained. A gap fully
                 // resets the timer, so re-entering the attack always hits immediately.
-                if (contactHitCount < maxContactHits
-                    && (!wasOverlappingTarget || Time.unscaledTime >= nextContactHitTime))
+                if (!wasOverlappingTarget || Time.unscaledTime >= nextContactHitTime)
                 {
                     ApplyContactHit();
                     nextContactHitTime = Time.unscaledTime + repeatHitInterval;
@@ -2392,10 +2368,6 @@ namespace EnemyFighting
             if (target == null || damageSettings == null || damageSettings.damageDealt <= 0)
                 return;
 
-            if (contactHitCount >= maxContactHits)
-                return;
-
-            int rolledDamage = UnityEngine.Random.Range(2, 5) * damageMultiplier;
             int hpBefore = target.hp;
             FSMUtility.SendEventToGameObject(target.gameObject, "TAKE DAMAGE");
             HitTaker.Hit(target.gameObject, new HitInstance
@@ -2403,7 +2375,7 @@ namespace EnemyFighting
                 Source = gameObject,
                 AttackType = damageSettings.attackType,
                 CircleDirection = damageSettings.circleDirection,
-                DamageDealt = rolledDamage,
+                DamageDealt = Mathf.Max(1, balancedDamage),
                 Direction = damageSettings.direction,
                 // The probe controls repeat timing independently per attack collider.
                 // Do not let HealthManager's shared evasion timer suppress other attacks.
@@ -2417,14 +2389,13 @@ namespace EnemyFighting
             }, 3);
 
             contactHits++;
-            contactHitCount++;
             int hpAfter = target.hp;
             string sourcePath = EnemyDebugOverlay.GetHierarchyPath(transform);
             string message = "CONTACT HIT: " + sourcePath
                 + " -> " + target.gameObject.name
-                + " | damage=" + rolledDamage
+                + " | damage=" + balancedDamage
                 + " | HP=" + hpBefore + " -> " + hpAfter
-                + " | collider contact hit count=" + contactHitCount + "/" + maxContactHits
+                + " | collider contact hit count=" + contactHits
                 + " | repeat interval=" + repeatHitInterval.ToString("0.00") + "s";
 
             if (diagnostics != null)
