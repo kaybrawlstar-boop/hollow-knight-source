@@ -51,6 +51,8 @@ namespace EnemyFighting
         private PlayMakerFSM fightFsm;
         private object fightTargetVariable;
         private object opponentTargetVariable;
+        private GameObject falseKnightHeadApproachTarget;
+        private HealthManager falseKnightHeadApproachOwner;
         private GameObject originalOpponentFightTarget;
         private PlayMakerFSM opponentFightFsm;
         private bool fightTestActive;
@@ -60,6 +62,8 @@ namespace EnemyFighting
         private readonly List<DamageBridgeRecord> damageBridgeRecords = new List<DamageBridgeRecord>();
         private readonly List<string> damageBridgeDiagnostics = new List<string>();
         private RuntimeHitboxScanner runtimeHitboxScanner;
+        private string lastCombatEventLog = "";
+        private float nextCombatLogSnapshot;
         private HornetLifestealTracker hornetLifestealTracker;
         private float nextSpawnedAttackScan;
         private readonly HashSet<int> inspectedSpawnedAttackColliders = new HashSet<int>();
@@ -84,6 +88,16 @@ namespace EnemyFighting
         private void Update()
         {
             HandleArenaWallPlacement();
+
+            // The scanner lives on the attacking fighter and can be destroyed
+            // with that fighter. Snapshot its log while both objects still exist.
+            if (fightTestActive && runtimeHitboxScanner != null
+                && Time.unscaledTime >= nextCombatLogSnapshot)
+            {
+                CacheCombatEventLog();
+                nextCombatLogSnapshot = Time.unscaledTime + 0.15f;
+            }
+
             if (Time.unscaledTime >= nextRefresh)
             {
                 RefreshEnemies();
@@ -92,7 +106,11 @@ namespace EnemyFighting
 
             if (selectedTarget == null || !IsValidEnemy(selectedTarget))
             {
+                bool wasFightActive = fightTestActive;
+                CacheCombatEventLog();
                 StopFightTest();
+                if (wasFightActive)
+                    fightStatus = "Fight ended: selected fighter was defeated. Combat log saved.";
                 selectedTarget = null;
                 selectedFsmIndex = 0;
                 selectedStateIndex = 0;
@@ -100,11 +118,16 @@ namespace EnemyFighting
 
             if (fightTestActive)
             {
-                if (fightOpponent == null || !IsValidEnemy(fightOpponent)
-                    || selectedTarget == null || fightOpponent == selectedTarget)
+                if (fightOpponent == null || !IsValidEnemy(fightOpponent))
+                {
+                    CacheCombatEventLog();
+                    StopFightTest();
+                    fightStatus = "Fight ended: opponent was defeated. Combat log saved.";
+                }
+                else if (fightOpponent == selectedTarget)
                 {
                     StopFightTest();
-                    fightStatus = "Test stopped: source or target is no longer valid.";
+                    fightStatus = "Test stopped: both fighter slots refer to the same enemy.";
                 }
                 else if (!ApplyFightTarget())
                 {
@@ -705,6 +728,7 @@ namespace EnemyFighting
                 return false;
             }
 
+            lastCombatEventLog = "";
             fightTestActive = true;
             nextSpawnedAttackScan = 0f;
             inspectedSpawnedAttackColliders.Clear();
@@ -719,6 +743,8 @@ namespace EnemyFighting
             foreach (DamageBridgeRecord record in damageBridgeRecords)
                 if (record != null && record.probe != null)
                     record.probe.SetScanner(runtimeHitboxScanner);
+            CacheCombatEventLog();
+            nextCombatLogSnapshot = Time.unscaledTime + 0.15f;
             fightStatus = "Active: " + selectedTarget.gameObject.name + " targets "
                 + fightOpponent.gameObject.name + " and vice versa. Enemy damage bridges: " + bridges;
             if (bridges == 0)
@@ -1254,8 +1280,13 @@ namespace EnemyFighting
             bool falseKnightAttacking = IsFalseKnight(damageOwner);
             int damage;
 
-            if (falseKnightAttacking
-                && (attackName.Contains("shockwave") || attackName.Contains("spike")))
+            if (falseKnightAttacking && attackName.Contains("shockwave"))
+            {
+                // Roll once when this native DamageEnemies bridge is installed.
+                // Keep the game's original collider and contact handling unchanged.
+                damage = UnityEngine.Random.Range(1, 3);
+            }
+            else if (falseKnightAttacking && attackName.Contains("spike"))
             {
                 damage = 4;
             }
@@ -1405,8 +1436,16 @@ namespace EnemyFighting
             GameObject ignored;
             PlayMakerFSM ignoredFsm;
             HealthManager exposedHead = FindExposedFalseKnightHead(fightOpponent);
-            GameObject selectedTargetObject = exposedHead != null
-                ? exposedHead.gameObject : fightOpponent.gameObject;
+            GameObject selectedTargetObject = fightOpponent.gameObject;
+            if (exposedHead != null)
+            {
+                // Hornet can overshoot False Knight and end up on the opposite
+                // side from the exposed head. Give her a navigation point just
+                // outside the armor on her current side, at the head's height,
+                // so the AI does not path its dash through the body to reach it.
+                selectedTargetObject = GetFalseKnightHeadApproachTarget(
+                    selectedTarget, fightOpponent, exposedHead);
+            }
             bool first = SetEnemyTarget(selectedTarget, selectedTargetObject,
                 ref fightTargetVariable, out ignored, out ignoredFsm);
             bool second = SetEnemyTarget(fightOpponent, selectedTarget.gameObject,
@@ -1414,8 +1453,88 @@ namespace EnemyFighting
             return first && second;
         }
 
+        private GameObject GetFalseKnightHeadApproachTarget(
+            HealthManager attacker, HealthManager falseKnight, HealthManager head)
+        {
+            if (attacker == null || falseKnight == null || head == null)
+                return head != null ? head.gameObject : falseKnight.gameObject;
+
+            if (falseKnightHeadApproachTarget == null
+                || falseKnightHeadApproachOwner != falseKnight)
+            {
+                ClearFalseKnightHeadApproachTarget();
+                falseKnightHeadApproachTarget =
+                    new GameObject("EnemyFighting_FalseKnightHeadApproachTarget");
+                falseKnightHeadApproachTarget.transform.SetParent(falseKnight.transform, true);
+                falseKnightHeadApproachOwner = falseKnight;
+            }
+
+            Collider2D[] colliders = falseKnight.GetComponentsInChildren<Collider2D>(true);
+            Bounds bodyBounds = new Bounds(falseKnight.transform.position, new Vector3(2f, 1f, 0.1f));
+            bool foundBodyCollider = false;
+            foreach (Collider2D collider in colliders)
+            {
+                if (collider == null || !collider.enabled || !collider.gameObject.activeInHierarchy)
+                    continue;
+
+                HealthManager colliderOwner = collider.GetComponent<HealthManager>();
+                if (colliderOwner == null)
+                    colliderOwner = collider.GetComponentInParent<HealthManager>();
+                if (colliderOwner != falseKnight)
+                    continue;
+
+                if (!foundBodyCollider)
+                {
+                    bodyBounds = collider.bounds;
+                    foundBodyCollider = true;
+                }
+                else
+                {
+                    bodyBounds.Encapsulate(collider.bounds);
+                }
+            }
+
+            float side = attacker.transform.position.x >= bodyBounds.center.x ? 1f : -1f;
+            float sideOffset = Mathf.Max(0.3f, bodyBounds.size.x * 0.08f);
+            float approachX = side > 0f
+                ? bodyBounds.max.x + sideOffset
+                : bodyBounds.min.x - sideOffset;
+            Vector3 approachPosition = new Vector3(
+                approachX, head.transform.position.y, falseKnight.transform.position.z);
+            falseKnightHeadApproachTarget.transform.position = approachPosition;
+
+            return falseKnightHeadApproachTarget;
+        }
+
+        private void ClearFalseKnightHeadApproachTarget()
+        {
+            if (falseKnightHeadApproachTarget != null)
+                UnityEngine.Object.Destroy(falseKnightHeadApproachTarget);
+
+            falseKnightHeadApproachTarget = null;
+            falseKnightHeadApproachOwner = null;
+        }
+
+        private void CacheCombatEventLog()
+        {
+            if (runtimeHitboxScanner == null)
+                return;
+
+            try
+            {
+                lastCombatEventLog = runtimeHitboxScanner.GetEventLog();
+            }
+            catch (Exception ex)
+            {
+                // Keep the last successful snapshot if a fighter is being destroyed.
+                Modding.Logger.Log("[EnemyFighting] Could not snapshot combat log: " + ex.GetType().Name);
+            }
+        }
+
         private void StopFightTest()
         {
+            CacheCombatEventLog();
+            ClearFalseKnightHeadApproachTarget();
             if (fightTestActive)
             {
                 GameObject ignored;
@@ -1536,16 +1655,28 @@ namespace EnemyFighting
             {
                 GUILayout.Label(GetDamageContactStatus());
                 GUILayout.Label(runtimeHitboxScanner != null ? runtimeHitboxScanner.GetStatus() : "Runtime hitbox scanner unavailable.");
+            }
+
+            if (runtimeHitboxScanner != null || !string.IsNullOrEmpty(lastCombatEventLog))
+            {
                 GUILayout.BeginHorizontal();
-                if (GUILayout.Button("Copy Combat Event Log") && runtimeHitboxScanner != null)
+                if (GUILayout.Button("Copy Combat Event Log"))
                 {
-                    GUIUtility.systemCopyBuffer = runtimeHitboxScanner.GetEventLog();
+                    GUIUtility.systemCopyBuffer = runtimeHitboxScanner != null
+                        ? runtimeHitboxScanner.GetEventLog() : lastCombatEventLog;
                     fightStatus = "Copied combat event log to clipboard.";
                 }
-                if (GUILayout.Button("Clear Event Log") && runtimeHitboxScanner != null)
-                    runtimeHitboxScanner.ClearEventLog();
+                if (GUILayout.Button("Clear Event Log"))
+                {
+                    if (runtimeHitboxScanner != null)
+                        runtimeHitboxScanner.ClearEventLog();
+                    lastCombatEventLog = "";
+                    fightStatus = "Combat event log cleared.";
+                }
                 GUILayout.EndHorizontal();
-                GUILayout.Label(runtimeHitboxScanner != null ? runtimeHitboxScanner.GetRecentEvent() : "");
+                GUILayout.Label(runtimeHitboxScanner != null
+                    ? runtimeHitboxScanner.GetRecentEvent()
+                    : "Previous fight log is saved and ready to copy.");
             }
             GUILayout.Label("Select an enemy first, then choose a different enemy as opponent. Some enemies use unsupported targeting systems.");
         }
