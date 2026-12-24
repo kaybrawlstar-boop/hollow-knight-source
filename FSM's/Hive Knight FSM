@@ -1,0 +1,5935 @@
+Enemy Fighting FSM dump
+Enemy: [Architect] Hive Knight (f6764a19)
+Health: 850
+
+FSM 1/5: Control | Object: [Architect] Hive Knight (f6764a19)
+  Current state: Intro
+  State: Init
+    - GetOwner
+      storeGameObject: FsmGameObject = [Architect] Hive Knight (f6764a19) (GameObject)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - FindChild
+      gameObject: <FsmOwnerDefault>
+      childName: FsmString = Stab Hit
+      storeResult: FsmGameObject = Stab Hit (GameObject)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - FindChild
+      gameObject: <FsmOwnerDefault>
+      childName: FsmString = Slash 1
+      storeResult: FsmGameObject = Slash 1 (GameObject)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - FindChild
+      gameObject: <FsmOwnerDefault>
+      childName: FsmString = Slash 2
+      storeResult: FsmGameObject = Slash 2 (GameObject)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - FindChild
+      gameObject: <FsmOwnerDefault>
+      childName: FsmString = Slam Effect
+      storeResult: FsmGameObject = Slam Effect (GameObject)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - FindChild
+      gameObject: <FsmOwnerDefault>
+      childName: FsmString = Stinger Flash
+      storeResult: FsmGameObject = Stinger Flash (GameObject)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - FindChild
+      gameObject: <FsmOwnerDefault>
+      childName: FsmString = Mouth Swarm
+      storeResult: FsmGameObject = Mouth Swarm (GameObject)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - FindChild
+      gameObject: <FsmOwnerDefault>
+      childName: FsmString = Stun Loop
+      storeResult: FsmGameObject = Stun Loop (GameObject)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - FindChild
+      gameObject: <FsmOwnerDefault>
+      childName: FsmString = Pt Dash
+      storeResult: FsmGameObject = Pt Dash (GameObject)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - FindChild
+      gameObject: <FsmOwnerDefault>
+      childName: FsmString = Pt Land
+      storeResult: FsmGameObject = Pt Land (GameObject)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - FindChild
+      gameObject: <FsmOwnerDefault>
+      childName: FsmString = Slam
+      storeResult: FsmGameObject = Slam (GameObject)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - FindChild
+      gameObject: <FsmOwnerDefault>
+      childName: FsmString = Pt Jump
+      storeResult: FsmGameObject = Pt Jump (GameObject)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+  State: Sleep
+    - CustomFsmAction
+      method: <Action>
+      name: null
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Sleep
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - SetMeshRenderer
+      gameObject: <FsmOwnerDefault>
+      active: FsmBool = False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Sleep
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetCollider
+      gameObject: <FsmOwnerDefault>
+      active: FsmBool = False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Sleep
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Wake
+    (no actions)
+  State: Idle
+    - Tk2dPlayAnimation
+      gameObject: <FsmOwnerDefault>
+      animLibName: FsmString = 
+      clipName: FsmString = Idle
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Idle
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FaceObject
+      objectA: FsmGameObject = [Architect] Hive Knight (f6764a19) (GameObject)
+      objectB: FsmGameObject = Knight (GameObject)
+      spriteFacesRight: FsmBool = False
+      playNewAnimation: True
+      newAnimationClip: FsmString = TurnToIdle
+      resetFrame: True
+      everyFrame: True
+      xScale: 0
+      vector: null
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Idle
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Wait
+      time: FsmFloat = 0.75
+      finishEvent: FsmEvent = FINISHED
+      realTime: False
+      startTime: 0
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Idle
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetBoxCollider2DSize
+      gameObject1: <FsmOwnerDefault>
+      width: FsmFloat = 1.754768
+      height: FsmFloat = 3.378689
+      offsetX: FsmFloat = 0.1264763
+      offsetY: FsmFloat = -0.9895897
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Idle
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Stun Start
+    - AudioStop
+      gameObject: <FsmOwnerDefault>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Stun Start
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SpawnObjectFromGlobalPool
+      gameObject: FsmGameObject = Stun Effect (GameObject)
+      spawnPoint: FsmGameObject = [Architect] Hive Knight (f6764a19) (GameObject)
+      position: FsmVector3 = <Vector3>
+      rotation: FsmVector3 = <Vector3>
+      storeObject: <FsmGameObject>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Stun Start
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AudioPlayerOneShotSingle
+      audioPlayer: FsmGameObject = Audio Player Actor (GameObject)
+      spawnPoint: FsmGameObject = [Architect] Hive Knight (f6764a19) (GameObject)
+      audioClip: FsmObject = HK_stun_01 (AudioClip)
+      pitchMin: FsmFloat = 1
+      pitchMax: FsmFloat = 1
+      volume: FsmFloat = 1
+      delay: FsmFloat = 0
+      storePlayer: <FsmGameObject>
+      audio: null
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Stun Start
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetGravity2dScale
+      gameObject: <FsmOwnerDefault>
+      gravityScale: FsmFloat = 2.5
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Stun Start
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetBoxCollider2DSize
+      gameObject1: <FsmOwnerDefault>
+      width: FsmFloat = 1.754768
+      height: FsmFloat = 3.378689
+      offsetX: FsmFloat = 0.1264763
+      offsetY: FsmFloat = -0.9895897
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Stun Start
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetFsmBool
+      gameObject: <FsmOwnerDefault>
+      fsmName: FsmString = CameraShake
+      variableName: FsmString = RumblingSmall
+      setValue: FsmBool = False
+      everyFrame: False
+      goLastFrame: null
+      fsmNameLastFrame: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Stun Start
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FaceObject
+      objectA: FsmGameObject = [Architect] Hive Knight (f6764a19) (GameObject)
+      objectB: FsmGameObject = Knight (GameObject)
+      spriteFacesRight: FsmBool = False
+      playNewAnimation: False
+      newAnimationClip: FsmString = 
+      resetFrame: False
+      everyFrame: False
+      xScale: 0
+      vector: null
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Stun Start
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - GetScale
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector3 = <Vector3>
+      xScale: FsmFloat = 0
+      yScale: FsmFloat = 0
+      zScale: FsmFloat = 0
+      space: World
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Stun Start
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatOperator
+      float1: FsmFloat = 0
+      float2: FsmFloat = 0
+      operation: Multiply
+      storeResult: FsmFloat = 0
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Stun Start
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Tk2dPlayAnimation
+      gameObject: <FsmOwnerDefault>
+      animLibName: FsmString = 
+      clipName: FsmString = Stun Air
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Stun Start
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetVelocity2d
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector2 = <Vector2>
+      x: FsmFloat = 0
+      y: FsmFloat = 20
+      everyFrame: False
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Stun Start
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - ActivateGameObject
+      gameObject: <FsmOwnerDefault>
+      activate: FsmBool = False
+      recursive: FsmBool = False
+      resetOnExit: False
+      everyFrame: False
+      activatedGameObject: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Stun Start
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - ActivateGameObject
+      gameObject: <FsmOwnerDefault>
+      activate: FsmBool = False
+      recursive: FsmBool = False
+      resetOnExit: False
+      everyFrame: False
+      activatedGameObject: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Stun Start
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - ActivateGameObject
+      gameObject: <FsmOwnerDefault>
+      activate: FsmBool = False
+      recursive: FsmBool = False
+      resetOnExit: False
+      everyFrame: False
+      activatedGameObject: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Stun Start
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - NextFrameEvent
+      sendEvent: FsmEvent = FINISHED
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Stun Start
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Stun Air
+    - CheckCollisionSideEnter
+      topHit: FsmBool = False
+      rightHit: FsmBool = False
+      bottomHit: FsmBool = False
+      leftHit: FsmBool = False
+      topHitEvent: null
+      rightHitEvent: null
+      bottomHitEvent: FsmEvent = LAND
+      leftHitEvent: null
+      otherLayer: False
+      otherLayerNumber: 0
+      ignoreTriggers: FsmBool = False
+      _proxy: null
+      col2d: null
+      topRays: null
+      rightRays: null
+      bottomRays: null
+      leftRays: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Stun Air
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - CheckCollisionSide
+      topHit: FsmBool = False
+      rightHit: FsmBool = False
+      bottomHit: FsmBool = False
+      leftHit: FsmBool = False
+      topHitEvent: null
+      rightHitEvent: null
+      bottomHitEvent: FsmEvent = LAND
+      leftHitEvent: null
+      otherLayer: False
+      otherLayerNumber: 0
+      ignoreTriggers: FsmBool = False
+      _proxy: null
+      col2d: null
+      topRays: null
+      rightRays: null
+      bottomRays: null
+      leftRays: null
+      checkUp: False
+      checkDown: False
+      checkLeft: False
+      checkRight: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Stun Air
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      ... (additional fields omitted)
+  State: Stun Land
+    - Tk2dPlayAnimation
+      gameObject: <FsmOwnerDefault>
+      animLibName: FsmString = 
+      clipName: FsmString = Stun Land
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Stun Land
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetVelocity2d
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector2 = <Vector2>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      everyFrame: False
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Stun Land
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Wait
+      time: FsmFloat = 3
+      finishEvent: FsmEvent = RECOVER
+      realTime: False
+      startTime: 0
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Stun Land
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AudioPlayInState
+      gameObject: <FsmOwnerDefault>
+      volume: FsmFloat = 1
+      audio: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Stun Land
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Stun Recover
+    - Tk2dPlayAnimationWithEvents
+      gameObject: <FsmOwnerDefault>
+      clipName: FsmString = Recover
+      animationTriggerEvent: null
+      animationCompleteEvent: FsmEvent = FINISHED
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Stun Recover
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Dash Antic
+    - Tk2dPlayAnimationWithEvents
+      gameObject: <FsmOwnerDefault>
+      clipName: FsmString = Stab Antic
+      animationTriggerEvent: null
+      animationCompleteEvent: FsmEvent = FINISHED
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Dash Antic
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FaceObject
+      objectA: FsmGameObject = [Architect] Hive Knight (f6764a19) (GameObject)
+      objectB: FsmGameObject = Knight (GameObject)
+      spriteFacesRight: FsmBool = False
+      playNewAnimation: False
+      newAnimationClip: FsmString = 
+      resetFrame: False
+      everyFrame: False
+      xScale: 0
+      vector: null
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Dash Antic
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AudioPlaySimple
+      gameObject: <FsmOwnerDefault>
+      volume: FsmFloat = 1
+      oneShotClip: FsmObject = HK_antic_short (AudioClip)
+      audio: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Dash Antic
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Dash
+    - GetScale
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector3 = <Vector3>
+      xScale: FsmFloat = 0
+      yScale: FsmFloat = 0
+      zScale: FsmFloat = 0
+      space: World
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Dash
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatOperator
+      float1: FsmFloat = -50
+      float2: FsmFloat = 0
+      operation: Multiply
+      storeResult: FsmFloat = 0
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Dash
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetVelocity2d
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector2 = <Vector2>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      everyFrame: False
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Dash
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Wait
+      time: FsmFloat = 0.18
+      finishEvent: FsmEvent = FINISHED
+      realTime: False
+      startTime: 0
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Dash
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - ActivateGameObject
+      gameObject: <FsmOwnerDefault>
+      activate: FsmBool = True
+      recursive: FsmBool = False
+      resetOnExit: False
+      everyFrame: False
+      activatedGameObject: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Dash
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Tk2dPlayAnimation
+      gameObject: <FsmOwnerDefault>
+      animLibName: FsmString = 
+      clipName: FsmString = Stab
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Dash
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AudioPlayerOneShotSingle
+      audioPlayer: FsmGameObject = Audio Player Actor (GameObject)
+      spawnPoint: FsmGameObject = [Architect] Hive Knight (f6764a19) (GameObject)
+      audioClip: FsmObject = hive_knight_dash (AudioClip)
+      pitchMin: FsmFloat = 1
+      pitchMax: FsmFloat = 1
+      volume: FsmFloat = 1
+      delay: FsmFloat = 0
+      storePlayer: <FsmGameObject>
+      audio: null
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Dash
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AudioPlayRandom
+      gameObject: FsmGameObject = [Architect] Hive Knight (f6764a19) (GameObject)
+      audioClips: <AudioClip[]>
+      weights: <FsmFloat[]>
+      pitchMin: FsmFloat = 1
+      pitchMax: FsmFloat = 1
+      audio: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Dash
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - PlayParticleEmitterInState
+      gameObject: <FsmOwnerDefault>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Dash
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Dash Recover
+    - ActivateGameObject
+      gameObject: <FsmOwnerDefault>
+      activate: FsmBool = False
+      recursive: FsmBool = False
+      resetOnExit: False
+      everyFrame: False
+      activatedGameObject: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Dash Recover
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - DecelerateXY
+      gameObject: <FsmOwnerDefault>
+      decelerationX: FsmFloat = 0.875
+      decelerationY: FsmFloat = 0
+      rb2d: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Dash Recover
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Tk2dPlayAnimationWithEvents
+      gameObject: <FsmOwnerDefault>
+      clipName: FsmString = Stab End
+      animationTriggerEvent: null
+      animationCompleteEvent: FsmEvent = FINISHED
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Dash Recover
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Dash End
+    - SetVelocity2d
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector2 = <Vector2>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      everyFrame: False
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Dash End
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Jump Antic
+    - SetBoolValue
+      boolVariable: FsmBool = False
+      boolValue: FsmBool = False
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Jump Antic
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetVelocity2d
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector2 = <Vector2>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      everyFrame: False
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Jump Antic
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Tk2dPlayAnimationWithEvents
+      gameObject: <FsmOwnerDefault>
+      clipName: FsmString = Antic
+      animationTriggerEvent: null
+      animationCompleteEvent: FsmEvent = FINISHED
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Jump Antic
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FaceObject
+      objectA: FsmGameObject = [Architect] Hive Knight (f6764a19) (GameObject)
+      objectB: FsmGameObject = Knight (GameObject)
+      spriteFacesRight: FsmBool = False
+      playNewAnimation: False
+      newAnimationClip: FsmString = 
+      resetFrame: False
+      everyFrame: False
+      xScale: 0
+      vector: null
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Jump Antic
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Aim Jump
+    - CustomFsmAction
+      method: <Action>
+      name: null
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Aim Jump
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - RandomFloat
+      min: FsmFloat = 15.81838
+      max: FsmFloat = 75.81837
+      storeResult: FsmFloat = 36.53
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Aim Jump
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - GetPosition
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector3 = <Vector3>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      z: FsmFloat = 0
+      space: World
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Aim Jump
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatSubtract
+      floatVariable: FsmFloat = 36.53
+      subtract: FsmFloat = 0
+      everyFrame: False
+      perSecond: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Aim Jump
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatMultiply
+      floatVariable: FsmFloat = 36.53
+      multiplyBy: FsmFloat = 1.25
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Aim Jump
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Jump
+    - AudioPlaySimple
+      gameObject: <FsmOwnerDefault>
+      volume: FsmFloat = 1
+      oneShotClip: FsmObject = hive_knight_jump (AudioClip)
+      audio: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Jump
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetBoxCollider2DSize
+      gameObject1: <FsmOwnerDefault>
+      width: FsmFloat = 1.754768
+      height: FsmFloat = 2.332678
+      offsetX: FsmFloat = 0.1264763
+      offsetY: FsmFloat = -1.512595
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Jump
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Tk2dPlayAnimation
+      gameObject: <FsmOwnerDefault>
+      animLibName: FsmString = 
+      clipName: FsmString = Air
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Jump
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - RandomFloat
+      min: FsmFloat = 60
+      max: FsmFloat = 60
+      storeResult: FsmFloat = 36.53
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Jump
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetVelocity2d
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector2 = <Vector2>
+      x: FsmFloat = 36.53
+      y: FsmFloat = 36.53
+      everyFrame: False
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Jump
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Wait
+      time: FsmFloat = 0.05
+      finishEvent: FsmEvent = FINISHED
+      realTime: False
+      startTime: 0
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Jump
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - PlayParticleEmitter
+      gameObject: <FsmOwnerDefault>
+      emit: FsmInt = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Jump
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: In Air
+    - CheckCollisionSide
+      topHit: FsmBool = False
+      rightHit: FsmBool = False
+      bottomHit: FsmBool = False
+      leftHit: FsmBool = False
+      topHitEvent: null
+      rightHitEvent: null
+      bottomHitEvent: FsmEvent = LAND
+      leftHitEvent: null
+      otherLayer: False
+      otherLayerNumber: 0
+      ignoreTriggers: FsmBool = False
+      _proxy: null
+      col2d: null
+      topRays: null
+      rightRays: null
+      bottomRays: null
+      leftRays: null
+      checkUp: False
+      checkDown: False
+      checkLeft: False
+      checkRight: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = In Air
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      ... (additional fields omitted)
+    - CheckCollisionSideEnter
+      topHit: FsmBool = False
+      rightHit: FsmBool = False
+      bottomHit: FsmBool = False
+      leftHit: FsmBool = False
+      topHitEvent: null
+      rightHitEvent: null
+      bottomHitEvent: FsmEvent = LAND
+      leftHitEvent: null
+      otherLayer: False
+      otherLayerNumber: 0
+      ignoreTriggers: FsmBool = False
+      _proxy: null
+      col2d: null
+      topRays: null
+      rightRays: null
+      bottomRays: null
+      leftRays: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = In Air
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Land
+    - AudioPlaySimple
+      gameObject: <FsmOwnerDefault>
+      volume: FsmFloat = 1
+      oneShotClip: FsmObject = hive_knight_land (AudioClip)
+      audio: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Land
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetBoxCollider2DSize
+      gameObject1: <FsmOwnerDefault>
+      width: FsmFloat = 1.754768
+      height: FsmFloat = 3.378689
+      offsetX: FsmFloat = 0.1264763
+      offsetY: FsmFloat = -0.9895897
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Land
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Tk2dPlayAnimationWithEvents
+      gameObject: <FsmOwnerDefault>
+      clipName: FsmString = Recover
+      animationTriggerEvent: null
+      animationCompleteEvent: FsmEvent = FINISHED
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Land
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetVelocity2d
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector2 = <Vector2>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      everyFrame: False
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Land
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - PlayParticleEmitter
+      gameObject: <FsmOwnerDefault>
+      emit: FsmInt = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Land
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - ActivateGameObject
+      gameObject: <FsmOwnerDefault>
+      activate: FsmBool = True
+      recursive: FsmBool = False
+      resetOnExit: False
+      everyFrame: False
+      activatedGameObject: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Land
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: TeleOut 1
+    - SetVelocity2d
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector2 = <Vector2>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      everyFrame: False
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = TeleOut 1
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Tk2dPlayAnimationWithEvents
+      gameObject: <FsmOwnerDefault>
+      clipName: FsmString = Tele Out 1
+      animationTriggerEvent: null
+      animationCompleteEvent: FsmEvent = FINISHED
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = TeleOut 1
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FaceObject
+      objectA: FsmGameObject = [Architect] Hive Knight (f6764a19) (GameObject)
+      objectB: FsmGameObject = Knight (GameObject)
+      spriteFacesRight: FsmBool = False
+      playNewAnimation: False
+      newAnimationClip: FsmString = 
+      resetFrame: False
+      everyFrame: False
+      xScale: 0
+      vector: null
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = TeleOut 1
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetGravity2dScale
+      gameObject: <FsmOwnerDefault>
+      gravityScale: FsmFloat = 0
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = TeleOut 1
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: TeleOut 2
+    - Tk2dPlayAnimationWithEvents
+      gameObject: <FsmOwnerDefault>
+      clipName: FsmString = Tele Out 2
+      animationTriggerEvent: null
+      animationCompleteEvent: FsmEvent = FINISHED
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = TeleOut 2
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetCollider
+      gameObject: <FsmOwnerDefault>
+      active: FsmBool = False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = TeleOut 2
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AudioPlaySimple
+      gameObject: <FsmOwnerDefault>
+      volume: FsmFloat = 1
+      oneShotClip: FsmObject = HK_antic_02 (AudioClip)
+      audio: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = TeleOut 2
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AudioPlayerOneShotSingle
+      audioPlayer: FsmGameObject = Audio Player Actor (GameObject)
+      spawnPoint: FsmGameObject = [Architect] Hive Knight (f6764a19) (GameObject)
+      audioClip: FsmObject = hive_knight_teleport (AudioClip)
+      pitchMin: FsmFloat = 1
+      pitchMax: FsmFloat = 1
+      volume: FsmFloat = 1
+      delay: FsmFloat = 0
+      storePlayer: <FsmGameObject>
+      audio: null
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = TeleOut 2
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Tele Pos
+    - SetMeshRenderer
+      gameObject: <FsmOwnerDefault>
+      active: FsmBool = True
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Tele Pos
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - CheckTargetDirection
+      gameObject: <FsmOwnerDefault>
+      target: FsmGameObject = Knight (GameObject)
+      aboveEvent: null
+      belowEvent: null
+      rightEvent: FsmEvent = R
+      leftEvent: FsmEvent = L
+      aboveBool: FsmBool = False
+      belowBool: FsmBool = False
+      rightBool: FsmBool = False
+      leftBool: FsmBool = False
+      self: null
+      x: null
+      y: null
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Tele Pos
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Aim R
+    - CustomFsmAction
+      method: <Action>
+      name: null
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Aim R
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - GetPosition
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector3 = <Vector3>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      z: FsmFloat = 0
+      space: World
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Aim R
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatAdd
+      floatVariable: FsmFloat = 0
+      add: FsmFloat = 6
+      everyFrame: False
+      perSecond: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Aim R
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatAdd
+      floatVariable: FsmFloat = 0
+      add: FsmFloat = 1.3
+      everyFrame: False
+      perSecond: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Aim R
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatCompare
+      float1: FsmFloat = 0
+      float2: FsmFloat = 75.81837
+      tolerance: FsmFloat = 0
+      equal: null
+      lessThan: null
+      greaterThan: FsmEvent = L
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Aim R
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Aim L
+    - CustomFsmAction
+      method: <Action>
+      name: null
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Aim L
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - GetPosition
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector3 = <Vector3>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      z: FsmFloat = 0
+      space: World
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Aim L
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatAdd
+      floatVariable: FsmFloat = 0
+      add: FsmFloat = -6
+      everyFrame: False
+      perSecond: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Aim L
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatAdd
+      floatVariable: FsmFloat = 0
+      add: FsmFloat = 1.3
+      everyFrame: False
+      perSecond: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Aim L
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatCompare
+      float1: FsmFloat = 0
+      float2: FsmFloat = 15.81838
+      tolerance: FsmFloat = 0
+      equal: null
+      lessThan: FsmEvent = R
+      greaterThan: null
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Aim L
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: TeleIn 1
+    - SetPosition
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector3 = <Vector3>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      z: FsmFloat = 0
+      space: World
+      everyFrame: False
+      lateUpdate: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = TeleIn 1
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FaceObject
+      objectA: FsmGameObject = [Architect] Hive Knight (f6764a19) (GameObject)
+      objectB: FsmGameObject = Knight (GameObject)
+      spriteFacesRight: FsmBool = False
+      playNewAnimation: False
+      newAnimationClip: FsmString = 
+      resetFrame: False
+      everyFrame: False
+      xScale: 0
+      vector: null
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = TeleIn 1
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Tk2dPlayAnimationWithEvents
+      gameObject: <FsmOwnerDefault>
+      clipName: FsmString = Tele In 1
+      animationTriggerEvent: null
+      animationCompleteEvent: FsmEvent = FINISHED
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = TeleIn 1
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: TeleIn 2
+    - SetCollider
+      gameObject: <FsmOwnerDefault>
+      active: FsmBool = True
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = TeleIn 2
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Wait
+      time: FsmFloat = 0.6
+      finishEvent: FsmEvent = FINISHED
+      realTime: False
+      startTime: 0
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = TeleIn 2
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Tk2dPlayAnimationWithEvents
+      gameObject: <FsmOwnerDefault>
+      clipName: FsmString = Tele In 2
+      animationTriggerEvent: null
+      animationCompleteEvent: null
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = TeleIn 2
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Slash 1
+    - Tk2dPlayAnimationWithEvents
+      gameObject: <FsmOwnerDefault>
+      clipName: FsmString = Tele Slash 1
+      animationTriggerEvent: null
+      animationCompleteEvent: FsmEvent = FINISHED
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Slash 1
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AudioPlayerOneShotSingle
+      audioPlayer: FsmGameObject = Audio Player Actor (GameObject)
+      spawnPoint: FsmGameObject = [Architect] Hive Knight (f6764a19) (GameObject)
+      audioClip: FsmObject = ruin_fat_sentry_sword (AudioClip)
+      pitchMin: FsmFloat = 1
+      pitchMax: FsmFloat = 1
+      volume: FsmFloat = 1
+      delay: FsmFloat = 0
+      storePlayer: <FsmGameObject>
+      audio: null
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Slash 1
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - ActivateGameObject
+      gameObject: <FsmOwnerDefault>
+      activate: FsmBool = True
+      recursive: FsmBool = False
+      resetOnExit: False
+      everyFrame: False
+      activatedGameObject: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Slash 1
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - GetScale
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector3 = <Vector3>
+      xScale: FsmFloat = 0
+      yScale: FsmFloat = 0
+      zScale: FsmFloat = 0
+      space: World
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Slash 1
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatOperator
+      float1: FsmFloat = -36
+      float2: FsmFloat = 0
+      operation: Multiply
+      storeResult: FsmFloat = 0
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Slash 1
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetVelocity2d
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector2 = <Vector2>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      everyFrame: False
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Slash 1
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Slash 2
+    - Tk2dPlayAnimationWithEvents
+      gameObject: <FsmOwnerDefault>
+      clipName: FsmString = Tele Slash 2
+      animationTriggerEvent: null
+      animationCompleteEvent: FsmEvent = FINISHED
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Slash 2
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - ActivateGameObject
+      gameObject: <FsmOwnerDefault>
+      activate: FsmBool = True
+      recursive: FsmBool = False
+      resetOnExit: False
+      everyFrame: False
+      activatedGameObject: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Slash 2
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - ActivateGameObject
+      gameObject: <FsmOwnerDefault>
+      activate: FsmBool = False
+      recursive: FsmBool = False
+      resetOnExit: False
+      everyFrame: False
+      activatedGameObject: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Slash 2
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Slash Recover
+    - ActivateGameObject
+      gameObject: <FsmOwnerDefault>
+      activate: FsmBool = False
+      recursive: FsmBool = False
+      resetOnExit: False
+      everyFrame: False
+      activatedGameObject: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Slash Recover
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Tk2dPlayAnimationWithEvents
+      gameObject: <FsmOwnerDefault>
+      clipName: FsmString = Tele Slash Recover
+      animationTriggerEvent: null
+      animationCompleteEvent: FsmEvent = FINISHED
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Slash Recover
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - DecelerateXY
+      gameObject: <FsmOwnerDefault>
+      decelerationX: FsmFloat = 0.85
+      decelerationY: FsmFloat = 0
+      rb2d: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Slash Recover
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Start Fall
+    - Tk2dPlayAnimation
+      gameObject: <FsmOwnerDefault>
+      animLibName: FsmString = 
+      clipName: FsmString = Air
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Start Fall
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetGravity2dScale
+      gameObject: <FsmOwnerDefault>
+      gravityScale: FsmFloat = 2.5
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Start Fall
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Attack Choice
+    - BoolTest
+      boolVariable: FsmBool = False
+      isTrue: FsmEvent = JUMP
+      isFalse: null
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Attack Choice
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendEvent
+      eventTarget: <FsmEventTarget>
+      sendEvent: FsmEvent = BEE ROAR
+      delay: FsmFloat = 0
+      everyFrame: False
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Attack Choice
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendRandomEvent
+      events: <FsmEvent[]>
+      weights: <FsmFloat[]>
+      delay: FsmFloat = 0
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Attack Choice
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Glob Antic 1
+    - SetVelocity2d
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector2 = <Vector2>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      everyFrame: False
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Glob Antic 1
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Tk2dPlayAnimationWithEvents
+      gameObject: <FsmOwnerDefault>
+      clipName: FsmString = G Stab Antic 1
+      animationTriggerEvent: null
+      animationCompleteEvent: FsmEvent = FINISHED
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Glob Antic 1
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FaceObject
+      objectA: FsmGameObject = [Architect] Hive Knight (f6764a19) (GameObject)
+      objectB: FsmGameObject = Knight (GameObject)
+      spriteFacesRight: FsmBool = False
+      playNewAnimation: False
+      newAnimationClip: FsmString = 
+      resetFrame: False
+      everyFrame: False
+      xScale: 0
+      vector: null
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Glob Antic 1
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AudioPlayerOneShotSingle
+      audioPlayer: FsmGameObject = Audio Player Actor (GameObject)
+      spawnPoint: FsmGameObject = [Architect] Hive Knight (f6764a19) (GameObject)
+      audioClip: FsmObject = hollow_knight_self_stab_prepare (AudioClip)
+      pitchMin: FsmFloat = 1
+      pitchMax: FsmFloat = 1
+      volume: FsmFloat = 1
+      delay: FsmFloat = 0
+      storePlayer: <FsmGameObject>
+      audio: null
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Glob Antic 1
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Glob Strike
+    - CustomFsmAction
+      method: <Action>
+      name: null
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Glob Strike
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Tk2dPlayAnimationWithEvents
+      gameObject: <FsmOwnerDefault>
+      clipName: FsmString = G Stab
+      animationTriggerEvent: null
+      animationCompleteEvent: FsmEvent = FINISHED
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Glob Strike
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AudioPlayerOneShotSingle
+      audioPlayer: FsmGameObject = Audio Player Actor (GameObject)
+      spawnPoint: FsmGameObject = [Architect] Hive Knight (f6764a19) (GameObject)
+      audioClip: FsmObject = false_knight_land_1st_time (AudioClip)
+      pitchMin: FsmFloat = 1
+      pitchMax: FsmFloat = 1
+      volume: FsmFloat = 1
+      delay: FsmFloat = 0
+      storePlayer: <FsmGameObject>
+      audio: null
+      timer: 0
+      name: 
+      enabled: False
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Glob Strike
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendEventByName
+      eventTarget: <FsmEventTarget>
+      sendEvent: FsmString = AverageShake
+      delay: FsmFloat = 0
+      everyFrame: False
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Glob Strike
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendEventByName
+      eventTarget: <FsmEventTarget>
+      sendEvent: FsmString = FIRE
+      delay: FsmFloat = 0
+      everyFrame: False
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Glob Strike
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - ActivateGameObject
+      gameObject: <FsmOwnerDefault>
+      activate: FsmBool = True
+      recursive: FsmBool = False
+      resetOnExit: False
+      everyFrame: False
+      activatedGameObject: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Glob Strike
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Glob Recover
+    - Tk2dPlayAnimation
+      gameObject: <FsmOwnerDefault>
+      animLibName: FsmString = 
+      clipName: FsmString = Idle
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Glob Recover
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Wait
+      time: FsmFloat = 0.75
+      finishEvent: FsmEvent = FINISHED
+      realTime: False
+      startTime: 0
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Glob Recover
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Glob Antic 2
+    - Tk2dPlayAnimationWithEvents
+      gameObject: <FsmOwnerDefault>
+      clipName: FsmString = G Stab Antic 2
+      animationTriggerEvent: null
+      animationCompleteEvent: FsmEvent = FINISHED
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Glob Antic 2
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - ActivateGameObject
+      gameObject: <FsmOwnerDefault>
+      activate: FsmBool = True
+      recursive: FsmBool = False
+      resetOnExit: False
+      everyFrame: False
+      activatedGameObject: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Glob Antic 2
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AudioPlayerOneShotSingle
+      audioPlayer: FsmGameObject = Audio Player Actor (GameObject)
+      spawnPoint: FsmGameObject = [Architect] Hive Knight (f6764a19) (GameObject)
+      audioClip: FsmObject = hive_boss_sword_ground_slam (AudioClip)
+      pitchMin: FsmFloat = 1
+      pitchMax: FsmFloat = 1
+      volume: FsmFloat = 1
+      delay: FsmFloat = 0
+      storePlayer: <FsmGameObject>
+      audio: null
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Glob Antic 2
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Bee Roar Antic
+    - SetVelocity2d
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector2 = <Vector2>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      everyFrame: False
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Bee Roar Antic
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetParent
+      gameObject: <FsmOwnerDefault>
+      parent: FsmGameObject = [Architect] Hive Knight (f6764a19) (GameObject)
+      resetLocalPosition: FsmBool = False
+      resetLocalRotation: FsmBool = False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Bee Roar Antic
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetPosition
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector3 = <Vector3>
+      x: FsmFloat = 0.2700043
+      y: FsmFloat = 0.5599995
+      z: FsmFloat = -0.006121
+      space: Self
+      everyFrame: False
+      lateUpdate: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Bee Roar Antic
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetScale
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector3 = <Vector3>
+      x: FsmFloat = 1
+      y: FsmFloat = 0
+      z: FsmFloat = 0
+      everyFrame: False
+      lateUpdate: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Bee Roar Antic
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Tk2dPlayAnimationWithEvents
+      gameObject: <FsmOwnerDefault>
+      clipName: FsmString = Roar Antic
+      animationTriggerEvent: null
+      animationCompleteEvent: null
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Bee Roar Antic
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AudioPlayerOneShotSingle
+      audioPlayer: FsmGameObject = Audio Player Actor (GameObject)
+      spawnPoint: FsmGameObject = [Architect] Hive Knight (f6764a19) (GameObject)
+      audioClip: FsmObject = hive_boss_mouth_explosion_antic (AudioClip)
+      pitchMin: FsmFloat = 1
+      pitchMax: FsmFloat = 1
+      volume: FsmFloat = 1
+      delay: FsmFloat = 0
+      storePlayer: <FsmGameObject>
+      audio: null
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Bee Roar Antic
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FaceObject
+      objectA: FsmGameObject = [Architect] Hive Knight (f6764a19) (GameObject)
+      objectB: FsmGameObject = Knight (GameObject)
+      spriteFacesRight: FsmBool = False
+      playNewAnimation: False
+      newAnimationClip: FsmString = 
+      resetFrame: False
+      everyFrame: False
+      xScale: 0
+      vector: null
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Bee Roar Antic
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Wait
+      time: FsmFloat = 0.5
+      finishEvent: FsmEvent = FINISHED
+      realTime: False
+      startTime: 0
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Bee Roar Antic
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetRecoilSpeed
+      target: <FsmOwnerDefault>
+      newRecoilSpeed: FsmFloat = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Bee Roar Antic
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendEventByName
+      eventTarget: <FsmEventTarget>
+      sendEvent: FsmString = STUN CONTROL STOP
+      delay: FsmFloat = 0
+      everyFrame: False
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Bee Roar Antic
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Roar
+    - AudioPlaySimple
+      gameObject: <FsmOwnerDefault>
+      volume: FsmFloat = 1
+      oneShotClip: FsmObject = HK_roar_peaking_a_bit (AudioClip)
+      audio: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Roar
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Tk2dPlayAnimation
+      gameObject: <FsmOwnerDefault>
+      animLibName: FsmString = 
+      clipName: FsmString = Roar
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Roar
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AudioPlayerOneShotSingle
+      audioPlayer: FsmGameObject = Audio Player Actor (GameObject)
+      spawnPoint: FsmGameObject = [Architect] Hive Knight (f6764a19) (GameObject)
+      audioClip: FsmObject = hive_boss_mouth_explosion (AudioClip)
+      pitchMin: FsmFloat = 1
+      pitchMax: FsmFloat = 1
+      volume: FsmFloat = 1
+      delay: FsmFloat = 0
+      storePlayer: <FsmGameObject>
+      audio: null
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Roar
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - ActivateGameObject
+      gameObject: <FsmOwnerDefault>
+      activate: FsmBool = True
+      recursive: FsmBool = False
+      resetOnExit: False
+      everyFrame: False
+      activatedGameObject: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Roar
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendEventByName
+      eventTarget: <FsmEventTarget>
+      sendEvent: FsmString = BigShake
+      delay: FsmFloat = 0
+      everyFrame: False
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Roar
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetFsmBool
+      gameObject: <FsmOwnerDefault>
+      fsmName: FsmString = CameraShake
+      variableName: FsmString = RumblingSmall
+      setValue: FsmBool = True
+      everyFrame: False
+      goLastFrame: null
+      fsmNameLastFrame: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Roar
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - ActivateGameObject
+      gameObject: <FsmOwnerDefault>
+      activate: FsmBool = True
+      recursive: FsmBool = False
+      resetOnExit: False
+      everyFrame: False
+      activatedGameObject: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Roar
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetParent
+      gameObject: <FsmOwnerDefault>
+      parent: <FsmGameObject>
+      resetLocalPosition: FsmBool = False
+      resetLocalRotation: FsmBool = False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Roar
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Wait
+      time: FsmFloat = 1
+      finishEvent: FsmEvent = FINISHED
+      realTime: False
+      startTime: 0
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Roar
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Roar Recover
+    - CustomFsmAction
+      method: <Action>
+      name: null
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Roar Recover
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendEventByName
+      eventTarget: <FsmEventTarget>
+      sendEvent: FsmString = SWARM
+      delay: FsmFloat = 0
+      everyFrame: False
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Roar Recover
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendEventByName
+      eventTarget: <FsmEventTarget>
+      sendEvent: FsmString = STUN CONTROL START
+      delay: FsmFloat = 0
+      everyFrame: False
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Roar Recover
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetRecoilSpeed
+      target: <FsmOwnerDefault>
+      newRecoilSpeed: FsmFloat = 10
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Roar Recover
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Tk2dPlayAnimationWithEvents
+      gameObject: <FsmOwnerDefault>
+      clipName: FsmString = Roar Recover
+      animationTriggerEvent: null
+      animationCompleteEvent: FsmEvent = FINISHED
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Roar Recover
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetFsmBool
+      gameObject: <FsmOwnerDefault>
+      fsmName: FsmString = CameraShake
+      variableName: FsmString = RumblingSmall
+      setValue: FsmBool = False
+      everyFrame: False
+      goLastFrame: null
+      fsmNameLastFrame: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Roar Recover
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetBoolValue
+      boolVariable: FsmBool = False
+      boolValue: FsmBool = True
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Roar Recover
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Phase Check
+    - GetHP
+      target: <FsmOwnerDefault>
+      storeValue: FsmInt = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Phase Check
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - IntCompare
+      integer1: FsmInt = 0
+      integer2: FsmInt = 780
+      equal: FsmEvent = P1
+      lessThan: null
+      greaterThan: FsmEvent = P1
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Phase Check
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - IntCompare
+      integer1: FsmInt = 0
+      integer2: FsmInt = 550
+      equal: FsmEvent = P2
+      lessThan: FsmEvent = P3
+      greaterThan: FsmEvent = P2
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Phase Check
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Phase 1
+    - BoolTest
+      boolVariable: FsmBool = False
+      isTrue: FsmEvent = JUMP
+      isFalse: null
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Phase 1
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendRandomEventV3
+      events: <FsmEvent[]>
+      weights: <FsmFloat[]>
+      trackingInts: <FsmInt[]>
+      eventMax: <FsmInt[]>
+      trackingIntsMissed: <FsmInt[]>
+      missedMax: <FsmInt[]>
+      loops: 0
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Phase 1
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Phase 2
+    - SetFloatValue
+      floatVariable: FsmFloat = 0.75
+      floatValue: FsmFloat = 0.5
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Phase 2
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - BoolTest
+      boolVariable: FsmBool = False
+      isTrue: FsmEvent = JUMP
+      isFalse: null
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Phase 2
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendRandomEventV3
+      events: <FsmEvent[]>
+      weights: <FsmFloat[]>
+      trackingInts: <FsmInt[]>
+      eventMax: <FsmInt[]>
+      trackingIntsMissed: <FsmInt[]>
+      missedMax: <FsmInt[]>
+      loops: 0
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Phase 2
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Phase 3
+    - BoolTest
+      boolVariable: FsmBool = False
+      isTrue: FsmEvent = JUMP
+      isFalse: null
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Phase 3
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendRandomEventV3
+      events: <FsmEvent[]>
+      weights: <FsmFloat[]>
+      trackingInts: <FsmInt[]>
+      eventMax: <FsmInt[]>
+      trackingIntsMissed: <FsmInt[]>
+      missedMax: <FsmInt[]>
+      loops: 0
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Phase 3
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Fall
+    - CustomFsmAction
+      method: <Action>
+      name: null
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Fall
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - SetMeshRenderer
+      gameObject: <FsmOwnerDefault>
+      active: FsmBool = True
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Fall
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetVelocity2d
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector2 = <Vector2>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      everyFrame: False
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Fall
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Tk2dPlayAnimation
+      gameObject: <FsmOwnerDefault>
+      animLibName: FsmString = 
+      clipName: FsmString = Air
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Fall
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - GetPosition
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector3 = <Vector3>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      z: FsmFloat = 0
+      space: World
+      everyFrame: True
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Fall
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatCompare
+      float1: FsmFloat = 0
+      float2: FsmFloat = 28.69393
+      tolerance: FsmFloat = 0
+      equal: FsmEvent = LAND
+      lessThan: FsmEvent = LAND
+      greaterThan: null
+      everyFrame: True
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Fall
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AudioPlayerOneShotSingle
+      audioPlayer: FsmGameObject = Audio Player Actor (GameObject)
+      spawnPoint: FsmGameObject = [Architect] Hive Knight (f6764a19) (GameObject)
+      audioClip: FsmObject = hive_knight_fall_from_top (AudioClip)
+      pitchMin: FsmFloat = 1
+      pitchMax: FsmFloat = 1
+      volume: FsmFloat = 1
+      delay: FsmFloat = 0
+      storePlayer: <FsmGameObject>
+      audio: null
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Fall
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Intro Land
+    - SetVelocity2d
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector2 = <Vector2>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      everyFrame: False
+      cachedGameObject: [Architect] Hive Knight (f6764a19) (GameObject)
+      component: [Architect] Hive Knight (f6764a19) (Rigidbody2D)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Intro Land
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - AudioPlaySimple
+      gameObject: <FsmOwnerDefault>
+      volume: FsmFloat = 1
+      oneShotClip: FsmObject = hive_knight_land (AudioClip)
+      audio: [Architect] Hive Knight (f6764a19) (AudioSource)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Intro Land
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - SetPosition
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector3 = <Vector3>
+      x: FsmFloat = 0
+      y: FsmFloat = 28.69393
+      z: FsmFloat = 0
+      space: Self
+      everyFrame: False
+      lateUpdate: False
+      name: 
+      enabled: False
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Intro Land
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Tk2dPlayAnimationWithEvents
+      gameObject: <FsmOwnerDefault>
+      clipName: FsmString = Recover
+      animationTriggerEvent: null
+      animationCompleteEvent: FsmEvent = FINISHED
+      _sprite: [Architect] Hive Knight (f6764a19) (tk2dSpriteAnimator)
+      name: 
+      enabled: True
+      isOpen: True
+      active: True
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Intro Land
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - SetGameObject
+      variable: FsmGameObject = Area Title (GameObject)
+      gameObject: FsmGameObject = Area Title (GameObject)
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Intro Land
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - ActivateGameObject
+      gameObject: <FsmOwnerDefault>
+      activate: FsmBool = True
+      recursive: FsmBool = False
+      resetOnExit: False
+      everyFrame: False
+      activatedGameObject: Area Title (GameObject)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Intro Land
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - SetFsmBool
+      gameObject: <FsmOwnerDefault>
+      fsmName: FsmString = 
+      variableName: FsmString = Visited
+      setValue: FsmBool = True
+      everyFrame: False
+      goLastFrame: Area Title (GameObject)
+      fsmNameLastFrame: 
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Intro Land
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - SetFsmBool
+      gameObject: <FsmOwnerDefault>
+      fsmName: FsmString = 
+      variableName: FsmString = Display Right
+      setValue: FsmBool = False
+      everyFrame: False
+      goLastFrame: Area Title (GameObject)
+      fsmNameLastFrame: 
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Intro Land
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - SetFsmString
+      gameObject: <FsmOwnerDefault>
+      fsmName: FsmString = 
+      variableName: FsmString = Area Event
+      setValue: FsmString = HIVE_KNIGHT
+      everyFrame: False
+      goLastFrame: Area Title (GameObject)
+      fsmNameLastFrame: 
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Intro Land
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - PlayParticleEmitter
+      gameObject: <FsmOwnerDefault>
+      emit: FsmInt = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Intro Land
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - ActivateGameObject
+      gameObject: <FsmOwnerDefault>
+      activate: FsmBool = True
+      recursive: FsmBool = False
+      resetOnExit: False
+      everyFrame: False
+      activatedGameObject: Slam (GameObject)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Intro Land
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+  State: Intro
+    - Tk2dPlayAnimation
+      gameObject: <FsmOwnerDefault>
+      animLibName: FsmString = 
+      clipName: FsmString = Intro
+      _sprite: [Architect] Hive Knight (f6764a19) (tk2dSpriteAnimator)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Intro
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - CreateObject
+      gameObject: FsmGameObject = Roar Wave Emitter (GameObject)
+      spawnPoint: FsmGameObject = [Architect] Hive Knight (f6764a19) (GameObject)
+      position: FsmVector3 = <Vector3>
+      rotation: FsmVector3 = <Vector3>
+      storeObject: FsmGameObject = Roar Wave Emitter(Clone) (GameObject)
+      networkInstantiate: FsmBool = False
+      networkGroup: FsmInt = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Intro
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - AudioPlayerOneShotSingle
+      audioPlayer: FsmGameObject = Audio Player Actor (GameObject)
+      spawnPoint: FsmGameObject = [Architect] Hive Knight (f6764a19) (GameObject)
+      audioClip: FsmObject = HK_roar_peaking_a_bit (AudioClip)
+      pitchMin: FsmFloat = 1
+      pitchMax: FsmFloat = 1
+      volume: FsmFloat = 1
+      delay: FsmFloat = 0
+      storePlayer: FsmGameObject = Audio Player Actor(Clone) (GameObject)
+      audio: Audio Player Actor(Clone) (AudioSource)
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Intro
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - Wait
+      time: FsmFloat = 2
+      finishEvent: FsmEvent = FINISHED
+      realTime: False
+      startTime: 1462.913
+      timer: 0.4118224
+      name: 
+      enabled: True
+      isOpen: True
+      active: True
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Intro
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+  State: Intro End
+    - SendEventByName
+      eventTarget: <FsmEventTarget>
+      sendEvent: FsmString = END
+      delay: FsmFloat = 0
+      everyFrame: False
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Intro End
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Tk2dPlayAnimationWithEvents
+      gameObject: <FsmOwnerDefault>
+      clipName: FsmString = Recover
+      animationTriggerEvent: null
+      animationCompleteEvent: FsmEvent = FINISHED
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Intro End
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetFsmBool
+      gameObject: <FsmOwnerDefault>
+      fsmName: FsmString = CameraShake
+      variableName: FsmString = RumblingSmall
+      setValue: FsmBool = False
+      everyFrame: False
+      goLastFrame: null
+      fsmNameLastFrame: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Intro End
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Activate
+    - SetIsKinematic2d
+      gameObject: <FsmOwnerDefault>
+      isKinematic: FsmBool = False
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Activate
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetCollider
+      gameObject: <FsmOwnerDefault>
+      active: FsmBool = True
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Activate
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendEventByName
+      eventTarget: <FsmEventTarget>
+      sendEvent: FsmString = CANCEL SHAKE
+      delay: FsmFloat = 0
+      everyFrame: False
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Activate
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Roar Cooldown
+    - Tk2dPlayAnimation
+      gameObject: <FsmOwnerDefault>
+      animLibName: FsmString = 
+      clipName: FsmString = Idle
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Roar Cooldown
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Wait
+      time: FsmFloat = 0.7
+      finishEvent: FsmEvent = FINISHED
+      realTime: False
+      startTime: 0
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Roar Cooldown
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Tele Pause
+    - Wait
+      time: FsmFloat = 0.2
+      finishEvent: FsmEvent = FINISHED
+      realTime: False
+      startTime: 0
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Tele Pause
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetMeshRenderer
+      gameObject: <FsmOwnerDefault>
+      active: FsmBool = False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Tele Pause
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Music
+    - GGCheckIfBossScene
+      bossSceneEvent: FsmEvent = FINISHED
+      regularSceneEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Music
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - ApplyMusicCue
+      musicCue: FsmObject = HiveKnight (MusicCue)
+      delayTime: FsmFloat = 0
+      transitionTime: FsmFloat = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Music
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - TransitionToAudioSnapshot
+      snapshot: FsmObject = Normal (AudioMixerSnapshot)
+      transitionTime: FsmFloat = 0
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Music
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Variant
+    - CustomFsmAction
+      method: <Action>
+      name: null
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Variant
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - CheckGGBossLevel
+      notGG: FsmEvent = FINISHED
+      level1: FsmEvent = FINISHED
+      level2: null
+      level3: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Variant
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetIntValue
+      intVariable: FsmInt = 780
+      intValue: FsmInt = 9999
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Variant
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetIntValue
+      intVariable: FsmInt = 550
+      intValue: FsmInt = 9999
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Variant
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+
+FSM 2/5: Stun Control | Object: [Architect] Hive Knight (f6764a19)
+  Current state: Idle
+  State: Init
+    - GetOwner
+      storeGameObject: FsmGameObject = [Architect] Hive Knight (f6764a19) (GameObject)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+  State: Idle
+    (no actions)
+  State: In Combo
+    - IntAdd
+      intVariable: FsmInt = 0
+      add: FsmInt = 1
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = In Combo
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - IntAdd
+      intVariable: FsmInt = 0
+      add: FsmInt = 1
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = In Combo
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - IntCompare
+      integer1: FsmInt = 0
+      integer2: FsmInt = 12
+      equal: FsmEvent = STUN
+      lessThan: null
+      greaterThan: null
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = In Combo
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Wait
+      time: FsmFloat = 1.5
+      finishEvent: FsmEvent = TIME OUT
+      realTime: False
+      startTime: 0
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = In Combo
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Reset Counter
+    - SetIntValue
+      intVariable: FsmInt = 0
+      intValue: FsmInt = 0
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Reset Counter
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Continue Combo
+    - IntCompare
+      integer1: FsmInt = 0
+      integer2: FsmInt = 16
+      equal: FsmEvent = STUN
+      lessThan: null
+      greaterThan: FsmEvent = STUN
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Continue Combo
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Stun
+    - IntCompare
+      integer1: FsmInt = 0
+      integer2: FsmInt = 999
+      equal: FsmEvent = MAX
+      lessThan: null
+      greaterThan: FsmEvent = MAX
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Stun
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - IntAdd
+      intVariable: FsmInt = 0
+      add: FsmInt = 1
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Stun
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendEventByName
+      eventTarget: <FsmEventTarget>
+      sendEvent: FsmString = STUN
+      delay: FsmFloat = 0
+      everyFrame: False
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Stun
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetIntValue
+      intVariable: FsmInt = 0
+      intValue: FsmInt = 0
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Stun
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetIntValue
+      intVariable: FsmInt = 0
+      intValue: FsmInt = 0
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Stun
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Max Check
+    - GetTag
+      gameObject: <FsmGameObject>
+      storeResult: FsmString = 
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Max Check
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - IntCompare
+      integer1: FsmInt = 0
+      integer2: FsmInt = 16
+      equal: FsmEvent = STUN
+      lessThan: FsmEvent = FINISHED
+      greaterThan: FsmEvent = STUN
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Max Check
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Stop
+    (no actions)
+  State: Unstun Increment
+    - IntAdd
+      intVariable: FsmInt = 0
+      add: FsmInt = 1
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Unstun Increment
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Reset
+    (no actions)
+  State: Heavy Blow
+    - PlayerDataBoolTest
+      gameObject: <FsmOwnerDefault>
+      boolName: FsmString = equippedCharm_15
+      isTrue: null
+      isFalse: FsmEvent = FINISHED
+      boolCheck: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Heavy Blow
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - IntOperator
+      integer1: FsmInt = 16
+      integer2: FsmInt = 1
+      operation: Subtract
+      storeResult: FsmInt = 16
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Heavy Blow
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - IntOperator
+      integer1: FsmInt = 12
+      integer2: FsmInt = 1
+      operation: Subtract
+      storeResult: FsmInt = 12
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: [Architect] Hive Knight (f6764a19) (GameObject)
+      fsmState: FsmState = Heavy Blow
+      fsmComponent: [Architect] Hive Knight (f6764a19) (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+
+FSM 3/5: nail_clash_tink | Object: Slash 1
+  Current state: 
+  State: Detecting
+    - Trigger2dEventLayer
+      trigger: OnTriggerEnter2D
+      collideTag: FsmString = 
+      collideLayer: FsmInt = 16
+      sendEvent: FsmEvent = TAKE DAMAGE
+      storeCollider: <FsmGameObject>
+      _proxy: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Initiate
+    - GetOwner
+      storeGameObject: <FsmGameObject>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - GetParent
+      gameObject: <FsmOwnerDefault>
+      storeResult: <FsmGameObject>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Blocked Hit
+    - SendMessage
+      gameObject: <FsmOwnerDefault>
+      delivery: SendMessage
+      options: DontRequireReceiver
+      functionCall: <FunctionCall>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendMessage
+      gameObject: <FsmOwnerDefault>
+      delivery: SendMessage
+      options: DontRequireReceiver
+      functionCall: <FunctionCall>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - GetParent
+      gameObject: <FsmOwnerDefault>
+      storeResult: <FsmGameObject>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - GetFsmFloat
+      gameObject: <FsmOwnerDefault>
+      fsmName: FsmString = damages_enemy
+      variableName: FsmString = direction
+      storeValue: FsmFloat = 0
+      everyFrame: False
+      goLastFrame: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendEventByName
+      eventTarget: <FsmEventTarget>
+      sendEvent: FsmString = EnemyKillShake
+      delay: FsmFloat = 0
+      everyFrame: False
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AudioPlayerOneShot
+      audioPlayer: FsmGameObject = Audio Player Actor (GameObject)
+      spawnPoint: <FsmGameObject>
+      audioClips: <AudioClip[]>
+      weights: <FsmFloat[]>
+      pitchMin: FsmFloat = 0.85
+      pitchMax: FsmFloat = 1.15
+      volume: FsmFloat = 1
+      delay: FsmFloat = 0
+      storePlayer: <FsmGameObject>
+      audio: null
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatSwitch
+      floatVariable: FsmFloat = 0
+      lessThan: <FsmFloat[]>
+      sendEvent: <FsmEvent[]>
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: No Box Down
+    - CallMethodProper
+      gameObject: <FsmOwnerDefault>
+      behaviour: FsmString = HeroController
+      methodName: FsmString = Bounce
+      parameters: <FsmVar[]>
+      storeResult: <FsmVar>
+      cachedBehaviour: null
+      cachedType: null
+      cachedMethodInfo: null
+      cachedParameterInfo: null
+      parametersArray: null
+      errorString: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SpawnObjectFromGlobalPool
+      gameObject: FsmGameObject = Nail Clash Effect (GameObject)
+      spawnPoint: FsmGameObject = Knight (GameObject)
+      position: FsmVector3 = <Vector3>
+      rotation: FsmVector3 = <Vector3>
+      storeObject: <FsmGameObject>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: No Box Up
+    - CallMethodProper
+      gameObject: <FsmOwnerDefault>
+      behaviour: FsmString = HeroController
+      methodName: FsmString = RecoilDown
+      parameters: <FsmVar[]>
+      storeResult: <FsmVar>
+      cachedBehaviour: null
+      cachedType: null
+      cachedMethodInfo: null
+      cachedParameterInfo: null
+      parametersArray: null
+      errorString: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SpawnObjectFromGlobalPool
+      gameObject: FsmGameObject = Nail Clash Effect (GameObject)
+      spawnPoint: FsmGameObject = Knight (GameObject)
+      position: FsmVector3 = <Vector3>
+      rotation: FsmVector3 = <Vector3>
+      storeObject: <FsmGameObject>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: No Box Left
+    - CallMethodProper
+      gameObject: <FsmOwnerDefault>
+      behaviour: FsmString = HeroController
+      methodName: FsmString = RecoilRight
+      parameters: <FsmVar[]>
+      storeResult: <FsmVar>
+      cachedBehaviour: null
+      cachedType: null
+      cachedMethodInfo: null
+      cachedParameterInfo: null
+      parametersArray: null
+      errorString: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SpawnObjectFromGlobalPool
+      gameObject: FsmGameObject = Nail Clash Effect (GameObject)
+      spawnPoint: FsmGameObject = Knight (GameObject)
+      position: FsmVector3 = <Vector3>
+      rotation: FsmVector3 = <Vector3>
+      storeObject: <FsmGameObject>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: No Box Right
+    - CallMethodProper
+      gameObject: <FsmOwnerDefault>
+      behaviour: FsmString = HeroController
+      methodName: FsmString = RecoilLeft
+      parameters: <FsmVar[]>
+      storeResult: <FsmVar>
+      cachedBehaviour: null
+      cachedType: null
+      cachedMethodInfo: null
+      cachedParameterInfo: null
+      parametersArray: null
+      errorString: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SpawnObjectFromGlobalPool
+      gameObject: FsmGameObject = Nail Clash Effect (GameObject)
+      spawnPoint: FsmGameObject = Knight (GameObject)
+      position: FsmVector3 = <Vector3>
+      rotation: FsmVector3 = <Vector3>
+      storeObject: <FsmGameObject>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Pause
+    - Wait
+      time: FsmFloat = 0.15
+      finishEvent: FsmEvent = FINISHED
+      realTime: False
+      startTime: 0
+      timer: 0
+      name: 
+      enabled: False
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Pause Frame
+    - NextFrameEvent
+      sendEvent: FsmEvent = FINISHED
+      name: 
+      enabled: False
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Wait
+      time: FsmFloat = 0.1
+      finishEvent: FsmEvent = FINISHED
+      realTime: False
+      startTime: 0
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: NailParryRecover
+    - SendMessage
+      gameObject: <FsmOwnerDefault>
+      delivery: SendMessage
+      options: DontRequireReceiver
+      functionCall: <FunctionCall>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - NextFrameEvent
+      sendEvent: FsmEvent = FINISHED
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendEventByName
+      eventTarget: <FsmEventTarget>
+      sendEvent: FsmString = PARRIED
+      delay: FsmFloat = 0
+      everyFrame: False
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+
+FSM 4/5: nail_clash_tink | Object: Slash 2
+  Current state: 
+  State: Detecting
+    - Trigger2dEventLayer
+      trigger: OnTriggerEnter2D
+      collideTag: FsmString = 
+      collideLayer: FsmInt = 16
+      sendEvent: FsmEvent = TAKE DAMAGE
+      storeCollider: <FsmGameObject>
+      _proxy: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Initiate
+    - GetOwner
+      storeGameObject: <FsmGameObject>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - GetParent
+      gameObject: <FsmOwnerDefault>
+      storeResult: <FsmGameObject>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Blocked Hit
+    - SendMessage
+      gameObject: <FsmOwnerDefault>
+      delivery: SendMessage
+      options: DontRequireReceiver
+      functionCall: <FunctionCall>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendMessage
+      gameObject: <FsmOwnerDefault>
+      delivery: SendMessage
+      options: DontRequireReceiver
+      functionCall: <FunctionCall>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - GetParent
+      gameObject: <FsmOwnerDefault>
+      storeResult: <FsmGameObject>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - GetFsmFloat
+      gameObject: <FsmOwnerDefault>
+      fsmName: FsmString = damages_enemy
+      variableName: FsmString = direction
+      storeValue: FsmFloat = 0
+      everyFrame: False
+      goLastFrame: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendEventByName
+      eventTarget: <FsmEventTarget>
+      sendEvent: FsmString = EnemyKillShake
+      delay: FsmFloat = 0
+      everyFrame: False
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AudioPlayerOneShot
+      audioPlayer: FsmGameObject = Audio Player Actor (GameObject)
+      spawnPoint: <FsmGameObject>
+      audioClips: <AudioClip[]>
+      weights: <FsmFloat[]>
+      pitchMin: FsmFloat = 0.85
+      pitchMax: FsmFloat = 1.15
+      volume: FsmFloat = 1
+      delay: FsmFloat = 0
+      storePlayer: <FsmGameObject>
+      audio: null
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatSwitch
+      floatVariable: FsmFloat = 0
+      lessThan: <FsmFloat[]>
+      sendEvent: <FsmEvent[]>
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: No Box Down
+    - CallMethodProper
+      gameObject: <FsmOwnerDefault>
+      behaviour: FsmString = HeroController
+      methodName: FsmString = Bounce
+      parameters: <FsmVar[]>
+      storeResult: <FsmVar>
+      cachedBehaviour: null
+      cachedType: null
+      cachedMethodInfo: null
+      cachedParameterInfo: null
+      parametersArray: null
+      errorString: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SpawnObjectFromGlobalPool
+      gameObject: FsmGameObject = Nail Clash Effect (GameObject)
+      spawnPoint: FsmGameObject = Knight (GameObject)
+      position: FsmVector3 = <Vector3>
+      rotation: FsmVector3 = <Vector3>
+      storeObject: <FsmGameObject>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: No Box Up
+    - CallMethodProper
+      gameObject: <FsmOwnerDefault>
+      behaviour: FsmString = HeroController
+      methodName: FsmString = RecoilDown
+      parameters: <FsmVar[]>
+      storeResult: <FsmVar>
+      cachedBehaviour: null
+      cachedType: null
+      cachedMethodInfo: null
+      cachedParameterInfo: null
+      parametersArray: null
+      errorString: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SpawnObjectFromGlobalPool
+      gameObject: FsmGameObject = Nail Clash Effect (GameObject)
+      spawnPoint: FsmGameObject = Knight (GameObject)
+      position: FsmVector3 = <Vector3>
+      rotation: FsmVector3 = <Vector3>
+      storeObject: <FsmGameObject>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: No Box Left
+    - CallMethodProper
+      gameObject: <FsmOwnerDefault>
+      behaviour: FsmString = HeroController
+      methodName: FsmString = RecoilRight
+      parameters: <FsmVar[]>
+      storeResult: <FsmVar>
+      cachedBehaviour: null
+      cachedType: null
+      cachedMethodInfo: null
+      cachedParameterInfo: null
+      parametersArray: null
+      errorString: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SpawnObjectFromGlobalPool
+      gameObject: FsmGameObject = Nail Clash Effect (GameObject)
+      spawnPoint: FsmGameObject = Knight (GameObject)
+      position: FsmVector3 = <Vector3>
+      rotation: FsmVector3 = <Vector3>
+      storeObject: <FsmGameObject>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: No Box Right
+    - CallMethodProper
+      gameObject: <FsmOwnerDefault>
+      behaviour: FsmString = HeroController
+      methodName: FsmString = RecoilLeft
+      parameters: <FsmVar[]>
+      storeResult: <FsmVar>
+      cachedBehaviour: null
+      cachedType: null
+      cachedMethodInfo: null
+      cachedParameterInfo: null
+      parametersArray: null
+      errorString: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SpawnObjectFromGlobalPool
+      gameObject: FsmGameObject = Nail Clash Effect (GameObject)
+      spawnPoint: FsmGameObject = Knight (GameObject)
+      position: FsmVector3 = <Vector3>
+      rotation: FsmVector3 = <Vector3>
+      storeObject: <FsmGameObject>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Pause
+    - Wait
+      time: FsmFloat = 0.15
+      finishEvent: FsmEvent = FINISHED
+      realTime: False
+      startTime: 0
+      timer: 0
+      name: 
+      enabled: False
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Pause Frame
+    - NextFrameEvent
+      sendEvent: FsmEvent = FINISHED
+      name: 
+      enabled: False
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Wait
+      time: FsmFloat = 0.1
+      finishEvent: FsmEvent = FINISHED
+      realTime: False
+      startTime: 0
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: NailParryRecover
+    - SendMessage
+      gameObject: <FsmOwnerDefault>
+      delivery: SendMessage
+      options: DontRequireReceiver
+      functionCall: <FunctionCall>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - NextFrameEvent
+      sendEvent: FsmEvent = FINISHED
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendEventByName
+      eventTarget: <FsmEventTarget>
+      sendEvent: FsmString = PARRIED
+      delay: FsmFloat = 0
+      everyFrame: False
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+
+FSM 5/5: corpse | Object: Corpse Hive Knight(Clone)
+  Current state: 
+  State: Init
+    - SetFsmBool
+      gameObject: <FsmOwnerDefault>
+      fsmName: FsmString = CameraShake
+      variableName: FsmString = RumblingSmall
+      setValue: FsmBool = False
+      everyFrame: False
+      goLastFrame: null
+      fsmNameLastFrame: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - GetOwner
+      storeGameObject: <FsmGameObject>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AudioPlayerOneShotSingle
+      audioPlayer: FsmGameObject = Audio Player Actor (GameObject)
+      spawnPoint: <FsmGameObject>
+      audioClip: FsmObject = boss_final_hit (AudioClip)
+      pitchMin: FsmFloat = 1
+      pitchMax: FsmFloat = 1
+      volume: FsmFloat = 1
+      delay: FsmFloat = 0
+      storePlayer: <FsmGameObject>
+      audio: null
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AudioPlayerOneShotSingle
+      audioPlayer: FsmGameObject = Audio Player Actor (GameObject)
+      spawnPoint: <FsmGameObject>
+      audioClip: FsmObject = HK_death (AudioClip)
+      pitchMin: FsmFloat = 1
+      pitchMax: FsmFloat = 1
+      volume: FsmFloat = 1
+      delay: FsmFloat = 0
+      storePlayer: <FsmGameObject>
+      audio: null
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendEventByName
+      eventTarget: <FsmEventTarget>
+      sendEvent: FsmString = AverageShake
+      delay: FsmFloat = 0
+      everyFrame: False
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendEvent
+      eventTarget: <FsmEventTarget>
+      sendEvent: FsmEvent = FINISHED
+      delay: FsmFloat = 0
+      everyFrame: False
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Steam
+    - FlingObjectsFromGlobalPoolTime
+      gameObject: FsmGameObject = Spatter Orange (GameObject)
+      spawnPoint: <FsmGameObject>
+      position: FsmVector3 = <Vector3>
+      frequency: FsmFloat = 0.1
+      spawnMin: FsmInt = 12
+      spawnMax: FsmInt = 15
+      speedMin: FsmFloat = 24
+      speedMax: FsmFloat = 30
+      angleMin: FsmFloat = 0
+      angleMax: FsmFloat = 360
+      originVariationX: FsmFloat = 1
+      originVariationY: FsmFloat = 1
+      vectorX: 0
+      vectorY: 0
+      timer: 0
+      originAdjusted: False
+      objectPool: null
+      rb2d: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetVelocity2d
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector2 = <Vector2>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      everyFrame: False
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AudioPlayerOneShotSingle
+      audioPlayer: FsmGameObject = Audio Player Actor (GameObject)
+      spawnPoint: <FsmGameObject>
+      audioClip: FsmObject = boss_gushing (AudioClip)
+      pitchMin: FsmFloat = 1
+      pitchMax: FsmFloat = 1
+      volume: FsmFloat = 1
+      delay: FsmFloat = 0
+      storePlayer: <FsmGameObject>
+      audio: null
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - CreateObject
+      gameObject: FsmGameObject = Death Puff Boss (GameObject)
+      spawnPoint: <FsmGameObject>
+      position: FsmVector3 = <Vector3>
+      rotation: FsmVector3 = <Vector3>
+      storeObject: <FsmGameObject>
+      networkInstantiate: FsmBool = False
+      networkGroup: FsmInt = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendEventByName
+      eventTarget: <FsmEventTarget>
+      sendEvent: FsmString = BigShake
+      delay: FsmFloat = 0
+      everyFrame: False
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetFsmBool
+      gameObject: <FsmOwnerDefault>
+      fsmName: FsmString = CameraShake
+      variableName: FsmString = RumblingMed
+      setValue: FsmBool = True
+      everyFrame: False
+      goLastFrame: null
+      fsmNameLastFrame: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatAdd
+      floatVariable: FsmFloat = 50
+      add: FsmFloat = 5
+      everyFrame: True
+      perSecond: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatAdd
+      floatVariable: FsmFloat = 5
+      add: FsmFloat = 1
+      everyFrame: True
+      perSecond: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatClamp
+      floatVariable: FsmFloat = 5
+      minValue: FsmFloat = 0
+      maxValue: FsmFloat = 110
+      everyFrame: True
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetParticleEmissionRate
+      gameObject: <FsmOwnerDefault>
+      emissionRate: FsmFloat = 50
+      everyFrame: True
+      emitter: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetParticleEmissionSpeed
+      gameObject: <FsmOwnerDefault>
+      emissionSpeed: FsmFloat = 5
+      everyFrame: True
+      emitter: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Wait
+      time: FsmFloat = 3
+      finishEvent: FsmEvent = FINISHED
+      realTime: False
+      startTime: 0
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Blow
+    - SetFsmBool
+      gameObject: <FsmOwnerDefault>
+      fsmName: FsmString = CameraShake
+      variableName: FsmString = RumblingMed
+      setValue: FsmBool = False
+      everyFrame: False
+      goLastFrame: null
+      fsmNameLastFrame: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetVelocity2d
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector2 = <Vector2>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      everyFrame: False
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AudioPlayerOneShotSingle
+      audioPlayer: FsmGameObject = Audio Player Actor (GameObject)
+      spawnPoint: <FsmGameObject>
+      audioClip: FsmObject = boss_explode (AudioClip)
+      pitchMin: FsmFloat = 1
+      pitchMax: FsmFloat = 1
+      volume: FsmFloat = 1
+      delay: FsmFloat = 0
+      storePlayer: <FsmGameObject>
+      audio: null
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendEventByName
+      eventTarget: <FsmEventTarget>
+      sendEvent: FsmString = StopRumble
+      delay: FsmFloat = 0
+      everyFrame: False
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - CreateObject
+      gameObject: FsmGameObject = Death Explode Boss (GameObject)
+      spawnPoint: <FsmGameObject>
+      position: FsmVector3 = <Vector3>
+      rotation: FsmVector3 = <Vector3>
+      storeObject: <FsmGameObject>
+      networkInstantiate: FsmBool = False
+      networkGroup: FsmInt = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendEventByName
+      eventTarget: <FsmEventTarget>
+      sendEvent: FsmString = BigShake
+      delay: FsmFloat = 0
+      everyFrame: False
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetParticleEmission
+      gameObject: <FsmOwnerDefault>
+      emission: FsmBool = False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - PlayParticleEmitter
+      gameObject: <FsmOwnerDefault>
+      emit: FsmInt = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Tk2dPlayAnimationWithEvents
+      gameObject: <FsmOwnerDefault>
+      clipName: FsmString = Tele Out 2
+      animationTriggerEvent: null
+      animationCompleteEvent: FsmEvent = FINISHED
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Ready
+    - SetParticleEmissionRate
+      gameObject: <FsmOwnerDefault>
+      emissionRate: FsmFloat = 50
+      everyFrame: True
+      emitter: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetParticleEmissionSpeed
+      gameObject: <FsmOwnerDefault>
+      emissionSpeed: FsmFloat = 5
+      everyFrame: True
+      emitter: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - EaseFloat
+      fromValue: FsmFloat = 50
+      toValue: FsmFloat = 0
+      floatVariable: FsmFloat = 50
+      finishInNextStep: False
+      time: FsmFloat = 0.5
+      speed: FsmFloat = 0
+      delay: FsmFloat = 0
+      easeType: linear
+      reverse: FsmBool = False
+      finishEvent: null
+      realTime: False
+      ease: null
+      runningTime: 0
+      lastTime: 0
+      startTime: 0
+      deltaTime: 0
+      delayTime: 0
+      percentage: 0
+      fromFloats: <Single[]>
+      toFloats: <Single[]>
+      resultFloats: <Single[]>
+      finishAction: False
+      start: False
+      finished: False
+      isRunning: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      ... (additional fields omitted)
+    - EaseFloat
+      fromValue: FsmFloat = 5
+      toValue: FsmFloat = 0
+      floatVariable: FsmFloat = 5
+      finishInNextStep: False
+      time: FsmFloat = 0.5
+      speed: FsmFloat = 0
+      delay: FsmFloat = 0
+      easeType: linear
+      reverse: FsmBool = False
+      finishEvent: null
+      realTime: False
+      ease: null
+      runningTime: 0
+      lastTime: 0
+      startTime: 0
+      deltaTime: 0
+      delayTime: 0
+      percentage: 0
+      fromFloats: <Single[]>
+      toFloats: <Single[]>
+      resultFloats: <Single[]>
+      finishAction: False
+      start: False
+      finished: False
+      isRunning: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      ... (additional fields omitted)
+    - Wait
+      time: FsmFloat = 1
+      finishEvent: FsmEvent = FINISHED
+      realTime: False
+      startTime: 0
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Pause
+    - Tk2dPlayAnimation
+      gameObject: <FsmOwnerDefault>
+      animLibName: FsmString = 
+      clipName: FsmString = Stun Air
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Wait
+      time: FsmFloat = 0.25
+      finishEvent: FsmEvent = FINISHED
+      realTime: False
+      startTime: 0
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetVelocity2d
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector2 = <Vector2>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      everyFrame: False
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: BG Open
+    - SendEventByName
+      eventTarget: <FsmEventTarget>
+      sendEvent: FsmString = BATTLE END
+      delay: FsmFloat = 0
+      everyFrame: False
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Appear Pause
+    - SetMeshRenderer
+      gameObject: <FsmOwnerDefault>
+      active: FsmBool = False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Wait
+      time: FsmFloat = 2.75
+      finishEvent: FsmEvent = FINISHED
+      realTime: False
+      startTime: 0
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - GGCheckIfBossScene
+      bossSceneEvent: FsmEvent = GG BOSS
+      regularSceneEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Tele
+    - SetPosition
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector3 = <Vector3>
+      x: FsmFloat = 72.2
+      y: FsmFloat = 0
+      z: FsmFloat = 0
+      space: World
+      everyFrame: False
+      lateUpdate: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetVelocity2d
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector2 = <Vector2>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      everyFrame: False
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Tk2dPlayAnimationWithEvents
+      gameObject: <FsmOwnerDefault>
+      clipName: FsmString = Death In
+      animationTriggerEvent: null
+      animationCompleteEvent: FsmEvent = FINISHED
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetMeshRenderer
+      gameObject: <FsmOwnerDefault>
+      active: FsmBool = True
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetScale
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector3 = <Vector3>
+      x: FsmFloat = 1
+      y: FsmFloat = 0
+      z: FsmFloat = 0
+      everyFrame: False
+      lateUpdate: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Land
+    - Tk2dPlayAnimation
+      gameObject: <FsmOwnerDefault>
+      animLibName: FsmString = 
+      clipName: FsmString = Death Land
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AudioPlayerOneShotSingle
+      audioPlayer: FsmGameObject = Audio Player Actor (GameObject)
+      spawnPoint: <FsmGameObject>
+      audioClip: FsmObject = hornet_ground_land (AudioClip)
+      pitchMin: FsmFloat = 1
+      pitchMax: FsmFloat = 1
+      volume: FsmFloat = 1
+      delay: FsmFloat = 0
+      storePlayer: <FsmGameObject>
+      audio: null
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Wait
+      time: FsmFloat = 1.5
+      finishEvent: FsmEvent = LAND
+      realTime: False
+      startTime: 0
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Collapse
+    - Tk2dPlayAnimation
+      gameObject: <FsmOwnerDefault>
+      animLibName: FsmString = 
+      clipName: FsmString = Death Collapse
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AudioPlayerOneShotSingle
+      audioPlayer: FsmGameObject = Audio Player Actor (GameObject)
+      spawnPoint: <FsmGameObject>
+      audioClip: FsmObject = brkn_wand_land (AudioClip)
+      pitchMin: FsmFloat = 1
+      pitchMax: FsmFloat = 1
+      volume: FsmFloat = 1
+      delay: FsmFloat = 0.09
+      storePlayer: <FsmGameObject>
+      audio: null
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Wait
+      time: FsmFloat = 2
+      finishEvent: FsmEvent = LAND
+      realTime: False
+      startTime: 0
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Music
+    - GGCheckIfBossScene
+      bossSceneEvent: FsmEvent = FINISHED
+      regularSceneEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - TransitionToAudioSnapshot
+      snapshot: FsmObject = Silent (AudioMixerSnapshot)
+      transitionTime: FsmFloat = 2
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: End
+    (no actions)
+  State: Chinese Ver?
+    - CheckIsChineseBuild
+      trueEvent: FsmEvent = CANCEL
+      falseEvent: FsmEvent = FINISHED
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+
