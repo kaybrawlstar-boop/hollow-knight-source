@@ -1322,7 +1322,7 @@ namespace EnemyFighting
                     + " | native DamageEnemies enabled=" + damage.enabled
                     + " | custom contact probe=" + (probe.enabled ? "enabled" : "disabled")
                     + " | repeat damage decay=15 percentage points; minimum=1" 
-                    + " | IgnoreInvulnerable=true"
+                    + " | IgnoreInvulnerable=false (normal shared cooldown)"
                     + " | collider=" + sameObjectCollider.name
                     + " [L" + sameObjectCollider.gameObject.layer
                     + (sameObjectCollider.isTrigger ? ", trigger]" : ", solid]"));
@@ -1644,8 +1644,8 @@ namespace EnemyFighting
             float hitInterval = GetContactDamageInterval(source, sourceCollider.gameObject);
             damage.attackType = AttackTypes.Generic;
             damage.damageDealt = balancedDamage;
-            // The contact probe owns repeat timing and damage falloff for this
-            // specific spawned attack collider; bypass the shared global cooldown.
+            // The contact probe owns repeat timing and damage falloff, while the
+            // normal shared invulnerability window prevents collider stacking.
             damage.ignoreInvuln = false;
             damage.magnitudeMult = 1f;
             damage.enabled = false;
