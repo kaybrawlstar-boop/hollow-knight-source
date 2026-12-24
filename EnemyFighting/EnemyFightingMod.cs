@@ -802,7 +802,7 @@ namespace EnemyFighting
                 DamageHeroEnemyMirror mirror = source.GetComponent<DamageHeroEnemyMirror>();
                 if (mirror == null)
                     mirror = source.gameObject.AddComponent<DamageHeroEnemyMirror>();
-                mirror.Configure(source, damage, balancedDamage);
+                mirror.Configure(source, damage, balancedDamage, damageTarget);
 
                 damageBridgeDiagnostics.Add("BRIDGE INSTALLED: " + sourcePath
                     + " | DamageEnemies=" + (created ? "created" : "reused")
@@ -1095,7 +1095,7 @@ namespace EnemyFighting
                 DamageHeroEnemyMirror mirror = bridgeObject.GetComponent<DamageHeroEnemyMirror>();
                 if (mirror == null)
                     mirror = bridgeObject.AddComponent<DamageHeroEnemyMirror>();
-                mirror.Configure(source, damage, balancedDamage);
+                mirror.Configure(source, damage, balancedDamage, damageTarget);
             }
 
             string path = GetHierarchyPath(bridgeObject.transform);
@@ -1138,6 +1138,35 @@ namespace EnemyFighting
 
             string fighterName = GetHierarchyPath(fighter.transform).ToLowerInvariant();
             return fighterName.Contains("false knight") || fighterName.Contains("falsey");
+        }
+
+        internal static HealthManager FindExposedFalseKnightHead(HealthManager fighter)
+        {
+            if (fighter == null)
+                return null;
+
+            string fighterPath = GetHierarchyPath(fighter.transform).ToLowerInvariant();
+            if (!fighterPath.Contains("false knight") && !fighterPath.Contains("falsey"))
+                return null;
+
+            HealthManager[] childHealth = fighter.GetComponentsInChildren<HealthManager>(true);
+            foreach (HealthManager child in childHealth)
+            {
+                if (child == null || child.gameObject.name != "Head"
+                    || !child.gameObject.activeInHierarchy || child.isDead || child.hp <= 0)
+                    continue;
+
+                PlayMakerFSM[] fsms = child.GetComponentsInChildren<PlayMakerFSM>(true);
+                foreach (PlayMakerFSM fsm in fsms)
+                {
+                    if (fsm != null
+                        && string.Equals(fsm.FsmName, "Health Check", StringComparison.OrdinalIgnoreCase)
+                        && string.Equals(fsm.ActiveStateName, "State 1", StringComparison.OrdinalIgnoreCase))
+                        return child;
+                }
+            }
+
+            return null;
         }
 
         private string GetAttackName(DamageHero source, GameObject attackObject)
@@ -1298,7 +1327,10 @@ namespace EnemyFighting
 
             GameObject ignored;
             PlayMakerFSM ignoredFsm;
-            bool first = SetEnemyTarget(selectedTarget, fightOpponent.gameObject,
+            HealthManager exposedHead = FindExposedFalseKnightHead(fightOpponent);
+            GameObject selectedTargetObject = exposedHead != null
+                ? exposedHead.gameObject : fightOpponent.gameObject;
+            bool first = SetEnemyTarget(selectedTarget, selectedTargetObject,
                 ref fightTargetVariable, out ignored, out ignoredFsm);
             bool second = SetEnemyTarget(fightOpponent, selectedTarget.gameObject,
                 ref opponentTargetVariable, out ignored, out ignoredFsm);
@@ -2178,12 +2210,15 @@ namespace EnemyFighting
     {
         private DamageHero source;
         private DamageEnemies damageBridge;
+        private HealthManager damageTarget;
         private int balancedDamage = 1;
 
-        public void Configure(DamageHero damageSource, DamageEnemies bridge, int damageAmount)
+        public void Configure(DamageHero damageSource, DamageEnemies bridge, int damageAmount,
+            HealthManager intendedTarget)
         {
             source = damageSource;
             damageBridge = bridge;
+            damageTarget = intendedTarget;
             balancedDamage = Mathf.Max(1, damageAmount);
             SyncDamage();
         }
@@ -2195,8 +2230,16 @@ namespace EnemyFighting
 
         private void SyncDamage()
         {
-            if (source != null && damageBridge != null)
-                damageBridge.damageDealt = balancedDamage;
+            if (source == null || damageBridge == null)
+                return;
+
+            // While False Knight's separate Head health manager is exposed, use the
+            // strongest configured hit value. Return to the normal attack value as
+            // soon as the head closes or the boss stands up.
+            bool headExposed = EnemyDebugOverlay.FindExposedFalseKnightHead(damageTarget) != null;
+            damageBridge.damageDealt = headExposed
+                ? Mathf.Max(balancedDamage, 24)
+                : balancedDamage;
         }
     }
 
