@@ -77,6 +77,7 @@ namespace EnemyFighting
             new List<FsmBoolOverrideRecord>();
         private string fightStatus = "Test mode stopped.";
         private Vector2 mainScrollPosition;
+        private Rect uiWindowRect = new Rect(12f, 12f, 460f, 700f);
         private bool visible = true;
         private bool spectateActive;
         private HealthManager spectateTarget;
@@ -1236,11 +1237,17 @@ namespace EnemyFighting
                     continue;
                 }
 
+                string sourcePath = GetHierarchyPath(source.transform);
                 Collider2D sameObjectCollider = source.GetComponent<Collider2D>();
+                if (IsCombatSensorCollider(sameObjectCollider))
+                {
+                    damageBridgeDiagnostics.Add("BRIDGE SKIPPED: " + sourcePath
+                        + " | reason=movement/range sensor, not an attack hitbox");
+                    continue;
+                }
                 Collider2D parentCollider = source.GetComponentInParent<Collider2D>();
                 Collider2D[] childColliders = source.GetComponentsInChildren<Collider2D>(true);
                 DamageEnemies existingDamage = source.GetComponent<DamageEnemies>();
-                string sourcePath = GetHierarchyPath(source.transform);
                 string colliderInfo = sameObjectCollider != null
                     ? sameObjectCollider.GetType().Name + " '" + sameObjectCollider.name
                         + "' layer=" + sameObjectCollider.gameObject.layer
@@ -1418,6 +1425,22 @@ namespace EnemyFighting
 
             bool looksLikeBarbTrap = bossAttackTagged || path.Contains("barb")
                 || path.Contains("needle") || path.Contains("trap");
+            if (path.Contains("hornet sentinel barb"))
+            {
+                if (IsSentinelHornet(selectedTarget))
+                {
+                    ownerDistance = Vector2.Distance(t.position, selectedTarget.transform.position);
+                    return selectedTarget;
+                }
+                foreach (FightOpponentTargetRecord record in fightOpponentRecords)
+                    if (record != null && IsValidEnemy(record.enemy)
+                        && IsSentinelHornet(record.enemy))
+                    {
+                        ownerDistance = Vector2.Distance(t.position, record.enemy.transform.position);
+                        return record.enemy;
+                    }
+            }
+
             if (looksLikeBarbTrap)
             {
                 // Sentinel creates its barbs during this exact FSM state. Prefer
@@ -1523,6 +1546,9 @@ namespace EnemyFighting
             {
                 if (c == null || !c.enabled || !c.gameObject.activeInHierarchy) continue;
                 Transform t = c.transform;
+                if (IsCombatSensorCollider(c))
+                    continue;
+
                 HealthManager parentedOpponent = FindOpponentForTransform(t);
                 bool fighterRoot = t == selectedTarget.transform
                     || (parentedOpponent != null && t == parentedOpponent.transform);
@@ -1584,7 +1610,8 @@ namespace EnemyFighting
         private void InstallSpawnedDamageBridge(DamageHero source, Collider2D sourceCollider,
             HealthManager damageOwner, HealthManager damageTarget)
         {
-            if (sourceCollider == null || damageOwner == null || damageTarget == null)
+            if (sourceCollider == null || damageOwner == null || damageTarget == null
+                || IsCombatSensorCollider(sourceCollider))
                 return;
 
             IgnoreOwnerCollisionPairs(sourceCollider, damageOwner);
@@ -1660,6 +1687,16 @@ namespace EnemyFighting
                 originalMagnitudeMultiplier = originalMagnitudeMultiplier,
                 originalProbeEnabled = originalProbeEnabled
             });
+        }
+
+        internal static bool IsCombatSensorCollider(Collider2D collider)
+        {
+            if (collider == null)
+                return false;
+
+            string name = GetHierarchyPath(collider.transform).ToLowerInvariant();
+            return name.Contains("range") || name.Contains("check")
+                || name.Contains("refight");
         }
 
         internal static bool IsFalseKnight(HealthManager fighter)
@@ -2045,7 +2082,16 @@ namespace EnemyFighting
                     if (headCollider != null && headCollider.enabled
                         && headCollider.gameObject.activeInHierarchy
                         && horizontalOffset <= 12f && verticalOffset <= 20f)
+                    {
+                        // The Head FSM initializes its own health_manager HP to 40.
+                        // Keep it at one during the exposed window so the next hit
+                        // on the actual head ends the phase immediately.
+                        HealthManager headHealth = head.GetComponent<HealthManager>();
+                        if (headHealth != null && headHealth.hp > 1)
+                            headHealth.hp = 1;
+
                         return head.gameObject;
+                    }
                 }
             }
 
@@ -2078,7 +2124,6 @@ namespace EnemyFighting
             else if (name.Contains("sphere") || name.Contains("thread") || name.Contains("silk")
                 || name.Contains("projectile") || name.Contains("orb") || name.Contains("beam")) damage = 3;
             else damage = 2;
-            if (damageTarget != null && damageTarget != damageOwner && IsFalseKnight(damageTarget)) damage *= 3;
             return damage;
         }
 
@@ -2361,16 +2406,26 @@ namespace EnemyFighting
 
             float panelWidth = Mathf.Min(460f, Mathf.Max(280f, Screen.width - 24f));
             float panelHeight = Mathf.Min(700f, Mathf.Max(180f, Screen.height - 24f));
-            GUILayout.BeginArea(new Rect(12f, 12f, panelWidth, panelHeight), GUI.skin.box);
+            uiWindowRect.width = panelWidth;
+            uiWindowRect.height = panelHeight;
+            uiWindowRect.x = Mathf.Clamp(uiWindowRect.x, 0f,
+                Mathf.Max(0f, Screen.width - uiWindowRect.width));
+            uiWindowRect.y = Mathf.Clamp(uiWindowRect.y, 0f,
+                Mathf.Max(0f, Screen.height - uiWindowRect.height));
+            uiWindowRect = GUI.Window(GetInstanceID(), uiWindowRect,
+                DrawEnemyFightingWindow, "Enemy Fighting");
+        }
 
+        private void DrawEnemyFightingWindow(int windowId)
+        {
             GUILayout.BeginHorizontal();
-            GUILayout.Label("Enemy Fighting");
+            GUILayout.FlexibleSpace();
             if (GUILayout.Button("Hide", GUILayout.Width(55f)))
                 visible = false;
             GUILayout.EndHorizontal();
 
             mainScrollPosition = GUILayout.BeginScrollView(mainScrollPosition, false, true,
-                GUILayout.Width(panelWidth - 12f), GUILayout.Height(panelHeight - 42f));
+                GUILayout.Width(uiWindowRect.width - 12f), GUILayout.Height(uiWindowRect.height - 42f));
 
             GUILayout.Label("Enemies — choose one attacker and tick opponents.");
 
@@ -2461,7 +2516,7 @@ namespace EnemyFighting
             GUILayout.EndHorizontal();
 
             GUILayout.EndScrollView();
-            GUILayout.EndArea();
+            GUI.DragWindow(new Rect(0f, 0f, 10000f, 22f));
         }
     }
 
@@ -2554,7 +2609,8 @@ namespace EnemyFighting
 
         private static bool IsAttackCollider(Collider2D collider)
         {
-            if (collider == null) return false;
+            if (collider == null || EnemyDebugOverlay.IsCombatSensorCollider(collider))
+                return false;
             if (collider.GetComponent<DamageHero>() != null
                 || collider.GetComponent<DamageEnemies>() != null)
                 return true;
@@ -3100,10 +3156,11 @@ namespace EnemyFighting
 
             // The False Knight root is the real attack target during Opened/Hit.
             // Keep boosted damage active for the full exposed-window FSM sequence.
-            bool falseKnightExposed =
-                EnemyDebugOverlay.FindExposedFalseKnightTarget(damageTarget) != null;
-            int damage = falseKnightExposed
-                ? Mathf.Max(balancedDamage, 24) : balancedDamage;
+            GameObject exposedAttackTarget =
+                EnemyDebugOverlay.FindExposedFalseKnightAttackTargetObject(damageTarget);
+            bool exposedHead = exposedAttackTarget != null
+                && exposedAttackTarget.name.Equals("Head", StringComparison.OrdinalIgnoreCase);
+            int damage = exposedHead ? 9999 : balancedDamage;
 
             // The shockwave's existing collider remains untouched. Its damage is
             // suppressed while Hornet is airborne, then restored on landing.
