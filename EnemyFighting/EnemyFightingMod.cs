@@ -251,16 +251,18 @@ namespace EnemyFighting
 
             Vector2 position = hornetAirDashBody.position;
             Vector2 velocity = hornetAirDashBody.velocity;
+
+            // If Hornet starts A Dash above the fight-start ceiling, use her
+            // current height as the ceiling rather than snapping her downward.
+            if (position.y > hornetAirDashMaxY)
+                hornetAirDashMaxY = position.y;
+
             if (position.y >= hornetAirDashMaxY
                 || (velocity.y > 0f
                     && position.y + velocity.y * Time.fixedDeltaTime >= hornetAirDashMaxY))
             {
-                if (position.y > hornetAirDashMaxY)
-                {
-                    position.y = hornetAirDashMaxY;
-                    hornetAirDashBody.position = position;
-                }
-
+                // Cancel only upward motion. Keep horizontal dash speed and let
+                // gravity bring Hornet back down naturally.
                 if (velocity.y > 0f)
                 {
                     velocity.y = 0f;
