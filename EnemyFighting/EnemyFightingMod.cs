@@ -1306,11 +1306,22 @@ namespace EnemyFighting
                 // The probe owns contact damage and repeat timing for this collider.
                 // Every repeat loses 15 percentage points of the original damage,
                 // with a 15% floor and a one-damage minimum. Lost contact resets it.
-                damage.enabled = false;
-                probe.Configure(damageTarget,
-                    source.GetComponentInParent<HealthManager>(), source, damage, balancedDamage,
+                bool useNativeHitbox = EnemyDebugOverlay.IsFalseKnight(damageOwner)
+                    && string.Equals(sameObjectCollider.name, "Hitter", StringComparison.OrdinalIgnoreCase);
+                if (useNativeHitbox)
+                {
+                    // Restore False Knight's original Hitter collider path.
+                    // Do not manually scan or reinterpret its bounds/offset.
+                    damage.enabled = true;
+                    probe.enabled = false;
+                }
+                else
+                {
+                    damage.enabled = false;
+                    probe.Configure(damageTarget, source, damage, balancedDamage,
                     damageBridgeDiagnostics, hitInterval);
-                probe.enabled = damageTarget != null;
+                    probe.enabled = damageTarget != null;
+                }
                 DamageHeroEnemyMirror mirror = source.GetComponent<DamageHeroEnemyMirror>();
                 bool createdMirror = mirror == null;
                 if (createdMirror)
@@ -1320,8 +1331,10 @@ namespace EnemyFighting
                 damageBridgeDiagnostics.Add("BRIDGE INSTALLED: " + sourcePath
                     + " | DamageEnemies=" + (created ? "created" : "reused")
                     + " | native DamageEnemies enabled=" + damage.enabled
-                    + " | custom contact probe=" + (probe.enabled ? "enabled" : "disabled")
-                    + " | repeat damage decay=15 percentage points; minimum=1" 
+                    + " | hitbox mode=" + (useNativeHitbox
+                        ? "native collider contact; geometry untouched"
+                        : "custom contact probe")
+                    + (useNativeHitbox ? "" : " | repeat damage decay=15 percentage points; minimum=1")
                     + " | IgnoreInvulnerable=false (normal shared cooldown)"
                     + " | collider=" + sameObjectCollider.name
                     + " [L" + sameObjectCollider.gameObject.layer
@@ -1649,7 +1662,7 @@ namespace EnemyFighting
             damage.ignoreInvuln = false;
             damage.magnitudeMult = 1f;
             damage.enabled = false;
-            probe.Configure(damageTarget, damageOwner, source, damage, balancedDamage,
+            probe.Configure(damageTarget, source, damage, balancedDamage,
                 damageBridgeDiagnostics, hitInterval);
             probe.enabled = true;
             DamageHeroEnemyMirror mirror = bridgeObject.GetComponent<DamageHeroEnemyMirror>();
@@ -1723,25 +1736,6 @@ namespace EnemyFighting
 
             string fighterName = GetHierarchyPath(fighter.transform).ToLowerInvariant();
             return fighterName.Contains("false knight") || fighterName.Contains("falsey");
-        }
-
-        internal static string GetCombatAttackState(HealthManager fighter)
-        {
-            if (fighter == null)
-                return "";
-
-            string preferredFsm = IsFalseKnight(fighter) ? "FalseyControl" : "Control";
-            PlayMakerFSM[] fsms = fighter.GetComponentsInChildren<PlayMakerFSM>(true);
-            foreach (PlayMakerFSM fsm in fsms)
-            {
-                if (fsm == null || !string.Equals(fsm.FsmName, preferredFsm,
-                    StringComparison.OrdinalIgnoreCase))
-                    continue;
-
-                return GetCurrentState(ReadMember(fsm, "Fsm", "fsm"));
-            }
-
-            return "";
         }
 
         internal static bool IsHornet(HealthManager fighter)
@@ -3213,7 +3207,6 @@ namespace EnemyFighting
     internal sealed class DamageBridgeContactProbe : MonoBehaviour
     {
         private HealthManager target;
-        private HealthManager sourceOwner;
         private DamageHero damageSource;
         private DamageEnemies damageSettings;
         private Collider2D sourceCollider;
@@ -3228,8 +3221,6 @@ namespace EnemyFighting
         private bool wasOverlappingTarget;
         private int balancedDamage = 1;
         private int hitsThisContactSequence;
-        private bool falseKnightHitter;
-        private string lastOwnerAttackGroup;
 
         public int targetTriggerContacts { get; private set; }
         public int targetCollisionContacts { get; private set; }
@@ -3238,13 +3229,11 @@ namespace EnemyFighting
         public string lastContact { get; private set; }
         public int lastLayer { get; private set; }
 
-        public void Configure(HealthManager intendedTarget, HealthManager intendedOwner,
-            DamageHero source, DamageEnemies bridgeSettings, int damageAmount,
-            List<string> diagnosticLog, float damageRepeatInterval)
+        public void Configure(HealthManager intendedTarget, DamageHero source,
+            DamageEnemies bridgeSettings, int damageAmount, List<string> diagnosticLog,
+            float damageRepeatInterval)
         {
             target = intendedTarget;
-            sourceOwner = intendedOwner != null ? intendedOwner
-                : (source != null ? source.GetComponentInParent<HealthManager>() : null);
             damageSource = source;
             damageSettings = bridgeSettings;
             sourceCollider = GetComponent<Collider2D>();
@@ -3253,10 +3242,6 @@ namespace EnemyFighting
             diagnostics = diagnosticLog;
             string attackPath = EnemyDebugOverlay.GetHierarchyPath(transform).ToLowerInvariant();
             groundWaveOnly = attackPath.Contains("shockwave wave");
-            falseKnightHitter = EnemyDebugOverlay.IsFalseKnight(sourceOwner)
-                && sourceCollider != null
-                && string.Equals(sourceCollider.name, "Hitter", StringComparison.OrdinalIgnoreCase);
-            lastOwnerAttackGroup = null;
             lastGroundFootGap = float.MaxValue;
             targetColliders = target != null
                 ? target.GetComponentsInChildren<Collider2D>(true)
@@ -3326,28 +3311,6 @@ namespace EnemyFighting
             return horizontalOverlap && feetReachGroundBand;
         }
 
-        private string GetFalseKnightAttackGroup()
-        {
-            string state = EnemyDebugOverlay.GetCombatAttackState(sourceOwner);
-            if (string.IsNullOrEmpty(state))
-                return null;
-
-            if (state.Equals("S Attack", StringComparison.OrdinalIgnoreCase)
-                || state.Equals("S Attack Recover", StringComparison.OrdinalIgnoreCase))
-                return "S Attack";
-
-            if (state.Equals("JA Hit", StringComparison.OrdinalIgnoreCase)
-                || state.Equals("JA Hit 2", StringComparison.OrdinalIgnoreCase)
-                || state.Equals("JA Slam", StringComparison.OrdinalIgnoreCase))
-                return "Jump Attack";
-
-            if (state.Equals("Slam", StringComparison.OrdinalIgnoreCase)
-                || state.Equals("Rage Slam", StringComparison.OrdinalIgnoreCase))
-                return "Slam";
-
-            return null;
-        }
-
         private void FixedUpdate()
         {
             if (target == null || sourceCollider == null
@@ -3356,32 +3319,7 @@ namespace EnemyFighting
                 wasOverlappingTarget = false;
                 hitsThisContactSequence = 0;
                 nextContactHitTime = 0f;
-                lastOwnerAttackGroup = null;
                 return;
-            }
-
-            // False Knight's Hitter is a persistent child collider. Only allow it
-            // during recognized attack states, and reset falloff when a new move starts.
-            if (falseKnightHitter)
-            {
-                string attackGroup = GetFalseKnightAttackGroup();
-                if (string.IsNullOrEmpty(attackGroup))
-                {
-                    wasOverlappingTarget = false;
-                    hitsThisContactSequence = 0;
-                    nextContactHitTime = 0f;
-                    lastOwnerAttackGroup = null;
-                    return;
-                }
-
-                if (!string.Equals(attackGroup, lastOwnerAttackGroup,
-                    StringComparison.Ordinal))
-                {
-                    hitsThisContactSequence = 0;
-                    nextContactHitTime = 0f;
-                    wasOverlappingTarget = false;
-                    lastOwnerAttackGroup = attackGroup;
-                }
             }
 
             if (Time.unscaledTime >= nextTargetRefresh)
@@ -3446,7 +3384,7 @@ namespace EnemyFighting
             // 15 percentage points from the original damage: 100%, 85%, 70%,
             // 55%, 40%, 25%, then 15% for every later hit. Never deal zero.
             // hitsThisContactSequence resets whenever this collider stops overlapping.
-            int baseDamage = falseKnightHitter ? 7 : Mathf.Max(1, damageSettings.damageDealt);
+            int baseDamage = Mathf.Max(1, damageSettings.damageDealt);
             int damagePercent = Mathf.Max(15, 100 - (15 * hitsThisContactSequence));
             int hitDamage = Mathf.Max(1,
                 Mathf.RoundToInt(baseDamage * (damagePercent / 100f)));
