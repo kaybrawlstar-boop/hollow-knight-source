@@ -44,6 +44,7 @@ namespace EnemyFighting
     internal class EnemyDebugOverlay : MonoBehaviour
     {
         private const float RefreshInterval = 0.5f;
+        private const float HornetAirDashHeightCap = 7f;
         private float nextRefresh;
         private readonly List<HealthManager> enemies = new List<HealthManager>();
         private HealthManager selectedTarget;
@@ -54,6 +55,10 @@ namespace EnemyFighting
         private readonly List<HealthManager> selectedOpponents = new List<HealthManager>();
         private readonly List<FightOpponentTargetRecord> fightOpponentRecords = new List<FightOpponentTargetRecord>();
         private bool fightTestActive;
+        private HealthManager hornetAirDashTarget;
+        private Rigidbody2D hornetAirDashBody;
+        private float hornetAirDashMaxY;
+        private bool hornetAirDashLimitConfigured;
         private bool fightLayerCollisionOverridesActive;
         private bool originalLayer22To11Ignored;
         private bool originalLayer22To22Ignored;
@@ -160,6 +165,110 @@ namespace EnemyFighting
             // target lock is active. Restore its original settings immediately after.
             UpdateHeadTargetRunAwaySuppression();
             ScanSpawnedAttackObjects();
+        }
+
+        private void FixedUpdate()
+        {
+            ApplyHornetAirDashHeightLimit();
+        }
+
+        private void ConfigureHornetAirDashHeightLimit()
+        {
+            hornetAirDashTarget = null;
+            hornetAirDashBody = null;
+            hornetAirDashMaxY = 0f;
+            hornetAirDashLimitConfigured = false;
+
+            HealthManager hornet = EnemyDebugOverlay.IsHornet(selectedTarget)
+                ? selectedTarget : null;
+            if (hornet == null)
+            {
+                foreach (FightOpponentTargetRecord record in fightOpponentRecords)
+                {
+                    if (record != null && IsValidEnemy(record.enemy)
+                        && EnemyDebugOverlay.IsHornet(record.enemy))
+                    {
+                        hornet = record.enemy;
+                        break;
+                    }
+                }
+            }
+
+            if (!IsValidEnemy(hornet))
+                return;
+
+            Rigidbody2D body = hornet.GetComponent<Rigidbody2D>();
+            if (body == null)
+                body = hornet.GetComponentInChildren<Rigidbody2D>(true);
+            if (body == null)
+            {
+                damageBridgeDiagnostics.Add("HORNET AIR-DASH LIMIT: skipped; no Rigidbody2D found.");
+                return;
+            }
+
+            hornetAirDashTarget = hornet;
+            hornetAirDashBody = body;
+            hornetAirDashMaxY = body.position.y + HornetAirDashHeightCap;
+            hornetAirDashLimitConfigured = true;
+            damageBridgeDiagnostics.Add("HORNET AIR-DASH HEIGHT CAP: Y="
+                + hornetAirDashMaxY.ToString("0.00")
+                + " (fight-start height + " + HornetAirDashHeightCap.ToString("0.0")
+                + "); active only during A Dash states.");
+        }
+
+        private string GetHornetControlState()
+        {
+            if (!IsValidEnemy(hornetAirDashTarget))
+                return "";
+
+            PlayMakerFSM[] fsms = hornetAirDashTarget.GetComponentsInChildren<PlayMakerFSM>(true);
+            foreach (PlayMakerFSM fsm in fsms)
+            {
+                if (fsm == null || !string.Equals(fsm.FsmName, "Control",
+                    StringComparison.OrdinalIgnoreCase))
+                    continue;
+
+                return GetCurrentState(ReadMember(fsm, "Fsm", "fsm"));
+            }
+
+            return "";
+        }
+
+        private void ApplyHornetAirDashHeightLimit()
+        {
+            if (!fightTestActive || !hornetAirDashLimitConfigured
+                || !IsValidEnemy(hornetAirDashTarget) || hornetAirDashBody == null)
+                return;
+
+            string state = GetHornetControlState();
+            string normalizedState = string.IsNullOrEmpty(state)
+                ? "" : state.Replace(" ", "").Replace("_", "").ToLowerInvariant();
+
+            // Hornet Sentinel uses A Dash / ADash states for the airborne dash.
+            // Leave ground dashes, normal jumps, and every other move untouched.
+            if (!normalizedState.Contains("adash"))
+                return;
+
+            Vector2 position = hornetAirDashBody.position;
+            Vector2 velocity = hornetAirDashBody.velocity;
+
+            // If Hornet starts A Dash above the fight-start ceiling, use her
+            // current height as the ceiling rather than snapping her downward.
+            if (position.y > hornetAirDashMaxY)
+                hornetAirDashMaxY = position.y;
+
+            if (position.y >= hornetAirDashMaxY
+                || (velocity.y > 0f
+                    && position.y + velocity.y * Time.fixedDeltaTime >= hornetAirDashMaxY))
+            {
+                // Cancel only upward motion. Keep horizontal dash speed and let
+                // gravity bring Hornet back down naturally.
+                if (velocity.y > 0f)
+                {
+                    velocity.y = 0f;
+                    hornetAirDashBody.velocity = velocity;
+                }
+            }
         }
 
         private void OnDestroy()
@@ -1200,6 +1309,8 @@ namespace EnemyFighting
                     + " | profile=" + targetRecord.targetBindings.adapterName
                     + " | references=" + targetRecord.targetBindings.bindings.Count);
 
+            ConfigureHornetAirDashHeightLimit();
+
             int bridges = InstallDamageBridges(selectedTarget.gameObject,
                 configuredTargets.Count == 1 ? nearest : null);
             foreach (FightOpponentTargetRecord record in configuredTargets)
@@ -1298,44 +1409,27 @@ namespace EnemyFighting
                 IgnoreOwnerCollisionPairs(sameObjectCollider, damageOwner);
                 int balancedDamage = GetBalancedAttackDamage(
                     source, source.gameObject, damageOwner, damageTarget);
-                float hitInterval = GetContactDamageInterval(source, source.gameObject);
                 damage.attackType = AttackTypes.Generic;
                 damage.damageDealt = balancedDamage;
                 damage.ignoreInvuln = false;
                 damage.magnitudeMult = 1f;
-                // The probe owns contact damage and repeat timing for this collider.
-                // Every repeat loses 15 percentage points of the original damage,
-                // with a 15% floor and a one-damage minimum. Lost contact resets it.
-                bool useNativeHitbox = EnemyDebugOverlay.IsFalseKnight(damageOwner)
-                    && string.Equals(sameObjectCollider.name, "Hitter", StringComparison.OrdinalIgnoreCase);
-                if (useNativeHitbox)
-                {
-                    // Restore False Knight's original Hitter collider path.
-                    // Do not manually scan or reinterpret its bounds/offset.
-                    damage.enabled = true;
-                    probe.enabled = false;
-                }
-                else
-                {
-                    damage.enabled = false;
-                    probe.Configure(damageTarget, source, damage, balancedDamage,
-                    damageBridgeDiagnostics, hitInterval);
-                    probe.enabled = damageTarget != null;
-                }
+                // Keep all attacks on the native DamageEnemies path. Do not install
+                // a custom repeating shockwave hitbox: its bounds are not trustworthy.
+                damage.enabled = true;
+                probe.enabled = false;
                 DamageHeroEnemyMirror mirror = source.GetComponent<DamageHeroEnemyMirror>();
                 bool createdMirror = mirror == null;
                 if (createdMirror)
                     mirror = source.gameObject.AddComponent<DamageHeroEnemyMirror>();
-                mirror.Configure(damage, balancedDamage, damageTarget, damageOwner, source, useNativeHitbox);
+                mirror.Configure(damage, balancedDamage, damageTarget, damageOwner);
 
                 damageBridgeDiagnostics.Add("BRIDGE INSTALLED: " + sourcePath
                     + " | DamageEnemies=" + (created ? "created" : "reused")
-                    + " | native DamageEnemies enabled=" + damage.enabled
-                    + " | hitbox mode=" + (useNativeHitbox
-                        ? "native collider contact; geometry untouched"
-                        : "custom contact probe")
-                    + (useNativeHitbox ? "" : " | repeat damage decay=15 percentage points; minimum=1")
-                    + " | IgnoreInvulnerable=false (normal shared cooldown)"
+                    + " | stock DamageEnemies enabled=" + damage.enabled
+                    + " | native DamageEnemies contact handling"
+                    + " | no custom repeating shockwave probe"
+                    + " | stagger events use the normal game damage path"
+                    + " | IgnoreInvulnerable=false"
                     + " | collider=" + sameObjectCollider.name
                     + " [L" + sameObjectCollider.gameObject.layer
                     + (sameObjectCollider.isTrigger ? ", trigger]" : ", solid]"));
@@ -1654,17 +1748,17 @@ namespace EnemyFighting
             float originalMagnitudeMultiplier = createdDamage ? 1f : damage.magnitudeMult;
             int balancedDamage = GetBalancedAttackDamage(
                 source, sourceCollider.gameObject, damageOwner, damageTarget);
-            float hitInterval = GetContactDamageInterval(source, sourceCollider.gameObject);
             damage.attackType = AttackTypes.Generic;
             damage.damageDealt = balancedDamage;
-            // The contact probe owns repeat timing and damage falloff, while the
-            // normal shared invulnerability window prevents collider stacking.
+            // Keep HealthManager's normal post-hit cooldown for every attack.
+            // DamageEnemies otherwise re-hits every overlapping collider every
+            // physics tick when IgnoreInvulnerable is true.
             damage.ignoreInvuln = false;
             damage.magnitudeMult = 1f;
-            damage.enabled = false;
-            probe.Configure(damageTarget, source, damage, balancedDamage,
-                damageBridgeDiagnostics, hitInterval);
-            probe.enabled = true;
+            // Spawned attacks also stay on the native bridge. No custom shockwave
+            // repeat collider is allowed to apply damage outside the game's hitbox.
+            damage.enabled = true;
+            probe.enabled = false;
             DamageHeroEnemyMirror mirror = bridgeObject.GetComponent<DamageHeroEnemyMirror>();
             bool createdMirror = mirror == null;
             if (createdMirror)
@@ -1679,9 +1773,9 @@ namespace EnemyFighting
                 + " | collider=L" + bridgeObject.layer
                 + (sourceCollider.isTrigger ? " trigger" : " solid")
                 + " | contact damage=" + balancedDamage
-                + " | native DamageEnemies enabled=" + damage.enabled
-                + " | custom contact probe=" + (probe.enabled ? "enabled" : "disabled")
-                + " | repeat damage decay=15 percentage points; minimum=1"
+                + " | native DamageEnemies contact handling"
+                + " | no custom repeating shockwave probe"
+                + " | stock DamageEnemies enabled=" + damage.enabled
                 + " | IgnoreInvulnerable=" + damage.ignoreInvuln;
 
             damageBridgeDiagnostics.Add(message);
@@ -2386,6 +2480,10 @@ namespace EnemyFighting
                     if (r != null) RestoreTargetBindings(r.targetBindings);
             }
             fightTestActive = false;
+            hornetAirDashTarget = null;
+            hornetAirDashBody = null;
+            hornetAirDashMaxY = 0f;
+            hornetAirDashLimitConfigured = false;
             ReleaseFalseKnightHeadLock();
             RemoveDamageBridges();
             RemoveRuntimeHitboxScanner();
@@ -3152,19 +3250,14 @@ namespace EnemyFighting
     {
         private DamageEnemies damageBridge;
         private HealthManager damageTarget;
-        private DamageHero damageSource;
         private int balancedDamage = 1;
         private bool groundShockwaveOnly;
-        private bool followDamageHeroEnabled;
 
         public void Configure(DamageEnemies bridge, int damageAmount,
-            HealthManager intendedTarget, HealthManager damageOwner,
-            DamageHero source = null, bool followSourceEnabled = false)
+            HealthManager intendedTarget, HealthManager damageOwner)
         {
             damageBridge = bridge;
             damageTarget = intendedTarget;
-            damageSource = source;
-            followDamageHeroEnabled = followSourceEnabled;
             balancedDamage = Mathf.Max(1, damageAmount);
 
             string attackPath = EnemyDebugOverlay.GetHierarchyPath(transform).ToLowerInvariant();
@@ -3191,18 +3284,6 @@ namespace EnemyFighting
         {
             if (damageBridge == null)
                 return;
-
-            // Native DamageEnemies hitboxes must follow the original DamageHero
-            // component. Otherwise an always-enabled collider can keep hurting
-            // the opponent while its actual attack component is disabled.
-            if (followDamageHeroEnabled)
-            {
-                bool sourceCanAttack = damageSource != null
-                    && damageSource.enabled
-                    && damageSource.gameObject.activeInHierarchy;
-                if (damageBridge.enabled != sourceCanAttack)
-                    damageBridge.enabled = sourceCanAttack;
-            }
 
             // The False Knight root is the real attack target during Opened/Hit.
             // Keep boosted damage active for the full exposed-window FSM sequence.
