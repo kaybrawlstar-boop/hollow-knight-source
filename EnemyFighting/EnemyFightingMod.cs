@@ -44,7 +44,6 @@ namespace EnemyFighting
     internal class EnemyDebugOverlay : MonoBehaviour
     {
         private const float RefreshInterval = 0.5f;
-        private const float HornetAirDashHeightCap = 7f;
         private float nextRefresh;
         private readonly List<HealthManager> enemies = new List<HealthManager>();
         private HealthManager selectedTarget;
@@ -55,10 +54,6 @@ namespace EnemyFighting
         private readonly List<HealthManager> selectedOpponents = new List<HealthManager>();
         private readonly List<FightOpponentTargetRecord> fightOpponentRecords = new List<FightOpponentTargetRecord>();
         private bool fightTestActive;
-        private HealthManager hornetAirDashTarget;
-        private Rigidbody2D hornetAirDashBody;
-        private float hornetAirDashMaxY;
-        private bool hornetAirDashLimitConfigured;
         private bool fightLayerCollisionOverridesActive;
         private bool originalLayer22To11Ignored;
         private bool originalLayer22To22Ignored;
@@ -165,110 +160,6 @@ namespace EnemyFighting
             // target lock is active. Restore its original settings immediately after.
             UpdateHeadTargetRunAwaySuppression();
             ScanSpawnedAttackObjects();
-        }
-
-        private void FixedUpdate()
-        {
-            ApplyHornetAirDashHeightLimit();
-        }
-
-        private void ConfigureHornetAirDashHeightLimit()
-        {
-            hornetAirDashTarget = null;
-            hornetAirDashBody = null;
-            hornetAirDashMaxY = 0f;
-            hornetAirDashLimitConfigured = false;
-
-            HealthManager hornet = EnemyDebugOverlay.IsHornet(selectedTarget)
-                ? selectedTarget : null;
-            if (hornet == null)
-            {
-                foreach (FightOpponentTargetRecord record in fightOpponentRecords)
-                {
-                    if (record != null && IsValidEnemy(record.enemy)
-                        && EnemyDebugOverlay.IsHornet(record.enemy))
-                    {
-                        hornet = record.enemy;
-                        break;
-                    }
-                }
-            }
-
-            if (!IsValidEnemy(hornet))
-                return;
-
-            Rigidbody2D body = hornet.GetComponent<Rigidbody2D>();
-            if (body == null)
-                body = hornet.GetComponentInChildren<Rigidbody2D>(true);
-            if (body == null)
-            {
-                damageBridgeDiagnostics.Add("HORNET AIR-DASH LIMIT: skipped; no Rigidbody2D found.");
-                return;
-            }
-
-            hornetAirDashTarget = hornet;
-            hornetAirDashBody = body;
-            hornetAirDashMaxY = body.position.y + HornetAirDashHeightCap;
-            hornetAirDashLimitConfigured = true;
-            damageBridgeDiagnostics.Add("HORNET AIR-DASH HEIGHT CAP: Y="
-                + hornetAirDashMaxY.ToString("0.00")
-                + " (fight-start height + " + HornetAirDashHeightCap.ToString("0.0")
-                + "); active only during A Dash states.");
-        }
-
-        private string GetHornetControlState()
-        {
-            if (!IsValidEnemy(hornetAirDashTarget))
-                return "";
-
-            PlayMakerFSM[] fsms = hornetAirDashTarget.GetComponentsInChildren<PlayMakerFSM>(true);
-            foreach (PlayMakerFSM fsm in fsms)
-            {
-                if (fsm == null || !string.Equals(fsm.FsmName, "Control",
-                    StringComparison.OrdinalIgnoreCase))
-                    continue;
-
-                return GetCurrentState(ReadMember(fsm, "Fsm", "fsm"));
-            }
-
-            return "";
-        }
-
-        private void ApplyHornetAirDashHeightLimit()
-        {
-            if (!fightTestActive || !hornetAirDashLimitConfigured
-                || !IsValidEnemy(hornetAirDashTarget) || hornetAirDashBody == null)
-                return;
-
-            string state = GetHornetControlState();
-            string normalizedState = string.IsNullOrEmpty(state)
-                ? "" : state.Replace(" ", "").Replace("_", "").ToLowerInvariant();
-
-            // Hornet Sentinel uses A Dash / ADash states for the airborne dash.
-            // Leave ground dashes, normal jumps, and every other move untouched.
-            if (!normalizedState.Contains("adash"))
-                return;
-
-            Vector2 position = hornetAirDashBody.position;
-            Vector2 velocity = hornetAirDashBody.velocity;
-
-            // If Hornet starts A Dash above the fight-start ceiling, use her
-            // current height as the ceiling rather than snapping her downward.
-            if (position.y > hornetAirDashMaxY)
-                hornetAirDashMaxY = position.y;
-
-            if (position.y >= hornetAirDashMaxY
-                || (velocity.y > 0f
-                    && position.y + velocity.y * Time.fixedDeltaTime >= hornetAirDashMaxY))
-            {
-                // Cancel only upward motion. Keep horizontal dash speed and let
-                // gravity bring Hornet back down naturally.
-                if (velocity.y > 0f)
-                {
-                    velocity.y = 0f;
-                    hornetAirDashBody.velocity = velocity;
-                }
-            }
         }
 
         private void OnDestroy()
@@ -1308,8 +1199,6 @@ namespace EnemyFighting
                 damageBridgeDiagnostics.Add("TARGET ADAPTER: opponent=" + targetRecord.enemy.gameObject.name
                     + " | profile=" + targetRecord.targetBindings.adapterName
                     + " | references=" + targetRecord.targetBindings.bindings.Count);
-
-            ConfigureHornetAirDashHeightLimit();
 
             int bridges = InstallDamageBridges(selectedTarget.gameObject,
                 configuredTargets.Count == 1 ? nearest : null);
@@ -2480,10 +2369,6 @@ namespace EnemyFighting
                     if (r != null) RestoreTargetBindings(r.targetBindings);
             }
             fightTestActive = false;
-            hornetAirDashTarget = null;
-            hornetAirDashBody = null;
-            hornetAirDashMaxY = 0f;
-            hornetAirDashLimitConfigured = false;
             ReleaseFalseKnightHeadLock();
             RemoveDamageBridges();
             RemoveRuntimeHitboxScanner();
