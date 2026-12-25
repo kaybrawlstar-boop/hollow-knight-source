@@ -1298,44 +1298,27 @@ namespace EnemyFighting
                 IgnoreOwnerCollisionPairs(sameObjectCollider, damageOwner);
                 int balancedDamage = GetBalancedAttackDamage(
                     source, source.gameObject, damageOwner, damageTarget);
-                float hitInterval = GetContactDamageInterval(source, source.gameObject);
                 damage.attackType = AttackTypes.Generic;
                 damage.damageDealt = balancedDamage;
                 damage.ignoreInvuln = false;
                 damage.magnitudeMult = 1f;
-                // The probe owns contact damage and repeat timing for this collider.
-                // Every repeat loses 15 percentage points of the original damage,
-                // with a 15% floor and a one-damage minimum. Lost contact resets it.
-                bool useNativeHitbox = EnemyDebugOverlay.IsFalseKnight(damageOwner)
-                    && string.Equals(sameObjectCollider.name, "Hitter", StringComparison.OrdinalIgnoreCase);
-                if (useNativeHitbox)
-                {
-                    // Restore False Knight's original Hitter collider path.
-                    // Do not manually scan or reinterpret its bounds/offset.
-                    damage.enabled = true;
-                    probe.enabled = false;
-                }
-                else
-                {
-                    damage.enabled = false;
-                    probe.Configure(damageTarget, source, damage, balancedDamage,
-                    damageBridgeDiagnostics, hitInterval);
-                    probe.enabled = damageTarget != null;
-                }
+                // Keep all attacks on the native DamageEnemies path. Do not install
+                // a custom repeating shockwave hitbox: its bounds are not trustworthy.
+                damage.enabled = true;
+                probe.enabled = false;
                 DamageHeroEnemyMirror mirror = source.GetComponent<DamageHeroEnemyMirror>();
                 bool createdMirror = mirror == null;
                 if (createdMirror)
                     mirror = source.gameObject.AddComponent<DamageHeroEnemyMirror>();
-                mirror.Configure(damage, balancedDamage, damageTarget, damageOwner, source, useNativeHitbox);
+                mirror.Configure(damage, balancedDamage, damageTarget, damageOwner);
 
                 damageBridgeDiagnostics.Add("BRIDGE INSTALLED: " + sourcePath
                     + " | DamageEnemies=" + (created ? "created" : "reused")
-                    + " | native DamageEnemies enabled=" + damage.enabled
-                    + " | hitbox mode=" + (useNativeHitbox
-                        ? "native collider contact; geometry untouched"
-                        : "custom contact probe")
-                    + (useNativeHitbox ? "" : " | repeat damage decay=15 percentage points; minimum=1")
-                    + " | IgnoreInvulnerable=false (normal shared cooldown)"
+                    + " | stock DamageEnemies enabled=" + damage.enabled
+                    + " | native DamageEnemies contact handling"
+                    + " | no custom repeating shockwave probe"
+                    + " | stagger events use the normal game damage path"
+                    + " | IgnoreInvulnerable=false"
                     + " | collider=" + sameObjectCollider.name
                     + " [L" + sameObjectCollider.gameObject.layer
                     + (sameObjectCollider.isTrigger ? ", trigger]" : ", solid]"));
@@ -1657,14 +1640,15 @@ namespace EnemyFighting
             float hitInterval = GetContactDamageInterval(source, sourceCollider.gameObject);
             damage.attackType = AttackTypes.Generic;
             damage.damageDealt = balancedDamage;
-            // The contact probe owns repeat timing and damage falloff, while the
-            // normal shared invulnerability window prevents collider stacking.
+            // Keep HealthManager's normal post-hit cooldown for every attack.
+            // DamageEnemies otherwise re-hits every overlapping collider every
+            // physics tick when IgnoreInvulnerable is true.
             damage.ignoreInvuln = false;
             damage.magnitudeMult = 1f;
-            damage.enabled = false;
-            probe.Configure(damageTarget, source, damage, balancedDamage,
-                damageBridgeDiagnostics, hitInterval);
-            probe.enabled = true;
+            // Spawned attacks also stay on the native bridge. No custom shockwave
+            // repeat collider is allowed to apply damage outside the game's hitbox.
+            damage.enabled = true;
+            probe.enabled = false;
             DamageHeroEnemyMirror mirror = bridgeObject.GetComponent<DamageHeroEnemyMirror>();
             bool createdMirror = mirror == null;
             if (createdMirror)
@@ -1679,9 +1663,9 @@ namespace EnemyFighting
                 + " | collider=L" + bridgeObject.layer
                 + (sourceCollider.isTrigger ? " trigger" : " solid")
                 + " | contact damage=" + balancedDamage
-                + " | native DamageEnemies enabled=" + damage.enabled
-                + " | custom contact probe=" + (probe.enabled ? "enabled" : "disabled")
-                + " | repeat damage decay=15 percentage points; minimum=1"
+                + " | native DamageEnemies contact handling"
+                + " | no custom repeating shockwave probe"
+                + " | stock DamageEnemies enabled=" + damage.enabled
                 + " | IgnoreInvulnerable=" + damage.ignoreInvuln;
 
             damageBridgeDiagnostics.Add(message);
