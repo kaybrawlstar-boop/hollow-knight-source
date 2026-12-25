@@ -1637,7 +1637,6 @@ namespace EnemyFighting
             float originalMagnitudeMultiplier = createdDamage ? 1f : damage.magnitudeMult;
             int balancedDamage = GetBalancedAttackDamage(
                 source, sourceCollider.gameObject, damageOwner, damageTarget);
-            float hitInterval = GetContactDamageInterval(source, sourceCollider.gameObject);
             damage.attackType = AttackTypes.Generic;
             damage.damageDealt = balancedDamage;
             // Keep HealthManager's normal post-hit cooldown for every attack.
@@ -3136,19 +3135,14 @@ namespace EnemyFighting
     {
         private DamageEnemies damageBridge;
         private HealthManager damageTarget;
-        private DamageHero damageSource;
         private int balancedDamage = 1;
         private bool groundShockwaveOnly;
-        private bool followDamageHeroEnabled;
 
         public void Configure(DamageEnemies bridge, int damageAmount,
-            HealthManager intendedTarget, HealthManager damageOwner,
-            DamageHero source = null, bool followSourceEnabled = false)
+            HealthManager intendedTarget, HealthManager damageOwner)
         {
             damageBridge = bridge;
             damageTarget = intendedTarget;
-            damageSource = source;
-            followDamageHeroEnabled = followSourceEnabled;
             balancedDamage = Mathf.Max(1, damageAmount);
 
             string attackPath = EnemyDebugOverlay.GetHierarchyPath(transform).ToLowerInvariant();
@@ -3175,18 +3169,6 @@ namespace EnemyFighting
         {
             if (damageBridge == null)
                 return;
-
-            // Native DamageEnemies hitboxes must follow the original DamageHero
-            // component. Otherwise an always-enabled collider can keep hurting
-            // the opponent while its actual attack component is disabled.
-            if (followDamageHeroEnabled)
-            {
-                bool sourceCanAttack = damageSource != null
-                    && damageSource.enabled
-                    && damageSource.gameObject.activeInHierarchy;
-                if (damageBridge.enabled != sourceCanAttack)
-                    damageBridge.enabled = sourceCanAttack;
-            }
 
             // The False Knight root is the real attack target during Opened/Hit.
             // Keep boosted damage active for the full exposed-window FSM sequence.
