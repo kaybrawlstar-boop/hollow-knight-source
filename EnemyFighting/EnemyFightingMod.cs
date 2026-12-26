@@ -131,6 +131,7 @@ namespace EnemyFighting
                     && sceneObjects.TryGetValue(objectPath, out prefab)
                     && prefab != null)
                 {
+                    UnityEngine.Object.DontDestroyOnLoad(prefab);
                     ApplyPreloadAction(prefab, preloadAction);
 
                     List<GameObject> group;
