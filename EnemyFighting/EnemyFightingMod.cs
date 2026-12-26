@@ -13,12 +13,82 @@ namespace EnemyFighting
         private static EnemyFightingMod instance;
         private GameObject overlayObject;
 
+        internal static readonly string[,] BossDefinitions = new string[,]
+        {
+            { "Nailmaster Mato & Oro", "GG_Nailmasters", "Boss Holder" },
+            { "Broken Vessel", "GG_Broken_Vessel", "Boss Holder" },
+            { "Crystal Guardian", "GG_Crystal_Guardian", "Boss Holder" },
+            { "False Knight", "GG_False_Knight", "Boss Holder" },
+            { "Gruz Mother", "GG_Gruz_Mother", "Boss Holder" },
+            { "Hive Knight", "GG_Hive_Knight", "Boss Holder" },
+            { "Hornet Sentinel", "GG_Hornet_2", "Boss Holder" },
+            { "Mantis Lords", "GG_Mantis_Lords", "Boss Holder" },
+            { "Nosk", "GG_Nosk", "Boss Holder" },
+            { "Traitor Lord", "GG_Traitor_Lord", "Boss Holder" },
+            { "Watcher Knights", "GG_Watcher_Knights", "Boss Holder" },
+            { "Brooding Mawlek", "GG_Brooding_Mawlek", "Boss Holder" },
+            { "The Collector", "GG_Collector", "Boss Holder" },
+            { "Dung Defender", "GG_Dung_Defender", "Boss Holder" },
+            { "Soul Master", "GG_Soul_Master", "Boss Holder" },
+            { "Soul Warrior", "GG_Mage_Knight", "Boss Holder" }
+        };
+
+        internal static readonly Dictionary<string, GameObject> BossPrefabs =
+            new Dictionary<string, GameObject>();
+
         public override string GetVersion()
         {
             return Assembly.GetExecutingAssembly().GetName().Version.ToString();
         }
 
+        public override List<(string, string)> GetPreloadNames()
+        {
+            List<(string, string)> preloads = new List<(string, string)>();
+            for (int i = 0; i < BossDefinitions.GetLength(0); i++)
+                preloads.Add((BossDefinitions[i, 1], BossDefinitions[i, 2]));
+
+            return preloads;
+        }
+
+        public override void Initialize(Dictionary<string, Dictionary<string, GameObject>> preloadedObjects)
+        {
+            BossPrefabs.Clear();
+
+            for (int i = 0; i < BossDefinitions.GetLength(0); i++)
+            {
+                string bossName = BossDefinitions[i, 0];
+                string sceneName = BossDefinitions[i, 1];
+                string objectPath = BossDefinitions[i, 2];
+
+                Dictionary<string, GameObject> sceneObjects;
+                GameObject prefab;
+                if (preloadedObjects != null
+                    && preloadedObjects.TryGetValue(sceneName, out sceneObjects)
+                    && sceneObjects != null
+                    && sceneObjects.TryGetValue(objectPath, out prefab)
+                    && prefab != null)
+                {
+                    UnityEngine.Object.DontDestroyOnLoad(prefab);
+                    BossPrefabs[bossName] = prefab;
+                }
+                else
+                {
+                    Log("Boss spawner preload missing: " + bossName
+                        + " (" + sceneName + " / " + objectPath + ")");
+                }
+            }
+
+            Log("Boss spawner loaded " + BossPrefabs.Count + "/"
+                + BossDefinitions.GetLength(0) + " prefabs.");
+            InitializeOverlay();
+        }
+
         public override void Initialize()
+        {
+            InitializeOverlay();
+        }
+
+        private void InitializeOverlay()
         {
             if (instance != null)
                 return;
@@ -76,6 +146,10 @@ namespace EnemyFighting
         private readonly List<FsmBoolOverrideRecord> fsmBoolOverrides =
             new List<FsmBoolOverrideRecord>();
         private string fightStatus = "Test mode stopped.";
+        private readonly List<GameObject> spawnedBossObjects = new List<GameObject>();
+        private bool showBossDropdown;
+        private int selectedBossIndex;
+        private string bossSpawnStatus = "Select a boss to spawn.";
         private Vector2 mainScrollPosition;
         private Rect uiWindowRect = new Rect(12f, 12f, 460f, 700f);
         private bool visible = true;
@@ -2359,7 +2433,163 @@ namespace EnemyFighting
             }
         }
 
-                private void StopFightTest()
+                private void DrawBossSpawnerControls()
+        {
+            int bossCount = EnemyFightingMod.BossDefinitions.GetLength(0);
+            string selectedName = selectedBossIndex >= 0 && selectedBossIndex < bossCount
+                ? EnemyFightingMod.BossDefinitions[selectedBossIndex, 0]
+                : "Select a boss";
+
+            GUILayout.Space(6f);
+            GUILayout.Label("Boss Spawner");
+
+            if (GUILayout.Button((showBossDropdown ? "Hide Boss List: " : "Choose Boss: ")
+                + selectedName))
+                showBossDropdown = !showBossDropdown;
+
+            if (showBossDropdown)
+            {
+                for (int i = 0; i < bossCount; i++)
+                {
+                    string bossName = EnemyFightingMod.BossDefinitions[i, 0];
+                    bool loaded = EnemyFightingMod.BossPrefabs.ContainsKey(bossName);
+                    string label = (i == selectedBossIndex ? "Selected: " : "")
+                        + bossName + (loaded ? "" : " [not loaded]");
+
+                    if (GUILayout.Button(label))
+                    {
+                        selectedBossIndex = i;
+                        showBossDropdown = false;
+                    }
+                }
+            }
+
+            GUILayout.BeginHorizontal();
+            if (GUILayout.Button("Spawn Selected"))
+                SpawnSelectedBoss();
+            if (GUILayout.Button("Clear All Spawned"))
+                ClearAllSpawnedBosses();
+            GUILayout.EndHorizontal();
+
+            GUILayout.Label("Loaded prefabs: " + EnemyFightingMod.BossPrefabs.Count
+                + "/" + bossCount + "    Spawned: " + CountSpawnedBosses());
+            GUILayout.Label(bossSpawnStatus);
+        }
+
+        private int CountSpawnedBosses()
+        {
+            int count = 0;
+            for (int i = spawnedBossObjects.Count - 1; i >= 0; i--)
+            {
+                if (spawnedBossObjects[i] == null)
+                    spawnedBossObjects.RemoveAt(i);
+                else
+                    count++;
+            }
+
+            return count;
+        }
+
+        private void SpawnSelectedBoss()
+        {
+            if (fightTestActive)
+            {
+                bossSpawnStatus = "Stop the current fight before spawning another boss.";
+                return;
+            }
+
+            int bossCount = EnemyFightingMod.BossDefinitions.GetLength(0);
+            if (selectedBossIndex < 0 || selectedBossIndex >= bossCount)
+            {
+                bossSpawnStatus = "Choose a boss first.";
+                return;
+            }
+
+            string bossName = EnemyFightingMod.BossDefinitions[selectedBossIndex, 0];
+            GameObject prefab;
+            if (!EnemyFightingMod.BossPrefabs.TryGetValue(bossName, out prefab)
+                || prefab == null)
+            {
+                bossSpawnStatus = bossName + " was not preloaded. Check the mod log.";
+                return;
+            }
+
+            HeroController hero = HeroController.instance;
+            Vector3 origin = hero != null ? hero.transform.position : Vector3.zero;
+            int slot = CountSpawnedBosses();
+            float side = slot % 2 == 0 ? 1f : -1f;
+            float distance = 2.5f + (slot / 2) * 1.75f;
+            Vector3 spawnPosition = origin + new Vector3(side * distance, 0.15f, 0f);
+
+            GameObject spawned = UnityEngine.Object.Instantiate(prefab);
+            if (spawned == null)
+            {
+                bossSpawnStatus = "Unity failed to instantiate " + bossName + ".";
+                return;
+            }
+
+            spawned.name = bossName + " [EnemyFighting Spawn]";
+            spawned.transform.position = spawnPosition;
+            spawned.SetActive(true);
+            spawnedBossObjects.Add(spawned);
+
+            RefreshEnemies();
+            bossSpawnStatus = "Spawned " + bossName
+                + ". Select it from the enemy list below.";
+        }
+
+        private bool IsFromSpawnedBoss(GameObject candidate)
+        {
+            if (candidate == null)
+                return false;
+
+            for (int i = 0; i < spawnedBossObjects.Count; i++)
+            {
+                GameObject spawned = spawnedBossObjects[i];
+                if (spawned != null
+                    && (candidate == spawned || candidate.transform.IsChildOf(spawned.transform)))
+                    return true;
+            }
+
+            return false;
+        }
+
+        private void ClearAllSpawnedBosses()
+        {
+            if (fightTestActive)
+                StopFightTest();
+
+            if (spectateActive && spectateTarget != null
+                && IsFromSpawnedBoss(spectateTarget.gameObject))
+                StopSpectating();
+
+            if (selectedTarget != null && IsFromSpawnedBoss(selectedTarget.gameObject))
+                selectedTarget = null;
+
+            for (int i = selectedOpponents.Count - 1; i >= 0; i--)
+            {
+                HealthManager opponent = selectedOpponents[i];
+                if (opponent == null || IsFromSpawnedBoss(opponent.gameObject))
+                    selectedOpponents.RemoveAt(i);
+            }
+
+            int cleared = 0;
+            for (int i = spawnedBossObjects.Count - 1; i >= 0; i--)
+            {
+                GameObject spawned = spawnedBossObjects[i];
+                if (spawned != null)
+                {
+                    UnityEngine.Object.Destroy(spawned);
+                    cleared++;
+                }
+            }
+
+            spawnedBossObjects.Clear();
+            RefreshEnemies();
+            bossSpawnStatus = "Cleared " + cleared + " spawned boss object(s).";
+        }
+
+        private void StopFightTest()
         {
             CacheCombatEventLog();
             if (fightTestActive)
@@ -2441,6 +2671,8 @@ namespace EnemyFighting
             mainScrollPosition = GUILayout.BeginScrollView(mainScrollPosition, false, true,
                 GUILayout.Width(uiWindowRect.width - 12f), GUILayout.Height(uiWindowRect.height - 42f));
 
+            DrawBossSpawnerControls();
+            GUILayout.Space(8f);
             GUILayout.Label("Enemies — choose one attacker and tick opponents.");
 
             foreach (HealthManager enemy in enemies)
