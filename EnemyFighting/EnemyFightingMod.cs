@@ -150,10 +150,15 @@ namespace EnemyFighting
                 }
             }
 
+            int loadedPrefabCount = 0;
+            foreach (List<GameObject> group in BossPrefabs.Values)
+                if (group != null)
+                    loadedPrefabCount += group.Count;
+
             Log("Boss spawner loaded " + GetFullyLoadedBossCount() + "/"
                 + BossDefinitions.GetLength(0) + " contestants; "
-                + BossPrefabs.Values.Sum(list => list != null ? list.Count : 0)
-                + "/" + BossPrefabRequests.GetLength(0) + " prefab requests.");
+                + loadedPrefabCount + "/" + BossPrefabRequests.GetLength(0)
+                + " prefab requests.");
             InitializeOverlay();
         }
 
