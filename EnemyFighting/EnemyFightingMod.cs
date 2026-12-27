@@ -2932,6 +2932,15 @@ namespace EnemyFighting
                     return;
                 }
 
+                if (bossName == "The Collector")
+                {
+                    CollectorJumpCeilingController collectorController =
+                        spawned.GetComponent<CollectorJumpCeilingController>();
+                    if (collectorController == null)
+                        collectorController = spawned.AddComponent<CollectorJumpCeilingController>();
+                    collectorController.Initialize();
+                }
+
                 if (bossName == "Soul Master")
                 {
                     SoulMasterTeleportController teleportController =
@@ -4247,6 +4256,242 @@ namespace EnemyFighting
                 lastContact = other.name;
                 lastLayer = other.layer;
             }
+        }
+    }
+
+    [DefaultExecutionOrder(32000)]
+    internal sealed class CollectorJumpCeilingController : MonoBehaviour
+    {
+        private const float MaximumCeilingSearchDistance = 40f;
+        private const float NoCeilingRiseLimit = 8f;
+        private const float MinimumStopMargin = 1f;
+
+        private PlayMakerFSM controlFsm;
+        private bool subscribed;
+        private bool jumpThresholdConfigured;
+
+        public void Initialize()
+        {
+            TryAttachToFsm();
+        }
+
+        private void Update()
+        {
+            if (!subscribed)
+                TryAttachToFsm();
+
+            if (subscribed && controlFsm != null)
+            {
+                if (controlFsm.ActiveStateName == "Jump" && !jumpThresholdConfigured)
+                    ConfigureJumpCeilingThreshold();
+                else if (controlFsm.ActiveStateName != "Jump")
+                    jumpThresholdConfigured = false;
+            }
+        }
+
+        private void TryAttachToFsm()
+        {
+            if (subscribed)
+                return;
+
+            PlayMakerFSM[] fsms = GetComponentsInChildren<PlayMakerFSM>(true);
+            foreach (PlayMakerFSM fsm in fsms)
+            {
+                if (fsm != null && string.Equals(fsm.FsmName, "Control",
+                    StringComparison.OrdinalIgnoreCase))
+                {
+                    controlFsm = fsm;
+                    break;
+                }
+            }
+
+            if (controlFsm == null || controlFsm.Fsm == null)
+                return;
+
+            controlFsm.Fsm.StateChanged += HandleStateChanged;
+            subscribed = true;
+
+            if (controlFsm.ActiveStateName == "Jump")
+                ConfigureJumpCeilingThreshold();
+        }
+
+        private void OnDestroy()
+        {
+            if (subscribed && controlFsm != null && controlFsm.Fsm != null)
+                controlFsm.Fsm.StateChanged -= HandleStateChanged;
+
+            subscribed = false;
+        }
+
+        private void HandleStateChanged(FsmState state)
+        {
+            if (state == null)
+                return;
+
+            if (state.Name == "Jump")
+                ConfigureJumpCeilingThreshold();
+            else
+                jumpThresholdConfigured = false;
+        }
+
+        private void ConfigureJumpCeilingThreshold()
+        {
+            if (controlFsm == null || controlFsm.Fsm == null)
+                return;
+
+            float threshold;
+            bool foundCeiling;
+            float ceilingY;
+            threshold = FindJumpThreshold(out foundCeiling, out ceilingY);
+
+            FsmState[] states = controlFsm.Fsm.States;
+            if (states == null)
+                return;
+
+            foreach (FsmState state in states)
+            {
+                if (state == null || state.Name != "Jump" || state.Actions == null)
+                    continue;
+
+                foreach (FsmStateAction action in state.Actions)
+                {
+                    if (action == null || action.GetType().Name != "FloatCompare")
+                        continue;
+
+                    FsmFloat heightLimit = GetActionField(action, "float2") as FsmFloat;
+                    if (heightLimit == null)
+                        continue;
+
+                    // The original FSM compares its world-space Y position to 109,
+                    // which only matches the original Godhome arena. Replace that
+                    // fixed coordinate with the ceiling found in this room.
+                    heightLimit.Value = threshold;
+                    jumpThresholdConfigured = true;
+
+                    if (foundCeiling)
+                    {
+                        Modding.Logger.Log("[EnemyFighting] Collector jump threshold set to y="
+                            + threshold.ToString("0.00") + " for ceiling y="
+                            + ceilingY.ToString("0.00") + ".");
+                    }
+                    else
+                    {
+                        Modding.Logger.Log("[EnemyFighting] No ceiling found above Collector; "
+                            + "using a " + NoCeilingRiseLimit.ToString("0.0")
+                            + " unit jump limit.");
+                    }
+                    return;
+                }
+            }
+
+            Modding.Logger.Log("[EnemyFighting] Could not find the FloatCompare height limit "
+                + "in the Collector Jump state.");
+        }
+
+        private float FindJumpThreshold(out bool foundCeiling, out float ceilingY)
+        {
+            foundCeiling = false;
+            ceilingY = 0f;
+
+            Collider2D bodyCollider = null;
+            Collider2D[] colliders = GetComponentsInChildren<Collider2D>(true);
+            Rigidbody2D body = GetComponent<Rigidbody2D>();
+            if (body == null)
+                body = GetComponentInChildren<Rigidbody2D>(true);
+
+            foreach (Collider2D collider in colliders)
+            {
+                if (collider == null || collider.isTrigger)
+                    continue;
+                if (body != null && collider.attachedRigidbody != body)
+                    continue;
+
+                bodyCollider = collider;
+                if (collider.enabled && collider.gameObject.activeInHierarchy)
+                    break;
+            }
+
+            float topOffset = 1f;
+            float centerX = transform.position.x;
+            float halfWidth = 0.35f;
+
+            if (bodyCollider != null && bodyCollider.enabled
+                && bodyCollider.gameObject.activeInHierarchy)
+            {
+                Bounds bounds = bodyCollider.bounds;
+                topOffset = Mathf.Max(0.1f, bounds.max.y - transform.position.y);
+                centerX = bounds.center.x;
+                halfWidth = Mathf.Max(0.1f, bounds.extents.x);
+            }
+
+            Vector2[] sampleOrigins = new Vector2[]
+            {
+                new Vector2(centerX, transform.position.y + topOffset + 0.05f),
+                new Vector2(centerX - halfWidth * 0.65f, transform.position.y + topOffset + 0.05f),
+                new Vector2(centerX + halfWidth * 0.65f, transform.position.y + topOffset + 0.05f)
+            };
+
+            float nearestCeilingY = float.MaxValue;
+            foreach (Vector2 origin in sampleOrigins)
+            {
+                RaycastHit2D[] hits = Physics2D.RaycastAll(
+                    origin, Vector2.up, MaximumCeilingSearchDistance);
+
+                foreach (RaycastHit2D hit in hits)
+                {
+                    Collider2D hitCollider = hit.collider;
+                    if (hitCollider == null || hitCollider.isTrigger)
+                        continue;
+
+                    Transform hitTransform = hitCollider.transform;
+                    if (hitTransform == transform || hitTransform.IsChildOf(transform))
+                        continue;
+
+                    Rigidbody2D hitBody = hitCollider.attachedRigidbody;
+                    if (hitBody != null && hitBody.bodyType != RigidbodyType2D.Static)
+                        continue;
+
+                    if (hit.distance > 0.05f && hit.point.y < nearestCeilingY)
+                        nearestCeilingY = hit.point.y;
+                }
+            }
+
+            if (nearestCeilingY < float.MaxValue)
+            {
+                foundCeiling = true;
+                ceilingY = nearestCeilingY;
+
+                // The Collector launches at 40 units/second while kinematic.
+                // Stop one physics step before the collider reaches the ceiling,
+                // then let the native Roof -> Return sequence run unchanged.
+                float margin = Mathf.Max(MinimumStopMargin,
+                    40f * Time.fixedDeltaTime + 0.15f);
+                float colliderTopOffset = topOffset;
+                float safeRootY = nearestCeilingY - colliderTopOffset - margin;
+                return Mathf.Max(transform.position.y + 0.1f, safeRootY);
+            }
+
+            // No roof exists in this room. Bound the jump so the original FSM
+            // still reaches Roof and Return instead of climbing out of the scene.
+            return transform.position.y + NoCeilingRiseLimit;
+        }
+
+        private static object GetActionField(object action, string fieldName)
+        {
+            const BindingFlags flags = BindingFlags.Instance | BindingFlags.Public
+                | BindingFlags.NonPublic | BindingFlags.DeclaredOnly;
+
+            Type type = action.GetType();
+            while (type != null)
+            {
+                FieldInfo field = type.GetField(fieldName, flags);
+                if (field != null)
+                    return field.GetValue(action);
+
+                type = type.BaseType;
+            }
+
+            return null;
         }
     }
 
