@@ -267,92 +267,6 @@ namespace EnemyFighting
             }
         }
 
-        internal static int ApplySoulMasterSpawnOffset(GameObject soulMaster, Vector3 offset)
-        {
-            if (soulMaster == null)
-                return 0;
-
-            int adjustedAxes = 0;
-            PlayMakerFSM[] fsms = soulMaster.GetComponentsInChildren<PlayMakerFSM>(true);
-            foreach (PlayMakerFSM fsm in fsms)
-            {
-                if (fsm == null || !string.Equals(fsm.FsmName, "Mage Lord",
-                    StringComparison.OrdinalIgnoreCase) || fsm.Fsm == null)
-                    continue;
-
-                FsmState[] states = fsm.Fsm.States;
-                if (states == null)
-                    continue;
-
-                foreach (FsmState state in states)
-                {
-                    if (state == null || state.Actions == null)
-                        continue;
-
-                    foreach (FsmStateAction action in state.Actions)
-                    {
-                        if (action == null)
-                            continue;
-
-                        string actionName = action.GetType().Name;
-                        if (actionName == "SetVector3XYZ")
-                        {
-                            // These literal coordinates define Soul Master's arena
-                            // teleport destinations. Move them by the spawn offset.
-                            adjustedAxes += OffsetLiteralFsmFloat(action, "x", offset.x);
-                            adjustedAxes += OffsetLiteralFsmFloat(action, "y", offset.y);
-                            adjustedAxes += OffsetLiteralFsmFloat(action, "z", offset.z);
-                        }
-                        else if (actionName == "SetPosition")
-                        {
-                            FieldInfo spaceField = FindInstanceField(action.GetType(), "space");
-                            if (spaceField == null || !(spaceField.GetValue(action) is Space)
-                                || (Space)spaceField.GetValue(action) != Space.World)
-                                continue;
-
-                            // Only shift explicitly configured world axes. None axes
-                            // remain relative to the current position as authored.
-                            adjustedAxes += OffsetLiteralFsmFloat(action, "x", offset.x);
-                            adjustedAxes += OffsetLiteralFsmFloat(action, "y", offset.y);
-                            adjustedAxes += OffsetLiteralFsmFloat(action, "z", offset.z);
-                        }
-                    }
-                }
-            }
-
-            return adjustedAxes;
-        }
-
-        private static int OffsetLiteralFsmFloat(object action, string fieldName, float offset)
-        {
-            FieldInfo field = FindInstanceField(action.GetType(), fieldName);
-            if (field == null)
-                return 0;
-
-            FsmFloat value = field.GetValue(action) as FsmFloat;
-            if (value == null || value.IsNone || value.UsesVariable)
-                return 0;
-
-            value.Value += offset;
-            return 1;
-        }
-
-        private static FieldInfo FindInstanceField(Type type, string fieldName)
-        {
-            const BindingFlags flags = BindingFlags.Instance | BindingFlags.Public
-                | BindingFlags.NonPublic | BindingFlags.DeclaredOnly;
-
-            while (type != null)
-            {
-                FieldInfo field = type.GetField(fieldName, flags);
-                if (field != null)
-                    return field;
-                type = type.BaseType;
-            }
-
-            return null;
-        }
-
         internal static bool ApplyArchitectFixer(string fixerName, GameObject target, out string error)
         {
             error = null;
@@ -1218,7 +1132,11 @@ namespace EnemyFighting
                     new TargetActionRule[] { new TargetActionRule("FaceObject", "objectB") });
             if (name.Contains("soul master") || name.Contains("mage lord"))
                 return new BossTargetAdapter("Soul Master", new string[] { "Mage Lord" },
-                    new TargetActionRule[] { new TargetActionRule("FaceObject", "objectB") });
+                    new TargetActionRule[] {
+                        new TargetActionRule("FaceObject", "objectB"),
+                        new TargetActionRule("GetAngleToTarget2D", "target"),
+                        new TargetActionRule("SetFsmGameObject", "setValue")
+                    });
             if (name.Contains("soul warrior"))
                 return new BossTargetAdapter("Soul Warrior", new string[] { "Mage Knight" },
                     new TargetActionRule[] { new TargetActionRule("SetGameObject", "variable"), new TargetActionRule("FaceObject", "objectB"), new TargetActionRule("DistanceWalk", "target"), new TargetActionRule("CheckTargetDirection", "target") });
@@ -2965,9 +2883,6 @@ namespace EnemyFighting
             float spacing = 3.2f;
             float firstOffset = -((prefabs.Count - 1) * spacing) / 2f;
             List<GameObject> created = new List<GameObject>();
-            int soulMasterAdjustedAxes = 0;
-            Vector3 soulMasterPositionOffset = Vector3.zero;
-
             for (int i = 0; i < prefabs.Count; i++)
             {
                 GameObject prefab = prefabs[i];
@@ -2980,10 +2895,6 @@ namespace EnemyFighting
                     bossSpawnStatus = bossName + " has a missing prefab at group position " + (i + 1) + ".";
                     return;
                 }
-
-                // Preserve the source scene position so arena-relative FSM coordinates
-                // can be translated from the prefab's original location.
-                Vector3 prefabOrigin = prefab.transform.position;
 
                 // Architect disables the template, clones it at the target position,
                 // runs the post-spawn fixer, then activates the finished instance.
@@ -3023,14 +2934,11 @@ namespace EnemyFighting
 
                 if (bossName == "Soul Master")
                 {
-                    soulMasterPositionOffset = spawnPosition - prefabOrigin;
-                    soulMasterAdjustedAxes = EnemyFightingMod.ApplySoulMasterSpawnOffset(
-                        spawned, soulMasterPositionOffset);
-                    if (soulMasterAdjustedAxes == 0)
-                        Modding.Logger.Log("[Enemy Fighting] Soul Master spawn offset found no literal world-coordinate fields to adjust.");
-                    else
-                        Modding.Logger.Log("[Enemy Fighting] Shifted " + soulMasterAdjustedAxes
-                            + " Soul Master FSM coordinate axes by " + soulMasterPositionOffset + ".");
+                    SoulMasterTeleportController teleportController =
+                        spawned.GetComponent<SoulMasterTeleportController>();
+                    if (teleportController == null)
+                        teleportController = spawned.AddComponent<SoulMasterTeleportController>();
+                    teleportController.Initialize();
                 }
 
                 spawned.SetActive(true);
@@ -3049,9 +2957,7 @@ namespace EnemyFighting
             bossSpawnStatus = "Spawned " + created.Count + " object(s) for " + bossName
                 + ". Select them from the enemy list below.";
             if (bossName == "Soul Master")
-                bossSpawnStatus += soulMasterAdjustedAxes > 0
-                    ? " Shifted " + soulMasterAdjustedAxes + " FSM coordinate axes to match this spawn location."
-                    : " WARNING: no Soul Master world-coordinate fields were adjusted.";
+                bossSpawnStatus += " Teleports will be picked around his current combat target and checked against walls.";
             else if (bossName == "Dung Defender")
                 bossSpawnStatus += " Normal gravity is being enforced until he reaches the floor.";
         }
@@ -4343,4 +4249,374 @@ namespace EnemyFighting
             }
         }
     }
+
+    internal sealed class SoulMasterTeleportController : MonoBehaviour
+    {
+        private static readonly Vector2[] TargetOffsets = new Vector2[]
+        {
+            new Vector2(-6.7f,  2.1f),
+            new Vector2( 6.7f,  2.1f),
+            new Vector2(-6.1f,  3.4f),
+            new Vector2( 6.1f,  3.4f),
+            new Vector2(-6.6f, -2.0f),
+            new Vector2( 6.6f, -2.0f),
+            new Vector2(-5.4f,  4.4f),
+            new Vector2( 5.4f,  4.4f),
+            new Vector2( 0.0f,  7.0f),
+            new Vector2( 0.0f, -7.0f)
+        };
+
+        private PlayMakerFSM mageLordFsm;
+        private bool subscribed;
+        private bool hasTeleportDestination;
+        private Vector2 teleportDestination;
+        private Rigidbody2D soulMasterBody;
+        private float clearanceRadius = 0.8f;
+        private bool clearanceInitialized;
+
+        public void Initialize()
+        {
+            TryAttachToFsm();
+        }
+
+        private void Update()
+        {
+            // Cloned PlayMaker FSMs may not be initialized until the inactive
+            // prefab clone is activated. Retry until the FSM can be subscribed.
+            if (!subscribed)
+                TryAttachToFsm();
+        }
+
+        private void TryAttachToFsm()
+        {
+            if (subscribed)
+                return;
+
+            if (mageLordFsm == null)
+            {
+                PlayMakerFSM[] fsms = GetComponentsInChildren<PlayMakerFSM>(true);
+                foreach (PlayMakerFSM fsm in fsms)
+                {
+                    if (fsm != null && string.Equals(fsm.FsmName, "Mage Lord",
+                        StringComparison.OrdinalIgnoreCase))
+                    {
+                        mageLordFsm = fsm;
+                        break;
+                    }
+                }
+            }
+
+            if (mageLordFsm == null || mageLordFsm.Fsm == null)
+                return;
+
+            if (!clearanceInitialized)
+            {
+                soulMasterBody = GetComponent<Rigidbody2D>();
+                if (soulMasterBody == null)
+                    soulMasterBody = GetComponentInChildren<Rigidbody2D>(true);
+
+                Collider2D[] colliders = GetComponentsInChildren<Collider2D>(true);
+                float largestExtent = 0f;
+                foreach (Collider2D collider in colliders)
+                {
+                    if (collider == null || collider.isTrigger)
+                        continue;
+                    if (soulMasterBody != null && collider.attachedRigidbody != soulMasterBody)
+                        continue;
+                    largestExtent = Mathf.Max(largestExtent,
+                        collider.bounds.extents.x, collider.bounds.extents.y);
+                }
+                clearanceRadius = Mathf.Clamp(largestExtent * 0.7f, 0.65f, 1.15f);
+                clearanceInitialized = true;
+            }
+
+            // Fsm.EnterState invokes StateChanged before state.OnEnter, so the
+            // destination fields are replaced before SetVector3XYZ consumes them.
+            mageLordFsm.Fsm.StateChanged += HandleStateChanged;
+            subscribed = true;
+        }
+
+        private void OnDestroy()
+        {
+            if (subscribed && mageLordFsm != null && mageLordFsm.Fsm != null)
+                mageLordFsm.Fsm.StateChanged -= HandleStateChanged;
+            subscribed = false;
+        }
+
+        private void HandleStateChanged(FsmState state)
+        {
+            if (state == null || state.Actions == null)
+                return;
+
+            string stateName = state.Name ?? "";
+            bool chooseNewDestination =
+                stateName == "Away Valid?" ||
+                stateName == "Shoot Valid?" ||
+                stateName == "TeleportQ";
+
+            if (chooseNewDestination || !hasTeleportDestination)
+            {
+                Vector2 chosen;
+                if (TryChooseTeleportDestination(out chosen))
+                {
+                    teleportDestination = chosen;
+                    hasTeleportDestination = true;
+                }
+                else
+                {
+                    // Never fall back to an old fixed arena coordinate. If the
+                    // surrounding geometry offers no safe point, stay where we are.
+                    teleportDestination = transform.position;
+                    hasTeleportDestination = true;
+                }
+            }
+
+            if (stateName == "Away Valid?" || stateName == "Shoot Valid?" ||
+                stateName == "Teleport" || stateName == "TeleportQ" ||
+                stateName == "Teleport In")
+            {
+                ApplyDestinationToState(state, teleportDestination);
+            }
+        }
+
+        private void ApplyDestinationToState(FsmState state, Vector2 destination)
+        {
+            foreach (FsmStateAction action in state.Actions)
+            {
+                if (action == null || action.GetType().Name != "SetVector3XYZ")
+                    continue;
+
+                SetLiteralAxis(action, "x", destination.x, state.Fsm);
+                SetLiteralAxis(action, "y", destination.y, state.Fsm);
+                SetLiteralAxis(action, "z", transform.position.z, state.Fsm);
+            }
+        }
+
+        private bool TryChooseTeleportDestination(out Vector2 chosen)
+        {
+            chosen = transform.position;
+            GameObject target = FindCombatTarget();
+            if (target == null)
+                return false;
+
+            Vector2 targetPosition = target.transform.position;
+            Vector2 currentPosition = transform.position;
+            int startIndex = UnityEngine.Random.Range(0, TargetOffsets.Length);
+            bool found = false;
+            float bestScore = float.MaxValue;
+
+            // Soul Master's normal validation states expect a teleport distance
+            // roughly between 6 and 8.5 units. Keep candidate points in that band.
+            for (int i = 0; i < TargetOffsets.Length; i++)
+            {
+                Vector2 candidate = targetPosition + TargetOffsets[(startIndex + i) % TargetOffsets.Length];
+                float distanceFromCurrent = Vector2.Distance(currentPosition, candidate);
+                if (distanceFromCurrent < 6.05f || distanceFromCurrent > 8.45f)
+                    continue;
+
+                if (!IsTeleportLocationClear(candidate, target) ||
+                    !IsTeleportPathClear(currentPosition, candidate, target))
+                    continue;
+
+                float score = Mathf.Abs(distanceFromCurrent - 7.2f);
+                if (candidate == teleportDestination)
+                    score += 0.2f;
+
+                if (score < bestScore)
+                {
+                    bestScore = score;
+                    chosen = candidate;
+                    found = true;
+                }
+            }
+
+            if (found)
+                return true;
+
+            // If the opponent is farther away than one normal teleport, step toward
+            // them in a safe 7-unit hop instead of jumping to a distant arena point.
+            Vector2 towardTarget = targetPosition - currentPosition;
+            if (towardTarget.sqrMagnitude > (8.5f * 8.5f))
+            {
+                float baseAngle = Mathf.Atan2(towardTarget.y, towardTarget.x);
+                for (int i = 0; i < 12; i++)
+                {
+                    float angle = baseAngle + ((i - 5.5f) * Mathf.Deg2Rad * 15f);
+                    Vector2 direction = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle));
+                    Vector2 candidate = currentPosition + direction * 7.0f;
+
+                    if (Vector2.Distance(candidate, targetPosition) >= towardTarget.magnitude)
+                        continue;
+                    if (!IsTeleportLocationClear(candidate, target) ||
+                        !IsTeleportPathClear(currentPosition, candidate, target))
+                        continue;
+
+                    chosen = candidate;
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        private GameObject FindCombatTarget()
+        {
+            if (mageLordFsm != null && mageLordFsm.Fsm != null)
+            {
+                FsmState[] states = mageLordFsm.Fsm.States;
+                if (states != null)
+                {
+                    // Prefer FaceObject.objectB because Enemy Fighting already
+                    // rewrites this binding to the selected opposing fighter.
+                    foreach (FsmState state in states)
+                    {
+                        if (state == null || state.Actions == null)
+                            continue;
+
+                        foreach (FsmStateAction action in state.Actions)
+                        {
+                            if (action == null || action.GetType().Name != "FaceObject")
+                                continue;
+
+                            FsmGameObject targetVariable =
+                                GetActionField(action, "objectB") as FsmGameObject;
+                            GameObject value = targetVariable != null
+                                ? targetVariable.Value : null;
+                            if (IsUsableTarget(value))
+                                return value;
+                        }
+                    }
+
+                    // Fallback to the aim/Control target variables if no FaceObject
+                    // binding is currently populated.
+                    foreach (FsmState state in states)
+                    {
+                        if (state == null || state.Actions == null)
+                            continue;
+
+                        foreach (FsmStateAction action in state.Actions)
+                        {
+                            if (action == null)
+                                continue;
+
+                            string actionName = action.GetType().Name;
+                            string fieldName = actionName == "GetAngleToTarget2D"
+                                ? "target"
+                                : actionName == "SetFsmGameObject" ? "setValue" : null;
+                            if (fieldName == null)
+                                continue;
+
+                            FsmGameObject targetVariable =
+                                GetActionField(action, fieldName) as FsmGameObject;
+                            GameObject value = targetVariable != null
+                                ? targetVariable.Value : null;
+                            if (IsUsableTarget(value))
+                                return value;
+                        }
+                    }
+                }
+            }
+
+            HeroController hero = HeroController.instance;
+            return hero != null && hero.gameObject != gameObject
+                ? hero.gameObject : null;
+        }
+
+        private bool IsUsableTarget(GameObject candidate)
+        {
+            return candidate != null && candidate != gameObject &&
+                !candidate.transform.IsChildOf(transform) &&
+                candidate.activeInHierarchy;
+        }
+
+        private bool IsTeleportLocationClear(Vector2 point, GameObject target)
+        {
+            Collider2D[] overlaps = Physics2D.OverlapCircleAll(point, clearanceRadius);
+            foreach (Collider2D collider in overlaps)
+            {
+                if (IsBlockingCollider(collider, target))
+                    return false;
+            }
+            return true;
+        }
+
+        private bool IsTeleportPathClear(Vector2 from, Vector2 to, GameObject target)
+        {
+            RaycastHit2D[] hits = Physics2D.LinecastAll(from, to);
+            foreach (RaycastHit2D hit in hits)
+            {
+                if (hit.collider != null && IsBlockingCollider(hit.collider, target))
+                    return false;
+            }
+            return true;
+        }
+
+        private bool IsBlockingCollider(Collider2D collider, GameObject target)
+        {
+            if (collider == null || !collider.enabled || collider.isTrigger)
+                return false;
+
+            Transform hitTransform = collider.transform;
+            if (hitTransform == transform || hitTransform.IsChildOf(transform))
+                return false;
+
+            if (target != null && (hitTransform == target.transform ||
+                hitTransform.IsChildOf(target.transform)))
+                return false;
+
+            if (soulMasterBody != null && collider.attachedRigidbody == soulMasterBody)
+                return false;
+
+            return true;
+        }
+
+        private static object GetActionField(object action, string fieldName)
+        {
+            const BindingFlags flags = BindingFlags.Instance | BindingFlags.Public |
+                BindingFlags.NonPublic | BindingFlags.DeclaredOnly;
+            Type type = action.GetType();
+            while (type != null)
+            {
+                FieldInfo field = type.GetField(fieldName, flags);
+                if (field != null)
+                    return field.GetValue(action);
+                type = type.BaseType;
+            }
+            return null;
+        }
+
+        private static void SetLiteralAxis(object action, string fieldName,
+            float value, Fsm fsm)
+        {
+            object fieldValue = GetActionField(action, fieldName);
+            FsmFloat axis = fieldValue as FsmFloat;
+            if (axis == null || axis.IsNone)
+                return;
+
+            if (axis.UsesVariable)
+            {
+                FsmFloat linkedVariable = axis.CastVariable as FsmFloat;
+                if (linkedVariable == null && fsm != null && fsm.Variables != null)
+                    linkedVariable = fsm.Variables.FindFsmFloat(axis.Name);
+
+                if (linkedVariable == null && FsmVariables.GlobalVariables != null)
+                    linkedVariable = FsmVariables.GlobalVariables.FindFsmFloat(axis.Name);
+
+                if (linkedVariable != null)
+                {
+                    linkedVariable.Value = value;
+                    return;
+                }
+
+                // If PlayMaker has not resolved the binding yet, detach this
+                // destination axis so Init cannot restore its stale arena value.
+                axis.CastVariable = null;
+                axis.UseVariable = false;
+                axis.Name = "";
+            }
+
+            axis.Value = value;
+        }
+    }
+
 }
