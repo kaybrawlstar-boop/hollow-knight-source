@@ -4386,9 +4386,9 @@ namespace EnemyFighting
                 if (action == null || action.GetType().Name != "SetVector3XYZ")
                     continue;
 
-                SetLiteralAxis(action, "x", destination.x);
-                SetLiteralAxis(action, "y", destination.y);
-                SetLiteralAxis(action, "z", transform.position.z);
+                SetLiteralAxis(action, "x", destination.x, state.Fsm);
+                SetLiteralAxis(action, "y", destination.y, state.Fsm);
+                SetLiteralAxis(action, "z", transform.position.z, state.Fsm);
             }
         }
 
@@ -4585,20 +4585,37 @@ namespace EnemyFighting
             return null;
         }
 
-        private static void SetLiteralAxis(object action, string fieldName, float value)
+        private static void SetLiteralAxis(object action, string fieldName,
+            float value, Fsm fsm)
         {
             object fieldValue = GetActionField(action, fieldName);
             FsmFloat axis = fieldValue as FsmFloat;
             if (axis == null || axis.IsNone)
                 return;
 
-            // PlayMaker can resolve action fields to shared FSM variables. Update
-            // that linked variable when present, otherwise update the literal.
-            FsmFloat linkedVariable = axis.CastVariable as FsmFloat;
-            if (linkedVariable != null)
-                linkedVariable.Value = value;
-            else
-                axis.Value = value;
+            if (axis.UsesVariable)
+            {
+                FsmFloat linkedVariable = axis.CastVariable as FsmFloat;
+                if (linkedVariable == null && fsm != null && fsm.Variables != null)
+                    linkedVariable = fsm.Variables.FindFsmFloat(axis.Name);
+
+                if (linkedVariable == null && FsmVariables.GlobalVariables != null)
+                    linkedVariable = FsmVariables.GlobalVariables.FindFsmFloat(axis.Name);
+
+                if (linkedVariable != null)
+                {
+                    linkedVariable.Value = value;
+                    return;
+                }
+
+                // If PlayMaker has not resolved the binding yet, detach this
+                // destination axis so Init cannot restore its stale arena value.
+                axis.CastVariable = null;
+                axis.UseVariable = false;
+                axis.Name = "";
+            }
+
+            axis.Value = value;
         }
     }
 
