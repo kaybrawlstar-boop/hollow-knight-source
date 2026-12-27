@@ -131,7 +131,10 @@ namespace EnemyFighting
                     && sceneObjects.TryGetValue(objectPath, out prefab)
                     && prefab != null)
                 {
+                    // Keep the loaded object as an inactive template, like Architect's
+                    // PreloadObject / ObjectPlacement pipeline.
                     UnityEngine.Object.DontDestroyOnLoad(prefab);
+                    prefab.SetActive(false);
                     ApplyPreloadAction(prefab, preloadAction);
 
                     List<GameObject> group;
@@ -178,19 +181,52 @@ namespace EnemyFighting
 
             if (action == "FalseKnight")
             {
-                tk2dSpriteAnimator animator = prefab.GetComponent<tk2dSpriteAnimator>();
-                if (animator != null)
-                    animator.defaultClipId = 0;
+                TrySetDefaultClipId(prefab, 0);
             }
             else if (action == "Mato")
             {
-                tk2dSpriteAnimator animator = prefab.GetComponent<tk2dSpriteAnimator>();
-                if (animator != null)
-                    animator.defaultClipId = 43;
+                TrySetDefaultClipId(prefab, 43);
             }
             else if (action == "Nosk" && prefab.transform.childCount > 1)
             {
                 prefab.transform.GetChild(1).gameObject.SetActive(false);
+            }
+        }
+
+        // Some Hollow Knight / tk2d reference sets expose defaultClipId differently.
+        // Resolve it reflectively so EnemyFighting compiles against both API variants.
+        private static void TrySetDefaultClipId(GameObject prefab, int clipId)
+        {
+            if (prefab == null)
+                return;
+
+            tk2dSpriteAnimator animator = prefab.GetComponent<tk2dSpriteAnimator>();
+            if (animator == null)
+                return;
+
+            const BindingFlags flags = BindingFlags.Instance
+                | BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.DeclaredOnly;
+
+            Type type = animator.GetType();
+            while (type != null)
+            {
+                FieldInfo field = type.GetField("defaultClipId", flags);
+                if (field != null && field.FieldType == typeof(int))
+                {
+                    field.SetValue(animator, clipId);
+                    return;
+                }
+
+                PropertyInfo property = type.GetProperty("defaultClipId", flags)
+                    ?? type.GetProperty("DefaultClipId", flags);
+                if (property != null && property.PropertyType == typeof(int)
+                    && property.GetSetMethod(true) != null)
+                {
+                    property.GetSetMethod(true).Invoke(animator, new object[] { clipId });
+                    return;
+                }
+
+                type = type.BaseType;
             }
         }
 
@@ -2705,7 +2741,13 @@ namespace EnemyFighting
                     return;
                 }
 
-                GameObject spawned = UnityEngine.Object.Instantiate(prefab);
+                // Architect disables the template, clones it at the target position,
+                // runs the post-spawn fixer, then activates the finished instance.
+                prefab.SetActive(false);
+                Vector3 spawnPosition = origin
+                    + new Vector3(firstOffset + (i * spacing), 0.15f, 0f);
+                GameObject spawned = UnityEngine.Object.Instantiate(
+                    prefab, spawnPosition, prefab.transform.rotation);
                 if (spawned == null)
                 {
                     for (int j = 0; j < created.Count; j++)
@@ -2718,9 +2760,6 @@ namespace EnemyFighting
 
                 spawned.name = bossName + (prefabs.Count > 1 ? " Member " + (i + 1) : "")
                     + " [EnemyFighting Spawn]";
-                spawned.transform.position = origin
-                    + new Vector3(firstOffset + (i * spacing), 0.15f, 0f);
-                spawned.SetActive(true);
 
                 string fixerError;
                 if (!EnemyFightingMod.ApplyArchitectFixer(fixerName, spawned, out fixerError))
@@ -2734,6 +2773,7 @@ namespace EnemyFighting
                     return;
                 }
 
+                spawned.SetActive(true);
                 created.Add(spawned);
             }
 
