@@ -2694,7 +2694,7 @@ namespace EnemyFighting
             }
         }
 
-                private static readonly string[,] BossRoomDestinations = new string[,]
+        private static readonly string[,] BossRoomDestinations = new string[,]
         {
             { "Nailmaster Mato & Oro", "GG_Nailmasters" },
             { "Broken Vessel", "GG_Broken_Vessel" },
