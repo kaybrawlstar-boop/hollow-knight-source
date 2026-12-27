@@ -230,6 +230,61 @@ namespace EnemyFighting
             }
         }
 
+        internal static bool ApplySpecialBossStartup(string bossName, GameObject boss, out string error)
+        {
+            error = null;
+
+            string fsmName = null;
+            string eventName = null;
+
+            if (bossName == "The Collector")
+            {
+                fsmName = "Control";
+                eventName = "WAKE";
+            }
+            else if (bossName == "Soul Master")
+            {
+                fsmName = "Mage Lord";
+                eventName = "WAKE";
+            }
+            else if (bossName == "Mantis Lords")
+            {
+                fsmName = "Mantis Lord";
+                eventName = "MLORD START MAIN";
+            }
+            else
+            {
+                return true;
+            }
+
+            try
+            {
+                PlayMakerFSM fsm = boss != null ? boss.LocateMyFSM(fsmName) : null;
+                if (fsm == null)
+                {
+                    error = "Could not find the '" + fsmName + "' FSM on " + bossName + ".";
+                    return false;
+                }
+
+                var sleepState = fsm.GetState("Sleep");
+                if (sleepState == null)
+                {
+                    error = "Could not find the Sleep state on " + bossName + ".";
+                    return false;
+                }
+
+                // Architect uses the same pattern for sleeping bosses such as Soul Warrior:
+                // send the wake event as soon as the cloned FSM reaches Sleep.
+                sleepState.AddAction(() => fsm.SendEvent(eventName), 0);
+                return true;
+            }
+            catch (Exception ex)
+            {
+                error = ex.GetType().Name + ": " + ex.Message;
+                return false;
+            }
+        }
+
         internal static bool ApplyArchitectFixer(string fixerName, GameObject target, out string error)
         {
             error = null;
@@ -2762,7 +2817,8 @@ namespace EnemyFighting
                     + " [EnemyFighting Spawn]";
 
                 string fixerError;
-                if (!EnemyFightingMod.ApplyArchitectFixer(fixerName, spawned, out fixerError))
+                if (!EnemyFightingMod.ApplyArchitectFixer(fixerName, spawned, out fixerError)
+                    || !EnemyFightingMod.ApplySpecialBossStartup(bossName, spawned, out fixerError))
                 {
                     UnityEngine.Object.Destroy(spawned);
                     for (int j = 0; j < created.Count; j++)
