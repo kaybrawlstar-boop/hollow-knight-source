@@ -54,7 +54,7 @@ namespace EnemyFighting
             { "Brooding Mawlek", "GG_Brooding_Mawlek", "Battle Scene/Mawlek Body", "" },
             { "The Collector", "GG_Collector", "Battle Scene/Jar Collector", "" },
             { "Dung Defender", "GG_Dung_Defender", "Dung Defender", "VisibleMesh" },
-            { "Soul Master", "GG_Soul_Master", "Mage Lord", "" },
+            { "Soul Master", "GG_Soul_Master", "Mage Lord", "SoulMaster" },
             { "Soul Warrior", "GG_Mage_Knight", "Mage Knight", "" }
         };
 
@@ -2826,8 +2826,8 @@ namespace EnemyFighting
                 spawned.SetActive(true);
                 created.Add(spawned);
 
-                if (bossName == "The Collector" || bossName == "Soul Master"
-                    || bossName == "Mantis Lords")
+                if (bossName == "The Collector" || bossName == "Dung Defender"
+                    || bossName == "Soul Master" || bossName == "Mantis Lords")
                     StartCoroutine(SendSpecialBossWakeEvent(bossName, spawned));
             }
 
