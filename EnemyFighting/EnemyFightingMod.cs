@@ -230,61 +230,6 @@ namespace EnemyFighting
             }
         }
 
-        internal static bool ApplySpecialBossStartup(string bossName, GameObject boss, out string error)
-        {
-            error = null;
-
-            string fsmName = null;
-            string eventName = null;
-
-            if (bossName == "The Collector")
-            {
-                fsmName = "Control";
-                eventName = "WAKE";
-            }
-            else if (bossName == "Soul Master")
-            {
-                fsmName = "Mage Lord";
-                eventName = "WAKE";
-            }
-            else if (bossName == "Mantis Lords")
-            {
-                fsmName = "Mantis Lord";
-                eventName = "MLORD START MAIN";
-            }
-            else
-            {
-                return true;
-            }
-
-            try
-            {
-                PlayMakerFSM fsm = boss != null ? boss.LocateMyFSM(fsmName) : null;
-                if (fsm == null)
-                {
-                    error = "Could not find the '" + fsmName + "' FSM on " + bossName + ".";
-                    return false;
-                }
-
-                var sleepState = fsm.GetState("Sleep");
-                if (sleepState == null)
-                {
-                    error = "Could not find the Sleep state on " + bossName + ".";
-                    return false;
-                }
-
-                // Architect uses the same pattern for sleeping bosses such as Soul Warrior:
-                // send the wake event as soon as the cloned FSM reaches Sleep.
-                sleepState.AddAction(() => fsm.SendEvent(eventName), 0);
-                return true;
-            }
-            catch (Exception ex)
-            {
-                error = ex.GetType().Name + ": " + ex.Message;
-                return false;
-            }
-        }
-
         internal static bool ApplyArchitectFixer(string fixerName, GameObject target, out string error)
         {
             error = null;
@@ -2817,8 +2762,7 @@ namespace EnemyFighting
                     + " [EnemyFighting Spawn]";
 
                 string fixerError;
-                if (!EnemyFightingMod.ApplyArchitectFixer(fixerName, spawned, out fixerError)
-                    || !EnemyFightingMod.ApplySpecialBossStartup(bossName, spawned, out fixerError))
+                if (!EnemyFightingMod.ApplyArchitectFixer(fixerName, spawned, out fixerError))
                 {
                     UnityEngine.Object.Destroy(spawned);
                     for (int j = 0; j < created.Count; j++)
@@ -2831,12 +2775,61 @@ namespace EnemyFighting
 
                 spawned.SetActive(true);
                 created.Add(spawned);
+
+                if (bossName == "The Collector" || bossName == "Soul Master"
+                    || bossName == "Mantis Lords")
+                    StartCoroutine(SendSpecialBossWakeEvent(bossName, spawned));
             }
 
             spawnedBossObjects.AddRange(created);
             RefreshEnemies();
             bossSpawnStatus = "Spawned " + created.Count + " object(s) for " + bossName
                 + ". Select them from the enemy list below.";
+        }
+
+        private IEnumerator SendSpecialBossWakeEvent(string bossName, GameObject spawned)
+        {
+            // Let the cloned PlayMaker FSM finish its initial Pause -> Init -> Sleep
+            // sequence before sending the same event used by the original boss scene.
+            yield return null;
+            yield return null;
+            yield return null;
+
+            if (spawned == null)
+                yield break;
+
+            string fsmName;
+            string eventName;
+
+            if (bossName == "The Collector")
+            {
+                fsmName = "Control";
+                eventName = "WAKE";
+            }
+            else if (bossName == "Soul Master")
+            {
+                fsmName = "Mage Lord";
+                eventName = "WAKE";
+            }
+            else if (bossName == "Mantis Lords")
+            {
+                fsmName = "Mantis Lord";
+                eventName = "MLORD START MAIN";
+            }
+            else
+            {
+                yield break;
+            }
+
+            PlayMakerFSM fsm = spawned.LocateMyFSM(fsmName);
+            if (fsm == null)
+            {
+                bossSpawnStatus = bossName + " spawned, but its " + fsmName + " FSM was not found.";
+                yield break;
+            }
+
+            fsm.SendEvent(eventName);
+            bossSpawnStatus = "Spawned " + bossName + " and sent " + eventName + ".";
         }
 
         private bool IsFromSpawnedBoss(GameObject candidate)
