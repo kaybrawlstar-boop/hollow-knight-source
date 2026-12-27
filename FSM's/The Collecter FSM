@@ -1,0 +1,6175 @@
+Enemy Fighting FSM dump
+Selected enemies: 1
+
+Enemy: The Collector [EnemyFighting Spawn]
+Health: 900
+
+FSM 1/6: Control | Object: The Collector [EnemyFighting Spawn]
+  Current state: Start Fall
+  State: Init
+    - GetOwner
+      storeGameObject: FsmGameObject = The Collector [EnemyFighting Spawn] (GameObject)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - FindChild
+      gameObject: <FsmOwnerDefault>
+      childName: FsmString = Slam Effect
+      storeResult: FsmGameObject = Slam Effect (GameObject)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - FindChild
+      gameObject: <FsmOwnerDefault>
+      childName: FsmString = Terrain Block
+      storeResult: FsmGameObject = Terrain Block (GameObject)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - FindChild
+      gameObject: <FsmOwnerDefault>
+      childName: FsmString = Roar Point
+      storeResult: FsmGameObject = Roar Point (GameObject)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - FindChild
+      gameObject: <FsmOwnerDefault>
+      childName: FsmString = Dust Land
+      storeResult: FsmGameObject = Dust Land (GameObject)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - FindChild
+      gameObject: <FsmOwnerDefault>
+      childName: FsmString = Dust Trail
+      storeResult: FsmGameObject = Dust Trail (GameObject)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - FindChild
+      gameObject: <FsmOwnerDefault>
+      childName: FsmString = Lunge Hit
+      storeResult: FsmGameObject = Lunge Hit (GameObject)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - FindChild
+      gameObject: <FsmOwnerDefault>
+      childName: FsmString = Ready Dust
+      storeResult: FsmGameObject = Ready Dust (GameObject)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - SetParticleEmission
+      gameObject: <FsmOwnerDefault>
+      emission: FsmBool = False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - SetParticleEmission
+      gameObject: <FsmOwnerDefault>
+      emission: FsmBool = False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - FindGameObject
+      objectName: FsmString = 
+      withTag: FsmString = Extra Tag
+      store: <FsmGameObject>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - FindChild
+      gameObject: <FsmOwnerDefault>
+      childName: FsmString = Buzzers
+      storeResult: <FsmGameObject>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - FindChild
+      gameObject: <FsmOwnerDefault>
+      childName: FsmString = Spitters
+      storeResult: <FsmGameObject>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - FindChild
+      gameObject: <FsmOwnerDefault>
+      childName: FsmString = Rollers
+      storeResult: <FsmGameObject>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+  State: Start Fall
+    - SetCollider
+      gameObject: <FsmOwnerDefault>
+      active: FsmBool = True
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Start Fall
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - SetMeshRenderer
+      gameObject: <FsmOwnerDefault>
+      active: FsmBool = True
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Start Fall
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - SetIsKinematic2d
+      gameObject: <FsmOwnerDefault>
+      isKinematic: FsmBool = False
+      cachedGameObject: The Collector [EnemyFighting Spawn] (GameObject)
+      component: The Collector [EnemyFighting Spawn] (Rigidbody2D)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Start Fall
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - Tk2dPlayAnimation
+      gameObject: <FsmOwnerDefault>
+      animLibName: FsmString = 
+      clipName: FsmString = Hop 1
+      _sprite: The Collector [EnemyFighting Spawn] (tk2dSpriteAnimator)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Start Fall
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - AudioPlayerOneShotSingle
+      audioPlayer: FsmGameObject = Audio Player Actor (GameObject)
+      spawnPoint: FsmGameObject = The Collector [EnemyFighting Spawn] (GameObject)
+      audioClip: FsmObject = brkn_wand_jump (AudioClip)
+      pitchMin: FsmFloat = 1
+      pitchMax: FsmFloat = 1
+      volume: FsmFloat = 1
+      delay: FsmFloat = 0
+      storePlayer: FsmGameObject = Audio Player Actor(Clone) (GameObject)
+      audio: Audio Player Actor(Clone) (AudioSource)
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Start Fall
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - AudioPlayerOneShot
+      audioPlayer: FsmGameObject = Audio Player Actor (GameObject)
+      spawnPoint: FsmGameObject = The Collector [EnemyFighting Spawn] (GameObject)
+      audioClips: <AudioClip[]>
+      weights: <FsmFloat[]>
+      pitchMin: FsmFloat = 0.9
+      pitchMax: FsmFloat = 1.1
+      volume: FsmFloat = 1
+      delay: FsmFloat = 0
+      storePlayer: FsmGameObject = Audio Player Actor(Clone) (GameObject)
+      audio: Audio Player Actor(Clone) (AudioSource)
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Start Fall
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - CheckCollisionSideEnter
+      topHit: FsmBool = False
+      rightHit: FsmBool = False
+      bottomHit: FsmBool = False
+      leftHit: FsmBool = False
+      topHitEvent: null
+      rightHitEvent: null
+      bottomHitEvent: FsmEvent = LAND
+      leftHitEvent: null
+      otherLayer: False
+      otherLayerNumber: 0
+      ignoreTriggers: FsmBool = False
+      _proxy: The Collector [EnemyFighting Spawn] (PlayMakerUnity2DProxy)
+      col2d: The Collector [EnemyFighting Spawn] (BoxCollider2D)
+      topRays: null
+      rightRays: null
+      bottomRays: null
+      leftRays: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: True
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Start Fall
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - CheckCollisionSide
+      topHit: FsmBool = False
+      rightHit: FsmBool = False
+      bottomHit: FsmBool = False
+      leftHit: FsmBool = False
+      topHitEvent: null
+      rightHitEvent: null
+      bottomHitEvent: FsmEvent = LAND
+      leftHitEvent: null
+      otherLayer: False
+      otherLayerNumber: 0
+      ignoreTriggers: FsmBool = False
+      _proxy: The Collector [EnemyFighting Spawn] (PlayMakerUnity2DProxy)
+      col2d: The Collector [EnemyFighting Spawn] (BoxCollider2D)
+      topRays: <List`1>
+      rightRays: <List`1>
+      bottomRays: <List`1>
+      leftRays: <List`1>
+      checkUp: False
+      checkDown: True
+      checkLeft: False
+      checkRight: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: True
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Start Fall
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      ... (additional fields omitted)
+  State: Start Land
+    - SetBoxCollider2DSizeVector
+      gameObject1: <FsmOwnerDefault>
+      size: FsmVector2 = <Vector2>
+      offset: FsmVector2 = <Vector2>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Start Land
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AudioPlayerOneShotSingle
+      audioPlayer: FsmGameObject = Audio Player Actor (GameObject)
+      spawnPoint: FsmGameObject = The Collector [EnemyFighting Spawn] (GameObject)
+      audioClip: FsmObject = brkn_wand_land (AudioClip)
+      pitchMin: FsmFloat = 1
+      pitchMax: FsmFloat = 1
+      volume: FsmFloat = 1
+      delay: FsmFloat = 0
+      storePlayer: <FsmGameObject>
+      audio: null
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Start Land
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendEventByName
+      eventTarget: <FsmEventTarget>
+      sendEvent: FsmString = EnemyKillShake
+      delay: FsmFloat = 0
+      everyFrame: False
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Start Land
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Tk2dPlayAnimationWithEvents
+      gameObject: <FsmOwnerDefault>
+      clipName: FsmString = Land
+      animationTriggerEvent: null
+      animationCompleteEvent: FsmEvent = FINISHED
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Start Land
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - ActivateGameObject
+      gameObject: <FsmOwnerDefault>
+      activate: FsmBool = True
+      recursive: FsmBool = False
+      resetOnExit: False
+      everyFrame: False
+      activatedGameObject: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Start Land
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Roar
+    - Tk2dPlayAnimation
+      gameObject: <FsmOwnerDefault>
+      animLibName: FsmString = 
+      clipName: FsmString = Roar
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Roar
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AudioPlayerOneShotSingle
+      audioPlayer: FsmGameObject = Audio Player Actor (GameObject)
+      spawnPoint: FsmGameObject = The Collector [EnemyFighting Spawn] (GameObject)
+      audioClip: FsmObject = boss_explode_clean (AudioClip)
+      pitchMin: FsmFloat = 1.25
+      pitchMax: FsmFloat = 1.25
+      volume: FsmFloat = 1
+      delay: FsmFloat = 0
+      storePlayer: <FsmGameObject>
+      audio: null
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Roar
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AudioPlaySimple
+      gameObject: <FsmOwnerDefault>
+      volume: FsmFloat = 1
+      oneShotClip: FsmObject = Collector_Roar (AudioClip)
+      audio: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Roar
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetFsmGameObject
+      gameObject: <FsmOwnerDefault>
+      fsmName: FsmString = Roar Lock
+      variableName: FsmString = Roar Object
+      setValue: FsmGameObject = The Collector [EnemyFighting Spawn] (GameObject)
+      everyFrame: False
+      goLastFrame: null
+      fsmNameLastFrame: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Roar
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendEventByName
+      eventTarget: <FsmEventTarget>
+      sendEvent: FsmString = ROAR ENTER
+      delay: FsmFloat = 0
+      everyFrame: False
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Roar
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - CreateObject
+      gameObject: FsmGameObject = Roar Wave Emitter (GameObject)
+      spawnPoint: FsmGameObject = Roar Point (GameObject)
+      position: FsmVector3 = <Vector3>
+      rotation: FsmVector3 = <Vector3>
+      storeObject: <FsmGameObject>
+      networkInstantiate: FsmBool = False
+      networkGroup: FsmInt = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Roar
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetParent
+      gameObject: <FsmOwnerDefault>
+      parent: FsmGameObject = Roar Point (GameObject)
+      resetLocalPosition: FsmBool = False
+      resetLocalRotation: FsmBool = False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Roar
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetGameObject
+      variable: <FsmGameObject>
+      gameObject: FsmGameObject = Area Title (GameObject)
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Roar
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - ActivateGameObject
+      gameObject: <FsmOwnerDefault>
+      activate: FsmBool = True
+      recursive: FsmBool = False
+      resetOnExit: False
+      everyFrame: False
+      activatedGameObject: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Roar
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetFsmBool
+      gameObject: <FsmOwnerDefault>
+      fsmName: FsmString = 
+      variableName: FsmString = Visited
+      setValue: FsmBool = True
+      everyFrame: False
+      goLastFrame: null
+      fsmNameLastFrame: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Roar
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetFsmBool
+      gameObject: <FsmOwnerDefault>
+      fsmName: FsmString = 
+      variableName: FsmString = Display Right
+      setValue: FsmBool = True
+      everyFrame: False
+      goLastFrame: null
+      fsmNameLastFrame: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Roar
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetFsmString
+      gameObject: <FsmOwnerDefault>
+      fsmName: FsmString = 
+      variableName: FsmString = Area Event
+      setValue: FsmString = COLLECTOR
+      everyFrame: False
+      goLastFrame: null
+      fsmNameLastFrame: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Roar
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Wait
+      time: FsmFloat = 4.25
+      finishEvent: FsmEvent = FINISHED
+      realTime: False
+      startTime: 0
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Roar
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Roar End
+    - SendEventByName
+      eventTarget: <FsmEventTarget>
+      sendEvent: FsmString = END
+      delay: FsmFloat = 0
+      everyFrame: False
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Roar End
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendEventByName
+      eventTarget: <FsmEventTarget>
+      sendEvent: FsmString = ROAR EXIT
+      delay: FsmFloat = 0
+      everyFrame: False
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Roar End
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Tk2dPlayAnimationWithEvents
+      gameObject: <FsmOwnerDefault>
+      clipName: FsmString = Land
+      animationTriggerEvent: null
+      animationCompleteEvent: FsmEvent = FINISHED
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Roar End
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Roar Antic
+    - Tk2dPlayAnimationWithEvents
+      gameObject: <FsmOwnerDefault>
+      clipName: FsmString = Antic
+      animationTriggerEvent: null
+      animationCompleteEvent: FsmEvent = FINISHED
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Roar Antic
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Roar Recover
+    - Tk2dPlayAnimation
+      gameObject: <FsmOwnerDefault>
+      animLibName: FsmString = 
+      clipName: FsmString = Idle
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Roar Recover
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Wait
+      time: FsmFloat = 0.5
+      finishEvent: FsmEvent = FINISHED
+      realTime: False
+      startTime: 0
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Roar Recover
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Hop Start Antic
+    - Tk2dPlayAnimationWithEvents
+      gameObject: <FsmOwnerDefault>
+      clipName: FsmString = Antic
+      animationTriggerEvent: null
+      animationCompleteEvent: FsmEvent = FINISHED
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Hop Start Antic
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FaceObject
+      objectA: FsmGameObject = The Collector [EnemyFighting Spawn] (GameObject)
+      objectB: FsmGameObject = Knight (GameObject)
+      spriteFacesRight: FsmBool = False
+      playNewAnimation: False
+      newAnimationClip: FsmString = 
+      resetFrame: False
+      everyFrame: False
+      xScale: 0
+      vector: null
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Hop Start Antic
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Hop Start
+    - AudioPlayerOneShotSingle
+      audioPlayer: FsmGameObject = Audio Player Actor (GameObject)
+      spawnPoint: FsmGameObject = The Collector [EnemyFighting Spawn] (GameObject)
+      audioClip: FsmObject = hopper_jump (AudioClip)
+      pitchMin: FsmFloat = 0.85
+      pitchMax: FsmFloat = 1
+      volume: FsmFloat = 1
+      delay: FsmFloat = 0
+      storePlayer: <FsmGameObject>
+      audio: null
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Hop Start
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AudioPlayRandom
+      gameObject: FsmGameObject = The Collector [EnemyFighting Spawn] (GameObject)
+      audioClips: <AudioClip[]>
+      weights: <FsmFloat[]>
+      pitchMin: FsmFloat = 1
+      pitchMax: FsmFloat = 1
+      audio: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Hop Start
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - GetScale
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector3 = <Vector3>
+      xScale: FsmFloat = 0
+      yScale: FsmFloat = 0
+      zScale: FsmFloat = 0
+      space: World
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Hop Start
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetParticleEmission
+      gameObject: <FsmOwnerDefault>
+      emission: FsmBool = False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Hop Start
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetFloatValue
+      floatVariable: FsmFloat = 0
+      floatValue: FsmFloat = -10
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Hop Start
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatMultiply
+      floatVariable: FsmFloat = 0
+      multiplyBy: FsmFloat = 0
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Hop Start
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - RandomFloat
+      min: FsmFloat = 30
+      max: FsmFloat = 40
+      storeResult: FsmFloat = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Hop Start
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SelectRandomString
+      strings: <FsmString[]>
+      weights: <FsmFloat[]>
+      storeString: FsmString = 
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Hop Start
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Tk2dPlayFrame
+      gameObject: <FsmOwnerDefault>
+      frame: FsmInt = 0
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Hop Start
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Tk2dPlayAnimation
+      gameObject: <FsmOwnerDefault>
+      animLibName: FsmString = 
+      clipName: FsmString = 
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Hop Start
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetVelocity2d
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector2 = <Vector2>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      everyFrame: False
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Hop Start
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetParticleEmission
+      gameObject: <FsmOwnerDefault>
+      emission: FsmBool = True
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Hop Start
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - NextFrameEvent
+      sendEvent: FsmEvent = FINISHED
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Hop Start
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Hop
+    - CheckCollisionSideEnter
+      topHit: FsmBool = False
+      rightHit: FsmBool = False
+      bottomHit: FsmBool = False
+      leftHit: FsmBool = False
+      topHitEvent: null
+      rightHitEvent: FsmEvent = WALL
+      bottomHitEvent: FsmEvent = LAND
+      leftHitEvent: FsmEvent = WALL
+      otherLayer: False
+      otherLayerNumber: 0
+      ignoreTriggers: FsmBool = False
+      _proxy: null
+      col2d: null
+      topRays: null
+      rightRays: null
+      bottomRays: null
+      leftRays: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Hop
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - CheckCollisionSide
+      topHit: FsmBool = False
+      rightHit: FsmBool = False
+      bottomHit: FsmBool = False
+      leftHit: FsmBool = False
+      topHitEvent: null
+      rightHitEvent: FsmEvent = WALL
+      bottomHitEvent: FsmEvent = LAND
+      leftHitEvent: FsmEvent = WALL
+      otherLayer: False
+      otherLayerNumber: 0
+      ignoreTriggers: FsmBool = False
+      _proxy: null
+      col2d: null
+      topRays: null
+      rightRays: null
+      bottomRays: null
+      leftRays: null
+      checkUp: False
+      checkDown: False
+      checkLeft: False
+      checkRight: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Hop
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      ... (additional fields omitted)
+  State: Hop Land
+    - IntOperator
+      integer1: FsmInt = 0
+      integer2: FsmInt = 1
+      operation: Subtract
+      storeResult: FsmInt = 0
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Hop Land
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - IntCompare
+      integer1: FsmInt = 0
+      integer2: FsmInt = 0
+      equal: FsmEvent = HOP END
+      lessThan: FsmEvent = HOP END
+      greaterThan: null
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Hop Land
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Tk2dPlayAnimationWithEvents
+      gameObject: <FsmOwnerDefault>
+      clipName: FsmString = Hop Land
+      animationTriggerEvent: null
+      animationCompleteEvent: FsmEvent = FINISHED
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Hop Land
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetVelocity2d
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector2 = <Vector2>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      everyFrame: False
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Hop Land
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetParticleEmission
+      gameObject: <FsmOwnerDefault>
+      emission: FsmBool = True
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Hop Land
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetParticleEmission
+      gameObject: <FsmOwnerDefault>
+      emission: FsmBool = False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Hop Land
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Hop Wall
+    - FlipScale
+      gameObject: <FsmOwnerDefault>
+      flipHorizontally: True
+      flipVertically: False
+      everyFrame: False
+      lateUpdate: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Hop Wall
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - GetScale
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector3 = <Vector3>
+      xScale: FsmFloat = 0
+      yScale: FsmFloat = 0
+      zScale: FsmFloat = 0
+      space: World
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Hop Wall
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetFloatValue
+      floatVariable: FsmFloat = 0
+      floatValue: FsmFloat = -10
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Hop Wall
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatMultiply
+      floatVariable: FsmFloat = 0
+      multiplyBy: FsmFloat = 0
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Hop Wall
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetVelocity2d
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector2 = <Vector2>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      everyFrame: False
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Hop Wall
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - NextFrameEvent
+      sendEvent: FsmEvent = FINISHED
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Hop Wall
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Set Hops
+    - RandomInt
+      min: FsmInt = 1
+      max: FsmInt = 3
+      storeResult: FsmInt = 0
+      inclusiveMax: True
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Set Hops
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Move Choice
+    - SendRandomEventV2
+      events: <FsmEvent[]>
+      weights: <FsmFloat[]>
+      trackingInts: <FsmInt[]>
+      eventMax: <FsmInt[]>
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Move Choice
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Lunge Antic
+    - Tk2dPlayAnimationWithEvents
+      gameObject: <FsmOwnerDefault>
+      clipName: FsmString = Antic
+      animationTriggerEvent: null
+      animationCompleteEvent: FsmEvent = FINISHED
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Lunge Antic
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FaceObject
+      objectA: FsmGameObject = The Collector [EnemyFighting Spawn] (GameObject)
+      objectB: FsmGameObject = Knight (GameObject)
+      spriteFacesRight: FsmBool = False
+      playNewAnimation: False
+      newAnimationClip: FsmString = 
+      resetFrame: False
+      everyFrame: False
+      xScale: 0
+      vector: null
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Lunge Antic
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - GetPosition
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector3 = <Vector3>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      z: FsmFloat = 0
+      space: World
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Lunge Antic
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - GetPosition
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector3 = <Vector3>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      z: FsmFloat = 0
+      space: World
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Lunge Antic
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatOperator
+      float1: FsmFloat = 0
+      float2: FsmFloat = 0
+      operation: Subtract
+      storeResult: FsmFloat = 0
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Lunge Antic
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatMultiply
+      floatVariable: FsmFloat = 0
+      multiplyBy: FsmFloat = 1.4
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Lunge Antic
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetVelocity2d
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector2 = <Vector2>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      everyFrame: False
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Lunge Antic
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatClamp
+      floatVariable: FsmFloat = 0
+      minValue: FsmFloat = -20
+      maxValue: FsmFloat = 20
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Lunge Antic
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Lunge Launch
+    - Tk2dPlayAnimation
+      gameObject: <FsmOwnerDefault>
+      animLibName: FsmString = 
+      clipName: FsmString = Lunge Air
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Lunge Launch
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AudioPlayerOneShotSingle
+      audioPlayer: FsmGameObject = Audio Player Actor (GameObject)
+      spawnPoint: FsmGameObject = The Collector [EnemyFighting Spawn] (GameObject)
+      audioClip: FsmObject = brkn_wand_jump (AudioClip)
+      pitchMin: FsmFloat = 1.25
+      pitchMax: FsmFloat = 1.25
+      volume: FsmFloat = 1
+      delay: FsmFloat = 0
+      storePlayer: <FsmGameObject>
+      audio: null
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Lunge Launch
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetVelocity2d
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector2 = <Vector2>
+      x: FsmFloat = 0
+      y: FsmFloat = 35
+      everyFrame: False
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Lunge Launch
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - NextFrameEvent
+      sendEvent: FsmEvent = FINISHED
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Lunge Launch
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetParticleEmission
+      gameObject: <FsmOwnerDefault>
+      emission: FsmBool = True
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Lunge Launch
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AudioPlayRandom
+      gameObject: FsmGameObject = The Collector [EnemyFighting Spawn] (GameObject)
+      audioClips: <AudioClip[]>
+      weights: <FsmFloat[]>
+      pitchMin: FsmFloat = 1
+      pitchMax: FsmFloat = 1
+      audio: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Lunge Launch
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Lunge Air
+    - CheckCollisionSideEnter
+      topHit: FsmBool = False
+      rightHit: FsmBool = False
+      bottomHit: FsmBool = False
+      leftHit: FsmBool = False
+      topHitEvent: null
+      rightHitEvent: FsmEvent = WALL
+      bottomHitEvent: FsmEvent = LAND
+      leftHitEvent: FsmEvent = WALL
+      otherLayer: False
+      otherLayerNumber: 0
+      ignoreTriggers: FsmBool = False
+      _proxy: null
+      col2d: null
+      topRays: null
+      rightRays: null
+      bottomRays: null
+      leftRays: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Lunge Air
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - CheckCollisionSide
+      topHit: FsmBool = False
+      rightHit: FsmBool = False
+      bottomHit: FsmBool = False
+      leftHit: FsmBool = False
+      topHitEvent: null
+      rightHitEvent: FsmEvent = WALL
+      bottomHitEvent: FsmEvent = LAND
+      leftHitEvent: FsmEvent = WALL
+      otherLayer: False
+      otherLayerNumber: 0
+      ignoreTriggers: FsmBool = False
+      _proxy: null
+      col2d: null
+      topRays: null
+      rightRays: null
+      bottomRays: null
+      leftRays: null
+      checkUp: False
+      checkDown: False
+      checkLeft: False
+      checkRight: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Lunge Air
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      ... (additional fields omitted)
+  State: Lunge Swipe
+    - SetParticleEmission
+      gameObject: <FsmOwnerDefault>
+      emission: FsmBool = False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Lunge Swipe
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AudioPlayerOneShotSingle
+      audioPlayer: FsmGameObject = Audio Player Actor (GameObject)
+      spawnPoint: FsmGameObject = The Collector [EnemyFighting Spawn] (GameObject)
+      audioClip: FsmObject = ruin_shield_sentry_sword_2 (AudioClip)
+      pitchMin: FsmFloat = 1.25
+      pitchMax: FsmFloat = 1.25
+      volume: FsmFloat = 1
+      delay: FsmFloat = 0
+      storePlayer: <FsmGameObject>
+      audio: null
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Lunge Swipe
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetVelocity2d
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector2 = <Vector2>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      everyFrame: False
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Lunge Swipe
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Tk2dPlayAnimationWithEvents
+      gameObject: <FsmOwnerDefault>
+      clipName: FsmString = Lunge Slash
+      animationTriggerEvent: null
+      animationCompleteEvent: FsmEvent = FINISHED
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Lunge Swipe
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetParticleEmission
+      gameObject: <FsmOwnerDefault>
+      emission: FsmBool = True
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Lunge Swipe
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - ActivateGameObject
+      gameObject: <FsmOwnerDefault>
+      activate: FsmBool = True
+      recursive: FsmBool = False
+      resetOnExit: False
+      everyFrame: False
+      activatedGameObject: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Lunge Swipe
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Lunge Recover
+    - Tk2dPlayAnimationWithEvents
+      gameObject: <FsmOwnerDefault>
+      clipName: FsmString = Lunge Recover
+      animationTriggerEvent: null
+      animationCompleteEvent: FsmEvent = FINISHED
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Lunge Recover
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetParticleEmission
+      gameObject: <FsmOwnerDefault>
+      emission: FsmBool = False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Lunge Recover
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - ActivateGameObject
+      gameObject: <FsmOwnerDefault>
+      activate: FsmBool = False
+      recursive: FsmBool = False
+      resetOnExit: False
+      everyFrame: False
+      activatedGameObject: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Lunge Recover
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Jump Antic
+    - AudioPlayRandom
+      gameObject: FsmGameObject = The Collector [EnemyFighting Spawn] (GameObject)
+      audioClips: <AudioClip[]>
+      weights: <FsmFloat[]>
+      pitchMin: FsmFloat = 1
+      pitchMax: FsmFloat = 1
+      audio: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Jump Antic
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Tk2dPlayAnimationWithEvents
+      gameObject: <FsmOwnerDefault>
+      clipName: FsmString = Antic
+      animationTriggerEvent: null
+      animationCompleteEvent: FsmEvent = FINISHED
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Jump Antic
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetVelocity2d
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector2 = <Vector2>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      everyFrame: False
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Jump Antic
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Jump
+    - Tk2dPlayAnimation
+      gameObject: <FsmOwnerDefault>
+      animLibName: FsmString = 
+      clipName: FsmString = Hop 3
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Jump
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendEventByName
+      eventTarget: <FsmEventTarget>
+      sendEvent: FsmString = STUN CONTROL STOP
+      delay: FsmFloat = 0
+      everyFrame: False
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Jump
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AudioPlayerOneShotSingle
+      audioPlayer: FsmGameObject = Audio Player Actor (GameObject)
+      spawnPoint: FsmGameObject = The Collector [EnemyFighting Spawn] (GameObject)
+      audioClip: FsmObject = brkn_wand_jump (AudioClip)
+      pitchMin: FsmFloat = 1
+      pitchMax: FsmFloat = 1
+      volume: FsmFloat = 1
+      delay: FsmFloat = 0
+      storePlayer: <FsmGameObject>
+      audio: null
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Jump
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetIsKinematic2d
+      gameObject: <FsmOwnerDefault>
+      isKinematic: FsmBool = True
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Jump
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetVelocity2d
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector2 = <Vector2>
+      x: FsmFloat = 0
+      y: FsmFloat = 40
+      everyFrame: False
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Jump
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetParticleEmission
+      gameObject: <FsmOwnerDefault>
+      emission: FsmBool = True
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Jump
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - GetPosition
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector3 = <Vector3>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      z: FsmFloat = 0
+      space: World
+      everyFrame: True
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Jump
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatCompare
+      float1: FsmFloat = 0
+      float2: FsmFloat = 109
+      tolerance: FsmFloat = 0
+      equal: null
+      lessThan: null
+      greaterThan: FsmEvent = END
+      everyFrame: True
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Jump
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Roof
+    - SetVelocity2d
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector2 = <Vector2>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      everyFrame: False
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Roof
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AudioPlayerOneShotSingle
+      audioPlayer: FsmGameObject = Audio Player Actor (GameObject)
+      spawnPoint: FsmGameObject = The Collector [EnemyFighting Spawn] (GameObject)
+      audioClip: FsmObject = rope_cut (AudioClip)
+      pitchMin: FsmFloat = 1
+      pitchMax: FsmFloat = 1
+      volume: FsmFloat = 1
+      delay: FsmFloat = 0
+      storePlayer: <FsmGameObject>
+      audio: null
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Roof
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetInvincible
+      target: <FsmOwnerDefault>
+      Invincible: FsmBool = True
+      InvincibleFromDirection: FsmInt = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Roof
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Wait
+      time: FsmFloat = 0.25
+      finishEvent: FsmEvent = FINISHED
+      realTime: False
+      startTime: 0
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Roof
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetParticleEmission
+      gameObject: <FsmOwnerDefault>
+      emission: FsmBool = False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Roof
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendEventByName
+      eventTarget: <FsmEventTarget>
+      sendEvent: FsmString = EnemyKillShake
+      delay: FsmFloat = 0
+      everyFrame: False
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Roof
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetMeshRenderer
+      gameObject: <FsmOwnerDefault>
+      active: FsmBool = False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Roof
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Summon?
+    - GetTagCount
+      tag: FsmString = Boss
+      storeResult: FsmInt = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Summon?
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - IntCompare
+      integer1: FsmInt = 0
+      integer2: FsmInt = 4
+      equal: FsmEvent = CANCEL
+      lessThan: null
+      greaterThan: FsmEvent = CANCEL
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Summon?
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetIntValue
+      intVariable: FsmInt = 0
+      intValue: FsmInt = 0
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Summon?
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetFloatValue
+      floatVariable: FsmFloat = 0
+      floatValue: FsmFloat = 0
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Summon?
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetIntValue
+      intVariable: FsmInt = 0
+      intValue: FsmInt = 0
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Summon?
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendEvent
+      eventTarget: <FsmEventTarget>
+      sendEvent: FsmEvent = SUMMON
+      delay: FsmFloat = 0
+      everyFrame: False
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Summon?
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Return
+    - StopParticleEmitter
+      gameObject: <FsmOwnerDefault>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Return
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AudioPlayerOneShotSingle
+      audioPlayer: FsmGameObject = Audio Player Actor (GameObject)
+      spawnPoint: FsmGameObject = The Collector [EnemyFighting Spawn] (GameObject)
+      audioClip: FsmObject = brkn_wand_jump (AudioClip)
+      pitchMin: FsmFloat = 1
+      pitchMax: FsmFloat = 1
+      volume: FsmFloat = 1
+      delay: FsmFloat = 0
+      storePlayer: <FsmGameObject>
+      audio: null
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Return
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetMeshRenderer
+      gameObject: <FsmOwnerDefault>
+      active: FsmBool = True
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Return
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetInvincible
+      target: <FsmOwnerDefault>
+      Invincible: FsmBool = False
+      InvincibleFromDirection: FsmInt = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Return
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendEventByName
+      eventTarget: <FsmEventTarget>
+      sendEvent: FsmString = STUN CONTROL START
+      delay: FsmFloat = 0
+      everyFrame: False
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Return
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetIsKinematic2d
+      gameObject: <FsmOwnerDefault>
+      isKinematic: FsmBool = False
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Return
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetParticleEmission
+      gameObject: <FsmOwnerDefault>
+      emission: FsmBool = True
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Return
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - CheckCollisionSideEnter
+      topHit: FsmBool = False
+      rightHit: FsmBool = False
+      bottomHit: FsmBool = False
+      leftHit: FsmBool = False
+      topHitEvent: null
+      rightHitEvent: FsmEvent = WALL
+      bottomHitEvent: FsmEvent = LAND
+      leftHitEvent: FsmEvent = WALL
+      otherLayer: False
+      otherLayerNumber: 0
+      ignoreTriggers: FsmBool = False
+      _proxy: null
+      col2d: null
+      topRays: null
+      rightRays: null
+      bottomRays: null
+      leftRays: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Return
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - CheckCollisionSide
+      topHit: FsmBool = False
+      rightHit: FsmBool = False
+      bottomHit: FsmBool = False
+      leftHit: FsmBool = False
+      topHitEvent: null
+      rightHitEvent: FsmEvent = WALL
+      bottomHitEvent: FsmEvent = LAND
+      leftHitEvent: FsmEvent = WALL
+      otherLayer: False
+      otherLayerNumber: 0
+      ignoreTriggers: FsmBool = False
+      _proxy: null
+      col2d: null
+      topRays: null
+      rightRays: null
+      bottomRays: null
+      leftRays: null
+      checkUp: False
+      checkDown: False
+      checkLeft: False
+      checkRight: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Return
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      ... (additional fields omitted)
+  State: Slam
+    - SendEventByName
+      eventTarget: <FsmEventTarget>
+      sendEvent: FsmString = EnemyKillShake
+      delay: FsmFloat = 0
+      everyFrame: False
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Slam
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AudioPlayerOneShotSingle
+      audioPlayer: FsmGameObject = Audio Player Actor (GameObject)
+      spawnPoint: FsmGameObject = The Collector [EnemyFighting Spawn] (GameObject)
+      audioClip: FsmObject = brkn_wand_land (AudioClip)
+      pitchMin: FsmFloat = 1
+      pitchMax: FsmFloat = 1
+      volume: FsmFloat = 1
+      delay: FsmFloat = 0
+      storePlayer: <FsmGameObject>
+      audio: null
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Slam
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - ActivateGameObject
+      gameObject: <FsmOwnerDefault>
+      activate: FsmBool = True
+      recursive: FsmBool = False
+      resetOnExit: False
+      everyFrame: False
+      activatedGameObject: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Slam
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Tk2dPlayAnimationWithEvents
+      gameObject: <FsmOwnerDefault>
+      clipName: FsmString = Land
+      animationTriggerEvent: null
+      animationCompleteEvent: FsmEvent = FINISHED
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Slam
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Spawn
+    - AudioPlayerOneShot
+      audioPlayer: FsmGameObject = Audio Player Actor (GameObject)
+      spawnPoint: FsmGameObject = The Collector [EnemyFighting Spawn] (GameObject)
+      audioClips: <AudioClip[]>
+      weights: <FsmFloat[]>
+      pitchMin: FsmFloat = 0.9
+      pitchMax: FsmFloat = 1.1
+      volume: FsmFloat = 1
+      delay: FsmFloat = 0
+      storePlayer: <FsmGameObject>
+      audio: null
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Spawn
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - RandomFloat
+      min: FsmFloat = 42.94
+      max: FsmFloat = 65.98
+      storeResult: FsmFloat = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Spawn
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatCompare
+      float1: FsmFloat = 0
+      float2: FsmFloat = 0
+      tolerance: FsmFloat = 7
+      equal: FsmEvent = REPOS
+      lessThan: null
+      greaterThan: null
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Spawn
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SpawnObjectFromGlobalPool
+      gameObject: FsmGameObject = Spawn Jar (GameObject)
+      spawnPoint: <FsmGameObject>
+      position: FsmVector3 = <Vector3>
+      rotation: FsmVector3 = <Vector3>
+      storeObject: <FsmGameObject>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Spawn
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetPosition
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector3 = <Vector3>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      z: FsmFloat = 0
+      space: World
+      everyFrame: False
+      lateUpdate: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Spawn
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetFloatValue
+      floatVariable: FsmFloat = 0
+      floatValue: FsmFloat = 0
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Spawn
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - BoolTest
+      boolVariable: FsmBool = False
+      isTrue: FsmEvent = FINISHED
+      isFalse: null
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Spawn
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetBoolValue
+      boolVariable: FsmBool = False
+      boolValue: FsmBool = True
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Spawn
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Spawn Recover
+    - Wait
+      time: FsmFloat = 1
+      finishEvent: FsmEvent = FINISHED
+      realTime: False
+      startTime: 0
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Spawn Recover
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Resummon Pause
+    - Wait
+      time: FsmFloat = 0.5
+      finishEvent: FsmEvent = FINISHED
+      realTime: False
+      startTime: 0
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Resummon Pause
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Repos
+    - IntAdd
+      intVariable: FsmInt = 0
+      add: FsmInt = 1
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Repos
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - IntCompare
+      integer1: FsmInt = 0
+      integer2: FsmInt = 500
+      equal: null
+      lessThan: null
+      greaterThan: FsmEvent = END
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Repos
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Return Antic
+    - RandomFloat
+      min: FsmFloat = 44.28
+      max: FsmFloat = 64.23
+      storeResult: FsmFloat = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Return Antic
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetPosition
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector3 = <Vector3>
+      x: FsmFloat = 0
+      y: FsmFloat = 106.88
+      z: FsmFloat = 0
+      space: World
+      everyFrame: False
+      lateUpdate: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Return Antic
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - PlayParticleEmitter
+      gameObject: <FsmOwnerDefault>
+      emit: FsmInt = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Return Antic
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Wait
+      time: FsmFloat = 0.5
+      finishEvent: FsmEvent = FINISHED
+      realTime: False
+      startTime: 0
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Return Antic
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AudioPlayerOneShotSingle
+      audioPlayer: FsmGameObject = Audio Player Actor (GameObject)
+      spawnPoint: FsmGameObject = The Collector [EnemyFighting Spawn] (GameObject)
+      audioClip: FsmObject = stalactite_break (AudioClip)
+      pitchMin: FsmFloat = 1
+      pitchMax: FsmFloat = 1
+      volume: FsmFloat = 1
+      delay: FsmFloat = 0
+      storePlayer: <FsmGameObject>
+      audio: null
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Return Antic
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Phase 1
+    - SendRandomEventV3
+      events: <FsmEvent[]>
+      weights: <FsmFloat[]>
+      trackingInts: <FsmInt[]>
+      eventMax: <FsmInt[]>
+      trackingIntsMissed: <FsmInt[]>
+      missedMax: <FsmInt[]>
+      loops: 0
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Phase 1
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Buzzer
+    - SetSpawnJarContents
+      storedObject: <FsmGameObject>
+      enemyPrefab: FsmGameObject = Buzzer R (GameObject)
+      enemyHealth: FsmInt = 8
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Buzzer
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Resummon?
+    - IntAdd
+      intVariable: FsmInt = 0
+      add: FsmInt = 1
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Resummon?
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - IntCompare
+      integer1: FsmInt = 0
+      integer2: FsmInt = 3
+      equal: null
+      lessThan: FsmEvent = END
+      greaterThan: null
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Resummon?
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - IntAdd
+      intVariable: FsmInt = 0
+      add: FsmInt = 1
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Resummon?
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - IntCompare
+      integer1: FsmInt = 0
+      integer2: FsmInt = 2
+      equal: FsmEvent = END
+      lessThan: null
+      greaterThan: FsmEvent = END
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Resummon?
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - IntCompare
+      integer1: FsmInt = 0
+      integer2: FsmInt = 1
+      equal: null
+      lessThan: FsmEvent = SUMMON
+      greaterThan: null
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Resummon?
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendRandomEvent
+      events: <FsmEvent[]>
+      weights: <FsmFloat[]>
+      delay: FsmFloat = 0
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Resummon?
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Spitter
+    - SetSpawnJarContents
+      storedObject: <FsmGameObject>
+      enemyPrefab: FsmGameObject = Spitter R (GameObject)
+      enemyHealth: FsmInt = 15
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Spitter
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Roller
+    - SetSpawnJarContents
+      storedObject: <FsmGameObject>
+      enemyPrefab: FsmGameObject = Roller R (GameObject)
+      enemyHealth: FsmInt = 15
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Roller
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Enemy Count
+    - GetTagCount
+      tag: FsmString = Boss
+      storeResult: FsmInt = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Enemy Count
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - IntCompare
+      integer1: FsmInt = 0
+      integer2: FsmInt = 8
+      equal: FsmEvent = MAX
+      lessThan: null
+      greaterThan: FsmEvent = MAX
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Enemy Count
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - IntCompare
+      integer1: FsmInt = 0
+      integer2: FsmInt = 0
+      equal: FsmEvent = NONE
+      lessThan: FsmEvent = NONE
+      greaterThan: null
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Enemy Count
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Move Choice None
+    - SendRandomEventV2
+      events: <FsmEvent[]>
+      weights: <FsmFloat[]>
+      trackingInts: <FsmInt[]>
+      eventMax: <FsmInt[]>
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Move Choice None
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Stun Start
+    - AudioPlaySimple
+      gameObject: <FsmOwnerDefault>
+      volume: FsmFloat = 1
+      oneShotClip: FsmObject = Collector_Stun (AudioClip)
+      audio: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Stun Start
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - ActivateGameObject
+      gameObject: <FsmOwnerDefault>
+      activate: FsmBool = False
+      recursive: FsmBool = False
+      resetOnExit: False
+      everyFrame: False
+      activatedGameObject: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Stun Start
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetParticleEmission
+      gameObject: <FsmOwnerDefault>
+      emission: FsmBool = False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Stun Start
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetParticleEmission
+      gameObject: <FsmOwnerDefault>
+      emission: FsmBool = False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Stun Start
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetIsKinematic2d
+      gameObject: <FsmOwnerDefault>
+      isKinematic: FsmBool = False
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Stun Start
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SpawnObjectFromGlobalPool
+      gameObject: FsmGameObject = Stun Effect (GameObject)
+      spawnPoint: FsmGameObject = The Collector [EnemyFighting Spawn] (GameObject)
+      position: FsmVector3 = <Vector3>
+      rotation: FsmVector3 = <Vector3>
+      storeObject: <FsmGameObject>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Stun Start
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FaceObject
+      objectA: FsmGameObject = The Collector [EnemyFighting Spawn] (GameObject)
+      objectB: FsmGameObject = Knight (GameObject)
+      spriteFacesRight: FsmBool = False
+      playNewAnimation: False
+      newAnimationClip: FsmString = 
+      resetFrame: False
+      everyFrame: False
+      xScale: 0
+      vector: null
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Stun Start
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - GetScale
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector3 = <Vector3>
+      xScale: FsmFloat = 0
+      yScale: FsmFloat = 0
+      zScale: FsmFloat = 0
+      space: World
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Stun Start
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetFloatValue
+      floatVariable: FsmFloat = 0
+      floatValue: FsmFloat = 10
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Stun Start
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatMultiply
+      floatVariable: FsmFloat = 0
+      multiplyBy: FsmFloat = 0
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Stun Start
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Tk2dPlayAnimation
+      gameObject: <FsmOwnerDefault>
+      animLibName: FsmString = 
+      clipName: FsmString = Wound Air
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Stun Start
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetVelocity2d
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector2 = <Vector2>
+      x: FsmFloat = 0
+      y: FsmFloat = 20
+      everyFrame: False
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Stun Start
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Stun Air
+    - CheckCollisionSideEnter
+      topHit: FsmBool = False
+      rightHit: FsmBool = False
+      bottomHit: FsmBool = False
+      leftHit: FsmBool = False
+      topHitEvent: null
+      rightHitEvent: FsmEvent = WALL
+      bottomHitEvent: FsmEvent = LAND
+      leftHitEvent: FsmEvent = WALL
+      otherLayer: False
+      otherLayerNumber: 0
+      ignoreTriggers: FsmBool = False
+      _proxy: null
+      col2d: null
+      topRays: null
+      rightRays: null
+      bottomRays: null
+      leftRays: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Stun Air
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - CheckCollisionSide
+      topHit: FsmBool = False
+      rightHit: FsmBool = False
+      bottomHit: FsmBool = False
+      leftHit: FsmBool = False
+      topHitEvent: null
+      rightHitEvent: FsmEvent = WALL
+      bottomHitEvent: FsmEvent = LAND
+      leftHitEvent: FsmEvent = WALL
+      otherLayer: False
+      otherLayerNumber: 0
+      ignoreTriggers: FsmBool = False
+      _proxy: null
+      col2d: null
+      topRays: null
+      rightRays: null
+      bottomRays: null
+      leftRays: null
+      checkUp: False
+      checkDown: False
+      checkLeft: False
+      checkRight: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Stun Air
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      ... (additional fields omitted)
+  State: Stun
+    - AudioPlayerOneShotSingle
+      audioPlayer: FsmGameObject = Audio Player Actor (GameObject)
+      spawnPoint: FsmGameObject = The Collector [EnemyFighting Spawn] (GameObject)
+      audioClip: FsmObject = Collector_Stun_Loop (AudioClip)
+      pitchMin: FsmFloat = 1
+      pitchMax: FsmFloat = 1
+      volume: FsmFloat = 1
+      delay: FsmFloat = 0
+      storePlayer: <FsmGameObject>
+      audio: null
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Stun
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Tk2dPlayAnimation
+      gameObject: <FsmOwnerDefault>
+      animLibName: FsmString = 
+      clipName: FsmString = Wound
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Stun
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Wait
+      time: FsmFloat = 3
+      finishEvent: FsmEvent = FINISHED
+      realTime: False
+      startTime: 0
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Stun
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetVelocity2d
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector2 = <Vector2>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      everyFrame: False
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Stun
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Stun Recover
+    - Tk2dPlayAnimationWithEvents
+      gameObject: <FsmOwnerDefault>
+      clipName: FsmString = Wound Recover
+      animationTriggerEvent: null
+      animationCompleteEvent: FsmEvent = FINISHED
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Stun Recover
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AudioStop
+      gameObject: <FsmOwnerDefault>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Stun Recover
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Death Start
+    - SendEventByName
+      eventTarget: <FsmEventTarget>
+      sendEvent: FsmString = EXTRA DAMAGE OFF
+      delay: FsmFloat = 0
+      everyFrame: False
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Death Start
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - ActivateGameObject
+      gameObject: <FsmOwnerDefault>
+      activate: FsmBool = False
+      recursive: FsmBool = False
+      resetOnExit: False
+      everyFrame: False
+      activatedGameObject: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Death Start
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - StopParticleEmitter
+      gameObject: <FsmOwnerDefault>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Death Start
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - StopParticleEmitter
+      gameObject: <FsmOwnerDefault>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Death Start
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - StopParticleEmitter
+      gameObject: <FsmOwnerDefault>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Death Start
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendEventByName
+      eventTarget: <FsmEventTarget>
+      sendEvent: FsmString = DEATH
+      delay: FsmFloat = 0
+      everyFrame: False
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Death Start
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendEventByName
+      eventTarget: <FsmEventTarget>
+      sendEvent: FsmString = STUN CONTROL STOP
+      delay: FsmFloat = 0
+      everyFrame: False
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Death Start
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - ActivateGameObject
+      gameObject: <FsmOwnerDefault>
+      activate: FsmBool = True
+      recursive: FsmBool = False
+      resetOnExit: False
+      everyFrame: False
+      activatedGameObject: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Death Start
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetGravity2dScale
+      gameObject: <FsmOwnerDefault>
+      gravityScale: FsmFloat = 2
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Death Start
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetIsKinematic2d
+      gameObject: <FsmOwnerDefault>
+      isKinematic: FsmBool = False
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Death Start
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetVelocity2d
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector2 = <Vector2>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      everyFrame: False
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Death Start
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - GetPosition
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector3 = <Vector3>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      z: FsmFloat = 0
+      space: World
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Death Start
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatClamp
+      floatVariable: FsmFloat = 0
+      minValue: FsmFloat = 0
+      maxValue: FsmFloat = 100
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Death Start
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetPosition
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector3 = <Vector3>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      z: FsmFloat = 0
+      space: World
+      everyFrame: False
+      lateUpdate: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Death Start
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FinishFSM
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Death Start
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Stun Hit
+    - AudioStop
+      gameObject: <FsmOwnerDefault>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Stun Hit
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AudioPlaySimple
+      gameObject: <FsmOwnerDefault>
+      volume: FsmFloat = 1
+      oneShotClip: FsmObject = Collector_Stun_Out (AudioClip)
+      audio: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Stun Hit
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Sleep
+    (no actions)
+  State: Music
+    - GGCheckIfBossScene
+      bossSceneEvent: FsmEvent = FINISHED
+      regularSceneEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Music
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - ApplyMusicCue
+      musicCue: FsmObject = EnemyBattle (MusicCue)
+      delayTime: FsmFloat = 0
+      transitionTime: FsmFloat = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Music
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - TransitionToAudioSnapshot
+      snapshot: FsmObject = Normal Flange (AudioMixerSnapshot)
+      transitionTime: FsmFloat = 0
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Music
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+
+FSM 2/6: Phase Control | Object: The Collector [EnemyFighting Spawn]
+  Current state: Init
+  State: Init
+    - Wait
+      time: FsmFloat = 1
+      finishEvent: FsmEvent = FINISHED
+      realTime: False
+      startTime: 68.11748
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: True
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+  State: Idle
+    (no actions)
+  State: Pause
+    - NextFrameEvent
+      sendEvent: FsmEvent = FINISHED
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Pause
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Check
+    - GetHP
+      target: <FsmOwnerDefault>
+      storeValue: FsmInt = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Check
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - IntCompare
+      integer1: FsmInt = 0
+      integer2: FsmInt = 300
+      equal: FsmEvent = NEXT
+      lessThan: FsmEvent = NEXT
+      greaterThan: null
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Check
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Phase 2
+    - SetFsmInt
+      gameObject: <FsmOwnerDefault>
+      fsmName: FsmString = Control
+      variableName: FsmString = Spawn Min
+      setValue: FsmInt = 2
+      everyFrame: False
+      goLastFrame: null
+      fsmNameLastFrame: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Phase 2
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetFsmInt
+      gameObject: <FsmOwnerDefault>
+      fsmName: FsmString = Control
+      variableName: FsmString = Spawn Max
+      setValue: FsmInt = 3
+      everyFrame: False
+      goLastFrame: null
+      fsmNameLastFrame: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Phase 2
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetFsmFloat
+      gameObject: <FsmOwnerDefault>
+      fsmName: FsmString = Control
+      variableName: FsmString = Resummon Pause
+      setValue: FsmFloat = 0.35
+      everyFrame: False
+      goLastFrame: null
+      fsmNameLastFrame: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Phase 2
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetFsmFloat
+      gameObject: <FsmOwnerDefault>
+      fsmName: FsmString = Control
+      variableName: FsmString = Spawn Recover Time
+      setValue: FsmFloat = 0.75
+      everyFrame: False
+      goLastFrame: null
+      fsmNameLastFrame: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Phase 2
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetFsmBool
+      gameObject: <FsmOwnerDefault>
+      fsmName: FsmString = Damage Control
+      variableName: FsmString = Phase 2
+      setValue: FsmBool = True
+      everyFrame: False
+      goLastFrame: null
+      fsmNameLastFrame: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Phase 2
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Set
+    - GetHP
+      target: <FsmOwnerDefault>
+      storeValue: FsmInt = 300
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Set
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - IntAdd
+      intVariable: FsmInt = 300
+      add: FsmInt = -350
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Set
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+
+FSM 3/6: Damage Control | Object: The Collector [EnemyFighting Spawn]
+  Current state: Idle
+  State: Idle
+    (no actions)
+  State: Check
+    - BoolTest
+      boolVariable: FsmBool = False
+      isTrue: FsmEvent = DECREMENT
+      isFalse: null
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Check
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendRandomEvent
+      events: <FsmEvent[]>
+      weights: <FsmFloat[]>
+      delay: FsmFloat = 0
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Check
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Dec
+    - GetFsmInt
+      gameObject: <FsmOwnerDefault>
+      fsmName: FsmString = Control
+      variableName: FsmString = Hops
+      storeValue: FsmInt = 0
+      everyFrame: False
+      goLastFrame: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Dec
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - IntOperator
+      integer1: FsmInt = 0
+      integer2: FsmInt = 1
+      operation: Subtract
+      storeResult: FsmInt = 0
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Dec
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetFsmInt
+      gameObject: <FsmOwnerDefault>
+      fsmName: FsmString = Control
+      variableName: FsmString = Hops
+      setValue: FsmInt = 0
+      everyFrame: False
+      goLastFrame: null
+      fsmNameLastFrame: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Dec
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+
+FSM 4/6: Stun Control | Object: The Collector [EnemyFighting Spawn]
+  Current state: Idle
+  State: Init
+    - GetOwner
+      storeGameObject: FsmGameObject = The Collector [EnemyFighting Spawn] (GameObject)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+  State: Idle
+    (no actions)
+  State: In Combo
+    - IntAdd
+      intVariable: FsmInt = 0
+      add: FsmInt = 1
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = In Combo
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - IntAdd
+      intVariable: FsmInt = 0
+      add: FsmInt = 1
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = In Combo
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - IntCompare
+      integer1: FsmInt = 0
+      integer2: FsmInt = 11
+      equal: FsmEvent = STUN
+      lessThan: null
+      greaterThan: null
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = In Combo
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Wait
+      time: FsmFloat = 2
+      finishEvent: FsmEvent = TIME OUT
+      realTime: False
+      startTime: 0
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = In Combo
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Reset Counter
+    - SetIntValue
+      intVariable: FsmInt = 0
+      intValue: FsmInt = 0
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Reset Counter
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Continue Combo
+    - IntCompare
+      integer1: FsmInt = 0
+      integer2: FsmInt = 13
+      equal: FsmEvent = STUN
+      lessThan: null
+      greaterThan: FsmEvent = STUN
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Continue Combo
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Stun
+    - IntCompare
+      integer1: FsmInt = 0
+      integer2: FsmInt = 999
+      equal: FsmEvent = MAX
+      lessThan: null
+      greaterThan: FsmEvent = MAX
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Stun
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - IntAdd
+      intVariable: FsmInt = 0
+      add: FsmInt = 1
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Stun
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendEventByName
+      eventTarget: <FsmEventTarget>
+      sendEvent: FsmString = STUN
+      delay: FsmFloat = 0
+      everyFrame: False
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Stun
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetIntValue
+      intVariable: FsmInt = 0
+      intValue: FsmInt = 0
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Stun
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetIntValue
+      intVariable: FsmInt = 0
+      intValue: FsmInt = 0
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Stun
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Max Check
+    - GetTag
+      gameObject: <FsmGameObject>
+      storeResult: FsmString = 
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Max Check
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - IntCompare
+      integer1: FsmInt = 0
+      integer2: FsmInt = 13
+      equal: FsmEvent = STUN
+      lessThan: FsmEvent = FINISHED
+      greaterThan: FsmEvent = STUN
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Max Check
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Stop
+    (no actions)
+  State: Unstun Increment
+    - IntAdd
+      intVariable: FsmInt = 0
+      add: FsmInt = 1
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Unstun Increment
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Reset
+    (no actions)
+  State: Heavy Blow
+    - PlayerDataBoolTest
+      gameObject: <FsmOwnerDefault>
+      boolName: FsmString = equippedCharm_15
+      isTrue: null
+      isFalse: FsmEvent = FINISHED
+      boolCheck: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Heavy Blow
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - IntOperator
+      integer1: FsmInt = 13
+      integer2: FsmInt = 1
+      operation: Subtract
+      storeResult: FsmInt = 13
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Heavy Blow
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - IntOperator
+      integer1: FsmInt = 11
+      integer2: FsmInt = 1
+      operation: Subtract
+      storeResult: FsmInt = 11
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Heavy Blow
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+
+FSM 5/6: Death | Object: The Collector [EnemyFighting Spawn]
+  Current state: Init
+  State: Init
+    - GetOwner
+      storeGameObject: FsmGameObject = The Collector [EnemyFighting Spawn] (GameObject)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - FindChild
+      gameObject: <FsmOwnerDefault>
+      childName: FsmString = Death Wave
+      storeResult: FsmGameObject = Death Wave (GameObject)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - FindChild
+      gameObject: <FsmOwnerDefault>
+      childName: FsmString = Pt Dying
+      storeResult: FsmGameObject = Pt Dying (GameObject)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - FindChild
+      gameObject: <FsmOwnerDefault>
+      childName: FsmString = Death Blow
+      storeResult: FsmGameObject = Death Blow (GameObject)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - FindChild
+      gameObject: <FsmOwnerDefault>
+      childName: FsmString = Death Puddle
+      storeResult: FsmGameObject = Death Puddle (GameObject)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+    - FindChild
+      gameObject: <FsmOwnerDefault>
+      childName: FsmString = Pt Puddle
+      storeResult: FsmGameObject = Pt Puddle (GameObject)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: True
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Init
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: True
+  State: Death Start
+    - AudioPlayerOneShotSingle
+      audioPlayer: FsmGameObject = Audio Player Actor (GameObject)
+      spawnPoint: FsmGameObject = The Collector [EnemyFighting Spawn] (GameObject)
+      audioClip: FsmObject = Collector_death_start (AudioClip)
+      pitchMin: FsmFloat = 1
+      pitchMax: FsmFloat = 1
+      volume: FsmFloat = 1
+      delay: FsmFloat = 0
+      storePlayer: <FsmGameObject>
+      audio: null
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Death Start
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AudioPlayerOneShotSingle
+      audioPlayer: FsmGameObject = Audio Player Actor (GameObject)
+      spawnPoint: FsmGameObject = The Collector [EnemyFighting Spawn] (GameObject)
+      audioClip: FsmObject = boss_final_hit (AudioClip)
+      pitchMin: FsmFloat = 1
+      pitchMax: FsmFloat = 1
+      volume: FsmFloat = 1
+      delay: FsmFloat = 0
+      storePlayer: <FsmGameObject>
+      audio: null
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Death Start
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FaceObject
+      objectA: FsmGameObject = The Collector [EnemyFighting Spawn] (GameObject)
+      objectB: FsmGameObject = Knight (GameObject)
+      spriteFacesRight: FsmBool = False
+      playNewAnimation: False
+      newAnimationClip: FsmString = 
+      resetFrame: False
+      everyFrame: False
+      xScale: 0
+      vector: null
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Death Start
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - GetScale
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector3 = <Vector3>
+      xScale: FsmFloat = 0
+      yScale: FsmFloat = 0
+      zScale: FsmFloat = 0
+      space: World
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Death Start
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetFloatValue
+      floatVariable: FsmFloat = 0
+      floatValue: FsmFloat = 10
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Death Start
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FloatMultiply
+      floatVariable: FsmFloat = 0
+      multiplyBy: FsmFloat = 0
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Death Start
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Tk2dPlayAnimation
+      gameObject: <FsmOwnerDefault>
+      animLibName: FsmString = 
+      clipName: FsmString = Wound Air
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Death Start
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetVelocity2d
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector2 = <Vector2>
+      x: FsmFloat = 0
+      y: FsmFloat = 20
+      everyFrame: False
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Death Start
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendEventByName
+      eventTarget: <FsmEventTarget>
+      sendEvent: FsmString = AverageShake
+      delay: FsmFloat = 0
+      everyFrame: False
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Death Start
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetScale
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector3 = <Vector3>
+      x: FsmFloat = 2
+      y: FsmFloat = 2
+      z: FsmFloat = 0
+      everyFrame: False
+      lateUpdate: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Death Start
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendMessage
+      gameObject: <FsmOwnerDefault>
+      delivery: SendMessage
+      options: DontRequireReceiver
+      functionCall: <FunctionCall>
+      name: 
+      enabled: False
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Death Start
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetDamageHeroAmount
+      target: <FsmOwnerDefault>
+      damageDealt: FsmInt = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Death Start
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - PlayParticleEmitter
+      gameObject: <FsmOwnerDefault>
+      emit: FsmInt = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Death Start
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Death Air
+    - CheckCollisionSideEnter
+      topHit: FsmBool = False
+      rightHit: FsmBool = False
+      bottomHit: FsmBool = False
+      leftHit: FsmBool = False
+      topHitEvent: null
+      rightHitEvent: FsmEvent = WALL
+      bottomHitEvent: FsmEvent = LAND
+      leftHitEvent: FsmEvent = WALL
+      otherLayer: False
+      otherLayerNumber: 0
+      ignoreTriggers: FsmBool = False
+      _proxy: null
+      col2d: null
+      topRays: null
+      rightRays: null
+      bottomRays: null
+      leftRays: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Death Air
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - CheckCollisionSide
+      topHit: FsmBool = False
+      rightHit: FsmBool = False
+      bottomHit: FsmBool = False
+      leftHit: FsmBool = False
+      topHitEvent: null
+      rightHitEvent: FsmEvent = WALL
+      bottomHitEvent: FsmEvent = LAND
+      leftHitEvent: FsmEvent = WALL
+      otherLayer: False
+      otherLayerNumber: 0
+      ignoreTriggers: FsmBool = False
+      _proxy: null
+      col2d: null
+      topRays: null
+      rightRays: null
+      bottomRays: null
+      leftRays: null
+      checkUp: False
+      checkDown: False
+      checkLeft: False
+      checkRight: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Death Air
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      ... (additional fields omitted)
+  State: Death Wound
+    - Tk2dPlayAnimation
+      gameObject: <FsmOwnerDefault>
+      animLibName: FsmString = 
+      clipName: FsmString = Wound
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Death Wound
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetVelocity2d
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector2 = <Vector2>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      everyFrame: False
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Death Wound
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetParticleEmission
+      gameObject: <FsmOwnerDefault>
+      emission: FsmBool = True
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Death Wound
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Death Hit
+    - AudioPlayerOneShot
+      audioPlayer: FsmGameObject = Audio Player Actor (GameObject)
+      spawnPoint: FsmGameObject = The Collector [EnemyFighting Spawn] (GameObject)
+      audioClips: <AudioClip[]>
+      weights: <FsmFloat[]>
+      pitchMin: FsmFloat = 1
+      pitchMax: FsmFloat = 1
+      volume: FsmFloat = 1
+      delay: FsmFloat = 0
+      storePlayer: <FsmGameObject>
+      audio: null
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Death Hit
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Tk2dPlayAnimation
+      gameObject: <FsmOwnerDefault>
+      animLibName: FsmString = 
+      clipName: FsmString = Wound Hit
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Death Hit
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Tk2dPlayFrame
+      gameObject: <FsmOwnerDefault>
+      frame: FsmInt = 0
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Death Hit
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - FaceObject
+      objectA: FsmGameObject = The Collector [EnemyFighting Spawn] (GameObject)
+      objectB: FsmGameObject = Knight (GameObject)
+      spriteFacesRight: FsmBool = False
+      playNewAnimation: False
+      newAnimationClip: FsmString = 
+      resetFrame: False
+      everyFrame: False
+      xScale: 0
+      vector: null
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Death Hit
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetParticleEmission
+      gameObject: <FsmOwnerDefault>
+      emission: FsmBool = False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Death Hit
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendEventByName
+      eventTarget: <FsmEventTarget>
+      sendEvent: FsmString = EnemyKillShake
+      delay: FsmFloat = 0
+      everyFrame: False
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Death Hit
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Start Effect
+    - AudioStop
+      gameObject: <FsmOwnerDefault>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Start Effect
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetAudioClip
+      gameObject: <FsmOwnerDefault>
+      audioClip: FsmObject = Collector_Stun_Loop (AudioClip)
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Start Effect
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AudioPlaySimple
+      gameObject: <FsmOwnerDefault>
+      volume: FsmFloat = 1
+      oneShotClip: <FsmObject>
+      audio: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Start Effect
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - GGCheckIfBossScene
+      bossSceneEvent: FsmEvent = GG BOSS
+      regularSceneEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Start Effect
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - PlayParticleEmitter
+      gameObject: <FsmOwnerDefault>
+      emit: FsmInt = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Start Effect
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Hit Check
+    - IntAdd
+      intVariable: FsmInt = 0
+      add: FsmInt = 1
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Hit Check
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - IntCompare
+      integer1: FsmInt = 0
+      integer2: FsmInt = 15
+      equal: FsmEvent = DEATH
+      lessThan: null
+      greaterThan: FsmEvent = DEATH
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Hit Check
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Death Antic
+    - AudioStop
+      gameObject: <FsmOwnerDefault>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Death Antic
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendMessage
+      gameObject: <FsmOwnerDefault>
+      delivery: SendMessage
+      options: DontRequireReceiver
+      functionCall: <FunctionCall>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Death Antic
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AudioPlayerOneShotSingle
+      audioPlayer: FsmGameObject = Audio Player Actor (GameObject)
+      spawnPoint: FsmGameObject = The Collector [EnemyFighting Spawn] (GameObject)
+      audioClip: FsmObject = boss_explode_clean (AudioClip)
+      pitchMin: FsmFloat = 1
+      pitchMax: FsmFloat = 1
+      volume: FsmFloat = 1
+      delay: FsmFloat = 0
+      storePlayer: <FsmGameObject>
+      audio: null
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Death Antic
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - PlayParticleEmitter
+      gameObject: <FsmOwnerDefault>
+      emit: FsmInt = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Death Antic
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Tk2dPlayAnimation
+      gameObject: <FsmOwnerDefault>
+      animLibName: FsmString = 
+      clipName: FsmString = Death Antic
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Death Antic
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Wait
+      time: FsmFloat = 0.75
+      finishEvent: FsmEvent = FINISHED
+      realTime: False
+      startTime: 0
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Death Antic
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetGravity2dScale
+      gameObject: <FsmOwnerDefault>
+      gravityScale: FsmFloat = 0
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Death Antic
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetVelocity2d
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector2 = <Vector2>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      everyFrame: False
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Death Antic
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetIsKinematic2d
+      gameObject: <FsmOwnerDefault>
+      isKinematic: FsmBool = True
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Death Antic
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Blow
+    - SetFsmBool
+      gameObject: <FsmOwnerDefault>
+      fsmName: FsmString = CameraShake
+      variableName: FsmString = RumblingMed
+      setValue: FsmBool = True
+      everyFrame: False
+      goLastFrame: null
+      fsmNameLastFrame: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Blow
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - AudioPlayerOneShotSingle
+      audioPlayer: FsmGameObject = Audio Player Actor (GameObject)
+      spawnPoint: FsmGameObject = The Collector [EnemyFighting Spawn] (GameObject)
+      audioClip: FsmObject = Collector_death_final (AudioClip)
+      pitchMin: FsmFloat = 1
+      pitchMax: FsmFloat = 1
+      volume: FsmFloat = 1
+      delay: FsmFloat = 0
+      storePlayer: <FsmGameObject>
+      audio: null
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Blow
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - PlayParticleEmitter
+      gameObject: <FsmOwnerDefault>
+      emit: FsmInt = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Blow
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Wait
+      time: FsmFloat = 5
+      finishEvent: FsmEvent = FINISHED
+      realTime: False
+      startTime: 0
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Blow
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetGravity2dScale
+      gameObject: <FsmOwnerDefault>
+      gravityScale: FsmFloat = 0
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Blow
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetVelocity2d
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector2 = <Vector2>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      everyFrame: False
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Blow
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetIsKinematic2d
+      gameObject: <FsmOwnerDefault>
+      isKinematic: FsmBool = True
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Blow
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetCollider
+      gameObject: <FsmOwnerDefault>
+      active: FsmBool = False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Blow
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Ready
+    - StopParticleEmitter
+      gameObject: <FsmOwnerDefault>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Ready
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Tk2dPlayAnimation
+      gameObject: <FsmOwnerDefault>
+      animLibName: FsmString = 
+      clipName: FsmString = Death Ready
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Ready
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Wait
+      time: FsmFloat = 1
+      finishEvent: FsmEvent = FINISHED
+      realTime: False
+      startTime: 0
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Ready
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetFsmBool
+      gameObject: <FsmOwnerDefault>
+      fsmName: FsmString = CameraShake
+      variableName: FsmString = RumblingMed
+      setValue: FsmBool = False
+      everyFrame: False
+      goLastFrame: null
+      fsmNameLastFrame: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Ready
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Fall
+    - Tk2dPlayAnimationWithEvents
+      gameObject: <FsmOwnerDefault>
+      clipName: FsmString = Death
+      animationTriggerEvent: null
+      animationCompleteEvent: FsmEvent = FINISHED
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Fall
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - GGCheckIfBossScene
+      bossSceneEvent: FsmEvent = GG BOSS
+      regularSceneEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Fall
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Puddle
+    - PlayParticleEmitter
+      gameObject: <FsmOwnerDefault>
+      emit: FsmInt = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Puddle
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetMeshRenderer
+      gameObject: <FsmOwnerDefault>
+      active: FsmBool = False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Puddle
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - ActivateGameObject
+      gameObject: <FsmOwnerDefault>
+      activate: FsmBool = True
+      recursive: FsmBool = False
+      resetOnExit: False
+      everyFrame: False
+      activatedGameObject: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Puddle
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - iTweenScaleTo
+      gameObject: <FsmOwnerDefault>
+      id: FsmString = 
+      transformScale: <FsmGameObject>
+      vectorScale: FsmVector3 = <Vector3>
+      time: FsmFloat = 3
+      delay: FsmFloat = 1
+      speed: FsmFloat = 0
+      easeType: linear
+      loopType: none
+      startEvent: null
+      finishEvent: FsmEvent = FINISHED
+      realTime: FsmBool = False
+      stopOnExit: FsmBool = True
+      loopDontFinish: FsmBool = True
+      itweenEvents: null
+      itweenType: 
+      itweenID: -1
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Puddle
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: End
+    - StopParticleEmitter
+      gameObject: <FsmOwnerDefault>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = End
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - ActivateGameObject
+      gameObject: <FsmOwnerDefault>
+      activate: FsmBool = False
+      recursive: FsmBool = False
+      resetOnExit: False
+      everyFrame: False
+      activatedGameObject: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = End
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Wait
+      time: FsmFloat = 1
+      finishEvent: FsmEvent = FINISHED
+      realTime: False
+      startTime: 0
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = End
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Send Event
+    - SendEventByName
+      eventTarget: <FsmEventTarget>
+      sendEvent: FsmString = BATTLE END
+      delay: FsmFloat = 0
+      everyFrame: False
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Send Event
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - CallMethodProper
+      gameObject: <FsmOwnerDefault>
+      behaviour: FsmString = GameManager
+      methodName: FsmString = AwardAchievement
+      parameters: <FsmVar[]>
+      storeResult: <FsmVar>
+      cachedBehaviour: null
+      cachedType: null
+      cachedMethodInfo: null
+      cachedParameterInfo: null
+      parametersArray: null
+      errorString: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Send Event
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Set Data
+    - GGCheckIfBossScene
+      bossSceneEvent: FsmEvent = FINISHED
+      regularSceneEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Set Data
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - ShowGodfinderIcon
+      delay: FsmFloat = 0
+      unlockBossScene: FsmObject = Collector Boss Scene (BossScene)
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Set Data
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetPlayerDataBool
+      boolName: FsmString = collectorDefeated
+      value: FsmBool = True
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Set Data
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetPlayerDataBool
+      boolName: FsmString = killedJarCollector
+      value: FsmBool = True
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Set Data
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetPlayerDataBool
+      boolName: FsmString = newDataJarCollector
+      value: FsmBool = True
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Set Data
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetPlayerDataInt
+      intName: FsmString = killsJarCollector
+      value: FsmInt = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Set Data
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - PlayerDataBoolTest
+      gameObject: <FsmOwnerDefault>
+      boolName: FsmString = hasJournal
+      isTrue: null
+      isFalse: FsmEvent = FINISHED
+      boolCheck: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Set Data
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendEventByName
+      eventTarget: <FsmEventTarget>
+      sendEvent: FsmString = DESTROY JOURNAL MSG
+      delay: FsmFloat = 0
+      everyFrame: False
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Set Data
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - CreateObject
+      gameObject: FsmGameObject = Journal Update Msg (GameObject)
+      spawnPoint: <FsmGameObject>
+      position: FsmVector3 = <Vector3>
+      rotation: FsmVector3 = <Vector3>
+      storeObject: <FsmGameObject>
+      networkInstantiate: FsmBool = False
+      networkGroup: FsmInt = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Set Data
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetFsmBool
+      gameObject: <FsmOwnerDefault>
+      fsmName: FsmString = Journal Msg
+      variableName: FsmString = Full
+      setValue: FsmBool = True
+      everyFrame: False
+      goLastFrame: null
+      fsmNameLastFrame: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Set Data
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: GG End
+    - SendHealthManagerDeathEvent
+      target: <FsmOwnerDefault>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = GG End
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Music
+    - GGCheckIfBossScene
+      bossSceneEvent: FsmEvent = FINISHED
+      regularSceneEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Music
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - TransitionToAudioSnapshot
+      snapshot: FsmObject = Silent (AudioMixerSnapshot)
+      transitionTime: FsmFloat = 0
+      cachedGameObject: null
+      component: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Music
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SendEventByName
+      eventTarget: <FsmEventTarget>
+      sendEvent: FsmString = NONE
+      delay: FsmFloat = 0
+      everyFrame: False
+      delayedEvent: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Music
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - ApplyMusicCue
+      musicCue: FsmObject = None (MusicCue)
+      delayTime: FsmFloat = 0
+      transitionTime: FsmFloat = 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Music
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Kill Enemies
+    - SendEventToRegister
+      eventName: FsmString = KILL ALL ENEMIES
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: The Collector [EnemyFighting Spawn] (GameObject)
+      fsmState: FsmState = Kill Enemies
+      fsmComponent: The Collector [EnemyFighting Spawn] (PlayMakerFSM)
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+
+FSM 6/6: Destroy Self | Object: Slam Effect
+  Current state: 
+  State: Wait
+    - Tk2dPlayFrame
+      gameObject: <FsmOwnerDefault>
+      frame: FsmInt = 0
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Tk2dWatchAnimationEvents
+      gameObject: <FsmOwnerDefault>
+      animationTriggerEvent: null
+      animationCompleteEvent: FsmEvent = FINISHED
+      _sprite: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Destroy
+    - ActivateGameObject
+      gameObject: <FsmOwnerDefault>
+      activate: FsmBool = False
+      recursive: FsmBool = False
+      resetOnExit: False
+      everyFrame: False
+      activatedGameObject: null
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Reposition?
+    - SetMeshRenderer
+      gameObject: <FsmOwnerDefault>
+      active: FsmBool = True
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - BoolTest
+      boolVariable: FsmBool = True
+      isTrue: null
+      isFalse: FsmEvent = FINISHED
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetPosition
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector3 = <Vector3>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      z: FsmFloat = 0
+      space: Self
+      everyFrame: False
+      lateUpdate: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Init
+    - GetOwner
+      storeGameObject: <FsmGameObject>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - GetParent
+      gameObject: <FsmOwnerDefault>
+      storeResult: <FsmGameObject>
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - ActivateAllChildren
+      gameObject: <FsmGameObject>
+      activate: True
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Unparent?
+    - BoolTest
+      boolVariable: FsmBool = True
+      isTrue: null
+      isFalse: FsmEvent = FINISHED
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - GetScale
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector3 = <Vector3>
+      xScale: FsmFloat = 0
+      yScale: FsmFloat = 0
+      zScale: FsmFloat = 0
+      space: Self
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - GetScale
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector3 = <Vector3>
+      xScale: FsmFloat = 0
+      yScale: FsmFloat = 0
+      zScale: FsmFloat = 0
+      space: World
+      everyFrame: False
+      name: 
+      enabled: False
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetParent
+      gameObject: <FsmOwnerDefault>
+      parent: <FsmGameObject>
+      resetLocalPosition: FsmBool = False
+      resetLocalRotation: FsmBool = False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetScale
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector3 = <Vector3>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      z: FsmFloat = 0
+      everyFrame: False
+      lateUpdate: False
+      name: 
+      enabled: False
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - BoolTest
+      boolVariable: FsmBool = False
+      isTrue: null
+      isFalse: FsmEvent = FINISHED
+      everyFrame: False
+      name: 
+      enabled: False
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetScale
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector3 = <Vector3>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      z: FsmFloat = 0
+      everyFrame: False
+      lateUpdate: False
+      name: 
+      enabled: False
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Reparent?
+    - BoolTest
+      boolVariable: FsmBool = True
+      isTrue: null
+      isFalse: FsmEvent = FINISHED
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetParent
+      gameObject: <FsmOwnerDefault>
+      parent: <FsmGameObject>
+      resetLocalPosition: FsmBool = False
+      resetLocalRotation: FsmBool = False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetScale
+      gameObject: <FsmOwnerDefault>
+      vector: FsmVector3 = <Vector3>
+      x: FsmFloat = 0
+      y: FsmFloat = 0
+      z: FsmFloat = 0
+      everyFrame: False
+      lateUpdate: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Pause?
+    - FloatCompare
+      float1: FsmFloat = 0
+      float2: FsmFloat = 0
+      tolerance: FsmFloat = 0
+      equal: FsmEvent = FINISHED
+      lessThan: FsmEvent = FINISHED
+      greaterThan: null
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetMeshRenderer
+      gameObject: <FsmOwnerDefault>
+      active: FsmBool = False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - Wait
+      time: FsmFloat = 0
+      finishEvent: FsmEvent = FINISHED
+      realTime: False
+      startTime: 0
+      timer: 0
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+  State: Set Rotation?
+    - BoolTest
+      boolVariable: FsmBool = False
+      isTrue: null
+      isFalse: FsmEvent = FINISHED
+      everyFrame: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+    - SetRotation
+      gameObject: <FsmOwnerDefault>
+      quaternion: FsmQuaternion = <Quaternion>
+      vector: FsmVector3 = <Vector3>
+      xAngle: FsmFloat = 0
+      yAngle: FsmFloat = 0
+      zAngle: FsmFloat = 0
+      space: Self
+      everyFrame: False
+      lateUpdate: False
+      name: 
+      enabled: True
+      isOpen: True
+      active: False
+      finished: False
+      autoName: False
+      owner: null
+      fsmState: null
+      fsmComponent: null
+      <DisplayName>k__BackingField: null
+      <Entered>k__BackingField: False
+

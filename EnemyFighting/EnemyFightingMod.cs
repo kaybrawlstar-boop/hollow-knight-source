@@ -267,6 +267,92 @@ namespace EnemyFighting
             }
         }
 
+        internal static int ApplySoulMasterSpawnOffset(GameObject soulMaster, Vector3 offset)
+        {
+            if (soulMaster == null)
+                return 0;
+
+            int adjustedAxes = 0;
+            PlayMakerFSM[] fsms = soulMaster.GetComponentsInChildren<PlayMakerFSM>(true);
+            foreach (PlayMakerFSM fsm in fsms)
+            {
+                if (fsm == null || !string.Equals(fsm.FsmName, "Mage Lord",
+                    StringComparison.OrdinalIgnoreCase) || fsm.Fsm == null)
+                    continue;
+
+                FsmState[] states = fsm.Fsm.States;
+                if (states == null)
+                    continue;
+
+                foreach (FsmState state in states)
+                {
+                    if (state == null || state.Actions == null)
+                        continue;
+
+                    foreach (FsmStateAction action in state.Actions)
+                    {
+                        if (action == null)
+                            continue;
+
+                        string actionName = action.GetType().Name;
+                        if (actionName == "SetVector3XYZ")
+                        {
+                            // These literal coordinates define Soul Master's arena
+                            // teleport destinations. Move them by the spawn offset.
+                            adjustedAxes += OffsetLiteralFsmFloat(action, "x", offset.x);
+                            adjustedAxes += OffsetLiteralFsmFloat(action, "y", offset.y);
+                            adjustedAxes += OffsetLiteralFsmFloat(action, "z", offset.z);
+                        }
+                        else if (actionName == "SetPosition")
+                        {
+                            FieldInfo spaceField = FindInstanceField(action.GetType(), "space");
+                            if (spaceField == null || !(spaceField.GetValue(action) is Space)
+                                || (Space)spaceField.GetValue(action) != Space.World)
+                                continue;
+
+                            // Only shift explicitly configured world axes. None axes
+                            // remain relative to the current position as authored.
+                            adjustedAxes += OffsetLiteralFsmFloat(action, "x", offset.x);
+                            adjustedAxes += OffsetLiteralFsmFloat(action, "y", offset.y);
+                            adjustedAxes += OffsetLiteralFsmFloat(action, "z", offset.z);
+                        }
+                    }
+                }
+            }
+
+            return adjustedAxes;
+        }
+
+        private static int OffsetLiteralFsmFloat(object action, string fieldName, float offset)
+        {
+            FieldInfo field = FindInstanceField(action.GetType(), fieldName);
+            if (field == null)
+                return 0;
+
+            FsmFloat value = field.GetValue(action) as FsmFloat;
+            if (value == null || value.IsNone || value.UsesVariable)
+                return 0;
+
+            value.Value += offset;
+            return 1;
+        }
+
+        private static FieldInfo FindInstanceField(Type type, string fieldName)
+        {
+            const BindingFlags flags = BindingFlags.Instance | BindingFlags.Public
+                | BindingFlags.NonPublic | BindingFlags.DeclaredOnly;
+
+            while (type != null)
+            {
+                FieldInfo field = type.GetField(fieldName, flags);
+                if (field != null)
+                    return field;
+                type = type.BaseType;
+            }
+
+            return null;
+        }
+
         internal static bool ApplyArchitectFixer(string fixerName, GameObject target, out string error)
         {
             error = null;
@@ -2741,6 +2827,98 @@ namespace EnemyFighting
             GUILayout.Label(bossSpawnStatus);
         }
 
+        private IEnumerator KeepDungDefenderGravityUntilGrounded(GameObject spawned)
+        {
+            if (spawned == null)
+                yield break;
+
+            Rigidbody2D body = spawned.GetComponent<Rigidbody2D>();
+            if (body == null)
+                body = spawned.GetComponentInChildren<Rigidbody2D>(true);
+
+            if (body == null)
+            {
+                bossSpawnStatus = "Dung Defender spawned, but no Rigidbody2D was found to apply gravity.";
+                yield break;
+            }
+
+            while (spawned != null && body != null && spawned.activeInHierarchy)
+            {
+                HealthManager health = spawned.GetComponent<HealthManager>();
+                if (health != null && health.hp <= 0)
+                    yield break;
+
+                // Keep the body falling normally while its startup FSM is still
+                // transitioning. Once it reaches the floor, its own FSM regains control.
+                body.simulated = true;
+                body.isKinematic = false;
+                body.gravityScale = 1f;
+
+                yield return new WaitForFixedUpdate();
+
+                if (spawned == null || body == null || !spawned.activeInHierarchy)
+                    yield break;
+
+                if (IsDungDefenderGrounded(spawned, body))
+                {
+                    bossSpawnStatus = "Dung Defender reached the floor; his FSM now controls gravity.";
+                    yield break;
+                }
+            }
+        }
+
+        private static bool IsDungDefenderGrounded(GameObject spawned, Rigidbody2D body)
+        {
+            Collider2D[] colliders = spawned.GetComponentsInChildren<Collider2D>(true);
+            Bounds bounds = new Bounds();
+            bool hasBodyCollider = false;
+
+            foreach (Collider2D collider in colliders)
+            {
+                if (collider == null || !collider.enabled || collider.isTrigger
+                    || collider.attachedRigidbody != body)
+                    continue;
+
+                if (!hasBodyCollider)
+                {
+                    bounds = collider.bounds;
+                    hasBodyCollider = true;
+                }
+                else
+                {
+                    bounds.Encapsulate(collider.bounds);
+                }
+            }
+
+            if (!hasBodyCollider)
+                return body.IsTouchingLayers();
+
+            float[] samplePoints = new float[] { 0.2f, 0.5f, 0.8f };
+            foreach (float sample in samplePoints)
+            {
+                Vector2 origin = new Vector2(
+                    bounds.min.x + bounds.size.x * sample,
+                    bounds.min.y + 0.025f);
+                RaycastHit2D[] hits = Physics2D.RaycastAll(
+                    origin, Vector2.down, 0.16f);
+
+                foreach (RaycastHit2D hit in hits)
+                {
+                    if (hit.collider == null || hit.collider.isTrigger)
+                        continue;
+
+                    Transform hitTransform = hit.collider.transform;
+                    if (hitTransform == spawned.transform
+                        || hitTransform.IsChildOf(spawned.transform))
+                        continue;
+
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
         private int CountSpawnedBosses()
         {
             int count = 0;
@@ -2787,6 +2965,8 @@ namespace EnemyFighting
             float spacing = 3.2f;
             float firstOffset = -((prefabs.Count - 1) * spacing) / 2f;
             List<GameObject> created = new List<GameObject>();
+            int soulMasterAdjustedAxes = 0;
+            Vector3 soulMasterPositionOffset = Vector3.zero;
 
             for (int i = 0; i < prefabs.Count; i++)
             {
@@ -2800,6 +2980,10 @@ namespace EnemyFighting
                     bossSpawnStatus = bossName + " has a missing prefab at group position " + (i + 1) + ".";
                     return;
                 }
+
+                // Preserve the source scene position so arena-relative FSM coordinates
+                // can be translated from the prefab's original location.
+                Vector3 prefabOrigin = prefab.transform.position;
 
                 // Architect disables the template, clones it at the target position,
                 // runs the post-spawn fixer, then activates the finished instance.
@@ -2837,8 +3021,23 @@ namespace EnemyFighting
                     return;
                 }
 
+                if (bossName == "Soul Master")
+                {
+                    soulMasterPositionOffset = spawnPosition - prefabOrigin;
+                    soulMasterAdjustedAxes = EnemyFightingMod.ApplySoulMasterSpawnOffset(
+                        spawned, soulMasterPositionOffset);
+                    if (soulMasterAdjustedAxes == 0)
+                        Modding.Logger.Log("[Enemy Fighting] Soul Master spawn offset found no literal world-coordinate fields to adjust.");
+                    else
+                        Modding.Logger.Log("[Enemy Fighting] Shifted " + soulMasterAdjustedAxes
+                            + " Soul Master FSM coordinate axes by " + soulMasterPositionOffset + ".");
+                }
+
                 spawned.SetActive(true);
                 created.Add(spawned);
+
+                if (bossName == "Dung Defender")
+                    StartCoroutine(KeepDungDefenderGravityUntilGrounded(spawned));
 
                 if (bossName == "The Collector" || bossName == "Dung Defender"
                     || bossName == "Soul Master" || bossName == "Mantis Lords")
@@ -2849,6 +3048,12 @@ namespace EnemyFighting
             RefreshEnemies();
             bossSpawnStatus = "Spawned " + created.Count + " object(s) for " + bossName
                 + ". Select them from the enemy list below.";
+            if (bossName == "Soul Master")
+                bossSpawnStatus += soulMasterAdjustedAxes > 0
+                    ? " Shifted " + soulMasterAdjustedAxes + " FSM coordinate axes to match this spawn location."
+                    : " WARNING: no Soul Master world-coordinate fields were adjusted.";
+            else if (bossName == "Dung Defender")
+                bossSpawnStatus += " Normal gravity is being enforced until he reaches the floor.";
         }
 
         private bool ApplyMantisLordGroupFixers(GameObject spawned, out string error)
