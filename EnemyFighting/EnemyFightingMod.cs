@@ -13,28 +13,90 @@ namespace EnemyFighting
         private static EnemyFightingMod instance;
         private GameObject overlayObject;
 
+        // One menu entry can use several prefabs (Mato/Oro and the three Mantis Lords).
+        // Column 0 is the menu label; column 1 is the Architect fixer to run after cloning.
         internal static readonly string[,] BossDefinitions = new string[,]
         {
-            { "Nailmaster Mato & Oro", "GG_Nailmasters", "Boss Holder" },
-            { "Broken Vessel", "GG_Broken_Vessel", "Boss Holder" },
-            { "Crystal Guardian", "GG_Crystal_Guardian", "Boss Holder" },
-            { "False Knight", "GG_False_Knight", "Boss Holder" },
-            { "Gruz Mother", "GG_Gruz_Mother", "Boss Holder" },
-            { "Hive Knight", "GG_Hive_Knight", "Boss Holder" },
-            { "Hornet Sentinel", "GG_Hornet_2", "Boss Holder" },
-            { "Mantis Lords", "GG_Mantis_Lords", "Boss Holder" },
-            { "Nosk", "GG_Nosk", "Boss Holder" },
-            { "Traitor Lord", "GG_Traitor_Lord", "Boss Holder" },
-            { "Watcher Knights", "GG_Watcher_Knights", "Boss Holder" },
-            { "Brooding Mawlek", "GG_Brooding_Mawlek", "Boss Holder" },
-            { "The Collector", "GG_Collector", "Boss Holder" },
-            { "Dung Defender", "GG_Dung_Defender", "Boss Holder" },
-            { "Soul Master", "GG_Soul_Master", "Boss Holder" },
-            { "Soul Warrior", "GG_Mage_Knight", "Boss Holder" }
+            { "Nailmaster Mato & Oro", "FixBrother" },
+            { "Broken Vessel", "FixNormalBrokenVessel" },
+            { "Crystal Guardian", "FixCrystalGuardian" },
+            { "False Knight", "FixFk" },
+            { "Gruz Mother", "FixGruzMother" },
+            { "Hive Knight", "FixHiveKnight" },
+            { "Hornet Sentinel", "FixHornetSentinel" },
+            { "Mantis Lords", "FixMantisLord" },
+            { "Nosk", "FixNosk" },
+            { "Traitor Lord", "FixTraitorLord" },
+            { "Watcher Knights", "FixWatcherKnight" },
+            { "Brooding Mawlek", "FixBroodingMawlek" },
+            { "The Collector", "" },
+            { "Dung Defender", "FixDungDefender" },
+            { "Soul Master", "" },
+            { "Soul Warrior", "FixSoulWarrior" }
         };
 
-        internal static readonly Dictionary<string, GameObject> BossPrefabs =
-            new Dictionary<string, GameObject>();
+        // Columns: menu label, scene name, exact object path, small preload adjustment.
+        // These paths are taken from Architect's vanilla object definitions and scene data.
+        internal static readonly string[,] BossPrefabRequests = new string[,]
+        {
+            { "Nailmaster Mato & Oro", "GG_Nailmasters", "Brothers/Oro", "" },
+            { "Nailmaster Mato & Oro", "GG_Nailmasters", "Brothers/Mato", "Mato" },
+            { "Broken Vessel", "GG_Broken_Vessel", "Infected Knight", "" },
+            { "Crystal Guardian", "GG_Crystal_Guardian", "Mega Zombie Beam Miner (1)", "" },
+            { "False Knight", "GG_False_Knight", "Battle Scene/False Knight New", "FalseKnight" },
+            { "Gruz Mother", "Crossroads_04", "_Enemies/Giant Fly", "" },
+            { "Hive Knight", "GG_Hive_Knight", "Battle Scene/Hive Knight", "" },
+            { "Hornet Sentinel", "GG_Hornet_2", "Boss Holder/Hornet Boss 2", "HornetSentinel" },
+            { "Mantis Lords", "GG_Mantis_Lords", "Mantis Battle/Battle Main/Mantis Lord", "" },
+            { "Mantis Lords", "GG_Mantis_Lords", "Mantis Battle/Battle Sub/Mantis Lord S1", "" },
+            { "Mantis Lords", "GG_Mantis_Lords", "Mantis Battle/Battle Sub/Mantis Lord S2", "" },
+            { "Nosk", "GG_Nosk", "Mimic Spider", "Nosk" },
+            { "Traitor Lord", "Fungus3_23_boss", "Battle Scene/Wave 3/Mantis Traitor Lord", "VisibleMesh" },
+            { "Watcher Knights", "GG_Watcher_Knights", "Battle Control/Black Knight 1", "" },
+            { "Brooding Mawlek", "GG_Brooding_Mawlek", "Battle Scene/Mawlek Body", "" },
+            { "The Collector", "GG_Collector", "Battle Scene/Jar Collector", "" },
+            { "Dung Defender", "GG_Dung_Defender", "Dung Defender", "VisibleMesh" },
+            { "Soul Master", "GG_Soul_Master", "Mage Lord", "" },
+            { "Soul Warrior", "GG_Mage_Knight", "Mage Knight", "" }
+        };
+
+        internal static readonly Dictionary<string, List<GameObject>> BossPrefabs =
+            new Dictionary<string, List<GameObject>>();
+
+        internal static int GetRequiredPrefabCount(string bossName)
+        {
+            int count = 0;
+            for (int i = 0; i < BossPrefabRequests.GetLength(0); i++)
+                if (BossPrefabRequests[i, 0] == bossName)
+                    count++;
+            return count;
+        }
+
+        internal static int GetLoadedPrefabCount(string bossName)
+        {
+            List<GameObject> prefabs;
+            if (!BossPrefabs.TryGetValue(bossName, out prefabs) || prefabs == null)
+                return 0;
+
+            int count = 0;
+            for (int i = 0; i < prefabs.Count; i++)
+                if (prefabs[i] != null)
+                    count++;
+            return count;
+        }
+
+        internal static int GetFullyLoadedBossCount()
+        {
+            int loaded = 0;
+            for (int i = 0; i < BossDefinitions.GetLength(0); i++)
+            {
+                string name = BossDefinitions[i, 0];
+                int required = GetRequiredPrefabCount(name);
+                if (required > 0 && GetLoadedPrefabCount(name) == required)
+                    loaded++;
+            }
+            return loaded;
+        }
 
         public override string GetVersion()
         {
@@ -44,8 +106,8 @@ namespace EnemyFighting
         public override List<(string, string)> GetPreloadNames()
         {
             List<(string, string)> preloads = new List<(string, string)>();
-            for (int i = 0; i < BossDefinitions.GetLength(0); i++)
-                preloads.Add((BossDefinitions[i, 1], BossDefinitions[i, 2]));
+            for (int i = 0; i < BossPrefabRequests.GetLength(0); i++)
+                preloads.Add((BossPrefabRequests[i, 1], BossPrefabRequests[i, 2]));
 
             return preloads;
         }
@@ -54,11 +116,12 @@ namespace EnemyFighting
         {
             BossPrefabs.Clear();
 
-            for (int i = 0; i < BossDefinitions.GetLength(0); i++)
+            for (int i = 0; i < BossPrefabRequests.GetLength(0); i++)
             {
-                string bossName = BossDefinitions[i, 0];
-                string sceneName = BossDefinitions[i, 1];
-                string objectPath = BossDefinitions[i, 2];
+                string bossName = BossPrefabRequests[i, 0];
+                string sceneName = BossPrefabRequests[i, 1];
+                string objectPath = BossPrefabRequests[i, 2];
+                string preloadAction = BossPrefabRequests[i, 3];
 
                 Dictionary<string, GameObject> sceneObjects;
                 GameObject prefab;
@@ -69,18 +132,115 @@ namespace EnemyFighting
                     && prefab != null)
                 {
                     UnityEngine.Object.DontDestroyOnLoad(prefab);
-                    BossPrefabs[bossName] = prefab;
+                    ApplyPreloadAction(prefab, preloadAction);
+
+                    List<GameObject> group;
+                    if (!BossPrefabs.TryGetValue(bossName, out group) || group == null)
+                    {
+                        group = new List<GameObject>();
+                        BossPrefabs[bossName] = group;
+                    }
+
+                    if (!group.Contains(prefab))
+                        group.Add(prefab);
                 }
                 else
                 {
                     Log("Boss spawner preload missing: " + bossName
-                        + " (" + sceneName + " / " + objectPath + ")");
+                        + " [" + sceneName + " / " + objectPath + "]");
                 }
             }
 
-            Log("Boss spawner loaded " + BossPrefabs.Count + "/"
-                + BossDefinitions.GetLength(0) + " prefabs.");
+            int loadedPrefabCount = 0;
+            foreach (List<GameObject> group in BossPrefabs.Values)
+                if (group != null)
+                    loadedPrefabCount += group.Count;
+
+            Log("Boss spawner loaded " + GetFullyLoadedBossCount() + "/"
+                + BossDefinitions.GetLength(0) + " contestants; "
+                + loadedPrefabCount + "/" + BossPrefabRequests.GetLength(0)
+                + " prefab requests.");
             InitializeOverlay();
+        }
+
+        private static void ApplyPreloadAction(GameObject prefab, string action)
+        {
+            if (prefab == null || String.IsNullOrEmpty(action))
+                return;
+
+            if (action == "VisibleMesh" || action == "FalseKnight"
+                || action == "HornetSentinel" || action == "Nosk")
+            {
+                MeshRenderer renderer = prefab.GetComponent<MeshRenderer>();
+                if (renderer != null)
+                    renderer.enabled = true;
+            }
+
+            if (action == "FalseKnight")
+            {
+                tk2dSpriteAnimator animator = prefab.GetComponent<tk2dSpriteAnimator>();
+                if (animator != null)
+                    animator.defaultClipId = 0;
+            }
+            else if (action == "Mato")
+            {
+                tk2dSpriteAnimator animator = prefab.GetComponent<tk2dSpriteAnimator>();
+                if (animator != null)
+                    animator.defaultClipId = 43;
+            }
+            else if (action == "Nosk" && prefab.transform.childCount > 1)
+            {
+                prefab.transform.GetChild(1).gameObject.SetActive(false);
+            }
+        }
+
+        internal static bool ApplyArchitectFixer(string fixerName, GameObject target, out string error)
+        {
+            error = null;
+            if (String.IsNullOrEmpty(fixerName))
+                return true;
+
+            try
+            {
+                Type fixerType = null;
+                Assembly[] assemblies = AppDomain.CurrentDomain.GetAssemblies();
+                for (int i = 0; i < assemblies.Length; i++)
+                {
+                    fixerType = assemblies[i].GetType(
+                        "Architect.Behaviour.Fixers.EnemyFixers", false);
+                    if (fixerType != null)
+                        break;
+                }
+
+                if (fixerType == null)
+                {
+                    error = "Architect's EnemyFixers class was not found. Make sure Architect is enabled.";
+                    return false;
+                }
+
+                MethodInfo fixer = fixerType.GetMethod(
+                    fixerName,
+                    BindingFlags.Public | BindingFlags.Static,
+                    null,
+                    new Type[] { typeof(GameObject) },
+                    null);
+
+                if (fixer == null)
+                {
+                    error = "Architect fixer '" + fixerName + "' was not found.";
+                    return false;
+                }
+
+                fixer.Invoke(null, new object[] { target });
+                return true;
+            }
+            catch (Exception ex)
+            {
+                Exception cause = ex is TargetInvocationException && ex.InnerException != null
+                    ? ex.InnerException : ex;
+                error = cause.GetType().Name + ": " + cause.Message;
+                return false;
+            }
         }
 
         public override void Initialize()
@@ -2452,9 +2612,11 @@ namespace EnemyFighting
                 for (int i = 0; i < bossCount; i++)
                 {
                     string bossName = EnemyFightingMod.BossDefinitions[i, 0];
-                    bool loaded = EnemyFightingMod.BossPrefabs.ContainsKey(bossName);
+                    int required = EnemyFightingMod.GetRequiredPrefabCount(bossName);
+                    int loaded = EnemyFightingMod.GetLoadedPrefabCount(bossName);
+                    bool ready = required > 0 && loaded == required;
                     string label = (i == selectedBossIndex ? "Selected: " : "")
-                        + bossName + (loaded ? "" : " [not loaded]");
+                        + bossName + (ready ? "" : " [" + loaded + "/" + required + " loaded]");
 
                     if (GUILayout.Button(label))
                     {
@@ -2471,8 +2633,15 @@ namespace EnemyFighting
                 ClearAllSpawnedBosses();
             GUILayout.EndHorizontal();
 
-            GUILayout.Label("Loaded prefabs: " + EnemyFightingMod.BossPrefabs.Count
-                + "/" + bossCount + "    Spawned: " + CountSpawnedBosses());
+            int totalLoaded = 0;
+            foreach (List<GameObject> group in EnemyFightingMod.BossPrefabs.Values)
+                if (group != null)
+                    totalLoaded += group.Count;
+
+            GUILayout.Label("Ready: " + EnemyFightingMod.GetFullyLoadedBossCount()
+                + "/" + bossCount + " contestants    Prefabs: " + totalLoaded
+                + "/" + EnemyFightingMod.BossPrefabRequests.GetLength(0)
+                + "    Spawned: " + CountSpawnedBosses());
             GUILayout.Label(bossSpawnStatus);
         }
 
@@ -2506,36 +2675,72 @@ namespace EnemyFighting
             }
 
             string bossName = EnemyFightingMod.BossDefinitions[selectedBossIndex, 0];
-            GameObject prefab;
-            if (!EnemyFightingMod.BossPrefabs.TryGetValue(bossName, out prefab)
-                || prefab == null)
+            string fixerName = EnemyFightingMod.BossDefinitions[selectedBossIndex, 1];
+
+            List<GameObject> prefabs;
+            if (!EnemyFightingMod.BossPrefabs.TryGetValue(bossName, out prefabs)
+                || prefabs == null
+                || prefabs.Count != EnemyFightingMod.GetRequiredPrefabCount(bossName))
             {
-                bossSpawnStatus = bossName + " was not preloaded. Check the mod log.";
+                bossSpawnStatus = bossName + " is missing one or more prefabs. Check ModLog.txt.";
                 return;
             }
 
             HeroController hero = HeroController.instance;
             Vector3 origin = hero != null ? hero.transform.position : Vector3.zero;
-            int slot = CountSpawnedBosses();
-            float side = slot % 2 == 0 ? 1f : -1f;
-            float distance = 2.5f + (slot / 2) * 1.75f;
-            Vector3 spawnPosition = origin + new Vector3(side * distance, 0.15f, 0f);
+            float spacing = 3.2f;
+            float firstOffset = -((prefabs.Count - 1) * spacing) / 2f;
+            List<GameObject> created = new List<GameObject>();
 
-            GameObject spawned = UnityEngine.Object.Instantiate(prefab);
-            if (spawned == null)
+            for (int i = 0; i < prefabs.Count; i++)
             {
-                bossSpawnStatus = "Unity failed to instantiate " + bossName + ".";
-                return;
+                GameObject prefab = prefabs[i];
+                if (prefab == null)
+                {
+                    for (int j = 0; j < created.Count; j++)
+                        if (created[j] != null)
+                            UnityEngine.Object.Destroy(created[j]);
+
+                    bossSpawnStatus = bossName + " has a missing prefab at group position " + (i + 1) + ".";
+                    return;
+                }
+
+                GameObject spawned = UnityEngine.Object.Instantiate(prefab);
+                if (spawned == null)
+                {
+                    for (int j = 0; j < created.Count; j++)
+                        if (created[j] != null)
+                            UnityEngine.Object.Destroy(created[j]);
+
+                    bossSpawnStatus = "Unity failed to instantiate " + bossName + ".";
+                    return;
+                }
+
+                spawned.name = bossName + (prefabs.Count > 1 ? " Member " + (i + 1) : "")
+                    + " [EnemyFighting Spawn]";
+                spawned.transform.position = origin
+                    + new Vector3(firstOffset + (i * spacing), 0.15f, 0f);
+                spawned.SetActive(true);
+
+                string fixerError;
+                if (!EnemyFightingMod.ApplyArchitectFixer(fixerName, spawned, out fixerError))
+                {
+                    UnityEngine.Object.Destroy(spawned);
+                    for (int j = 0; j < created.Count; j++)
+                        if (created[j] != null)
+                            UnityEngine.Object.Destroy(created[j]);
+
+                    bossSpawnStatus = "Could not prepare " + bossName + ": " + fixerError;
+                    return;
+                }
+
+                created.Add(spawned);
             }
 
-            spawned.name = bossName + " [EnemyFighting Spawn]";
-            spawned.transform.position = spawnPosition;
-            spawned.SetActive(true);
-            spawnedBossObjects.Add(spawned);
-
+            spawnedBossObjects.AddRange(created);
             RefreshEnemies();
-            bossSpawnStatus = "Spawned " + bossName
-                + ". Select it from the enemy list below.";
+            bossSpawnStatus = "Spawned " + created.Count + " object(s) for " + bossName
+                + ". Select them from the enemy list below.";
         }
 
         private bool IsFromSpawnedBoss(GameObject candidate)
