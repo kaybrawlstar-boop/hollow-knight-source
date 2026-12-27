@@ -4270,45 +4270,65 @@ namespace EnemyFighting
         private bool subscribed;
         private bool hasTeleportDestination;
         private Vector2 teleportDestination;
-        private GameObject lastCombatTarget;
         private Rigidbody2D soulMasterBody;
         private float clearanceRadius = 0.8f;
+        private bool clearanceInitialized;
 
         public void Initialize()
         {
-            PlayMakerFSM[] fsms = GetComponentsInChildren<PlayMakerFSM>(true);
-            foreach (PlayMakerFSM fsm in fsms)
+            TryAttachToFsm();
+        }
+
+        private void Update()
+        {
+            // Cloned PlayMaker FSMs may not be initialized until the inactive
+            // prefab clone is activated. Retry until the FSM can be subscribed.
+            if (!subscribed)
+                TryAttachToFsm();
+        }
+
+        private void TryAttachToFsm()
+        {
+            if (subscribed)
+                return;
+
+            if (mageLordFsm == null)
             {
-                if (fsm != null && string.Equals(fsm.FsmName, "Mage Lord",
-                    StringComparison.OrdinalIgnoreCase))
+                PlayMakerFSM[] fsms = GetComponentsInChildren<PlayMakerFSM>(true);
+                foreach (PlayMakerFSM fsm in fsms)
                 {
-                    mageLordFsm = fsm;
-                    break;
+                    if (fsm != null && string.Equals(fsm.FsmName, "Mage Lord",
+                        StringComparison.OrdinalIgnoreCase))
+                    {
+                        mageLordFsm = fsm;
+                        break;
+                    }
                 }
             }
 
             if (mageLordFsm == null || mageLordFsm.Fsm == null)
-            {
-                Modding.Logger.Log("[Enemy Fighting] Soul Master teleport controller could not find the Mage Lord FSM.");
                 return;
-            }
 
-            soulMasterBody = GetComponent<Rigidbody2D>();
-            if (soulMasterBody == null)
-                soulMasterBody = GetComponentInChildren<Rigidbody2D>(true);
-
-            Collider2D[] colliders = GetComponentsInChildren<Collider2D>(true);
-            float largestExtent = 0f;
-            foreach (Collider2D collider in colliders)
+            if (!clearanceInitialized)
             {
-                if (collider == null || collider.isTrigger)
-                    continue;
-                if (soulMasterBody != null && collider.attachedRigidbody != soulMasterBody)
-                    continue;
-                largestExtent = Mathf.Max(largestExtent,
-                    collider.bounds.extents.x, collider.bounds.extents.y);
+                soulMasterBody = GetComponent<Rigidbody2D>();
+                if (soulMasterBody == null)
+                    soulMasterBody = GetComponentInChildren<Rigidbody2D>(true);
+
+                Collider2D[] colliders = GetComponentsInChildren<Collider2D>(true);
+                float largestExtent = 0f;
+                foreach (Collider2D collider in colliders)
+                {
+                    if (collider == null || collider.isTrigger)
+                        continue;
+                    if (soulMasterBody != null && collider.attachedRigidbody != soulMasterBody)
+                        continue;
+                    largestExtent = Mathf.Max(largestExtent,
+                        collider.bounds.extents.x, collider.bounds.extents.y);
+                }
+                clearanceRadius = Mathf.Clamp(largestExtent * 0.7f, 0.65f, 1.15f);
+                clearanceInitialized = true;
             }
-            clearanceRadius = Mathf.Clamp(largestExtent * 0.7f, 0.65f, 1.15f);
 
             // Fsm.EnterState invokes StateChanged before state.OnEnter, so the
             // destination fields are replaced before SetVector3XYZ consumes them.
@@ -4379,7 +4399,6 @@ namespace EnemyFighting
             if (target == null)
                 return false;
 
-            lastCombatTarget = target;
             Vector2 targetPosition = target.transform.position;
             Vector2 currentPosition = transform.position;
             int startIndex = UnityEngine.Random.Range(0, TargetOffsets.Length);
@@ -4570,9 +4589,16 @@ namespace EnemyFighting
         {
             object fieldValue = GetActionField(action, fieldName);
             FsmFloat axis = fieldValue as FsmFloat;
-            if (axis == null || axis.IsNone || axis.UsesVariable)
+            if (axis == null || axis.IsNone)
                 return;
-            axis.Value = value;
+
+            // PlayMaker can resolve action fields to shared FSM variables. Update
+            // that linked variable when present, otherwise update the literal.
+            FsmFloat linkedVariable = axis.CastVariable as FsmFloat;
+            if (linkedVariable != null)
+                linkedVariable.Value = value;
+            else
+                axis.Value = value;
         }
     }
 
