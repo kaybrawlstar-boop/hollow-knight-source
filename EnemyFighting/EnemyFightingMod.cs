@@ -355,6 +355,7 @@ namespace EnemyFighting
         private HealthManager activeFalseKnightStaggerOwner;
         private FighterTargetBindingSet selectedFighterBindings;
         private readonly List<HealthManager> selectedOpponents = new List<HealthManager>();
+        private readonly HashSet<HealthManager> copySelectedEnemies = new HashSet<HealthManager>();
         private readonly List<FightOpponentTargetRecord> fightOpponentRecords = new List<FightOpponentTargetRecord>();
         private bool fightTestActive;
         private bool fightLayerCollisionOverridesActive;
@@ -1003,64 +1004,77 @@ namespace EnemyFighting
             }
         }
 
-        private void CopySelectedEnemyFsmData(bool[] selection)
+        private void CopySelectedEnemyFsmData()
         {
-            if (selectedTarget == null || !IsValidEnemy(selectedTarget))
+            List<HealthManager> selectedEnemiesToCopy = new List<HealthManager>();
+            foreach (HealthManager enemy in enemies)
             {
-                fightStatus = "Select an attacker before copying FSMs.";
+                if (IsValidEnemy(enemy) && copySelectedEnemies.Contains(enemy))
+                    selectedEnemiesToCopy.Add(enemy);
+            }
+
+            if (selectedEnemiesToCopy.Count == 0)
+            {
+                fightStatus = "Select one or more bosses using the left checkboxes before copying FSMs.";
                 return;
             }
 
             System.Text.StringBuilder output = new System.Text.StringBuilder();
             output.AppendLine("Enemy Fighting FSM dump");
-            output.AppendLine("Enemy: " + selectedTarget.gameObject.name);
-            output.AppendLine("Health: " + selectedTarget.hp);
+            output.AppendLine("Selected enemies: " + selectedEnemiesToCopy.Count);
             output.AppendLine();
 
-            PlayMakerFSM[] fsms = selectedTarget.GetComponentsInChildren<PlayMakerFSM>(true);
             int copiedCount = 0;
-            for (int f = 0; f < fsms.Length; f++)
+            foreach (HealthManager selectedEnemy in selectedEnemiesToCopy)
             {
-                if (selection == null || f >= selection.Length || !selection[f])
-                    continue;
-
-                copiedCount++;
-                PlayMakerFSM fsm = fsms[f];
-                object fsmData = ReadMember(fsm, "Fsm", "fsm");
-                output.AppendLine("FSM " + (f + 1) + "/" + fsms.Length + ": " + fsm.FsmName
-                    + " | Object: " + fsm.gameObject.name);
-                if (fsmData == null)
-                {
-                    output.AppendLine("  <FSM data unavailable>");
-                    output.AppendLine();
-                    continue;
-                }
-
-                output.AppendLine("  Current state: " + GetCurrentState(fsmData));
-                List<object> states = ToObjectList(ReadMember(fsmData, "States", "FsmStates", "states"));
-                foreach (object state in states)
-                {
-                    output.AppendLine("  State: " + ReadName(state));
-                    List<object> actions = ToObjectList(ReadMember(state, "Actions", "actions"));
-                    if (actions.Count == 0)
-                        output.AppendLine("    (no actions)");
-                    foreach (object action in actions)
-                        AppendActionDetails(output, action);
-                }
+                output.AppendLine("Enemy: " + selectedEnemy.gameObject.name);
+                output.AppendLine("Health: " + selectedEnemy.hp);
                 output.AppendLine();
+
+                PlayMakerFSM[] fsms = selectedEnemy.GetComponentsInChildren<PlayMakerFSM>(true);
+                for (int f = 0; f < fsms.Length; f++)
+                {
+                    PlayMakerFSM fsm = fsms[f];
+                    if (fsm == null)
+                        continue;
+
+                    copiedCount++;
+                    object fsmData = ReadMember(fsm, "Fsm", "fsm");
+                    output.AppendLine("FSM " + (f + 1) + "/" + fsms.Length + ": " + fsm.FsmName
+                        + " | Object: " + fsm.gameObject.name);
+                    if (fsmData == null)
+                    {
+                        output.AppendLine("  <FSM data unavailable>");
+                        output.AppendLine();
+                        continue;
+                    }
+
+                    output.AppendLine("  Current state: " + GetCurrentState(fsmData));
+                    List<object> states = ToObjectList(ReadMember(fsmData, "States", "FsmStates", "states"));
+                    foreach (object state in states)
+                    {
+                        output.AppendLine("  State: " + ReadName(state));
+                        List<object> actions = ToObjectList(ReadMember(state, "Actions", "actions"));
+                        if (actions.Count == 0)
+                            output.AppendLine("    (no actions)");
+                        foreach (object action in actions)
+                            AppendActionDetails(output, action);
+                    }
+                    output.AppendLine();
+                }
             }
 
             if (copiedCount == 0)
             {
-                fightStatus = "No FSMs were available to copy.";
+                fightStatus = "The selected bosses did not contain any readable FSMs.";
                 return;
             }
 
-            // Do not truncate the dump: a single FSM can exceed 60,000
-            // characters, which would silently remove every later selected FSM.
+            // Do not truncate the dump: a single FSM can exceed 60,000 characters.
             string dump = output.ToString();
             GUIUtility.systemCopyBuffer = dump;
-            fightStatus = "Copied " + copiedCount + " FSM(s) to clipboard.";
+            fightStatus = "Copied " + copiedCount + " FSM(s) from "
+                + selectedEnemiesToCopy.Count + " selected boss(es) to clipboard.";
         }
 
         private static BossTargetAdapter GetBossTargetAdapter(HealthManager enemy)
@@ -3121,6 +3135,14 @@ namespace EnemyFighting
 
                 GUILayout.BeginHorizontal();
 
+                bool wasCopySelected = copySelectedEnemies.Contains(enemy);
+                bool isCopySelected = GUILayout.Toggle(wasCopySelected, "",
+                    GUILayout.Width(18f));
+                if (isCopySelected && !wasCopySelected)
+                    copySelectedEnemies.Add(enemy);
+                else if (!isCopySelected && wasCopySelected)
+                    copySelectedEnemies.Remove(enemy);
+
                 bool isAttacker = enemy == selectedTarget;
                 if (!fightTestActive)
                 {
@@ -3174,20 +3196,7 @@ namespace EnemyFighting
             GUILayout.Label("Copy");
             GUILayout.BeginHorizontal();
             if (GUILayout.Button("Copy FSMs"))
-            {
-                if (selectedTarget != null && IsValidEnemy(selectedTarget))
-                {
-                    PlayMakerFSM[] fsms = selectedTarget.GetComponentsInChildren<PlayMakerFSM>(true);
-                    bool[] selection = new bool[fsms.Length];
-                    for (int i = 0; i < selection.Length; i++)
-                        selection[i] = true;
-                    CopySelectedEnemyFsmData(selection);
-                }
-                else
-                {
-                    fightStatus = "Select an attacker before copying FSMs.";
-                }
-            }
+                CopySelectedEnemyFsmData();
 
             if (GUILayout.Button("Copy Combat Log"))
             {
