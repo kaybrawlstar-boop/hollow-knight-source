@@ -384,6 +384,7 @@ namespace EnemyFighting
         private bool showBossDropdown;
         private int selectedBossIndex;
         private string bossSpawnStatus = "Select a boss to spawn.";
+        private string bossRoomStatus = "Choose a boss room to teleport to.";
         private Vector2 mainScrollPosition;
         private Rect uiWindowRect = new Rect(12f, 12f, 460f, 700f);
         private bool visible = true;
@@ -2693,7 +2694,109 @@ namespace EnemyFighting
             }
         }
 
-                private void DrawBossSpawnerControls()
+                private static readonly string[,] BossRoomDestinations = new string[,]
+        {
+            { "Nailmaster Mato & Oro", "GG_Nailmasters" },
+            { "Broken Vessel", "GG_Broken_Vessel" },
+            { "Crystal Guardian", "GG_Crystal_Guardian" },
+            { "False Knight", "GG_False_Knight" },
+            { "Gruz Mother", "Crossroads_04" },
+            { "Hive Knight", "GG_Hive_Knight" },
+            { "Hornet Sentinel", "GG_Hornet_2" },
+            { "Mantis Lords", "GG_Mantis_Lords" },
+            { "Nosk", "GG_Nosk" },
+            { "Traitor Lord", "Fungus3_23_boss" },
+            { "Watcher Knights", "GG_Watcher_Knights" },
+            { "Brooding Mawlek", "GG_Brooding_Mawlek" },
+            { "The Collector", "GG_Collector" },
+            { "Dung Defender", "GG_Dung_Defender" },
+            { "Soul Master", "GG_Soul_Master" },
+            { "Soul Warrior", "GG_Mage_Knight" }
+        };
+
+        private void DrawBossRoomControls()
+        {
+            GUILayout.BeginVertical("box");
+            GUILayout.Label("Boss Rooms — click a room to teleport");
+
+            int roomCount = BossRoomDestinations.GetLength(0);
+            for (int i = 0; i < roomCount; i += 2)
+            {
+                GUILayout.BeginHorizontal();
+
+                if (GUILayout.Button(BossRoomDestinations[i, 0], GUILayout.ExpandWidth(true)))
+                    TeleportToBossRoom(i);
+
+                if (i + 1 < roomCount)
+                {
+                    if (GUILayout.Button(BossRoomDestinations[i + 1, 0], GUILayout.ExpandWidth(true)))
+                        TeleportToBossRoom(i + 1);
+                }
+
+                GUILayout.EndHorizontal();
+            }
+
+            GUILayout.Label(bossRoomStatus);
+            GUILayout.EndVertical();
+        }
+
+        private void TeleportToBossRoom(int index)
+        {
+            if (index < 0 || index >= BossRoomDestinations.GetLength(0))
+                return;
+
+            GameManager gameManager = GameManager.UnsafeInstance;
+            if (gameManager == null)
+                gameManager = GameManager.instance;
+
+            if (gameManager == null)
+            {
+                bossRoomStatus = "Teleport failed: GameManager was not found.";
+                return;
+            }
+
+            if (gameManager.IsInSceneTransition || gameManager.IsLoadingSceneTransition)
+            {
+                bossRoomStatus = "A scene transition is already in progress.";
+                return;
+            }
+
+            string roomName = BossRoomDestinations[index, 0];
+            string sceneName = BossRoomDestinations[index, 1];
+            string activeSceneName = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name;
+
+            if (string.Equals(activeSceneName, sceneName, StringComparison.OrdinalIgnoreCase))
+            {
+                bossRoomStatus = "Already in " + roomName + ".";
+                return;
+            }
+
+            try
+            {
+                gameManager.BeginSceneTransition(new GameManager.SceneLoadInfo
+                {
+                    SceneName = sceneName,
+                    EntryGateName = "left1",
+                    EntryDelay = 0f,
+                    Visualization = GameManager.SceneLoadVisualizations.Default,
+                    PreventCameraFadeOut = false,
+                    WaitForSceneTransitionCameraFade = false,
+                    AlwaysUnloadUnusedAssets = false
+                });
+
+                bossRoomStatus = "Teleporting to " + roomName + " (" + sceneName + ")...";
+                Modding.Logger.Log("[EnemyFighting] Teleporting to boss room: "
+                    + roomName + " / " + sceneName + ".");
+            }
+            catch (Exception ex)
+            {
+                bossRoomStatus = "Teleport failed: " + ex.GetType().Name + ": " + ex.Message;
+                Modding.Logger.Log("[EnemyFighting] Boss room teleport failed: "
+                    + ex.GetType().Name + ": " + ex.Message);
+            }
+        }
+
+        private void DrawBossSpawnerControls()
         {
             int bossCount = EnemyFightingMod.BossDefinitions.GetLength(0);
             string selectedName = selectedBossIndex >= 0 && selectedBossIndex < bossCount
@@ -3244,6 +3347,8 @@ namespace EnemyFighting
             mainScrollPosition = GUILayout.BeginScrollView(mainScrollPosition, false, true,
                 GUILayout.Width(uiWindowRect.width - 12f), GUILayout.Height(uiWindowRect.height - 42f));
 
+            DrawBossRoomControls();
+            GUILayout.Space(8f);
             DrawBossSpawnerControls();
             GUILayout.Space(8f);
             GUILayout.Label("Enemies — choose one attacker and tick opponents.");
