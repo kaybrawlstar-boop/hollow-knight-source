@@ -24,7 +24,7 @@ namespace EnemyFighting
             { "Gruz Mother", "FixGruzMother" },
             { "Hive Knight", "FixHiveKnight" },
             { "Hornet Sentinel", "FixHornetSentinel" },
-            { "Mantis Lords", "FixMantisLord" },
+            { "Mantis Lords", "" },
             { "Nosk", "FixNosk" },
             { "Traitor Lord", "FixTraitorLord" },
             { "Watcher Knights", "FixWatcherKnight" },
@@ -47,16 +47,14 @@ namespace EnemyFighting
             { "Gruz Mother", "Crossroads_04", "_Enemies/Giant Fly", "" },
             { "Hive Knight", "GG_Hive_Knight", "Battle Scene/Hive Knight", "" },
             { "Hornet Sentinel", "GG_Hornet_2", "Boss Holder/Hornet Boss 2", "HornetSentinel" },
-            { "Mantis Lords", "GG_Mantis_Lords", "Mantis Battle/Battle Main/Mantis Lord", "" },
-            { "Mantis Lords", "GG_Mantis_Lords", "Mantis Battle/Battle Sub/Mantis Lord S1", "" },
-            { "Mantis Lords", "GG_Mantis_Lords", "Mantis Battle/Battle Sub/Mantis Lord S2", "" },
+            { "Mantis Lords", "GG_Mantis_Lords", "Mantis Battle", "" },
             { "Nosk", "GG_Nosk", "Mimic Spider", "Nosk" },
             { "Traitor Lord", "Fungus3_23_boss", "Battle Scene/Wave 3/Mantis Traitor Lord", "VisibleMesh" },
             { "Watcher Knights", "GG_Watcher_Knights", "Battle Control/Black Knight 1", "" },
             { "Brooding Mawlek", "GG_Brooding_Mawlek", "Battle Scene/Mawlek Body", "" },
             { "The Collector", "GG_Collector", "Battle Scene/Jar Collector", "" },
             { "Dung Defender", "GG_Dung_Defender", "Dung Defender", "VisibleMesh" },
-            { "Soul Master", "GG_Soul_Master", "Mage Lord", "" },
+            { "Soul Master", "GG_Soul_Master", "Mage Lord", "SoulMaster" },
             { "Soul Warrior", "GG_Mage_Knight", "Mage Knight", "" }
         };
 
@@ -190,6 +188,45 @@ namespace EnemyFighting
             else if (action == "Nosk" && prefab.transform.childCount > 1)
             {
                 prefab.transform.GetChild(1).gameObject.SetActive(false);
+            }
+            else if (action == "SoulMaster")
+            {
+                DisableSoulMasterCameraTriggers(prefab);
+            }
+        }
+
+        private static void DisableSoulMasterCameraTriggers(GameObject prefab)
+        {
+            if (prefab == null)
+                return;
+
+            // The Soul Master intro detaches and activates its CameraLockArea B.
+            // In a standalone tournament arena that lock is positioned for the
+            // original boss-room intro and can pull the camera far above the fight.
+            Component[] components = prefab.GetComponentsInChildren<Component>(true);
+            foreach (Component component in components)
+            {
+                if (component == null
+                    || !string.Equals(component.GetType().Name, "CameraLockArea", StringComparison.Ordinal))
+                    continue;
+
+                Behaviour cameraLock = component as Behaviour;
+                if (cameraLock != null)
+                    cameraLock.enabled = false;
+
+                Collider2D[] lockColliders = component.GetComponents<Collider2D>();
+                foreach (Collider2D collider in lockColliders)
+                    if (collider != null)
+                        collider.enabled = false;
+            }
+
+            Transform startRange = prefab.transform.Find("Start Range");
+            if (startRange != null)
+            {
+                Collider2D[] rangeColliders = startRange.GetComponents<Collider2D>();
+                foreach (Collider2D collider in rangeColliders)
+                    if (collider != null)
+                        collider.enabled = false;
             }
         }
 
@@ -1073,6 +1110,15 @@ namespace EnemyFighting
             if (name.Contains("paintmaster sheo"))
                 return new BossTargetAdapter("Paintmaster Sheo", new string[] { "nailmaster_sheo" },
                     new TargetActionRule[] { new TargetActionRule("GetHero", "storeResult"), new TargetActionRule("FaceObject", "objectB"), new TargetActionRule("GetXDistance", "target"), new TargetActionRule("CheckTargetDirection", "target") });
+            if (name.Contains("the collector") || name.Contains("jar collector"))
+                return new BossTargetAdapter("The Collector", new string[] { "Control" },
+                    new TargetActionRule[] { new TargetActionRule("FaceObject", "objectB") });
+            if (name.Contains("dung defender"))
+                return new BossTargetAdapter("Dung Defender", new string[] { "Dung Defender" },
+                    new TargetActionRule[] { new TargetActionRule("FaceObject", "objectB") });
+            if (name.Contains("soul master") || name.Contains("mage lord"))
+                return new BossTargetAdapter("Soul Master", new string[] { "Mage Lord" },
+                    new TargetActionRule[] { new TargetActionRule("FaceObject", "objectB") });
             if (name.Contains("soul warrior"))
                 return new BossTargetAdapter("Soul Warrior", new string[] { "Mage Knight" },
                     new TargetActionRule[] { new TargetActionRule("SetGameObject", "variable"), new TargetActionRule("FaceObject", "objectB"), new TargetActionRule("DistanceWalk", "target"), new TargetActionRule("CheckTargetDirection", "target") });
@@ -2762,7 +2808,11 @@ namespace EnemyFighting
                     + " [EnemyFighting Spawn]";
 
                 string fixerError;
-                if (!EnemyFightingMod.ApplyArchitectFixer(fixerName, spawned, out fixerError))
+                bool prepared = EnemyFightingMod.ApplyArchitectFixer(fixerName, spawned, out fixerError);
+                if (prepared && bossName == "Mantis Lords")
+                    prepared = ApplyMantisLordGroupFixers(spawned, out fixerError);
+
+                if (!prepared)
                 {
                     UnityEngine.Object.Destroy(spawned);
                     for (int j = 0; j < created.Count; j++)
@@ -2776,8 +2826,8 @@ namespace EnemyFighting
                 spawned.SetActive(true);
                 created.Add(spawned);
 
-                if (bossName == "The Collector" || bossName == "Soul Master"
-                    || bossName == "Mantis Lords")
+                if (bossName == "The Collector" || bossName == "Dung Defender"
+                    || bossName == "Soul Master" || bossName == "Mantis Lords")
                     StartCoroutine(SendSpecialBossWakeEvent(bossName, spawned));
             }
 
@@ -2787,10 +2837,67 @@ namespace EnemyFighting
                 + ". Select them from the enemy list below.";
         }
 
+        private bool ApplyMantisLordGroupFixers(GameObject spawned, out string error)
+        {
+            error = null;
+            if (spawned == null)
+            {
+                error = "Mantis Battle container is missing.";
+                return false;
+            }
+
+            string[] lordPaths = new string[]
+            {
+                "Battle Main/Mantis Lord",
+                "Battle Sub/Mantis Lord S1",
+                "Battle Sub/Mantis Lord S2"
+            };
+
+            foreach (string lordPath in lordPaths)
+            {
+                Transform lord = spawned.transform.Find(lordPath);
+                if (lord == null)
+                {
+                    error = "Mantis Battle is missing '" + lordPath + "'.";
+                    return false;
+                }
+
+                if (!EnemyFightingMod.ApplyArchitectFixer("FixMantisLord", lord.gameObject, out error))
+                    return false;
+            }
+
+            return true;
+        }
+
         private IEnumerator SendSpecialBossWakeEvent(string bossName, GameObject spawned)
         {
-            // Let the cloned PlayMaker FSM finish its initial Pause -> Init -> Sleep
-            // sequence before sending the same event used by the original boss scene.
+            if (spawned == null)
+                yield break;
+
+            if (bossName == "Soul Master")
+            {
+                // Wait until the normal initialization has populated its FSM variables,
+                // then skip the original arena intro (which activates a room camera lock).
+                PlayMakerFSM soulMaster = spawned.LocateMyFSM("Mage Lord");
+                if (soulMaster == null)
+                {
+                    bossSpawnStatus = "Soul Master spawned, but its Mage Lord FSM was not found.";
+                    yield break;
+                }
+
+                for (int i = 0; i < 30 && soulMaster.ActiveStateName != "Sleep"; i++)
+                    yield return null;
+
+                if (spawned == null)
+                    yield break;
+
+                soulMaster.SetState("Idle");
+                bossSpawnStatus = "Spawned Soul Master without the original camera-lock intro.";
+                yield break;
+            }
+
+            // Let the cloned PlayMaker FSMs finish their initial Pause -> Init -> Sleep
+            // sequence before sending the scene's regular wake event.
             yield return null;
             yield return null;
             yield return null;
@@ -2798,28 +2905,66 @@ namespace EnemyFighting
             if (spawned == null)
                 yield break;
 
-            string fsmName;
-            string eventName;
+            if (bossName == "Mantis Lords")
+            {
+                Transform mainGroup = spawned.transform.Find("Battle Main");
+                Transform subGroup = spawned.transform.Find("Battle Sub");
+                if (mainGroup == null || subGroup == null)
+                {
+                    bossSpawnStatus = "Mantis Battle spawned, but its main/sub groups were not found.";
+                    yield break;
+                }
 
+                PlayMakerFSM mainStart = mainGroup.gameObject.LocateMyFSM("Start");
+                PlayMakerFSM subStart = subGroup.gameObject.LocateMyFSM("Start");
+                if (mainStart == null || subStart == null)
+                {
+                    bossSpawnStatus = "Mantis Battle spawned, but a group startup controller was not found.";
+                    yield break;
+                }
+
+                // Match the original Godhome scene: start both controllers so they
+                // activate their children, then wake each individual Lord FSM.
+                mainStart.SendEvent("MLORD START MAIN");
+                subStart.SendEvent("MLORD START SUB");
+                yield return null;
+
+                string[] lordPaths = new string[]
+                {
+                    "Battle Main/Mantis Lord",
+                    "Battle Sub/Mantis Lord S1",
+                    "Battle Sub/Mantis Lord S2"
+                };
+                foreach (string lordPath in lordPaths)
+                {
+                    Transform lord = spawned.transform.Find(lordPath);
+                    if (lord == null)
+                        continue;
+
+                    PlayMakerFSM lordFsm = lord.gameObject.LocateMyFSM("Mantis Lord");
+                    if (lordFsm != null)
+                        lordFsm.SendEvent("MLORD START MAIN");
+                }
+
+                bossSpawnStatus = "Spawned the complete Mantis Lords group (3 fighters).";
+                yield break;
+            }
+
+            string fsmName = null;
+            string eventName = null;
             if (bossName == "The Collector")
             {
                 fsmName = "Control";
                 eventName = "WAKE";
             }
-            else if (bossName == "Soul Master")
+            else if (bossName == "Dung Defender")
             {
-                fsmName = "Mage Lord";
-                eventName = "WAKE";
+                fsmName = "Dung Defender";
+                eventName = "DUNG START";
             }
-            else if (bossName == "Mantis Lords")
-            {
-                fsmName = "Mantis Lord";
-                eventName = "MLORD START MAIN";
-            }
-            else
-            {
+
+            if (fsmName == null)
                 yield break;
-            }
 
             PlayMakerFSM fsm = spawned.LocateMyFSM(fsmName);
             if (fsm == null)
