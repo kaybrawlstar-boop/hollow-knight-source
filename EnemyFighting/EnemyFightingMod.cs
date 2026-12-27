@@ -2907,24 +2907,45 @@ namespace EnemyFighting
 
             if (bossName == "Mantis Lords")
             {
-                Transform mainLord = spawned.transform.Find("Battle Main/Mantis Lord");
-                Transform subController = spawned.transform.Find("Battle Sub");
-                if (mainLord == null || subController == null)
+                Transform mainGroup = spawned.transform.Find("Battle Main");
+                Transform subGroup = spawned.transform.Find("Battle Sub");
+                if (mainGroup == null || subGroup == null)
                 {
-                    bossSpawnStatus = "Mantis Battle spawned, but its main/sub controllers were not found.";
+                    bossSpawnStatus = "Mantis Battle spawned, but its main/sub groups were not found.";
                     yield break;
                 }
 
-                PlayMakerFSM mainFsm = mainLord.gameObject.LocateMyFSM("Mantis Lord");
-                PlayMakerFSM subFsm = subController.gameObject.LocateMyFSM("Start");
-                if (mainFsm == null || subFsm == null)
+                PlayMakerFSM mainStart = mainGroup.gameObject.LocateMyFSM("Start");
+                PlayMakerFSM subStart = subGroup.gameObject.LocateMyFSM("Start");
+                if (mainStart == null || subStart == null)
                 {
-                    bossSpawnStatus = "Mantis Battle spawned, but a Lord startup FSM was not found.";
+                    bossSpawnStatus = "Mantis Battle spawned, but a group startup controller was not found.";
                     yield break;
                 }
 
-                mainFsm.SendEvent("MLORD START MAIN");
-                subFsm.SendEvent("MLORD START SUB");
+                // Match the original Godhome scene: start both controllers so they
+                // activate their children, then wake each individual Lord FSM.
+                mainStart.SendEvent("MLORD START MAIN");
+                subStart.SendEvent("MLORD START SUB");
+                yield return null;
+
+                string[] lordPaths = new string[]
+                {
+                    "Battle Main/Mantis Lord",
+                    "Battle Sub/Mantis Lord S1",
+                    "Battle Sub/Mantis Lord S2"
+                };
+                foreach (string lordPath in lordPaths)
+                {
+                    Transform lord = spawned.transform.Find(lordPath);
+                    if (lord == null)
+                        continue;
+
+                    PlayMakerFSM lordFsm = lord.gameObject.LocateMyFSM("Mantis Lord");
+                    if (lordFsm != null)
+                        lordFsm.SendEvent("MLORD START MAIN");
+                }
+
                 bossSpawnStatus = "Spawned the complete Mantis Lords group (3 fighters).";
                 yield break;
             }
